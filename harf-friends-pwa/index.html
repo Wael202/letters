@@ -164,6 +164,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .coinbig{font-size:34px;font-weight:800}.shi{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 4px;font:inherit;color:var(--ink)}.shi b{font-size:38px}.shi.own{border-color:#3bb6a5}
 .odg{display:grid;gap:8px;direction:rtl;margin:10px 0}.odc{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:Amiri,'Noto Naskh Arabic',serif;font-size:40px;color:var(--ink);box-shadow:0 4px 0 var(--line);padding:0;line-height:1.3;touch-action:manipulation}.odc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.odc.ok{background:#3bb6a5;color:#fff;border-color:#3bb6a5}.odc.no{animation:shake .35s;background:#ffd9d9}.odc.hint{animation:whint .5s ease-in-out infinite alternate}
 .dcbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.dcbar i{display:block;height:100%;background:#2fa84f}.dcpic{font-size:96px;text-align:center;line-height:1.2}.dcw{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:48px;text-align:center;color:var(--ink)}.dco{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.dcb{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:Amiri,'Noto Naskh Arabic',serif;font-size:32px;color:var(--ink);box-shadow:0 4px 0 var(--line)}.dcb.ok{background:#3bb6a5;color:#fff;border-color:#3bb6a5}.dcb.no{animation:shake .35s;background:#ffd9d9}
+.vlist{display:grid;gap:6px}.vopt{display:flex;flex-direction:column;align-items:flex-start;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start}.vopt small{opacity:.7;font-size:12px}.vopt.sel{border-color:#3bb6a5;box-shadow:0 0 0 2px #3bb6a5 inset}.wd.now{background:#ffbf3c!important;color:#3a2a00!important;border-color:#ffbf3c!important}
 .gmbig{width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:linear-gradient(135deg,#7b5cff,#e85d9a);color:#fff;border:0;border-radius:22px;padding:16px;font:inherit;margin-top:10px;box-shadow:0 6px 0 rgba(0,0,0,.2)}.gmbig b{font-size:22px;display:block}.gmbig span:first-child{font-size:44px}
 
 .ff{position:relative;height:360px;border-radius:18px;background:linear-gradient(#bfe0ff,#eef8ff);overflow:hidden;direction:ltr;touch-action:none;margin:8px 0;user-select:none;-webkit-user-select:none}.ff .wt{position:absolute;top:-60px;width:52px;height:52px;aspect-ratio:auto;animation:none;font-size:30px}.ff .wt.pop{animation:wpop .2s ease-in forwards}.ff .wt.no{animation:shake .35s}
@@ -334,20 +335,36 @@ let VOX=[],curSR=null,ttsU=null,noArT=0;
 function loadVox(){try{VOX=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVox();speechSynthesis.addEventListener('voiceschanged',loadVox)}catch(e){}
 function stopSR(){if(curSR){try{curSR.abort()}catch(e){}curSR=null}}
-function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');return}
+function stopRead(){RA=null;document.querySelectorAll('.wd.now').forEach(x=>x.classList.remove('now'))}let RA=null;
+/* voice settings for this device (shared by all children): chosen Arabic voice and speed */
+const VKEY='harf-voice',VRATES=[['🐢 بطيء',.6],['عادي',.8],['🐇 أسرع',1]];let VS={name:'',rate:.8};
+try{VS=Object.assign(VS,JSON.parse(localStorage.getItem(VKEY))||{})}catch(e){}
+function saveVS(){try{localStorage.setItem(VKEY,JSON.stringify(VS))}catch(e){}}
+/* best Arabic voice first: on-device voices (work offline), then higher-quality names, then Saudi/Gulf Arabic */
+const vScore=v=>(v.localService?4:0)+(/premium|enhanced|natural|neural|siri|google/i.test(v.name||'')?2:0)+(/^ar[-_]SA/i.test(v.lang)?1:0);
+function arVoices(){return VOX.filter(v=>/^ar/i.test(v.lang||'')).sort((a,b)=>vScore(b)-vScore(a))}
+function arVoice(){const a=arVoices();return a.find(v=>v.name===VS.name)||a[0]||null}
+/* speaks Arabic text; the promise ends when speech ends, fails, or a safety timer runs out (some engines never fire onend) */
+function tts(t,rate){return new Promise(done=>{let end=false,tm=0;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}};
+ try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');return fin()}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;const av=VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
+ const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=rate||VS.rate||.8;const av=arVoice();if(av){u.voice=av;u.lang=av.lang}
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
+ u.onend=fin;u.onerror=fin;tm=setTimeout(fin,1500+[...t].length*160/(u.rate||.8));
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
- if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
+ if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){fin()}})}
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
+/* a recording of the same word without vowel marks also counts, so clips survive when marks are added to a word */
+const clipOf=t=>clips.get(t)||clips.get(String(t).replace(/[\u064B-\u065F\u0670\u0640]/g,''));
+/* plays the recorded voice if there is one, else the synthetic voice; the promise ends when it finishes */
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t);if(!c)return tts(t);
+ const c=clipOf(t);if(!c)return tts(t);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
+ return new Promise(done=>{const a=new Audio(c.url);curA=a;let end=false;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}},tm=setTimeout(fin,8000);
+  a.onended=fin;a.onerror=()=>{if(curA===a)tts(t).then(fin);else fin()};a.play().catch(()=>{if(curA===a)tts(t).then(fin);else fin()})})}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
 async function loadClips(){try{db=await idb();const st=db.transaction('c').objectStore('c');
  await new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){clips.set(c.key,{url:URL.createObjectURL(c.value)});c.continue()}else res()};q.onerror=()=>res()})}catch(e){}}
@@ -585,15 +602,23 @@ function drawArr(c,A,S){
  c.restore()}
 function paintArr(){$('arr').textContent=P.arr===false?'➡️ إظهار الأسهم':'➡️ إخفاء الأسهم'}
 $('arr').onclick=()=>{P.arr=P.arr===false;save();paintArr();render();if(RW&&RW.n===0)rowsBuild()};
-function sndTest(){
- const ss=window.speechSynthesis,vs=ss?(ss.getVoices()||[]):[],ar=vs.filter(v=>/^ar/i.test(v.lang));
- chime(2);if(ss)tts('مرحبا بكم');
+const VSAMPLE='مَرْحَبًا! بَ، بُ، بِ. أَسَدٌ';
+function sndTest(again){
+ const ss=window.speechSynthesis;loadVox();const vs=VOX,ar=arVoices(),cv=arVoice();
+ if(!again){chime(2);if(ss)tts('مَرْحَبًا بِكُمْ')}
  ov('<div class="top"><h1>فحص الصوت<small>Sound check</small></h1></div>'
  +'<div class="say">هل سمعت نغمة قصيرة ثم كلمة؟ إن لم تسمع شيئًا فجرّب الخطوات التالية:</div>'
- +'<div class="say">'+(ss?'✅ النطق متاح في هذا المتصفح':'❌ هذا المتصفح لا يدعم النطق')+'<br>'+(!vs.length?'❔ لم تُحمّل قائمة الأصوات بعد، جرّب مرة ثانية':(ar.length?'✅ يوجد صوت عربي: '+ar[0].name:'❌ لا يوجد صوت عربي مثبّت على الجهاز'))+'</div>'
+ +'<div class="say">'+(ss?'✅ النطق متاح في هذا المتصفح':'❌ هذا المتصفح لا يدعم النطق')+'<br>'+(!vs.length?'❔ لم تُحمّل قائمة الأصوات بعد، جرّب مرة ثانية':(ar.length?'✅ يوجد صوت عربي: '+esc(cv.name):'❌ لا يوجد صوت عربي مثبّت على الجهاز'))+'</div>'
+ +(ar.length?'<div class="dh">الصوت العربي 🗣️</div><div class="vlist" id="vlist"></div>':'')
+ +(ss?'<div class="dh">سرعة النطق</div><div class="row" id="vrate"></div><div class="row"><button class="btn alt" id="vtry">▶ جرّب الصوت</button></div>':'')
  +'<div class="say" style="text-align:right;line-height:1.9">١. ارفع صوت الوسائط وأطفئ وضع الصامت (مفتاح الرنين على الآيفون).<br>٢. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم نزّل صوتًا.<br>٣. أندرويد: الإعدادات ← اللغة ← تحويل النص إلى كلام ← ثبّت العربية.<br>٤. افتح الصفحة مباشرة في Safari أو Chrome، فبعض التطبيقات المضمّنة تمنع الصوت.<br>٥. أو سجّل صوتك من زر 🎙️ — التسجيلات تعمل حتى بدون صوت عربي.</div>'
  +'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
- const r=$('ovr');if(r)r.onclick=sndTest}
+ const r=$('ovr');if(r)r.onclick=()=>sndTest(true);
+ const vl=$('vlist');if(vl)ar.slice(0,8).forEach(v=>{const b=document.createElement('button');b.className='vopt'+(v===cv?' sel':'');b.setAttribute('aria-pressed',v===cv);
+  b.innerHTML='<b>'+esc(v.name)+'</b><small>'+esc(v.lang)+(v.localService?' · يعمل بلا إنترنت':' · يحتاج إنترنت')+'</small>';
+  b.onclick=()=>{VS.name=v.name;saveVS();tts(VSAMPLE);sndTest(true)};vl.appendChild(b)});
+ const vr=$('vrate');if(vr)VRATES.forEach(([n,x])=>{const b=aBtn(n,()=>{VS.rate=x;saveVS();tts(VSAMPLE);sndTest(true)},Math.abs((VS.rate||.8)-x)<.01?'x':'alt');b.setAttribute('aria-pressed',Math.abs((VS.rate||.8)-x)<.01);vr.appendChild(b)});
+ const vt=$('vtry');if(vt)vt.onclick=()=>tts(VSAMPLE)}
 $('csnd').onclick=sndTest;
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name}
 function profiles(){
@@ -783,7 +808,8 @@ function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
 const WBC=['#e8505b','#ff8a3d','#2fa84f','#2f8fe0','#8a5cf0','#d94fa0','#1aa6a6','#b07d00'],wcol=c=>WBC[c.charCodeAt(0)%8];
 const WBL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية';
 const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل','او'];
-const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL])};
+/* a look-alike letter, never the letter itself (letters with no look-alike group, such as م, get a random different letter) */
+const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL].filter(z=>z!==c))};
 const SHOPAV=[['🐲',60],['🤖',60],['🧚',80],['🦖',80],['🐙',100],['👑',150],['🚀',150],['🦸',200]];
 let WB=null,wbT=0;
 function addCoins(n){P.coins=(P.coins||0)+n;save();hud()}
@@ -1048,11 +1074,11 @@ $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
 $('mission').onclick=()=>{let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)};
 
 /* tabs */
-function tab(n){document.querySelector('.tabs[role=tablist]').hidden=false;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
+function tab(n){stopRead();document.querySelector('.tabs[role=tablist]').hidden=false;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
  [1,2,3,4,5,6].forEach(i=>$('t'+i).setAttribute('aria-selected',n===i));}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t4').onclick=()=>tab(4);$('t5').onclick=()=>tab(5);$('t6').onclick=()=>tab(6);
 /* two levels: 1 = letters, 2 = short stories */
-function level(n){if(n===1)return tab(1);if(n===3)return level3();if(n===4)return level4();$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);
+function level(n){stopRead();if(n===1)return tab(1);if(n===3)return level3();if(n===4)return level4();$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);
  document.querySelector('.tabs[role=tablist]').hidden=true;$('lv1').setAttribute('aria-selected',false);$('lv2').setAttribute('aria-selected',true);
  ['trace','build','harakat','adv','wr'].forEach(id=>{$(id).hidden=true});$('rd').hidden=false;rdDraw()}
 function level3(){document.querySelector('.tabs[role=tablist]').hidden=true;$('lv1').setAttribute('aria-selected',false);$('lv2').setAttribute('aria-selected',false);$('lv3').setAttribute('aria-selected',true);$('lv4').setAttribute('aria-selected',false);
@@ -1241,7 +1267,8 @@ $('rclear').onclick=rowsBuild;$('rhear').onclick=()=>speak(LET[cur].name);
 /* ---------- ADVANCED LEVEL: letter forms, long vowels, tanween, sentences ---------- */
 const NJ='أادذرزوءة',FN=['منفصل','بداية','وسط','نهاية'];
 const LADD={m:[['\u064E\u0627','aa'],['\u0650\u064A','ii'],['\u064F\u0648','uu']],t:[['\u064B','an'],['\u064D','in'],['\u064C','un']]};
-const SEN=[['هذه قطة','🐱'],['هذا كلب','🐶'],['القمر جميل','🌙'],['الشمس حارة','☀️'],['الماء بارد','💧'],['التمر لذيذ','🌴'],['البطة تسبح','🦆'],['الأسد قوي','🦁'],['الفيل كبير','🐘'],['السمك في الماء','🐟'],['الطائر في السماء','🐦'],['القطة تشرب اللبن','🥛']];
+/* marks added in Claude Code with a pausal last word, as in the stories: need teacher review */
+const SEN=[['هَذِهِ قِطَّةْ','🐱'],['هَذَا كَلْبْ','🐶'],['الْقَمَرُ جَمِيلْ','🌙'],['الشَّمْسُ حَارَّةْ','☀️'],['الْمَاءُ بَارِدْ','💧'],['التَّمْرُ لَذِيذْ','🌴'],['الْبَطَّةُ تَسْبَحْ','🦆'],['الْأَسَدُ قَوِيّ','🦁'],['الْفِيلُ كَبِيرْ','🐘'],['السَّمَكُ فِي الْمَاءْ','🐟'],['الطَّائِرُ فِي السَّمَاءْ','🐦'],['الْقِطَّةُ تَشْرَبُ اللَّبَنْ','🥛']];
 let am='f',aL=2,aM=2,aQ=null,aS=null,aF=0;
 const forms=ch=>NJ.includes(ch)?[ch,null,null,'\u200D'+ch]:[ch,ch+'\u200D','\u200D'+ch+'\u200D','\u200D'+ch];
 function aPick(list,sel,fn){const d=document.createElement('div');d.className='picker';
@@ -1413,16 +1440,21 @@ function rdPage(el){
  const line=aDiv('sline');
  words.forEach((w,k)=>{const hp=(P.help||{})[strip(w)],helped=hp&&hp.n>0,show=rshow||rh.has(k)||st.s===1||(st.s===2&&k%2===0)||helped;
   const b=document.createElement('button');b.className='wd'+(rt.has(k)?' hit':'')+(helped?' help':'');b.textContent=show?w:strip(w);
-  b.onclick=()=>{if(rt.has(k)&&!show){rh.add(k);addHelp(w)}rt.add(k);speak(w);rdDraw()};line.appendChild(b)});
+  b.onclick=()=>{stopRead();if(rt.has(k)&&!show){rh.add(k);addHelp(w)}rt.add(k);speak(w);rdDraw()};line.appendChild(b)});
  el.appendChild(line);
- const r=aDiv('row');r.appendChild(aBtn('🔊 اقرأ لي',()=>speak(txt)));
+ const r=aDiv('row');r.appendChild(aBtn(RA?'⏹ توقّف':'🔊 اقرأ لي',()=>{if(RA){stopRead();try{speechSynthesis.cancel()}catch(e){}rdDraw()}else readAloud(words)}));
  if(st.s>1)r.appendChild(aBtn(rshow?'🙈 أخفِ الحركات':'💡 أظهر الحركات',()=>{if(!rshow)words.forEach((w,k)=>{if(!(st.s===1||(st.s===2&&k%2===0)||rh.has(k)))addHelp(w)});rshow=!rshow;rdDraw()}));
  el.appendChild(r);
  if(rt.size===words.length){
-  if(!last)el.appendChild(aDiv('row')).appendChild(aBtn('التالي ›',()=>{rp++;rt=new Set();rh=new Set();rdDraw()},'x'));
+  if(!last)el.appendChild(aDiv('row')).appendChild(aBtn('التالي ›',()=>{stopRead();rp++;rt=new Set();rh=new Set();rdDraw()},'x'));
   else rdQuiz(el,st)}
  else el.appendChild(aDiv('say','المس كل كلمة لتسمعها، والمسها مرة ثانية لترى الحركات'));
- el.appendChild(aDiv('row')).appendChild(aBtn('‹ القصص',()=>{rs=null;rdDraw()}))}
+ el.appendChild(aDiv('row')).appendChild(aBtn('‹ القصص',()=>{stopRead();rs=null;rdDraw()}))}
+/* reads the page word by word and lights each word, so the child can follow; a tap on any word stops it */
+async function readAloud(words){const me={pg:rs+':'+rp};RA=me;rdDraw();
+ for(let k=0;k<words.length;k++){const bs=document.querySelectorAll('#rd .sline .wd');if(RA!==me||!bs[k]||$('rd').hidden||rs+':'+rp!==me.pg){if(RA===me)RA=null;break}
+  bs.forEach((x,j)=>x.classList.toggle('now',j===k));await speak(words[k]);if(RA!==me)break;await new Promise(r=>setTimeout(r,180))}
+ if(RA===me){RA=null;rdDraw()}}
 function rdQuiz(el,st){
  el.appendChild(aDiv('say',st.q[0]));const o=aDiv('row');
  st.q[1].forEach((e,i)=>{const b=aBtn(e,()=>{
@@ -1432,7 +1464,11 @@ function rdQuiz(el,st){
  el.appendChild(o)}
 
 /* ---------- WORDS UNDER EACH LETTER: at the start, in the middle, at the end ---------- */
-const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 مَامَا|👩 بَابَا|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُب|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِي|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّي|🤎 قَوِي|💪 وَرْدِي|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
+const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 مَامَا|👩 بَابَا|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُبّ|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِي|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّي|🤎 قَوِي|💪 وَرْدِي|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
+/* the word-building list is stored without marks (its tiles are bare letters); these give the fully marked word to show and say.
+   Ten words are not in LEX; their marks were added in Claude Code and need teacher review. */
+const VW0={'طاسة':'طَاسَة','نمل':'نَمْل','نحل':'نَحْل','ريح':'رِيح','سلة':'سَلَّة','ثوب':'ثَوْب','دار':'دَار','ذئب':'ذِئْب','زر':'زِرّ','ظل':'ظِلّ'};
+function wSay(w){if(VW0[w])return VW0[w];const x=LEX.find(([v])=>strip(v)===w);return x?x[0]:w}
 const lt=w=>[...strip(w)].map(nz);
 const HZ='ءأإؤئ',rawL=w=>{const e=[];for(const c of w){if(/[\u064B-\u065F\u0670\u0640]/.test(c)){if(e.length)e[e.length-1].m+=c}else e.push({c,m:''})}
   return e.map((x,i)=>{const p=i?e[i-1].m:'';/* madd (long vowel) letters are not counted as the consonant */
@@ -1515,7 +1551,7 @@ function place(ch,btn){
  $('form').textContent=placed.length===w.length?'':prev;
  speak(LET.find(l=>l.ch===ch)?.name||ch);
  if(placed.length===w.length){
-  setTimeout(()=>{$('pic').className='pic pop';$('form').textContent='🎉 '+WORDS[wi].en;speak(WORDS[wi].say);flag('w',WORDS[wi].l)},500);
+  setTimeout(()=>{$('pic').className='pic pop';$('word').textContent=wSay(WORDS[wi].w);$('form').textContent='🎉 '+WORDS[wi].en;speak(wSay(WORDS[wi].w));flag('w',WORDS[wi].l)},500);
  }
 }
 $('reset').onclick=startWord;
@@ -1564,22 +1600,53 @@ function hat(i,btn){
 }
 
 /* ---------- PRONUNCIATION CHECK ---------- */
-function norm(s){return s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'')}
+/* compares letters only: marks, tatweel, spaces and punctuation are removed; alif and taa marbuta forms are joined */
+function norm(s){return String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-ي]/g,'')}
+/* ways a child (and a recogniser) may say a letter's name: «باء» or «با», the bare letter, «زاي» or «زين» */
+const NALT={'أ':['الف','اليف'],'ز':['زين','زاي','زا'],'ة':['تاء مربوطة','تا مربوطة','تاء'],'ء':['همزة','همزه']};
+function nameTargets(L){const n=L.name,o=[n,L.ch].concat(NALT[L.ch]||[]);if(/اء$/.test(n))o.push(n.slice(0,-1));return o}
+/* a short target (one or two letters) must be a whole word; a longer one may sit inside a phrase such as «حرف الباء» */
+function heardOk(alts,targets){const t=targets.map(norm).filter(Boolean);
+ return alts.some(a=>{const ws=[norm(a)].concat(String(a).split(/\s+/).map(norm));
+  return ws.some(w=>w&&t.some(x=>w===x||(x.length>=3&&w.includes(x))))})}
+/* native recogniser inside the iOS app (Capacitor plugin @capacitor-community/speech-recognition), if installed */
+function capSR(){try{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.SpeechRecognition||null}catch(e){return null}}
+const MISS={};let srBusy=0;
 function listen(targets,out,onOk){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){P.nomic=true;save();lvl();out.textContent='هذا المتصفح لا يدعم التعرف على الصوت';return}
- try{speechSynthesis.cancel()}catch(e){}
- stopSR();const r=new SR();curSR=r;r.lang='ar-SA';r.maxAlternatives=5;r.interimResults=false;
- const t=targets.map(norm);let got=false;
+ const N=capSR(),SR=window.SpeechRecognition||window.webkitSpeechRecognition,key=targets[0];
+ if(!N&&!SR){P.nomic=true;save();lvl();out.textContent='هذا المتصفح لا يدعم التعرف على الصوت، تخطّينا هذه الخطوة';return}
+ if(curA){try{curA.pause()}catch(e){}curA=null}try{speechSynthesis.cancel()}catch(e){}stopRead();
+ stopSR();const id=++srBusy;let got=false,wd=0;
+ const finish=()=>{clearTimeout(wd);if(srBusy===id)srBusy++};
+ const result=alts=>{if(got||srBusy!==id)return;got=true;finish();
+  if(heardOk(alts,targets)){MISS[key]=0;onOk();return}
+  MISS[key]=(MISS[key]||0)+1;out.textContent=alts[0]?'سمعتُ: «'+alts[0]+'» — جرّب مرة أخرى':'لم أسمعك، حاول مرة أخرى';
+  if(MISS[key]>=3)parentOk(out,onOk,key)};
+ const fail=(e,hard)=>{if(got||srBusy!==id)return;got=true;finish();
+  if(hard){P.nomic=true;save();lvl();out.textContent='اسمح باستخدام الميكروفون ثم حاول. تخطّينا هذه الخطوة الآن';return}
+  out.textContent=e;MISS[key]=(MISS[key]||0)+1;if(MISS[key]>=3)parentOk(out,onOk,key)};
  out.textContent='🎤 أنا أسمعك...';
- r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>norm(a.transcript));
-  if(alts.some(a=>t.some(x=>a===x||a.includes(x))))onOk();
-  else out.textContent='سمعتُ: «'+e.results[0][0].transcript+'» — جرّب مرة أخرى'};
- r.onerror=e=>{got=true;if(e.error==='not-allowed'||e.error==='service-not-allowed'){P.nomic=true;save();lvl()}out.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?'اسمح باستخدام الميكروفون ثم حاول':'لم أسمعك، حاول مرة أخرى'};
- r.onend=()=>{if(!got)out.textContent='لم أسمع شيئًا، اضغط وتكلّم'};
- try{r.start()}catch(e){out.textContent='تعذّر تشغيل الميكروفون'}
+ /* some devices never end the recogniser: stop waiting after 8 seconds */
+ wd=setTimeout(()=>{if(N){try{N.stop()}catch(e){}}stopSR();fail('لم أسمع شيئًا، اضغط وتكلّم')},8000);
+ if(N){(async()=>{try{const a=await N.available();if(!a||!a.available){finish();got=true;P.nomic=true;save();lvl();out.textContent='التعرف على الصوت غير متاح، تخطّينا هذه الخطوة';return}
+   let pm=await N.checkPermissions();if(pm.speechRecognition!=='granted')pm=await N.requestPermissions();
+   if(pm.speechRecognition!=='granted')return fail('',true);
+   /* iOS sends results while the child speaks: succeed on the first match, otherwise stop after 5 seconds and judge the last result */
+   let last=[],h=null;const end=al=>{try{N.stop()}catch(e){}try{h&&h.remove()}catch(e){}result(al)};
+   h=await N.addListener('partialResults',d=>{if(srBusy!==id)return;last=(d&&d.matches)||[];if(heardOk(last,targets))end(last)});
+   await N.start({language:'ar-SA',maxResults:5,partialResults:true,popup:false});
+   setTimeout(()=>{if(srBusy===id&&!got)end(last)},5000)}
+  catch(e){fail('لم أسمعك، حاول مرة أخرى')}})();return}
+ const r=new SR();curSR=r;r.lang='ar-SA';r.maxAlternatives=5;r.interimResults=false;
+ r.onresult=e=>result([...e.results[0]].map(a=>a.transcript));
+ r.onerror=e=>{const h=e.error==='not-allowed'||e.error==='service-not-allowed';fail(e.error==='no-speech'?'لم أسمع شيئًا، اضغط وتكلّم':'لم أسمعك، حاول مرة أخرى',h)};
+ r.onend=()=>fail('لم أسمع شيئًا، اضغط وتكلّم');
+ try{r.start()}catch(e){fail('تعذّر تشغيل الميكروفون')}
 }
-$('mic').onclick=()=>listen([LET[cur].name],$('say'),()=>{
+/* recognisers often miss children's voices: after 3 tries an adult who heard the child can confirm it (behind the parent question) */
+function parentOk(out,onOk,key){const b=document.createElement('button');b.className='btn alt pok';b.textContent='👨‍👩‍👧 للأهل: نطقها صحيحًا';
+ b.onclick=()=>gate(()=>{$('ov').hidden=true;MISS[key]=0;onOk()});out.appendChild(document.createElement('br'));out.appendChild(b)}
+$('mic').onclick=()=>listen(nameTargets(LET[cur]),$('say'),()=>{
  $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')});
 $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
  $('pic').className='pic pop';$('form').textContent='🎤 ✓ '+WORDS[wi].en});

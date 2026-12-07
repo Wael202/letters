@@ -23,7 +23,7 @@ URL = 'file://' + os.path.abspath(HTML)
 STUB = r"""
 (()=>{
  window.__spoken=[];window.__heard='';window.__srCalls=0;
- const ss={speaking:false,pending:false,speak(u){window.__spoken.push(u.text)},cancel(){},resume(){},getVoices(){return [{lang:'ar-SA',name:'fake'}]},addEventListener(){}};
+ const ss={speaking:false,pending:false,speak(u){window.__spoken.push(u.text);window.__lastU=u;setTimeout(()=>{u.onend&&u.onend()},30)},cancel(){},resume(){},getVoices(){return [{lang:'ar-SA',name:'fake'}]},addEventListener(){}};
  try{Object.defineProperty(window,'speechSynthesis',{value:ss,configurable:true})}catch(e){}
  window.SpeechSynthesisUtterance=function(t){this.text=t};
  window.SpeechRecognition=class{start(){window.__srCalls++;setTimeout(()=>{if(window.__heard===null){this.onerror&&this.onerror({error:'not-allowed'})}else{this.onresult&&this.onresult({results:[[{transcript:window.__heard}]]})}this.onend&&this.onend()},30)}abort(){}stop(){}};
@@ -236,15 +236,23 @@ def main():
             cleared = not ev(pg, "ink.getContext('2d').getImageData(0,0,S,S).data.some((v,i)=>i%4==3&&v>0)")
             return had and cleared and 'خرجتَ' in ev(pg, "document.getElementById('say').textContent"), 'drew=%s cleared=%s' % (had, cleared)
 
-        @check('B06', 'F1.4', 'A small wobble beside the letter does not reset it')
+        @check('B06', 'F1.4', 'A small wobble beside the letter does not reset it (all 30 letters)')
         def _():
-            ev(pg, "cur=0;setup();document.getElementById('pad').scrollIntoView({block:'center'})")
-            bx = pg.locator('#pad').bounding_box()
-            pt = ev(pg, "(()=>{for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)return[x,y]})()")
-            pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1] + 4); pg.mouse.down(); pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 30, steps=5)
-            still = ev(pg, "drawing")
-            pg.mouse.up()
-            return still
+            # follow each letter's own guide path (its longest arrow chain) 6 px to one side, as a slightly shaky child would
+            pg.wait_for_timeout(450)  # let any shake from B05 finish: it moves the pad sideways for 0.4 s
+            ev(pg, "window.__otf=window.__otf||offTrack;offTrack=function(){window.__ot++;return window.__otf.apply(this,arguments)};1")
+            bad = []
+            for L in range(30):
+                ev(pg, "(L=>{document.getElementById('ov').hidden=true;cur=L;setup();document.getElementById('pad').scrollIntoView({block:'center'});window.__ot=0})", L)
+                ch = ev(pg, "(()=>{if(!AR)AR=post(chains(G,startFor(G,st),S));return AR.map(c=>c.map(p=>[p.x,p.y])).sort((a,b)=>b.length-a.length)[0]})()")
+                bx = pg.locator('#pad').bounding_box(); k = bx['width'] / ev(pg, "S")
+                pg.mouse.move(bx['x'] + (ch[0][0] + 6) * k, bx['y'] + (ch[0][1] + 6) * k); pg.mouse.down()
+                for p in ch[1:]:
+                    pg.mouse.move(bx['x'] + (p[0] + 6) * k, bx['y'] + (p[1] + 6) * k, steps=2)
+                if ev(pg, "[window.__ot,drawing]") != [0, True]: bad.append(ev(pg, "LET[cur].ch"))
+                pg.mouse.up()
+            ev(pg, "offTrack=window.__otf;cur=0;setup();1")
+            return len(bad) == 0, 'reset on: %s' % bad
 
         @check('B07', 'F1.5', 'Pen colour setting is used for strokes')
         def _():
@@ -408,6 +416,72 @@ def main():
             m = ev(pr, "document.getElementById('smsg').textContent")
             return len(m) > 5, m[:60]
 
+        @check('C12', 'F5.4', 'Voice: the best Arabic voice is chosen, a family can pick another voice and speed, and the choice is kept')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;localStorage.removeItem('harf-voice');VS={name:'',rate:.8};VOX=[{name:'Web',lang:'ar-EG',localService:false},{name:'Majed',lang:'ar-SA',localService:true},{name:'Eng',lang:'en-US',localService:true}];loadVox=()=>{}")
+            best = ev(pg, "arVoice().name")
+            ev(pg, "sndTest(true)"); pg.wait_for_timeout(150)
+            n = ev(pg, "document.querySelectorAll('#vlist .vopt').length")
+            pg.locator('#vlist .vopt', has_text='Web').click(); pg.wait_for_timeout(100)
+            pg.locator('#vrate .btn', has_text='بطيء').click(); pg.wait_for_timeout(100)
+            ev(pg, "tts('بَيْت')"); pg.wait_for_timeout(50)
+            u = ev(pg, "[window.__lastU.voice&&window.__lastU.voice.name,window.__lastU.rate,window.__lastU.lang]")
+            kept = ev(pg, "JSON.parse(localStorage.getItem('harf-voice'))")
+            ev(pg, "document.getElementById('ov').hidden=true;VS={name:'',rate:.8};saveVS()")
+            return best == 'Majed' and n == 2 and u == ['Web', 0.6, 'ar-EG'] and kept == {'name': 'Web', 'rate': 0.6}, [best, n, u, kept]
+
+        @check('C13', 'F5.3', 'Pronunciation: common ways to say a letter name are accepted, near misses are not')
+        def _():
+            r = ev(pg, """()=>{const T=ch=>nameTargets(LET.find(l=>l.ch===ch));
+              return [heardOk(['با'],T('ب')),heardOk(['باء'],T('ب')),heardOk(['حرف الباء'],T('ب')),heardOk(['قاف.'],T('ق')),heardOk(['زين'],T('ز')),heardOk(['الف'],T('أ')),
+                      heardOk(['باب'],T('ب')),heardOk(['تاء'],T('ب')),heardOk(['كاف'],T('ق')),heardOk([''],T('ب'))]}""")
+            return r == [True] * 6 + [False] * 4, r
+
+        @check('C14', 'F5.5', 'Pronunciation: after 3 misses a parent can confirm, only after the parent question')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;tab(1);P.prog={};P.nomic=false;pgOk=0;cur=0;Object.keys(MISS).forEach(k=>delete MISS[k]);window.__heard='كلمة خاطئة'")
+            ch = ev(pg, "LET[0].ch")
+            for _i in range(3):
+                pg.click('#mic'); pg.wait_for_timeout(250)
+            btn = ev(pg, "!!document.querySelector('#say .pok')")
+            pg.click('#say .pok'); pg.wait_for_timeout(150)
+            asked = ev(pg, "document.getElementById('ovc').innerText.includes('حاصل')") and ev(pg, "!(P.prog[LET[0].ch]||{}).s")
+            m = ev(pg, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
+            pg.fill('#gin', str(m)); pg.click('#gok'); pg.wait_for_timeout(150)
+            ok = ev(pg, "(P.prog[LET[0].ch]||{}).s") == 1 and ev(pg, "document.getElementById('ov').hidden")
+            ev(pg, "window.__heard=''")
+            return btn and asked and ok, [ch, btn, asked, ok]
+
+        @check('C15', 'F5.2', 'Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message')
+        def _():
+            ev(pg, "window.__SRsave=window.SpeechRecognition;window.SpeechRecognition=class{start(){}abort(){}stop(){}};P.prog={};Object.keys(MISS).forEach(k=>delete MISS[k])")
+            pg.click('#mic'); pg.wait_for_timeout(8600)
+            t = ev(pg, "document.getElementById('say').textContent")
+            ev(pg, "window.SpeechRecognition=window.__SRsave;1")
+            return 'لم أسمع' in t, t
+
+        @check('C16', 'F5.7', 'iOS app: the native speech plugin is used when present, and a refused permission skips the step')
+        def _():
+            ev(pg, """window.__cap={};window.Capacitor={isNativePlatform:()=>true,Plugins:{SpeechRecognition:{available:async()=>({available:true}),
+               checkPermissions:async()=>({speechRecognition:window.__capPerm}),requestPermissions:async()=>({speechRecognition:window.__capPerm}),
+               addListener:async(n,cb)=>{window.__capCb=cb;return{remove(){window.__capCb=null}}},start:async(o)=>{window.__cap=o;setTimeout(()=>window.__capCb&&window.__capCb({matches:['شيء']}),40);setTimeout(()=>window.__capCb&&window.__capCb({matches:['شيء',LET[0].name]}),90)},stop:async()=>{window.__capStop=1}}}};window.__capPerm='granted';
+               window.__srCalls=0;P.prog={};P.nomic=false;Object.keys(MISS).forEach(k=>delete MISS[k])""")
+            pg.click('#mic'); pg.wait_for_timeout(300)
+            ok = ev(pg, "[(P.prog[LET[0].ch]||{}).s,window.__cap.language,window.__cap.partialResults,window.__srCalls,window.__capStop]")
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};window.__capStop=0;LET[0].__n=LET[0].name;LET[0].name='zz'"); pg.click('#mic'); pg.wait_for_timeout(5400)
+            wrong = [ev(pg, "!(P.prog[LET[0].ch]||{}).s"), 'سمعتُ' in ev(pg, "document.getElementById('say').textContent"), ev(pg, "window.__capStop")]
+            ev(pg, "LET[0].name=LET[0].__n;1")
+            ev(pg, "document.getElementById('ov').hidden=true;window.__capPerm='denied';P.prog={};P.nomic=false"); pg.click('#mic'); pg.wait_for_timeout(300)
+            skip = ev(pg, "[P.nomic,stepOk({},'s')]")
+            ev(pg, "delete window.Capacitor;P.nomic=false")
+            return ok == [1, 'ar-SA', True, 0, 1] and wrong == [True, True, 1] and skip == [True, True], [ok, wrong, skip]
+
+        @check('C17', 'F6.1', 'A recording made for a word without marks also plays for the marked word; speech reports when it ends')
+        def _():
+            r = ev(pg, """async()=>{clips.set('بيت',{url:'data:audio/wav;base64,'});const a=!!clipOf('بَيْت'),c=!!clipOf('قَلَم');clips.delete('بيت');
+               const t0=Date.now();await speak('قَلَم');return [a,c,Date.now()-t0<1500]}""")
+            return r == [True, False, True], r
+
         # ------------------------------------------------------------------ D: advanced, words, stories
         pg = new_page(b)
 
@@ -478,6 +552,40 @@ def main():
         def _():
             bad = ev(pg, "LEX.filter(x=>!x[1]||x[1].length<1).length")
             return bad == 0, '%d without emoji, %d words' % (bad, ev(pg, "LEX.length"))
+
+        @check('D13', 'F9.6', 'Story read-aloud: speaks every word in order and lights the word being read; a tap stops it')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;level(2);rs=0;rp=0;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0")
+            words = ev(pg, "STORIES[0].p[0].split(' ')")
+            seen = []
+            pg.locator('#rd .btn', has_text='اقرأ لي').click()
+            for _i in range(40):
+                lit = ev(pg, "[...document.querySelectorAll('#rd .sline .wd')].findIndex(x=>x.classList.contains('now'))")
+                if lit >= 0 and (not seen or seen[-1] != lit): seen.append(lit)
+                if ev(pg, "RA===null"): break
+                pg.wait_for_timeout(60)
+            spoken = ev(pg, "window.__spoken.slice()")
+            # a second read is stopped by tapping a word
+            pg.locator('#rd .btn', has_text='اقرأ لي').click(); pg.wait_for_timeout(120)
+            pg.locator('#rd .sline .wd').first.click(); pg.wait_for_timeout(500)
+            stopped = ev(pg, "RA===null&&!document.querySelector('#rd .wd.now')")
+            return spoken == words and seen == list(range(len(words))) and stopped, [spoken, seen, stopped]
+
+        @check('D14', 'F3.1', 'Word building: the finished word is shown and spoken with full vowel marks')
+        def _():
+            ev(pg, "level(1);tab(2);wi=WORDS.findIndex(w=>w.w==='بيت');startWord();window.__spoken.length=0")
+            for ch in ['ب', 'ي', 'ت']:
+                ev(pg, "(ch=>[...document.querySelectorAll('#tiles .tile')].find(b=>b.textContent===ch&&!b.disabled).click())", ch)
+                pg.wait_for_timeout(80)
+            pg.wait_for_timeout(700)
+            r = [ev(pg, "document.getElementById('word').textContent"), ev(pg, "window.__spoken[window.__spoken.length-1]")]
+            return r == ['بَيْت', 'بَيْت'], r
+
+        @check('D15', 'F10.1', 'Every word-building word and every sentence carries vowel marks')
+        def _():
+            bad = ev(pg, """()=>{const mk=/[\\u064B-\\u0652]/;const b=[];WORDS.forEach(w=>{const v=wSay(w.w);if(strip(v)!==w.w||!mk.test(v))b.push(w.w)});
+               SEN.forEach(x=>x[0].split(' ').forEach(w=>{if(!mk.test(w))b.push(w)}));return b}""")
+            return len(bad) == 0, bad[:10]
 
         # ------------------------------------------------------------------ E: profiles, rewards, dashboard
         pg = new_page(b)
@@ -735,9 +843,9 @@ def main():
 
         @check('G10', 'F15.4', 'Odd One Out: every level builds one odd cell and a level can be finished')
         def _():
-            bad = ev(pg, """()=>{const bad=[];for(let lv=1;lv<=15;lv++){for(let r=0;r<6;r++){const q=odMake(lv);const dif=q.cells.filter((c,i)=>i!==q.odd&&c===q.cells[q.odd]);
+            bad = ev(pg, """()=>{const bad=[];for(let lv=1;lv<=15;lv++){for(let r=0;r<60;r++){const q=odMake(lv);const dif=q.cells.filter((c,i)=>i!==q.odd&&c===q.cells[q.odd]);
                if(q.cells.length<9||q.odd<0||q.odd>=q.cells.length){bad.push(lv+':size')}
-               if(q.type!=='M'&&q.type!=='X'&&q.type!=='F'&&dif.length>0)bad.push(lv+':dup')}}return bad}""")
+               if(dif.length>0)bad.push(lv+':dup:'+q.type)}}return bad}""")
             ev(pg, "document.getElementById('ov').hidden=true;P.od={lv:1,w:0};P.coins=0;odStart()")
             for _i in range(5):
                 ev(pg, "document.querySelectorAll('#gmc .odc')[OD.q.odd].click()"); pg.wait_for_timeout(1100)

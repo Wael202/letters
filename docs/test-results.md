@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 7 Dec 2026, Chromium headless, 98 checks, 98 pass, 0 fail, 305 s.
+Last full run: 7 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 354 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 178 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 186 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 14 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -26,7 +26,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | B03 | F1.3 | Following the arrows completes every letter | PASS | not completed: [] |
 | B04 | F1.3 | Covering only the first stroke of a dotted letter does not complete it | PASS | 23 dotted letters tested; wrongly completed: [] |
 | B05 | F1.4 | A line far outside the letter clears the pad and shows a message | PASS | drew=True cleared=True |
-| B06 | F1.4 | A small wobble beside the letter does not reset it | PASS |  |
+| B06 | F1.4 | A small wobble beside the letter does not reset it (all 30 letters) | PASS | reset on: [] |
 | B07 | F1.5 | Pen colour setting is used for strokes | PASS | #e85d9a |
 | B08 | F1.6 | Completing a trace flags the step once and awards XP | PASS | ok=True step=1 xp=10 then 13 |
 | B09 | F2.1 | Practice rows: 12 cells in 3 rows with the right guides | PASS | 12 cells |
@@ -46,6 +46,12 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | C09 | F5.2 | No speech engine: app shows a message and keeps working | PASS |  |
 | C10 | F6.1 | A parent can record a clip and it replaces the synthetic voice | PASS | 1 clip(s) saved |
 | C11 | F6.2 | Blocked microphone gives a clear message instead of failing silently | PASS | إذن الميكروفون مرفوض. اسمح بالميكروفون من إعدادات المتصفح له |
+| C12 | F5.4 | Voice: the best Arabic voice is chosen, a family can pick another voice and speed, and the choice is kept | PASS | ['Majed', 2, ['Web', 0.6, 'ar-EG'], {'name': 'Web', 'rate': 0.6}] |
+| C13 | F5.3 | Pronunciation: common ways to say a letter name are accepted, near misses are not | PASS | [True, True, True, True, True, True, False, False, False, False] |
+| C14 | F5.5 | Pronunciation: after 3 misses a parent can confirm, only after the parent question | PASS | ['أ', True, True, True] |
+| C15 | F5.2 | Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message | PASS | لم أسمع شيئًا، اضغط وتكلّم |
+| C16 | F5.7 | iOS app: the native speech plugin is used when present, and a refused permission skips the step | PASS | [[1, 'ar-SA', True, 0, 1], [True, True, 1], [True, True]] |
+| C17 | F6.1 | A recording made for a word without marks also plays for the marked word; speech reports when it ends | PASS | [True, False, True] |
 | D01 | F8.1 | Letter forms: non-joining letters show isolated and end forms only | PASS |  |
 | D02 | F8.2 | Madd ladder: tapping the right syllable awards XP | PASS |  |
 | D03 | F8.3 | Sentence builder renders and accepts the right order | PASS |  |
@@ -58,6 +64,9 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | D10 | F10.3 | Madd letters never count as the consonant (alif, waw, yaa) | PASS | [] |
 | D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 48 buttons |
 | D12 | F10.1 | Content list: hamza word set, zero words missing an emoji | PASS | 0 without emoji, 235 words |
+| D13 | F9.6 | Story read-aloud: speaks every word in order and lights the word being read; a tap stops it | PASS | [['هَذَا', 'بَابْ'], [0, 1], True] |
+| D14 | F3.1 | Word building: the finished word is shown and spoken with full vowel marks | PASS | ['بَيْت', 'بَيْت'] |
+| D15 | F10.1 | Every word-building word and every sentence carries vowel marks | PASS | [] |
 | E01 | F11.1 | Up to 3 profiles; the add button disappears at 3 | PASS |  |
 | E02 | F11.2 | Each profile has separate progress | PASS |  |
 | E03 | F11.3 | Editing a profile asks the parent question first; wrong answer keeps it closed | PASS |  |
@@ -74,7 +83,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
 | F04 | F14.3 | Tanween, shadda, leen and qalqalah: all 12 games can be finished | PASS | [] |
-| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 235, True], 'sd': [18, 217, True], 'ln': [25, 210, True], 'ql': [45, 190, True]} |
+| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 235, True], 'sd': [19, 216, True], 'ln': [25, 210, True], 'ql': [44, 191, True]} |
 | F06 | F14.4 | Fathatan is written with a final alif except on ة; hear game variant drops it | PASS | ['بًا', 'كِتَابَ', 'كُرَةَ'] |
 | F07 | F14.4 | No tanween word ends in an alif after ة (ة takes no alif) | PASS | [] |
 | F08 | F14.5 | A wrong answer in a game keeps the round open | PASS |  |

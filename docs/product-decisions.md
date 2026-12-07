@@ -41,11 +41,23 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Fixed: Odd One Out's wrong-tap shake used an animation name that did not exist, so it never shook.
 - New child-facing instruction lines (need the same teacher review as the rest): «تحدّي اليوم», «اختر الكلمة التي تناسب الصورة», «بأيّ حرف تبدأ هذه الكلمة؟», «أحسنت! أكملت تحدّي اليوم».
 
+## Arabic voice and speech (Claude Code, 7 Dec 2026), for the owner to confirm
+
+- Voice: the app picks the best Arabic voice on the device (on-device voices first, so it works offline). The 🔊 sound check lists the Arabic voices and three speeds (slow 0.6, normal 0.8, faster 1.0); the choice is kept on the device for all children.
+- Pronunciation: «باء» and «با», «زاي» and «زين», «ألف» and «الف», the bare letter, and phrases such as «حرف الباء» are accepted. A one- or two-letter target must be the whole word, so «باب» does not pass for ب.
+- After 3 missed tries, a button «للأهل: نطقها صحيحًا» appears. It opens the parent question; only then is the step marked. Reason: recognisers miss many children's voices, and the rules say never to block a child.
+- Listening stops after 8 seconds if the recogniser never answers.
+- iOS app: pronunciation uses the native plugin @capacitor-community/speech-recognition. Not yet tried on a real iPhone.
+- Stories: «اقرأ لي» reads word by word and lights each word. A recording made by a parent is used for a word when there is one.
+- Word building: the finished word is shown and spoken with full vowel marks. 83 words take their marks from `LEX`; marks for 10 words (طَاسَة، نَمْل، نَحْل، رِيح، سَلَّة، ثَوْب، دَار، ذِئْب، زِرّ، ظِلّ) were added in Claude Code and need teacher review.
+- Sentences (advanced tab) now carry full marks with a pausal last word, as in the stories (for example «الْقَمَرُ جَمِيلْ»). Need teacher review. Older recordings of these sentences no longer match and must be recorded again.
+- Fixed: «دُب» in `LEX` is now «دُبّ» (bear takes a shadda). Needs teacher confirmation.
+- Fixed: Odd One Out could, rarely, build a board with no odd cell (م has no look-alike group and could be picked against itself).
+
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
-- Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
 - Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
 
