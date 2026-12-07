@@ -1,0 +1,7 @@
+dist/
+tests/results.json
+tests/results.md
+__pycache__/
+node_modules/
+harf-friends-ios/ios/
+.DS_Store

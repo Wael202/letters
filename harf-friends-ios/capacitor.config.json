@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourname.harffriends",
+  "appName": "أصدقاء الحروف",
+  "webDir": "www",
+  "ios": { "contentInset": "always" }
+}

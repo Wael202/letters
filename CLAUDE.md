@@ -1,0 +1,31 @@
+# CLAUDE.md - Letter Friends
+
+Arabic learning app for children. Single-file vanilla HTML/CSS/JS, right-to-left, no framework, no build step
+for the app itself, no network calls. Treat the child's safety and the accuracy of Arabic content as the top priorities.
+
+## Source of truth
+- Edit only `harf-friends.html`. Never edit `harf-friends-pwa/index.html` or `harf-friends-ios/www/index.html` by hand:
+  run `python3 scripts/build.py` after every change (it also bumps the service-worker cache, which installed apps need).
+- After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
+  Add or update a check in the same group when you add or change a feature.
+
+## Code map (search for these comment banners in harf-friends.html)
+- Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
+- Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
+- Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
+- Speech: `speak()`, `tts()`, `listen()`, recordings in IndexedDB (`clips`).
+- Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
+- Stories: `STORIES`, `rdDraw()`, help words `P.help`.
+- Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
+- Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
+- Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`.
+
+## Rules
+- Keep everything in one file and offline; no external scripts, fonts, analytics or links out.
+- Arabic text must carry full vowel marks. Fathatan is written with a final alif except on ة.
+  Madd letters (ا after fatha, و after damma, ي after kasra) never count as consonant examples.
+- Do not invent Arabic content without flagging it for teacher review. Religious content (Quranic text) needs
+  a qualified reviewer before release.
+- Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
+- Adult-only areas (profile edit, dashboard) stay behind `gate()`.
+- Never block a child: a missing microphone or voice must skip the step, not stop it.
