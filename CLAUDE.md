@@ -9,6 +9,11 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
   Add or update a check in the same group when you add or change a feature.
 
+## Plans and decisions
+- Read `docs/product-decisions.md` before changing content or behaviour: it records the owner's decisions.
+- The roadmap, requirements (F1.1 to F17.2, N1 to N12) and test plan are in `docs/requirements-plans-test-report.md`.
+  Keep them in step when you add or change a feature.
+
 ## Code map (search for these comment banners in harf-friends.html)
 - Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
 - Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.

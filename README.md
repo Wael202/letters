@@ -13,6 +13,9 @@ Everything is one HTML file with no server; progress stays on the device.
 | `harf-friends-ios/` | Capacitor project for TestFlight. `www/index.html` is generated. See its README. |
 | `scripts/build.py` | Regenerates both bundles and bumps the service-worker cache version. |
 | `tests/letter_friends_tests.py` | 94 automated checks (Playwright, Chromium, phone sized). |
+| `docs/requirements-plans-test-report.md` | Requirements, roadmap, implementation plans, test strategy, results, defects, risks. |
+| `docs/product-decisions.md` | The owner's content and design decisions, and open items. |
+| `docs/test-results.md` | Per-check results of the last full test run. |
 
 ## Everyday workflow
 
