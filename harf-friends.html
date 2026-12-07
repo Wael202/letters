@@ -155,17 +155,18 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 #lvs button{font-size:13px;padding:12px 2px}
 .wg{display:flex;gap:5px;direction:ltr;justify-content:center;align-items:flex-end;margin:10px 0}.wc{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;flex:1;max-width:58px}
 .wt{aspect-ratio:1;border:0;border-radius:14px;font-family:Amiri,'Noto Naskh Arabic',serif;font-size:30px;font-weight:700;color:#fff;background:var(--tc);box-shadow:0 5px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.28);touch-action:manipulation;padding:0;line-height:1;animation:wdrop .28s ease-out}
-.wt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}.wt.pop{animation:wpop .2s ease-in forwards}.wt.hint{animation:whint .5s ease-in-out infinite alternate}.wt.no{animation:shk .35s}
+.wt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}.wt.pop{animation:wpop .2s ease-in forwards}.wt.hint{animation:whint .5s ease-in-out infinite alternate}.wt.no{animation:shake .35s}
 @keyframes wpop{to{transform:scale(1.5);opacity:0}}@keyframes wdrop{from{transform:translateY(-14px);opacity:.4}}@keyframes whint{to{transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 0 8px #ffbf3c}}
 .wcd{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 10px;margin-bottom:6px;direction:rtl;transition:all .4s}.wcd.act{border-color:var(--c3)}.wcd.gone{transform:scale(.6);opacity:0;height:0;margin:0;padding:0;border:0;overflow:hidden}
 .wcd .em{font-size:34px;background:none;border:0;padding:0}.wsl{display:flex;gap:4px;flex:1;direction:rtl;flex-wrap:wrap}.wsl i{width:34px;height:40px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font:700 26px Amiri,serif;font-style:normal;color:#fff}.wsl i.f{border:0;background:var(--tc);box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .wtx{font-family:Amiri,serif;font-size:20px;opacity:.5;margin-inline-start:auto}.wtx.dn{opacity:1;color:#2fa84f;font-weight:700}
 .flo{position:fixed;transform:translate(-50%,0);font-weight:800;font-size:22px;color:#b07d00;z-index:60;pointer-events:none;animation:flo .9s ease-out forwards;text-shadow:0 1px 0 #fff}@keyframes flo{to{transform:translate(-50%,-70px);opacity:0}}
 .coinbig{font-size:34px;font-weight:800}.shi{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 4px;font:inherit;color:var(--ink)}.shi b{font-size:38px}.shi.own{border-color:#3bb6a5}
-.odg{display:grid;gap:8px;direction:rtl;margin:10px 0}.odc{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:Amiri,'Noto Naskh Arabic',serif;font-size:40px;color:var(--ink);box-shadow:0 4px 0 var(--line);padding:0;line-height:1.3;touch-action:manipulation}.odc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.odc.ok{background:#3bb6a5;color:#fff;border-color:#3bb6a5}.odc.no{animation:shk .35s;background:#ffd9d9}.odc.hint{animation:whint .5s ease-in-out infinite alternate}
+.odg{display:grid;gap:8px;direction:rtl;margin:10px 0}.odc{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:Amiri,'Noto Naskh Arabic',serif;font-size:40px;color:var(--ink);box-shadow:0 4px 0 var(--line);padding:0;line-height:1.3;touch-action:manipulation}.odc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.odc.ok{background:#3bb6a5;color:#fff;border-color:#3bb6a5}.odc.no{animation:shake .35s;background:#ffd9d9}.odc.hint{animation:whint .5s ease-in-out infinite alternate}
+.dcbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.dcbar i{display:block;height:100%;background:#2fa84f}.dcpic{font-size:96px;text-align:center;line-height:1.2}.dcw{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:48px;text-align:center;color:var(--ink)}.dco{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.dcb{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:Amiri,'Noto Naskh Arabic',serif;font-size:32px;color:var(--ink);box-shadow:0 4px 0 var(--line)}.dcb.ok{background:#3bb6a5;color:#fff;border-color:#3bb6a5}.dcb.no{animation:shake .35s;background:#ffd9d9}
 .gmbig{width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:linear-gradient(135deg,#7b5cff,#e85d9a);color:#fff;border:0;border-radius:22px;padding:16px;font:inherit;margin-top:10px;box-shadow:0 6px 0 rgba(0,0,0,.2)}.gmbig b{font-size:22px;display:block}.gmbig span:first-child{font-size:44px}
 
-.ff{position:relative;height:360px;border-radius:18px;background:linear-gradient(#bfe0ff,#eef8ff);overflow:hidden;direction:ltr;touch-action:none;margin:8px 0;user-select:none;-webkit-user-select:none}.ff .wt{position:absolute;top:-60px;width:52px;height:52px;aspect-ratio:auto;animation:none;font-size:30px}.ff .wt.pop{animation:wpop .2s ease-in forwards}.ff .wt.no{animation:shk .35s}
+.ff{position:relative;height:360px;border-radius:18px;background:linear-gradient(#bfe0ff,#eef8ff);overflow:hidden;direction:ltr;touch-action:none;margin:8px 0;user-select:none;-webkit-user-select:none}.ff .wt{position:absolute;top:-60px;width:52px;height:52px;aspect-ratio:auto;animation:none;font-size:30px}.ff .wt.pop{animation:wpop .2s ease-in forwards}.ff .wt.no{animation:shake .35s}
 .ff .gr{position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#2fa84f 0 14px,#3dbd60 14px 28px);z-index:2}.ff .fzv{pointer-events:none;position:absolute;inset:0;background:rgba(120,200,255,.35);display:none;z-index:1;place-items:center;font-size:60px}.ff.fz .fzv{display:grid}
 
 /* tap targets: 44px minimum (accessibility) */
@@ -792,7 +793,8 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات · المستوى '+P.wb.lv+'</span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
- const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
+ const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);
+ const dd=(P.dc||{}).d===today(),db=document.createElement('button');db.className='gmbig';db.id='gdc';db.style.background='linear-gradient(135deg,#2fa84f,#b07d00)';db.innerHTML='<span>🏅</span><span><b>تحدّي اليوم</b>'+(dd?'✅ أكملته اليوم · عد غدًا لتحدٍّ جديد':DCN+' أسئلة · الجائزة '+DCPRIZE+' 🪙 وملصق')+'</span>';db.onclick=dcStart;el.appendChild(db);el.appendChild(sh)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -921,6 +923,46 @@ function odWin(){const lv=OD.lv,st=OD.mist===0?3:OD.mist<=3?2:1,bon=st*5,run=OD.
  ov('<div class="big">🏆</div><div class="say">أحسنت! أكملت المستوى '+lv+'</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">جمعت '+(run+bon)+' 🪙 (منها '+bon+' مكافأة)'+(lv%3===0?'<br>🎁 هدية: صندوق ملصقات!':'')+'</div><div class="row"><button class="btn" id="wbn">المستوى التالي ▶</button><button class="btn alt" id="ovx">القائمة</button></div>');
  $('wbn').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();odStart();if(lv%3===0)setTimeout(chest,300)};
  $('ovx').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();OD=null;gmDraw();if(lv%3===0)setTimeout(chest,300)}}
+/* ---------- DAILY CHALLENGE: one set puzzle a day (same for the whole day), bigger prize once a day ---------- */
+const DCN=6,DCPRIZE=30;let DC=null;
+function dcRng(s){let h=1779033703;for(const c of s)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;
+ return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+/* builds the day's rounds from the existing word list and Odd One Out boards; no new Arabic content */
+function dcMake(day){const r0=Math.random;Math.random=dcRng('harf-dc:'+day);
+ try{const ws=LEX.filter(([w,e])=>e&&strip(w).length>=2&&strip(w).length<=5),qs=[],used=new Set();
+  const pickW=()=>{let x;for(let k=0;k<50;k++){x=mPick(ws);if(!used.has(x[0])&&!used.has(x[1]))break}used.add(x[0]);used.add(x[1]);return x};
+  ['pic','first','odd','pic','first','odd'].forEach(t=>{
+   if(t==='pic'){const [w,e]=pickW(),o=[w];while(o.length<3){const y=mPick(ws);if(!o.includes(y[0])&&y[1]!==e)o.push(y[0])}
+    qs.push({t,w,e,opts:o.sort(()=>Math.random()-.5),ans:w})}
+   else if(t==='first'){const [w,e]=pickW(),a=lt(w)[0],o=[a];let k=0;
+    while(o.length<4&&k++<200){const y=nz(k===1?simOf(a):mPick([...WBL]));if(!o.includes(y)&&y!=='ة')o.push(y)}
+    qs.push({t,w,e,opts:o.sort(()=>Math.random()-.5),ans:a})}
+   else{const q=Object.assign({t},odMake(5));delete q.t0;qs.push(q)}});
+  return qs}finally{Math.random=r0}}
+function dcStart(){P.dc=P.dc||{d:'',n:0};DC={day:today(),i:0,mist:0,qs:dcMake(today()),busy:false};dcDraw()}
+function dcDraw(){const el=$('gmc');el.innerHTML='';const q=DC.qs[DC.i];
+ el.appendChild(aDiv('say','🏅 تحدّي اليوم · '+(DC.i+1)+' / '+DCN));
+ const pr=aDiv('dcbar');pr.innerHTML='<i style="width:'+(DC.i/DCN*100)+'%"></i>';el.appendChild(pr);
+ if(q.t==='pic'){el.appendChild(aDiv('say','اختر الكلمة التي تناسب الصورة'));el.appendChild(aDiv('dcpic',q.e))}
+ else if(q.t==='first'){el.appendChild(aDiv('say','بأيّ حرف تبدأ هذه الكلمة؟'));const w=aDiv('dcw',q.w);const e=document.createElement('span');e.textContent=' '+q.e;w.appendChild(e);el.appendChild(w)}
+ else el.appendChild(aDiv('say',q.note));
+ if(q.t==='odd'){const g=aDiv('odg');g.style.gridTemplateColumns='repeat('+q.cols+',1fr)';
+  q.cells.forEach((t,i)=>{const b=document.createElement('button');b.className='odc';b.textContent=t;b.onclick=()=>dcTap(i===q.odd,b);g.appendChild(b)});el.appendChild(g)}
+ else{const g=aDiv('dco');q.opts.forEach(o=>{const b=document.createElement('button');b.className='dcb';b.textContent=o;b.onclick=()=>dcTap(o===q.ans,b);g.appendChild(b)});el.appendChild(g)}
+ const r=aDiv('row');if(q.t!=='odd')r.appendChild(aBtn('🔊 استمع',()=>speak(q.w)));r.appendChild(aBtn('↩ رجوع',()=>{DC=null;gmDraw()}));el.appendChild(r)}
+/* a wrong answer never ends the round and costs nothing */
+function dcTap(ok,b){if(!DC||DC.busy)return;
+ if(!ok){b.classList.add('no');DC.mist++;setTimeout(()=>b.classList.remove('no'),400);return}
+ DC.busy=true;b.classList.add('ok');chime(1);const q=DC.qs[DC.i];
+ if(q.t==='first'){const L=LET.find(l=>l.ch===q.ans);if(L)speak(L.name)}else if(q.t==='pic')speak(q.w);
+ setTimeout(()=>{if(!DC)return;DC.busy=false;DC.i++;if(DC.i>=DCN)dcWin();else dcDraw()},900)}
+function dcWin(){const first=P.dc.d!==DC.day,st=DC.mist===0?3:DC.mist<=3?2:1;let s='';
+ if(first){P.dc.d=DC.day;P.dc.n=(P.dc.n||0)+1;addCoins(DCPRIZE);
+  const left=STICK.filter(x=>!P.stk.includes(x));s=mPick(left.length?left:STICK);P.stk.push(s)}
+ save();confetti(180);chime(2);DC=null;
+ ov('<div class="big">🏅</div><div class="say">أحسنت! أكملت تحدّي اليوم</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">'+(first?'الجائزة: '+DCPRIZE+' 🪙 وملصق جديد '+s:'حصلت على جائزة اليوم من قبل. عد غدًا لتحدٍّ جديد!')+'</div><div class="row"><button class="btn" id="ovx">القائمة</button></div>');
+ /* XP counts toward the daily mission after the win screen closes, so the mission chest never covers it */
+ $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw();if(first)reward(20,false,true)}}
 function shop(){P.own=P.own||[];const c=P.coins||0;
  let h='<div class="top"><h1>المتجر 🛍️<small>رصيدك: '+c+' 🪙</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="cards" style="grid-template-columns:repeat(4,1fr)">';
  SHOPAV.forEach(([a,pr])=>{const o=P.own.includes(a);h+='<button class="shi'+(o?' own':'')+'" data-a="'+a+'" data-p="'+pr+'"><b>'+a+'</b><small>'+(o?'✅ ملكك':pr+' 🪙')+'</small></button>'});
@@ -949,6 +991,28 @@ function gate(next){
  ov('<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">كم حاصل '+a+' × '+b+' ؟</div><input id="gin" inputmode="numeric" style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>');
  const go=()=>{if(+$('gin').value===a*b){pgOk=Date.now();next()}else{$('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى';$('gin').value=''}};
  $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+/* ---------- BACKUP AND RESTORE (parent dashboard): all children's progress in one JSON file, no network ---------- */
+const BKAPP='harf-friends';
+function bkData(){save();const data={};PR.list.forEach(p=>{data[p.id]=p.id===PR.active?P:dataOf(p.id)});
+ return{app:BKAPP,v:1,at:new Date().toISOString(),profiles:{list:PR.list,active:PR.active},data}}
+function bkSave(){const t=JSON.stringify(bkData()),n='harf-friends-'+today()+'.json';
+ try{const f=new File([t],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
+ try{const u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('تم حفظ النسخة 💾')}
+ catch(e){toast('تعذّر حفظ النسخة على هذا الجهاز')}}
+/* checks a backup before anything is replaced; returns the cleaned backup or null */
+function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!obj(b)||b.app!==BKAPP||!obj(b.profiles)||!Array.isArray(b.profiles.list)||!obj(b.data))return null;
+ const list=b.profiles.list.filter(p=>obj(p)&&typeof p.id==='string'&&/^p[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==='string').slice(0,3)
+  .map(p=>({id:p.id,name:p.name.slice(0,12),av:typeof p.av==='string'?p.av.slice(0,8):'🦁'}));
+ if(!list.length||new Set(list.map(p=>p.id)).size!==list.length)return null;
+ const data={};for(const p of list){const d=b.data[p.id];if(d!==undefined&&!obj(d))return null;data[p.id]=d||{}}
+ return{profiles:{list,active:list.some(p=>p.id===b.profiles.active)?b.profiles.active:list[0].id},data}}
+function bkAsk(txt){const b=bkCheck(txt);if(!b)return toast('هذا ليس ملف نسخة صالحًا من أصدقاء الحروف');
+ ov('<div class="top"><h1>استعادة نسخة 📥</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إلغاء</button></div><div class="say">في الملف: '+b.profiles.list.map(p=>p.av+' '+esc(p.name)).join(' · ')+'</div><div class="say">⚠️ سيحلّ تقدّم الملف محلّ كل التقدّم الموجود الآن على هذا الجهاز.</div><div class="row"><button class="btn" id="bkgo">استعادة</button></div>');
+ $('bkgo').onclick=()=>{bkApply(b);location.reload()}}
+function bkApply(b){try{PR.list.forEach(p=>localStorage.removeItem('harf-v1:'+p.id));
+  b.profiles.list.forEach(p=>localStorage.setItem('harf-v1:'+p.id,JSON.stringify(b.data[p.id])));localStorage.setItem(PKEY,JSON.stringify(b.profiles));return true}catch(e){toast('تعذّر الحفظ: مساحة التخزين ممتلئة');return false}}
 function dReport(p,d){const nd=LET.filter(l=>letSt(d,l.ch).done).length;
  return p.name+' - أصدقاء الحروف\nالحروف المتقنة: '+nd+' / '+LET.length+'\nالسلسلة: '+streakOf(d)+' يوم\nالنقاط: '+(d.xp||0)+'\nالقصص المقروءة: '+Object.keys(d.reads||{}).length+' / '+STORIES.length}
 function dash(sel){
@@ -963,16 +1027,19 @@ function dash(sel){
  h+='<div class="row" style="gap:6px;margin-top:10px"><div class="dtile"><b>'+nd+'/'+LET.length+'</b><small>حروف متقنة</small></div><div class="dtile"><b>🔥 '+st+'</b><small>أيام متتالية</small></div><div class="dtile"><b>⭐ '+(d.xp||0)+'</b><small>نقاط</small></div><div class="dtile"><b>📖 '+rd+'</b><small>قصص</small></div></div>';
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
  h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+'</div>';
+ h+='<div class="say">🏅 تحدّي اليوم: '+((d.dc||{}).n||0)+' مرة'+((d.dc||{}).d===today()?' · ✅ اليوم':'')+'</div>';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ h+='<div class="dh">نسخة احتياطية 💾</div><div class="say" style="text-align:start">احفظ تقدّم كل الأطفال في ملف، واستعده على هذا الجهاز أو على جهاز آخر. التسجيلات الصوتية لا تُحفظ في الملف.</div><div class="row"><button class="btn alt" id="dbk">💾 حفظ نسخة</button><button class="btn alt" id="drs">📥 استعادة نسخة</button></div><input type="file" id="dfile" accept="application/json,.json" hidden>';
  ov(h);
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
+ $('dbk').onclick=bkSave;$('drs').onclick=()=>$('dfile').click();$('dfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(bkAsk).catch(()=>toast('تعذّر قراءة الملف'))};
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;

@@ -34,10 +34,16 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Up to 3 child profiles per device.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 
+## Added in Claude Code (7 Dec 2026), for the owner to confirm
+
+- Daily challenge (`dc*`, games hub): 6 rounds a day built only from the existing word list and Odd One Out boards, so it adds no new Arabic words. The rounds are the same all day (seeded by the date). The first finish of the day gives 30 coins and a new sticker; replays that day give no prize. A wrong answer keeps the round and costs nothing.
+- Backup and restore (`bk*`, parent dashboard, behind `gate()`): saves every child's progress to a JSON file and restores it after a confirmation. Voice recordings are not included. A file from another app or with broken data is refused before anything changes.
+- Fixed: Odd One Out's wrong-tap shake used an animation name that did not exist, so it never shook.
+- New child-facing instruction lines (need the same teacher review as the rest): «تحدّي اليوم», «اختر الكلمة التي تناسب الصورة», «بأيّ حرف تبدأ هذه الكلمة؟», «أحسنت! أكملت تحدّي اليوم».
+
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
-- Daily challenge game.
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
 - Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.

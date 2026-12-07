@@ -33,7 +33,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 59 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 61 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -79,6 +79,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F13.2 | It shows letters mastered, streak, XP, stories, game levels and coins per child | numbers equal stored data |
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
+| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken or foreign file is refused; restore asks first and replaces progress |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
@@ -92,6 +93,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F15.6 | Levels end with 1 to 3 stars and a bonus; every third level gives a chest | star count follows mistakes |
 | F15.7 | The shop sells avatars and a mystery sticker box | purchase deducts coins and equips the avatar |
 | F15.8 | A daily coin bonus can be taken once per day | second tap same day not offered |
+| F15.9 | Daily challenge: 6 set rounds a day (picture to word, first letter, odd one out), bigger prize once a day | same rounds all day; prize of 30 coins and a sticker only on the first finish |
 | F16.1 | The installed app works offline after the first load | cache lists all files |
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
@@ -136,13 +138,13 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
 | I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
-| I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
+| I6 | Daily challenge: one set puzzle a day with a bigger prize (built, F15.9) | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
-| I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 |
+| I12 | Progress backup and restore through a file (built, F13.5; voice clips not included) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
@@ -174,7 +176,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 94 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 98 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -194,9 +196,9 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
-| E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
+| E Profiles, rewards, dashboard | E01 to E12 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
-| G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
+| G Games and shop | G01 to G17 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -221,6 +223,8 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 ## 7. Test results
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
+
+Update, 7 Dec 2026 (Claude Code): the daily challenge (G16, G17) and backup and restore (E11, E12) added 4 checks; all 98 pass in 305 s. B06 now scrolls the pad into view first, because without an Arabic font installed the pad sat below the test window.
 
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |

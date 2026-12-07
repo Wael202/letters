@@ -238,7 +238,7 @@ def main():
 
         @check('B06', 'F1.4', 'A small wobble beside the letter does not reset it')
         def _():
-            ev(pg, "cur=0;setup()")
+            ev(pg, "cur=0;setup();document.getElementById('pad').scrollIntoView({block:'center'})")
             bx = pg.locator('#pad').bounding_box()
             pt = ev(pg, "(()=>{for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)return[x,y]})()")
             pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1] + 4); pg.mouse.down(); pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 30, steps=5)
@@ -547,6 +547,27 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true;pals()")
             return ev(pg, "document.getElementById('ovc').innerText.length") > 10
 
+        @check('E11', 'F13.5', 'Backup file: holds every child; a broken or foreign file is refused')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.xp=77;save()")
+            r = ev(pg, """()=>{const b=bkData();const ok=b.app==='harf-friends'&&b.profiles.list.length===PR.list.length&&PR.list.every(p=>b.data[p.id])&&b.data[PR.active].xp===77;
+              const bad=[bkCheck('nope'),bkCheck('{}'),bkCheck(JSON.stringify({app:'other',profiles:{list:[]},data:{}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'../x',name:'a'}]},data:{}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:[1]}}))].every(x=>x===null);
+              return [ok,bad,!!bkCheck(JSON.stringify(b))]}""")
+            return r == [True, True, True], r
+
+        @check('E12', 'F13.5', 'Restore replaces progress after the parent confirms, and survives a reload')
+        def _():
+            ev(pg, "pgOk=Date.now();dash('p1')")
+            has = ev(pg, "!!document.getElementById('dbk')&&!!document.getElementById('drs')")
+            txt = ev(pg, "JSON.stringify(bkData())")
+            ev(pg, "P.xp=1;save()")
+            ev(pg, "bkAsk(%s)" % json.dumps(txt)); pg.wait_for_timeout(150)
+            ask = ev(pg, "document.getElementById('ovc').innerText.includes('سيحلّ')") and ev(pg, "P.xp") == 1
+            pg.click('#bkgo'); pg.wait_for_timeout(800)
+            return has and ask and ev(pg, "P.xp") == 77 and ev(pg, "PR.list.length") >= 1, [has, ask, ev(pg, "P.xp")]
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 
@@ -750,6 +771,40 @@ def main():
         def _():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
+
+        @check('G16', 'F15.9', 'Daily challenge: the same 6 rounds all day, new rounds the next day, every round valid on 400 days')
+        def _():
+            r = ev(pg, """()=>{const a=dcMake('2026-12-07'),b=dcMake('2026-12-07'),c=dcMake('2026-12-08'),bad=[];
+              const same=JSON.stringify(a)===JSON.stringify(b),diff=JSON.stringify(a)!==JSON.stringify(c);
+              for(let n=0;n<400;n++){const d=new Date(Date.UTC(2026,0,1)+n*864e5).toISOString().slice(0,10);const qs=dcMake(d);if(qs.length!==DCN)bad.push(d+':n');
+               qs.forEach((q,i)=>{if(q.t==='odd'){if(q.odd<0||q.odd>=q.cells.length)bad.push(d+i+':odd')}
+                else{if(!q.opts.includes(q.ans)||new Set(q.opts).size!==q.opts.length||q.opts.length!==(q.t==='pic'?3:4))bad.push(d+i+':opts');
+                 if(q.t==='first'&&lt(q.w)[0]!==q.ans)bad.push(d+i+':first');if(q.t==='pic'&&q.w!==q.ans)bad.push(d+i+':pic')}})}
+              return [same,diff,bad]}""")
+            return r[0] and r[1] and not r[2], r
+
+        def solve_dc():
+            for _i in range(DCN_):
+                ev(pg, """()=>{const q=DC.qs[DC.i];if(q.t==='odd')document.querySelectorAll('#gmc .odc')[q.odd].click();
+                  else [...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===q.ans).click()}""")
+                pg.wait_for_timeout(1000)
+
+        DCN_ = 6
+
+        @check('G17', 'F15.9', 'Daily challenge: a wrong answer keeps the round and costs nothing; the prize is given once a day')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.dc={d:'',n:0};P.coins=5;P.stk=[];level(4)")
+            pg.click('#gdc'); pg.wait_for_timeout(150)
+            ev(pg, """()=>{const q=DC.qs[0];if(q.t==='odd')document.querySelectorAll('#gmc .odc')[(q.odd+1)%q.cells.length].click();
+               else [...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent!==q.ans).click()}""")
+            wrong = ev(pg, "[DC.i,DC.mist,P.coins]") == [0, 1, 5]
+            solve_dc()
+            first = ev(pg, "[P.dc.n,P.dc.d===today(),P.coins>=35,P.stk.length]")
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            card = ev(pg, "document.getElementById('gdc').textContent.includes('أكملته')")
+            c0 = ev(pg, "P.coins"); pg.click('#gdc'); pg.wait_for_timeout(150); solve_dc()
+            again = ev(pg, "[P.dc.n,P.coins,P.stk.length]")
+            return wrong and first == [1, True, True, 1] and card and again == [1, c0, 1], [wrong, first, card, again]
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
