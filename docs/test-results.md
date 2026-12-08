@@ -1,6 +1,6 @@
 # Automated test results
 
-Last full run: 7 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 354 s.
+Last full run: 8 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 357 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
@@ -8,7 +8,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | A01 | N8 | Page loads with no script errors | PASS |  |
 | A02 | N2 | Single file under 250 KB | PASS | 186 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -49,9 +49,9 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | C12 | F5.4 | Voice: the best Arabic voice is chosen, a family can pick another voice and speed, and the choice is kept | PASS | ['Majed', 2, ['Web', 0.6, 'ar-EG'], {'name': 'Web', 'rate': 0.6}] |
 | C13 | F5.3 | Pronunciation: common ways to say a letter name are accepted, near misses are not | PASS | [True, True, True, True, True, True, False, False, False, False] |
 | C14 | F5.5 | Pronunciation: after 3 misses a parent can confirm, only after the parent question | PASS | ['أ', True, True, True] |
-| C15 | F5.2 | Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message | PASS | لم أسمع شيئًا، اضغط وتكلّم |
+| C15 | F5.6 | Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message | PASS | لم أسمع شيئًا، اضغط وتكلّم |
 | C16 | F5.7 | iOS app: the native speech plugin is used when present, and a refused permission skips the step | PASS | [[1, 'ar-SA', True, 0, 1], [True, True, 1], [True, True]] |
-| C17 | F6.1 | A recording made for a word without marks also plays for the marked word; speech reports when it ends | PASS | [True, False, True] |
+| C17 | F6.1 | A recording made before marks were added still plays and still shows as recorded; speech reports when it ends | PASS | [True, False, True, True, True] |
 | D01 | F8.1 | Letter forms: non-joining letters show isolated and end forms only | PASS |  |
 | D02 | F8.2 | Madd ladder: tapping the right syllable awards XP | PASS |  |
 | D03 | F8.3 | Sentence builder renders and accepts the right order | PASS |  |

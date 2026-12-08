@@ -407,18 +407,18 @@ let tgt=0,lastSw='';
 function sheetDraw(go){
  const items=sItems();
  if(lastSw!==sw){lastSw=sw;tgt=0}
- let n=0;while(n<items.length&&clips.has(items[tgt%items.length].k)){tgt++;n++}tgt%=items.length;
+ let n=0;while(n<items.length&&!!clipOf(items[tgt%items.length].k)){tgt++;n++}tgt%=items.length;
  const all=n>=items.length;
  $('sl').setAttribute('aria-selected',sw==='l');$('sw').setAttribute('aria-selected',sw==='w');$('ssy').setAttribute('aria-selected',sw==='s');$('ssn').setAttribute('aria-selected',sw==='n');$('ssr').setAttribute('aria-selected',sw==='r');
- $('scount').textContent='✓ '+items.filter(i=>clips.has(i.k)).length+' / '+items.length;
+ $('scount').textContent='✓ '+items.filter(i=>!!clipOf(i.k)).length+' / '+items.length;
  const el=$('slist');el.innerHTML='';
  items.forEach((i,ix)=>{const r=document.createElement('div');r.className='rrow'+(ix===tgt&&!all?' cur':'');
   r.innerHTML='<span class="rb">'+i.b+'</span><span class="rs">'+i.s+'</span>';
   const mk=(t,f)=>{const b=document.createElement('button');b.className='ib';b.textContent=t;b.onclick=f;r.appendChild(b);return b};
-  const has=clips.has(i.k);
+  const has=!!clipOf(i.k);
   if(has)mk('▶',()=>speak(i.k));
   const rb=mk('●',()=>record(i.k,rb,()=>sheetDraw(true)));
-  if(has)mk('🗑',()=>{delClip(i.k);sheetDraw()});
+  if(has)mk('🗑',()=>{delClip(i.k);delClip(String(i.k).replace(/[\u064B-\u065F\u0670\u0640]/g,''));sheetDraw()});
   el.appendChild(r)});
  const sr=$('srec');sr.disabled=all;sr.classList.remove('rec');
  sr.textContent=all?'✓ تم تسجيل الكل':'● سجّل «'+items[tgt].b+'»';
@@ -1028,7 +1028,9 @@ function bkSave(){const t=JSON.stringify(bkData()),n='harf-friends-'+today()+'.j
  try{const u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('تم حفظ النسخة 💾')}
  catch(e){toast('تعذّر حفظ النسخة على هذا الجهاز')}}
 /* checks a backup before anything is replaced; returns the cleaned backup or null */
-function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}
+/* no text in a backup may carry markup: progress data is shown in the page */
+const bkSafe=v=>typeof v==='string'?!/[<>"'`]/.test(v):Array.isArray(v)?v.every(bkSafe):v&&typeof v==='object'?Object.keys(v).every(k=>bkSafe(k)&&bkSafe(v[k])):true;
+function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}if(!bkSafe(b))return null;
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
  if(!obj(b)||b.app!==BKAPP||!obj(b.profiles)||!Array.isArray(b.profiles.list)||!obj(b.data))return null;
  const list=b.profiles.list.filter(p=>obj(p)&&typeof p.id==='string'&&/^p[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==='string').slice(0,3)
@@ -1037,7 +1039,7 @@ function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}
  const data={};for(const p of list){const d=b.data[p.id];if(d!==undefined&&!obj(d))return null;data[p.id]=d||{}}
  return{profiles:{list,active:list.some(p=>p.id===b.profiles.active)?b.profiles.active:list[0].id},data}}
 function bkAsk(txt){const b=bkCheck(txt);if(!b)return toast('هذا ليس ملف نسخة صالحًا من أصدقاء الحروف');
- ov('<div class="top"><h1>استعادة نسخة 📥</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إلغاء</button></div><div class="say">في الملف: '+b.profiles.list.map(p=>p.av+' '+esc(p.name)).join(' · ')+'</div><div class="say">⚠️ سيحلّ تقدّم الملف محلّ كل التقدّم الموجود الآن على هذا الجهاز.</div><div class="row"><button class="btn" id="bkgo">استعادة</button></div>');
+ ov('<div class="top"><h1>استعادة نسخة 📥</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إلغاء</button></div><div class="say">في الملف: '+b.profiles.list.map(p=>esc(p.av)+' '+esc(p.name)).join(' · ')+'</div><div class="say">⚠️ سيحلّ تقدّم الملف محلّ كل التقدّم الموجود الآن على هذا الجهاز.</div><div class="row"><button class="btn" id="bkgo">استعادة</button></div>');
  $('bkgo').onclick=()=>{bkApply(b);location.reload()}}
 function bkApply(b){try{PR.list.forEach(p=>localStorage.removeItem('harf-v1:'+p.id));
   b.profiles.list.forEach(p=>localStorage.setItem('harf-v1:'+p.id,JSON.stringify(b.data[p.id])));localStorage.setItem(PKEY,JSON.stringify(b.profiles));return true}catch(e){toast('تعذّر الحفظ: مساحة التخزين ممتلئة');return false}}

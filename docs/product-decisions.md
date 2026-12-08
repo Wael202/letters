@@ -37,7 +37,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 ## Added in Claude Code (7 Dec 2026), for the owner to confirm
 
 - Daily challenge (`dc*`, games hub): 6 rounds a day built only from the existing word list and Odd One Out boards, so it adds no new Arabic words. The rounds are the same all day (seeded by the date). The first finish of the day gives 30 coins and a new sticker; replays that day give no prize. A wrong answer keeps the round and costs nothing.
-- Backup and restore (`bk*`, parent dashboard, behind `gate()`): saves every child's progress to a JSON file and restores it after a confirmation. Voice recordings are not included. A file from another app or with broken data is refused before anything changes.
+- Backup and restore (`bk*`, parent dashboard, behind `gate()`): saves every child's progress to a JSON file and restores it after a confirmation. Voice recordings are not included. A file from another app, with broken data, or with any text that could carry markup (< > " ' `) is refused before anything changes.
 - Fixed: Odd One Out's wrong-tap shake used an animation name that did not exist, so it never shook.
 - New child-facing instruction lines (need the same teacher review as the rest): «تحدّي اليوم», «اختر الكلمة التي تناسب الصورة», «بأيّ حرف تبدأ هذه الكلمة؟», «أحسنت! أكملت تحدّي اليوم».
 
@@ -47,10 +47,10 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Pronunciation: «باء» and «با», «زاي» and «زين», «ألف» and «الف», the bare letter, and phrases such as «حرف الباء» are accepted. A one- or two-letter target must be the whole word, so «باب» does not pass for ب.
 - After 3 missed tries, a button «للأهل: نطقها صحيحًا» appears. It opens the parent question; only then is the step marked. Reason: recognisers miss many children's voices, and the rules say never to block a child.
 - Listening stops after 8 seconds if the recogniser never answers.
-- iOS app: pronunciation uses the native plugin @capacitor-community/speech-recognition. Not yet tried on a real iPhone.
+- iOS app: pronunciation is wired to the native plugin @capacitor-community/speech-recognition 6.x. The calls were checked against the plugin's iOS code and the Capacitor 6 iOS bridge (which puts `Capacitor.Plugins.SpeechRecognition` into the page), and the test uses a stand-in. Not yet run on a real iPhone; if it fails there, the step is skipped, never blocked.
 - Stories: «اقرأ لي» reads word by word and lights each word. A recording made by a parent is used for a word when there is one.
 - Word building: the finished word is shown and spoken with full vowel marks. 83 words take their marks from `LEX`; marks for 10 words (طَاسَة، نَمْل، نَحْل، رِيح، سَلَّة، ثَوْب، دَار، ذِئْب، زِرّ، ظِلّ) were added in Claude Code and need teacher review.
-- Sentences (advanced tab) now carry full marks with a pausal last word, as in the stories (for example «الْقَمَرُ جَمِيلْ»). Need teacher review. Older recordings of these sentences no longer match and must be recorded again.
+- Sentences (advanced tab) now carry full marks with a pausal last word, as in the stories (for example «الْقَمَرُ جَمِيلْ»). Need teacher review. Recordings made earlier for the unmarked sentences still play and still show as recorded: a recording is matched with or without marks.
 - Fixed: «دُب» in `LEX` is now «دُبّ» (bear takes a shadda). Needs teacher confirmation.
 - Fixed: Odd One Out could, rarely, build a board with no odd cell (م has no look-alike group and could be picked against itself).
 

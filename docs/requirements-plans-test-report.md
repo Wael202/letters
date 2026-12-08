@@ -56,7 +56,7 @@ There are 66 requirements, each with an acceptance criterion that a test can che
 | F5.4 | The best Arabic voice on the device is used, and the family can choose another voice and a slower or faster speed in the sound check | choice is kept on the device and used for all speech |
 | F5.5 | After 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the step is flagged only after the right answer to the parent question |
 | F5.6 | Listening stops after 8 seconds if the recogniser never answers | a message is shown and the child can try again |
-| F5.7 | Inside the iOS app, the native speech plugin checks pronunciation | the plugin listens in ar-SA; refused permission skips the step |
+| F5.7 | Inside the iOS app, the native speech plugin checks pronunciation | the plugin listens in ar-SA; refused permission skips the step (tested with a stand-in; real iPhone pending) |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
@@ -84,7 +84,7 @@ There are 66 requirements, each with an acceptance criterion that a test can che
 | F13.2 | It shows letters mastered, streak, XP, stories, game levels and coins per child | numbers equal stored data |
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
-| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken or foreign file is refused; restore asks first and replaces progress |
+| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; restore asks first and replaces progress |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
@@ -140,7 +140,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | --- | --- | --- | --- | --- | --- |
 | I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 |
 | I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
-| I3 | Native speech recognition inside the iOS app (built, F5.7; needs a real iPhone test) | Learning | High | Medium | 1 |
+| I3 | Native speech recognition inside the iOS app (wired, F5.7; checked against the plugin and Capacitor source, not yet run on a real iPhone) | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
 | I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
 | I6 | Daily challenge: one set puzzle a day with a bigger prize (built, F15.9) | Habit | High | Low | 2 |

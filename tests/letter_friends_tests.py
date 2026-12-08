@@ -452,7 +452,7 @@ def main():
             ev(pg, "window.__heard=''")
             return btn and asked and ok, [ch, btn, asked, ok]
 
-        @check('C15', 'F5.2', 'Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message')
+        @check('C15', 'F5.6', 'Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message')
         def _():
             ev(pg, "window.__SRsave=window.SpeechRecognition;window.SpeechRecognition=class{start(){}abort(){}stop(){}};P.prog={};Object.keys(MISS).forEach(k=>delete MISS[k])")
             pg.click('#mic'); pg.wait_for_timeout(8600)
@@ -476,11 +476,14 @@ def main():
             ev(pg, "delete window.Capacitor;P.nomic=false")
             return ok == [1, 'ar-SA', True, 0, 1] and wrong == [True, True, 1] and skip == [True, True], [ok, wrong, skip]
 
-        @check('C17', 'F6.1', 'A recording made for a word without marks also plays for the marked word; speech reports when it ends')
+        @check('C17', 'F6.1', 'A recording made before marks were added still plays and still shows as recorded; speech reports when it ends')
         def _():
-            r = ev(pg, """async()=>{clips.set('بيت',{url:'data:audio/wav;base64,'});const a=!!clipOf('بَيْت'),c=!!clipOf('قَلَم');clips.delete('بيت');
-               const t0=Date.now();await speak('قَلَم');return [a,c,Date.now()-t0<1500]}""")
-            return r == [True, False, True], r
+            r = ev(pg, """async()=>{clips.set('بيت',{url:'data:audio/wav;base64,'});clips.set('هذه قطة',{url:'data:audio/wav;base64,'});
+               const a=!!clipOf('بَيْت'),c=!!clipOf('قَلَم'),sen=!!clipOf(SEN[0][0]);
+               sw='n';lastSw='';document.getElementById('sheet').hidden=false;sheetDraw();
+               const shown=document.querySelectorAll('#slist .rrow')[0].querySelectorAll('.ib').length===3;document.getElementById('sheet').hidden=true;sw='l';
+               clips.delete('بيت');clips.delete('هذه قطة');const t0=Date.now();await speak('قَلَم');return [a,c,sen,shown,Date.now()-t0<1500]}""")
+            return r == [True, False, True, True, True], r
 
         # ------------------------------------------------------------------ D: advanced, words, stories
         pg = new_page(b)
@@ -661,7 +664,9 @@ def main():
             r = ev(pg, """()=>{const b=bkData();const ok=b.app==='harf-friends'&&b.profiles.list.length===PR.list.length&&PR.list.every(p=>b.data[p.id])&&b.data[PR.active].xp===77;
               const bad=[bkCheck('nope'),bkCheck('{}'),bkCheck(JSON.stringify({app:'other',profiles:{list:[]},data:{}})),
                 bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'../x',name:'a'}]},data:{}})),
-                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:[1]}}))].every(x=>x===null);
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:[1]}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a',av:'<img src=x onerror=alert(1)>'}]},data:{p1:{}}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:{xp:'<b>1</b>'}}}))].every(x=>x===null);
               return [ok,bad,!!bkCheck(JSON.stringify(b))]}""")
             return r == [True, True, True], r
 

@@ -49,7 +49,8 @@ KNOWN LIMITS OF THE WRAPPED APP
   are required, or iOS closes the app when the microphone starts.
   If the plugin is missing, recognition is unavailable or permission is refused,
   the app skips that step (it never blocks a child).
-- Not yet tried on a real iPhone: run the manual checklist in the test report.
+- The plugin calls were checked against the plugin's iOS code and the Capacitor 6
+  bridge, but not yet tried on a real iPhone: run the manual checklist in the test report.
 - Progress is saved on the device only.
 - App Store review (not TestFlight) may question apps that are only a wrapped
   website. Adding native features (notifications, speech plugin) helps.
