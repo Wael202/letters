@@ -842,15 +842,17 @@ def main():
         # ------------------------------------------------------------------ G: games, coins, shop
         pg = new_page(b)
 
-        @check('F10', 'F14.2', 'Content review: doubled-ya words (كُرْسِيّ) are not madd; no picture shows a wrong or unsuitable object; story questions fixed')
+        @check('F10', 'F14.2', 'Content review: doubled-ya words (كُرْسِيّ) are not madd; no picture shows a wrong or unsuitable object; story questions fixed; full case endings; simpler example words')
         def _():
             r = ev(pg, """()=>{const L=LEX.map(x=>x[0]),E=LEX.map(x=>x[1]).join(''),M=mpool()['ي'].map(o=>o.w);
                const D=['كُرْسِيّ','بُنِّيّ','قَوِيّ','وَرْدِيّ'],noMadd=D.every(w=>L.includes(w)&&!M.includes(w));
                const pics=!/[🍾🍈]/u.test(E)&&LEX.find(x=>x[0]==='شُبَّاك')[1]==='🪟';
                const words=WORDS.every(w=>wSay(w.w)!==w.w||VW0[w.w])&&!WORDS.some(w=>w.w==='طاسة'||w.w==='تين');
                const qs=STORIES.map(s=>s.q[0]);const q=!qs.some(t=>/^مَا [أر]/.test(t)||/^إِلَى مَنْ/.test(t));
-               return [noMadd,pics,words,q]}""")
-            return r == [True, True, True, True], r
+               const lines=SEN.map(x=>x[0]).concat(...STORIES.map(s=>s.p)),full=!lines.some(t=>/[^ت]ْ$/.test(t.trim()));/* a past verb's feminine تْ (هَرَبَتْ) is not a pause */
+               const easy=!['غَيْظ','مِبْلَغ','نَزِيه','رَقْص','بَدَأ'].some(w=>L.includes(w))&&!/[🍓💇🌑]/u.test(E+WORDS.map(w=>w.e).join(''));
+               return [noMadd,pics,words,q,full,easy]}""")
+            return r == [True] * 6, r
 
         @check('G01', 'F15.1', 'Rewards add coins and the top bar shows them')
         def _():

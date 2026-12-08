@@ -102,4 +102,4 @@ The owner's decisions made while building the prototype, so future work keeps th
 - The owner asked Claude to do the teacher review. The findings and all changes are in `docs/content-review-2026-12-08.md`.
 - Fixed: four doubled-ya words that were taught as madd (كُرْسِيّ، بُنِّيّ، قَوِيّ، وَرْدِيّ), بالون spelling, two word swaps (تمساح for تين, طائرة for طاسة), four pictures, and five story lines or questions.
 - This does not replace the human sign-off: Gate 1 still needs an Arabic teacher, and Level 3 still needs a qualified Quran teacher.
-- Six points are left for the owner or teacher to decide (listed in the review file).
+- The owner then asked Claude to apply its recommendations on the six open points ("do"). Applied: full case endings on all sentences and story lines; four pictures fixed; eight hard words replaced by خَطَأ، مَرْفَأ، دَلْو; رَقْص removed. Kept: مَامَا and بَابَا, and no qalqalah on a final shadda (to confirm with the Quran teacher).

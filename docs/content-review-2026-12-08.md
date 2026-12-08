@@ -35,15 +35,17 @@ Test F10 guards these fixes and F01 now checks that كُرْسِيّ is not madd
 - Grammar in the stories, including the forms that are easy to get wrong: «عِنْدَ أَحْمَدَ» (no tanween, as أحمد is ممنوع من الصرف), «شَبْعَانُ», «كِتَابًا جَمِيلًا», «وَرْدَةً جَمِيلَةً».
 - Level 3 rule texts. Every word the app picks for madd by alif or waw, tanween, shadda, leen and qalqalah does have that rule.
 
-## For the owner or the human teacher to decide
+## Decided and applied (the owner said "do", 8 Dec 2026)
 
-1. **Pause marks are mixed.** Sentences and stage-1 stories end on a sukun (هَذَا بَابْ). Other stories keep the full case ending (أَنَا فِي الْبَيْتِ). Both are correct; a teacher may prefer one style.
-2. **Pictures that are close but not exact:** تُوت 🍓 is a strawberry; ظِلّ 🌑 is a new moon (no shadow emoji); مِزْمَار 🎺 is a trumpet; مِشْط 💇 is a haircut. The same picture is used for قَمَر and هِلَال (🌙), and for مُثَلَّث and هَرَم (🔺).
-3. **Hard or abstract example words** chosen automatically for some letters: غَيْظ، مِبْلَغ، نَزِيه، سَرْو، لَهْو، نَحْو، and the verbs بَدَأ، قَرَأ، هَدَأ. They are correct Arabic, but harder for young children; a teacher may want simpler ones.
-4. **رَقْص 💃**: some families may prefer a different word or picture.
-5. **Qalqalah on a final shadda** (دُبّ، مِقَصّ) is not taught. In pause these have the strongest qalqalah; leaving them out is a simplification for children, not an error.
-6. **مَامَا، بَابَا** are everyday words rather than formal Arabic (أُمّ and أَب are also in the app).
+1. **Pause marks:** every sentence and story line now has its full case ending (هَذَا بَابٌ، الْبَطَّةُ تَسْبَحُ، فِي الْمَاءِ), as in school readers. That changed all 12 sentences and 15 story lines. Titles stay in pause form. «وَهَرَبَتْ» keeps its sukun: it is the feminine ta of a past verb, not a pause.
+2. **Pictures:** تُوت is now 🫐 (not 🍓), ظِلّ is ⛱️ "shade" (not 🌑), مِزْمَار 🎺 is replaced by بُوق 🎺 (a trumpet *is* a بوق), and مِشْط is 🪮.
+   The same picture for قَمَر and هِلَال (🌙), and for مُثَلَّث and هَرَم (🔺), stays: both picture games already skip a wrong option with the same picture.
+   🫐 and 🪮 need iOS 14 and 16.4 or newer; an older device shows an empty box.
+3. **Simpler example words:** removed غَيْظ، مِبْلَغ، نَزِيه، لَهْو، نَحْو and the verbs بَدَأ، قَرَأ، هَدَأ. Added خَطَأ ❌، مَرْفَأ ⚓ (hamza on alif at the end) and دَلْو 🪣 (waw at the end). The letters now show, for example, أ: خَطَأ، مَلْجَأ · و: سَرْو، دَلْو · غ: دِمَاغ، فَارِغ · ه: وَجْه، تَنْبِيه.
+4. **رَقْص 💃** removed.
+5. **Qalqalah on a final shadda** (دُبّ): kept out on purpose, as a simplification for children. Recorded here so a Quran teacher can say if it should be added.
+6. **مَامَا، بَابَا** kept: children use them, and أُمّ and أَب are also taught.
 
 ## New content to review
 
-تِمْسَاح، طَائِرَة، and the five story changes above are new or changed text.
+تِمْسَاح، طَائِرَة، بُوق، خَطَأ، مَرْفَأ، دَلْو, the five story changes, and the new full endings on all sentences and story lines are new or changed text.
