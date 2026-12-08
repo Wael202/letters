@@ -18,12 +18,14 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
 - Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
-- Speech: `speak()`, `tts()`, `listen()`, recordings in IndexedDB (`clips`).
+- Speech: `speak()` and `tts()` return a promise that ends with the speech; voice and speed `VS` (localStorage `harf-voice`), `arVoice()`, sound check `sndTest()`.
+  Listening: `listen()`, `heardOk()`, `nameTargets()`, iOS plugin `capSR()`, parent confirm `parentOk()`. Recordings in IndexedDB (`clips`, `clipOf()`).
+- Stories read-aloud: `readAloud()`, `stopRead()`. Marked form of a word-building word: `wSay()`.
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
-- Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
-- Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`.
+- Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, daily challenge `dc*`, adaptive review `rv*` (data `P.wk` mistakes, `P.md` mastery dates, `wkMiss()`), coins `addCoins()`, shop `shop()`.
+- Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out in localStorage `harf-gate`, code hash in `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
 
 ## Rules
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.

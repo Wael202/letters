@@ -34,12 +34,50 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Up to 3 child profiles per device.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 
+## Added in Claude Code (7 Dec 2026), for the owner to confirm
+
+- Daily challenge (`dc*`, games hub): 6 rounds a day built only from the existing word list and Odd One Out boards, so it adds no new Arabic words. The rounds are the same all day (seeded by the date). The first finish of the day gives 30 coins and a new sticker; replays that day give no prize. A wrong answer keeps the round and costs nothing.
+- Backup and restore (`bk*`, parent dashboard, behind `gate()`): saves every child's progress to a JSON file and restores it after a confirmation. Voice recordings are not included. A file from another app, with broken data, or with any text that could carry markup (< > " ' `) is refused before anything changes.
+- Fixed: Odd One Out's wrong-tap shake used an animation name that did not exist, so it never shook.
+- New child-facing instruction lines (need the same teacher review as the rest): «تحدّي اليوم», «اختر الكلمة التي تناسب الصورة», «بأيّ حرف تبدأ هذه الكلمة؟», «أحسنت! أكملت تحدّي اليوم».
+
+## Arabic voice and speech (Claude Code, 7 Dec 2026), for the owner to confirm
+
+- Voice: the app picks the best Arabic voice on the device (on-device voices first, so it works offline). The 🔊 sound check lists the Arabic voices and three speeds (slow 0.6, normal 0.8, faster 1.0); the choice is kept on the device for all children.
+- Pronunciation: «باء» and «با», «زاي» and «زين», «ألف» and «الف», the bare letter, and phrases such as «حرف الباء» are accepted. A one- or two-letter target must be the whole word, so «باب» does not pass for ب.
+- After 3 missed tries, a button «للأهل: نطقها صحيحًا» appears. It opens the parent question; only then is the step marked. Reason: recognisers miss many children's voices, and the rules say never to block a child.
+- Listening stops after 8 seconds if the recogniser never answers.
+- iOS app: pronunciation is wired to the native plugin @capacitor-community/speech-recognition 6.x. The calls were checked against the plugin's iOS code and the Capacitor 6 iOS bridge (which puts `Capacitor.Plugins.SpeechRecognition` into the page), and the test uses a stand-in. Not yet run on a real iPhone; if it fails there, the step is skipped, never blocked.
+- Stories: «اقرأ لي» reads word by word and lights each word. A recording made by a parent is used for a word when there is one.
+- Word building: the finished word is shown and spoken with full vowel marks. 83 words take their marks from `LEX`; marks for 10 words (طَاسَة، نَمْل، نَحْل، رِيح، سَلَّة، ثَوْب، دَار، ذِئْب، زِرّ، ظِلّ) were added in Claude Code and need teacher review.
+- Sentences (advanced tab) now carry full marks with a pausal last word, as in the stories (for example «الْقَمَرُ جَمِيلْ»). Need teacher review. Recordings made earlier for the unmarked sentences still play and still show as recorded: a recording is matched with or without marks.
+- Fixed: «دُب» in `LEX` is now «دُبّ» (bear takes a shadda). Needs teacher confirmation.
+- Fixed: Odd One Out could, rarely, build a board with no odd cell (م has no look-alike group and could be picked against itself).
+
+## Safety and accessibility (Claude Code, 8 Dec 2026), for the owner to confirm
+
+- Parent gate: 3 wrong answers lock it for 1 minute, then 2, 4, 8, up to 10 minutes. The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
+- Note: a child's wrong guesses can lock the gate for up to 10 minutes, which also keeps the parent out of the dashboard and backup for that time.
+- Answers and codes typed in Arabic-Indic digits (٠-٩) are accepted.
+- Parent code: optional, 4 digits, set in the dashboard. Once set it replaces the multiplication question. It is stored as a hash on its own key, not in a child's data and not in the backup file.
+- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Owner to confirm this is hard enough for the oldest children.
+- Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
+- Backup: a child's name may contain a quote (Du'a) and still restores; progress text with markup or quotes is still refused.
+
+## Adaptive review (Claude Code, 8 Dec 2026), for the owner to confirm
+
+- A «مراجعة» card appears in the games hub only when there is something to review. It is optional and needs no microphone or voice.
+- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round, and a missed pronunciation of the letter's name. Harakat mistakes are about the vowel, so they do not count.
+- Order: letters with the most mistakes first, then mastered letters not seen for longest (up to 4 letters), then up to 2 help words from the stories that have a picture.
+- Rounds: «أين حرف «...»؟» with 4 letters to choose from, and picture to word. A right answer lowers that letter's mistakes by 1; a right picture answer counts a help word down by 1.
+- It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP, paid once a day (later sessions that day pay nothing), so wrong-then-right taps cannot be farmed.
+- The dashboard lists letters with recent mistakes.
+- New lines for teacher review: «مراجعة», «أين حرف «...»؟», «تدرّب على ما أخطأت فيه · بلا ميكروفون», «حصلت على جائزة المراجعة اليوم. التدريب مفيد دائمًا!», and the gate lines «أدخل رمز الأهل (٤ أرقام)», «نسيت الرمز؟», «محاولات خاطئة كثيرة. حاول مرة أخرى بعد 1:00».
+
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
-- Daily challenge game.
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
-- Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
 - Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
 
