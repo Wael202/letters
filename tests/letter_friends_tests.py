@@ -979,6 +979,42 @@ def main():
             again = ev(pg, "[P.dc.n,P.coins,P.stk.length]")
             return wrong and first == [1, True, True, 1] and card and again == [1, c0, 1], [wrong, first, card, again]
 
+        @check('G18', 'F7.3', 'Review data: mistakes are recorded per letter and ranked first; mastery dates are kept; old saves work')
+        def _():
+            r = ev(pg, """()=>{document.getElementById('ov').hidden=true;delete P.wk;delete P.md;P.help={};
+               const old=Array.isArray(rvLetters());
+               level(1);tab(2);wi=WORDS.findIndex(w=>w.w==='بيت');startWord();
+               [...document.querySelectorAll('#tiles .tile')].find(b=>b.textContent!=='ب').click();
+               const m1=(P.wk['ب']||{}).m,has=rvLetters().includes('ب');
+               P.wk={'ت':{m:1,t:''},'ب':{m:2,t:''}};const L=rvLetters(),order=L.indexOf('ب')<L.indexOf('ت');
+               ['t','r','w','s','h'].forEach(k=>flag(k,'ث'));
+               return [old,m1,has,order,(P.md||{})['ث']===today()]}""")
+            dok = ev(pg, "dataOf('nobody').wk===undefined&&(()=>{try{pgOk=Date.now();dash();return true}catch(e){return false}})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return r == [True, 1, True, True, True] and dok, [r, dok]
+
+        @check('G19', 'F7.3', 'Review session: card shows when needed; a wrong answer keeps the round; right answers lower mistakes; help words count down; mastery is untouched')
+        def _():
+            ev(pg, """document.getElementById('ov').hidden=true;P.wk={'ب':{m:3,t:''},'ج':{m:1,t:''}};P.md={};LET.forEach(l=>{P.md[l.ch]=today()});P.help={};
+                      const w=LEX.find(([v,e])=>e&&strip(v)==='بيت');P.help['بيت']={w:w[0],n:1};P.coins=0;level(4)""")
+            snap = ev(pg, "JSON.stringify([P.prog,P.letters])")
+            card = ev(pg, "!!document.getElementById('grv')")
+            pg.click('#grv'); pg.wait_for_timeout(100)
+            n = ev(pg, "RV.qs.length")
+            first = ev(pg, "RV.qs[0].ans")
+            ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent!==RV.qs[0].ans).click()")
+            kept = ev(pg, "[RV.i,RV.mist]") == [0, 1]
+            for _i in range(n):
+                ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===RV.qs[RV.i].ans).click()"); pg.wait_for_timeout(1000)
+            after = ev(pg, "[P.wk['ب'].m,P.wk['ب'].t===today(),P.wk['ج'].m,P.help['بيت'].n,P.coins]")
+            # each right answer lowers a letter by 1; the deliberate wrong answer raised the first round's letter by 1
+            want = [2 + (first == 'ب'), True, 0 + (first == 'ج'), 0, 8]
+            same = ev(pg, "JSON.stringify([P.prog,P.letters])") == snap
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            ev(pg, "P.wk={};P.help={};P.md={};const t=today();LET.forEach(l=>{P.md[l.ch]=t});gmDraw()")
+            gone = ev(pg, "!document.getElementById('grv')")
+            return card and n == 3 and kept and after == want and gone and same, [card, n, kept, after, want, gone, same]
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():

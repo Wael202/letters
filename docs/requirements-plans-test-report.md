@@ -33,7 +33,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 67 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 68 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ There are 67 requirements, each with an acceptance criterion that a test can che
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
+| F7.3 | Review brings back letters the child got wrong and letters mastered long ago, plus help words, without a microphone | mistakes are recorded per letter and ranked first; a right answer lowers them; mastery is never removed |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
@@ -143,7 +144,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
 | I3 | Native speech recognition inside the iOS app (wired, F5.7; checked against the plugin and Capacitor source, not yet run on a real iPhone) | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
-| I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
+| I5 | Adaptive review that brings back weak letters and words (built, F7.3) | Learning | High | Medium | 2 |
 | I6 | Daily challenge: one set puzzle a day with a bigger prize (built, F15.9) | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
@@ -182,7 +183,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 110 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 112 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -204,7 +205,7 @@ Every requirement in section 2 maps to at least one automated check, 110 in tota
 | D Advanced, stories, words | D01 to D15 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
 | E Profiles, rewards, dashboard | E01 to E14 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore, gate lock-out and parent code |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
-| G Games and shop | G01 to G17 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge |
+| G Games and shop | G01 to G19 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge, adaptive review |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 

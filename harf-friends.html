@@ -489,11 +489,11 @@ const REQ=ch=>['t','r','w','s'].concat(HL.some(h=>h[0]===ch)?['h']:[]);
 const stepOk=(f,k)=>f[k]||(k==='s'&&P.nomic);
 const lvDone=ch=>{const f=P.prog[ch]||{};return REQ(ch).every(k=>stepOk(f,k))};
 function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const nw=!f[k];f[k]=1;
- const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv)done.add(i);
+ const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv){done.add(i);wkMastered(ch)}
  reward(lv?30:nw?10:3,lv?ch:false);paintPicker()}
 function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<hv);if((f.m&7)===7&&!f.h)flag('h',ch)}
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
- if(!done.has(cur)&&lvDone(ch)){done.add(cur);save();reward(30,ch);paintPicker();return}
+ if(!done.has(cur)&&lvDone(ch)){done.add(cur);wkMastered(ch);save();reward(30,ch);paintPicker();return}
  const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
  $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('');
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
@@ -829,7 +829,9 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
  const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);
- const dd=(P.dc||{}).d===today(),db=document.createElement('button');db.className='gmbig';db.id='gdc';db.style.background='linear-gradient(135deg,#2fa84f,#b07d00)';db.innerHTML='<span>🏅</span><span><b>تحدّي اليوم</b>'+(dd?'✅ أكملته اليوم · عد غدًا لتحدٍّ جديد':DCN+' أسئلة · الجائزة '+DCPRIZE+' 🪙 وملصق')+'</span>';db.onclick=dcStart;el.appendChild(db);el.appendChild(sh)}
+ const dd=(P.dc||{}).d===today(),db=document.createElement('button');db.className='gmbig';db.id='gdc';db.style.background='linear-gradient(135deg,#2fa84f,#b07d00)';db.innerHTML='<span>🏅</span><span><b>تحدّي اليوم</b>'+(dd?'✅ أكملته اليوم · عد غدًا لتحدٍّ جديد':DCN+' أسئلة · الجائزة '+DCPRIZE+' 🪙 وملصق')+'</span>';db.onclick=dcStart;el.appendChild(db);
+ const rl=rvLetters().length+rvWords().length;if(rl){const rb=document.createElement('button');rb.className='gmbig';rb.id='grv';rb.style.background='linear-gradient(135deg,#4c9be8,#7b5cff)';rb.innerHTML='<span>🔁</span><span><b>مراجعة</b>'+rl+' أشياء تحتاج تدريبًا · بلا ميكروفون</span>';rb.onclick=rvStart;el.appendChild(rb)}
+ el.appendChild(sh)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -987,7 +989,7 @@ function dcDraw(){const el=$('gmc');el.innerHTML='';const q=DC.qs[DC.i];
  const r=aDiv('row');if(q.t!=='odd')r.appendChild(aBtn('🔊 استمع',()=>speak(q.w)));r.appendChild(aBtn('↩ رجوع',()=>{DC=null;gmDraw()}));el.appendChild(r)}
 /* a wrong answer never ends the round and costs nothing */
 function dcTap(ok,b){if(!DC||DC.busy)return;
- if(!ok){b.classList.add('no');DC.mist++;setTimeout(()=>b.classList.remove('no'),400);return}
+ if(!ok){if(DC.qs[DC.i].t==='first')wkMiss(DC.qs[DC.i].ans);b.classList.add('no');DC.mist++;setTimeout(()=>b.classList.remove('no'),400);return}
  DC.busy=true;b.classList.add('ok');chime(1);const q=DC.qs[DC.i];
  if(q.t==='first'){const L=LET.find(l=>l.ch===q.ans);if(L)speak(L.name)}else if(q.t==='pic')speak(q.w);
  setTimeout(()=>{if(!DC)return;DC.busy=false;DC.i++;if(DC.i>=DCN)dcWin();else dcDraw()},900)}
@@ -998,6 +1000,43 @@ function dcWin(){const first=P.dc.d!==DC.day,st=DC.mist===0?3:DC.mist<=3?2:1;let
  ov('<div class="big">🏅</div><div class="say">أحسنت! أكملت تحدّي اليوم</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">'+(first?'الجائزة: '+DCPRIZE+' 🪙 وملصق جديد '+s:'حصلت على جائزة اليوم من قبل. عد غدًا لتحدٍّ جديد!')+'</div><div class="row"><button class="btn" id="ovx">القائمة</button></div>');
  /* XP counts toward the daily mission after the win screen closes, so the mission chest never covers it */
  $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw();if(first)reward(20,false,true)}}
+/* ---------- ADAPTIVE REVIEW: brings back letters the child got wrong and letters mastered long ago, plus help words ----------
+   Data: P.wk = {letter:{m:mistakes (0 to 9), t:last seen in review}}, P.md = {letter: date mastered}.
+   Review never changes P.prog or P.letters: a mastered letter stays mastered. It is optional and needs no microphone or voice. */
+function wkMiss(ch){if(!LET.some(l=>l.ch===ch))return;P.wk=P.wk||{};const x=P.wk[ch]=P.wk[ch]||{m:0,t:''};x.m=Math.min(9,(x.m||0)+1);save()}
+function wkMastered(ch){P.md=P.md||{};if(!P.md[ch])P.md[ch]=today()}
+const dAgo=d=>d?Math.max(0,Math.round((Date.parse(today())-Date.parse(d))/864e5)):60;
+/* which letters to review: mistakes count most, then days since the letter was last mastered or reviewed */
+function rvLetters(){const wk=P.wk||{},md=P.md||{};
+ return LET.map((l,i)=>{const x=wk[l.ch]||{m:0,t:''},seen=done.has(i)||!!P.prog[l.ch];if(!seen&&!x.m)return null;
+  const age=dAgo(x.t||md[l.ch]||(done.has(i)?'':today()));const sc=x.m*3+(done.has(i)?Math.min(age,30)/5:0);return sc>=1?{ch:l.ch,sc}:null})
+  .filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,4).map(x=>x.ch)}
+function rvWords(){const m=new Map(LEX.map(([w,e])=>[strip(w),[w,e]]));
+ return Object.values(P.help||{}).filter(x=>x.n>0&&m.has(strip(x.w))&&m.get(strip(x.w))[1]).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>m.get(strip(x.w)))}
+let RV=null;
+function rvMake(){const ls=rvLetters(),ws=rvWords(),qs=[];
+ ls.forEach(ch=>{const o=[ch];let k=0;while(o.length<4&&k++<200){const y=nz(k===1?simOf(ch):mPick([...WBL]));if(!o.includes(y)&&y!=='ة'&&LET.some(l=>l.ch===y))o.push(y)}
+  qs.push({t:'let',ans:ch,opts:shuffle(o)})});
+ const lex=LEX.filter(([w,e])=>e);
+ ws.forEach(([w,e])=>{const o=[w];let k=0;while(o.length<3&&k++<200){const y=mPick(lex);if(!o.includes(y[0])&&y[1]!==e)o.push(y[0])}qs.push({t:'pic',w,e,ans:w,opts:shuffle(o)})});
+ return shuffle(qs)}
+function rvStart(){const qs=rvMake();if(!qs.length)return toast('لا توجد مراجعة الآن 👍');RV={i:0,mist:0,qs,busy:false};rvDraw()}
+function rvDraw(){const el=$('gmc');el.innerHTML='';const q=RV.qs[RV.i],L=q.t==='let'?LET.find(l=>l.ch===q.ans):null;
+ el.appendChild(aDiv('say','🔁 مراجعة · '+(RV.i+1)+' / '+RV.qs.length));
+ const pr=aDiv('dcbar');pr.innerHTML='<i style="width:'+(RV.i/RV.qs.length*100)+'%"></i>';el.appendChild(pr);
+ if(L)el.appendChild(aDiv('say','أين حرف «'+L.name+'»؟'));else{el.appendChild(aDiv('say','اختر الكلمة التي تناسب الصورة'));el.appendChild(aDiv('dcpic',q.e))}
+ const g=aDiv('dco');q.opts.forEach(o=>{const b=document.createElement('button');b.className='dcb';b.textContent=o;b.onclick=()=>rvTap(o===q.ans,b);g.appendChild(b)});el.appendChild(g);
+ const r=aDiv('row');r.appendChild(aBtn('🔊 استمع',()=>speak(L?L.name:q.w)));r.appendChild(aBtn('↩ رجوع',()=>{RV=null;gmDraw()}));el.appendChild(r)}
+/* a right answer lowers the letter's mistakes and marks it reviewed today; a wrong answer keeps the round open */
+function rvTap(ok,b){if(!RV||RV.busy)return;const q=RV.qs[RV.i];
+ if(!ok){b.classList.add('no');RV.mist++;if(q.t==='let')wkMiss(q.ans);setTimeout(()=>b.classList.remove('no'),400);return}
+ RV.busy=true;b.classList.add('ok');chime(1);P.wk=P.wk||{};
+ if(q.t==='let'){const x=P.wk[q.ans]=P.wk[q.ans]||{m:0,t:''};x.m=Math.max(0,(x.m||0)-1);x.t=today();const L=LET.find(l=>l.ch===q.ans);if(L)speak(L.name)}
+ else{const h=(P.help||{})[strip(q.w)];if(h&&h.n>0)h.n--;speak(q.w)}
+ save();setTimeout(()=>{if(!RV)return;RV.busy=false;RV.i++;if(RV.i>=RV.qs.length)rvWin();else rvDraw()},900)}
+function rvWin(){const st=RV.mist===0?3:RV.mist<=2?2:1;RV=null;addCoins(8);confetti(120);chime(2);
+ ov('<div class="big">🔁</div><div class="say">أحسنت! أنهيت المراجعة</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">+8 🪙</div><div class="row"><button class="btn" id="ovx">القائمة</button></div>');
+ $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw();reward(10,false,true)}}
 function shop(){P.own=P.own||[];const c=P.coins||0;
  let h='<div class="top"><h1>المتجر 🛍️<small>رصيدك: '+c+' 🪙</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="cards" style="grid-template-columns:repeat(4,1fr)">';
  SHOPAV.forEach(([a,pr])=>{const o=P.own.includes(a);h+='<button class="shi'+(o?' own':'')+'" data-a="'+a+'" data-p="'+pr+'"><b>'+a+'</b><small>'+(o?'✅ ملكك':pr+' 🪙')+'</small></button>'});
@@ -1097,6 +1136,8 @@ function dash(sel){
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
+ const wl=Object.entries(d.wk||{}).filter(([c,x])=>x&&x.m>0).sort((a,b)=>b[1].m-a[1].m).slice(0,8);
+ if(wl.length)h+='<div class="dh">حروف أخطأ فيها مؤخرًا 🔁</div><div>'+wl.map(([c,x])=>'<span class="dchip">'+esc(c)+' · '+(+x.m||0)+'</span>').join('')+'</div>';
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
@@ -1584,7 +1625,7 @@ function drawWord(){
 }
 function place(ch,btn){
  const w=[...WORDS[wi].w];
- if(ch!==w[placed.length]){btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
+ if(ch!==w[placed.length]){wkMiss(nz(w[placed.length]));btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
   $('form').textContent='ليس الآن — جرّب حرفًا آخر';return}
  btn.disabled=true;placed.push(ch);drawWord();
  const prev=placed.length>1?'الحرف السابق غيّر شكله!':'';
@@ -1660,6 +1701,7 @@ function listen(targets,out,onOk){
  const finish=()=>{clearTimeout(wd);if(srBusy===id)srBusy++};
  const result=alts=>{if(got||srBusy!==id)return;got=true;finish();
   if(heardOk(alts,targets)){MISS[key]=0;onOk();return}
+  {const L=LET.find(l=>l.name===key);if(L)wkMiss(L.ch)}
   MISS[key]=(MISS[key]||0)+1;out.textContent=alts[0]?'سمعتُ: «'+alts[0]+'» — جرّب مرة أخرى':'لم أسمعك، حاول مرة أخرى';
   if(MISS[key]>=3)parentOk(out,onOk,key)};
  const fail=(e,hard)=>{if(got||srBusy!==id)return;got=true;finish();

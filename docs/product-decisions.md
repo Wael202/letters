@@ -62,6 +62,16 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
 - Backup: a child's name may contain a quote (Du'a) and still restores; progress text with markup or quotes is still refused.
 
+## Adaptive review (Claude Code, 8 Dec 2026), for the owner to confirm
+
+- A «مراجعة» card appears in the games hub only when there is something to review. It is optional and needs no microphone or voice.
+- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round, and a missed pronunciation of the letter's name. Harakat mistakes are about the vowel, so they do not count.
+- Order: letters with the most mistakes first, then mastered letters not seen for longest (up to 4 letters), then up to 2 help words from the stories that have a picture.
+- Rounds: «أين حرف «...»؟» with 4 letters to choose from, and picture to word. A right answer lowers that letter's mistakes by 1; a right picture answer counts a help word down by 1.
+- It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP.
+- The dashboard lists letters with recent mistakes.
+- New instruction lines for teacher review: «مراجعة», «أين حرف «...»؟».
+
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").

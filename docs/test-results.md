@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 8 Dec 2026, Chromium headless, 110 checks, 110 pass, 0 fail, 362 s.
+Last full run: 8 Dec 2026, Chromium headless, 112 checks, 112 pass, 0 fail, 362 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 192 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 196 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 28 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 14 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -108,6 +108,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G15 | F15.7 | Bought avatars appear in the profile editor | PASS |  |
 | G16 | F15.9 | Daily challenge: the same 6 rounds all day, new rounds the next day, every round valid on 400 days | PASS | [True, True, []] |
 | G17 | F15.9 | Daily challenge: a wrong answer keeps the round and costs nothing; the prize is given once a day | PASS | [True, [1, True, True, 1], True, [1, 35, 1]] |
+| G18 | F7.3 | Review data: mistakes are recorded per letter and ranked first; mastery dates are kept; old saves work | PASS | [[True, 1, True, True, True], True] |
+| G19 | F7.3 | Review session: card shows when needed; a wrong answer keeps the round; right answers lower mistakes; help words count down; mastery is untouched | PASS | [True, 3, True, [2, True, 0, 0, 8], [2, True, 0, 0, 8], True, True] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |
