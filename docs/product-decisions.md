@@ -54,6 +54,14 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Fixed: «دُب» in `LEX` is now «دُبّ» (bear takes a shadda). Needs teacher confirmation.
 - Fixed: Odd One Out could, rarely, build a board with no odd cell (م has no look-alike group and could be picked against itself).
 
+## Safety and accessibility (Claude Code, 8 Dec 2026), for the owner to confirm
+
+- Parent gate: 3 wrong answers lock it for 1 minute, then 2, 4, 8, up to 10 minutes. The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
+- Parent code: optional, 4 digits, set in the dashboard. Once set it replaces the multiplication question. It is stored as a hash on its own key, not in a child's data and not in the backup file.
+- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Owner to confirm this is hard enough for the oldest children.
+- Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
+- Backup: a child's name may contain a quote (Du'a) and still restores; progress text with markup or quotes is still refused.
+
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").

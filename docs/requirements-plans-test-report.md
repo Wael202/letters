@@ -33,7 +33,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 66 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 67 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -84,7 +84,8 @@ There are 66 requirements, each with an acceptance criterion that a test can che
 | F13.2 | It shows letters mastered, streak, XP, stories, game levels and coins per child | numbers equal stored data |
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
-| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; restore asks first and replaces progress |
+| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; a child name with a quote restores; restore asks first and replaces progress |
+| F13.6 | The parent gate locks after 3 wrong answers (1 minute, doubling to 10), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
@@ -148,9 +149,9 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
-| I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
+| I11 | Parent gate with a PIN option and a short lock-out (built, F13.6) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built, F13.5; voice clips not included) | Safety | Medium | Low | 3 |
-| I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
+| I13 | Accessibility: VoiceOver labels, larger text, reduced motion (partly built: labels, dialogs, live toasts, Escape; larger text not yet) | Safety | Medium | Medium | 3 |
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
@@ -181,7 +182,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 107 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 110 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -197,11 +198,11 @@ Every requirement in section 2 maps to at least one automated check, 107 in tota
 
 | Group | Checks | Requirements covered | What is exercised |
 | --- | --- | --- | --- |
-| A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
+| A Non-functional | A01 to A17 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, button names and dialogs |
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C17 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, voice choice, letter-name forms, parent confirm, listening time limit, iOS plugin |
 | D Advanced, stories, words | D01 to D15 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
-| E Profiles, rewards, dashboard | E01 to E12 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore |
+| E Profiles, rewards, dashboard | E01 to E14 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore, gate lock-out and parent code |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G17 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |

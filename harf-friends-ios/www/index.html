@@ -179,7 +179,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <body>
 <div class="app">
 <div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
-<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" style="flex:0 0 52px">🔊</button></div>
+<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" style="flex:0 0 52px" aria-label="فحص الصوت">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <div class="tabs" id="lvs"><button id="lv1" aria-selected="true">١ · الحروف</button><button id="lv2" aria-selected="false">٢ · القصص</button><button id="lv3" aria-selected="false">٣ · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
 <div class="tabs" role="tablist">
@@ -261,7 +261,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 </section>
 </div>
 
-<div id="sheet" hidden><div class="sin">
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="سجّل صوتك"><div class="sin">
 <div class="top"><h1>سجّل صوتك<small>Record your own voice</small></h1><button class="btn alt" id="sclose" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>
 <div class="say">اضغط ● وانطق (حتى 4 ثوانٍ)، وسيسمع الطفل صوتك بدل الصوت الآلي. تُحفظ التسجيلات على هذا الجهاز فقط.</div>
 <div class="tabs"><button id="sl" aria-selected="true">الحروف</button><button id="sw" aria-selected="false">الكلمات</button><button id="ssy" aria-selected="false">المقاطع</button><button id="ssr" aria-selected="false">قراءة</button><button id="ssn" aria-selected="false">الجمل</button></div>
@@ -269,7 +269,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div id="slist"></div>
 <div id="sbar"><button class="btn" id="srec">●</button><button class="btn alt" id="sskip">تخطَّ ›</button></div>
 </div></div>
-<canvas id="fx"></canvas><div id="toast"></div><div id="ov" hidden><div class="sin" id="ovc"></div></div>
+<canvas id="fx"></canvas><div id="toast" role="status" aria-live="polite"></div><div id="ov" hidden role="dialog" aria-modal="true"><div class="sin" id="ovc"></div></div>
 <script>
 const LET=[
  {ch:'ق',name:'قاف',hint:'Qaf'},
@@ -414,11 +414,11 @@ function sheetDraw(go){
  const el=$('slist');el.innerHTML='';
  items.forEach((i,ix)=>{const r=document.createElement('div');r.className='rrow'+(ix===tgt&&!all?' cur':'');
   r.innerHTML='<span class="rb">'+i.b+'</span><span class="rs">'+i.s+'</span>';
-  const mk=(t,f)=>{const b=document.createElement('button');b.className='ib';b.textContent=t;b.onclick=f;r.appendChild(b);return b};
+  const mk=(t,f,lb)=>{const b=document.createElement('button');b.className='ib';b.textContent=t;b.setAttribute('aria-label',lb+' '+i.s);b.onclick=f;r.appendChild(b);return b};
   const has=!!clipOf(i.k);
-  if(has)mk('▶',()=>speak(i.k));
-  const rb=mk('●',()=>record(i.k,rb,()=>sheetDraw(true)));
-  if(has)mk('🗑',()=>{delClip(i.k);delClip(String(i.k).replace(/[\u064B-\u065F\u0670\u0640]/g,''));sheetDraw()});
+  if(has)mk('▶',()=>speak(i.k),'استمع إلى تسجيل');
+  const rb=mk('●',()=>record(i.k,rb,()=>sheetDraw(true)),'سجّل');
+  if(has)mk('🗑',()=>{delClip(i.k);delClip(String(i.k).replace(/[\u064B-\u065F\u0670\u0640]/g,''));sheetDraw()},'احذف تسجيل');
   el.appendChild(r)});
  const sr=$('srec');sr.disabled=all;sr.classList.remove('rec');
  sr.textContent=all?'✓ تم تسجيل الكل':'● سجّل «'+items[tgt].b+'»';
@@ -453,6 +453,7 @@ function streak(){let n=0,miss=0;for(let i=0;i<400;i++){const k=new Date(Date.no
  if((P.days[k]||0)>=GOAL){n++;miss=0}else if(i>0){if(++miss>1)break}}return n}
 function hud(){const n=P.days[today()]||0;
  $('cx').textContent='🪙 '+(P.coins||0);$('cs').textContent='🔥 '+streak();$('cp').textContent='🐾 '+done.size+' / '+LET.length;
+ $('cx').setAttribute('aria-label','المتجر، العملات: '+(P.coins||0));$('cs').setAttribute('aria-label','الأيام المتتالية: '+streak());$('cp').setAttribute('aria-label','الأصدقاء: '+done.size+' من '+LET.length);
  $('gbar').style.width=Math.min(100,n/GOAL*100)+'%';
  $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم — نراك غدًا!':'▶ مهمة اليوم '+n+' / '+GOAL}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -467,7 +468,15 @@ function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)re
  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);
   ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
   if(++f<70)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
-function ov(h){$('ovc').innerHTML=h;$('ov').hidden=false;const x=$('ovx');if(x)x.onclick=()=>{$('ov').hidden=true}}
+let ovBack=null;
+function ov(h){if($('ov').hidden)ovBack=document.activeElement;$('ovc').innerHTML=h;$('ov').hidden=false;const x=$('ovx');if(x)x.onclick=()=>{$('ov').hidden=true};
+ const hd=$('ovc').querySelector('h1');if(hd){hd.id='ovh';$('ov').setAttribute('aria-labelledby','ovh')}else $('ov').removeAttribute('aria-labelledby');
+ /* focus goes into the dialog (an input such as the parent question focuses itself) */
+ if(!$('ovc').querySelector('input')){const f=$('ovc').querySelector('button');if(f)try{f.focus({preventScroll:true})}catch(e){}}}
+/* Escape presses the dialog's own close button, so its handler runs (it may move to the next level or award XP) */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden){const x=$('ovx');if(x)x.click()}});
+/* when a dialog closes, focus returns to where it was */
+new MutationObserver(()=>{if($('ov').hidden&&ovBack&&document.contains(ovBack)){try{ovBack.focus({preventScroll:true})}catch(e){}ovBack=null}}).observe($('ov'),{attributes:true,attributeFilter:['hidden']});
 function reward(xp,pal,nc){const k=today(),b=P.days[k]||0,cn=nc?0:Math.max(1,Math.round(xp/3));P.days[k]=b+1;P.xp+=xp;P.coins=(P.coins||0)+cn;save();hud();
  toast(pal?'🐾 صديق جديد: '+LET.find(l=>l.ch===pal).name:'+'+xp+' ⭐'+(cn?' +'+cn+' 🪙 ':' ')+PRAISE[Math.random()*PRAISE.length|0]);
  const goal=b+1===GOAL;confetti(goal?140:pal?80:30);chime(goal||pal?2:1);if(goal)setTimeout(chest,1100)}
@@ -1013,12 +1022,39 @@ function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return 
 const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'};
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
 function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
-function gate(next){
+/* parent gate: a multiplication question, or the parent's 4-digit code once one is set.
+   3 wrong answers lock the gate for 1 minute, then 2, 4 ... up to 10 (kept on the device, so a reload does not clear it).
+   A forgotten code is replaced by a two-digit multiplication (owner to confirm). */
+const GKEY='harf-gate',PINK='harf-pin',GIN='width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)';
+const gGet=()=>{try{return Object.assign({f:0,u:0,k:0},JSON.parse(localStorage.getItem(GKEY))||{})}catch(e){return{f:0,u:0,k:0}}};
+const gSet=g=>{try{localStorage.setItem(GKEY,JSON.stringify(g))}catch(e){}};
+/* the code is kept as a hash, on its own key: not in a child's data and not in the backup file */
+const pinH=x=>{let h=2166136261;for(const c of 'harf-pin:'+x)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36)};
+const pinGet=()=>{try{return localStorage.getItem(PINK)}catch(e){return null}};
+const GHEAD='<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>';
+function gate(next,forgot){
  if(Date.now()-pgOk<6e5)return next();
- const a=3+Math.random()*6|0,b=3+Math.random()*6|0;
- ov('<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">كم حاصل '+a+' × '+b+' ؟</div><input id="gin" inputmode="numeric" style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>');
- const go=()=>{if(+$('gin').value===a*b){pgOk=Date.now();next()}else{$('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى';$('gin').value=''}};
- $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+ const g=gGet(),left=Math.ceil((g.u-Date.now())/1000);
+ if(left>0){ov(GHEAD+'<div class="say" id="glock">🔒 محاولات خاطئة كثيرة. حاول بعد '+(left>90?Math.ceil(left/60)+' دقائق':left+' ثانية')+'.</div><div class="row"><button class="btn" id="gcl">حسنًا</button></div>');
+  $('gcl').onclick=()=>{$('ov').hidden=true};return}
+ const pin=!forgot&&pinGet();let a=0,b=0;
+ if(!pin){const big=!!forgot;a=big?12+Math.random()*80|0:3+Math.random()*6|0;b=big?12+Math.random()*80|0:3+Math.random()*6|0}
+ ov(GHEAD+'<div class="say">'+(pin?'أدخل رمز الأهل (٤ أرقام)':'كم حاصل '+a+' × '+b+' ؟')+'</div><input id="gin" '+(pin?'type="password" maxlength="4" autocomplete="off" ':'')+'inputmode="numeric" aria-label="الإجابة" style="'+GIN+'"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg" role="alert"></div>'
+  +(pin?'<div class="row"><button class="btn alt" id="gfg">نسيت الرمز؟</button></div>':''));
+ const go=()=>{const v=$('gin').value.trim(),ok=pin?pinH(v)===pinGet():v!==''&&+v===a*b;
+  if(ok){gSet({f:0,u:0,k:0});pgOk=Date.now();next();return}
+  const h=gGet();h.f++;if(h.f>=3){h.u=Date.now()+6e4*Math.min(10,2**h.k);h.k++;h.f=0;gSet(h);gate(next,forgot);return}
+  gSet(h);$('gmsg').textContent=(pin?'الرمز غير صحيح':'إجابة غير صحيحة')+'، حاول مرة أخرى';$('gin').value=''};
+ $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};if($('gfg'))$('gfg').onclick=()=>gate(next,true);
+ setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+/* set, change or remove the parent code (from the dashboard, already behind the gate) */
+function pinForm(back){const has=!!pinGet();
+ ov('<div class="top"><h1>رمز الأهل 🔒</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">اختر ٤ أرقام لا يعرفها طفلك. إن نسيته ستجيب عن سؤال ضرب أصعب.</div>'
+  +'<input id="pn1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="الرمز الجديد" placeholder="الرمز" style="'+GIN+'"><input id="pn2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="أعد كتابة الرمز" placeholder="أعد كتابته" style="'+GIN+';margin-top:8px">'
+  +'<div class="row"><button class="btn" id="pnok">حفظ الرمز</button>'+(has?'<button class="btn alt" id="pndel">إزالة الرمز</button>':'')+'</div><div class="say" id="pnmsg" role="alert"></div>');
+ $('pnok').onclick=()=>{const x=$('pn1').value.trim();if(!/^\d{4}$/.test(x))return $('pnmsg').textContent='الرمز ٤ أرقام';
+  if(x!==$('pn2').value.trim())return $('pnmsg').textContent='الرمزان مختلفان';try{localStorage.setItem(PINK,pinH(x))}catch(e){}toast('تم حفظ الرمز 🔒');back()};
+ if($('pndel'))$('pndel').onclick=()=>{try{localStorage.removeItem(PINK)}catch(e){}toast('أُزيل الرمز');back()}}
 /* ---------- BACKUP AND RESTORE (parent dashboard): all children's progress in one JSON file, no network ---------- */
 const BKAPP='harf-friends';
 function bkData(){save();const data={};PR.list.forEach(p=>{data[p.id]=p.id===PR.active?P:dataOf(p.id)});
@@ -1028,13 +1064,15 @@ function bkSave(){const t=JSON.stringify(bkData()),n='harf-friends-'+today()+'.j
  try{const u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('تم حفظ النسخة 💾')}
  catch(e){toast('تعذّر حفظ النسخة على هذا الجهاز')}}
 /* checks a backup before anything is replaced; returns the cleaned backup or null */
-/* no text in a backup may carry markup: progress data is shown in the page */
+/* no progress text in a backup may carry markup or quotes (it is shown in the page, some of it inside attributes).
+   Child names are exempt: they are always escaped when shown, and a name may contain a quote (Du'a). */
 const bkSafe=v=>typeof v==='string'?!/[<>"'`]/.test(v):Array.isArray(v)?v.every(bkSafe):v&&typeof v==='object'?Object.keys(v).every(k=>bkSafe(k)&&bkSafe(v[k])):true;
-function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}if(!bkSafe(b))return null;
+function bkCheck(txt){let b;try{b=JSON.parse(txt)}catch(e){return null}
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
  if(!obj(b)||b.app!==BKAPP||!obj(b.profiles)||!Array.isArray(b.profiles.list)||!obj(b.data))return null;
+ if(!bkSafe(b.data)||!bkSafe(b.profiles.active)||!b.profiles.list.every(p=>obj(p)&&bkSafe(p.id)&&bkSafe(p.av)))return null;
  const list=b.profiles.list.filter(p=>obj(p)&&typeof p.id==='string'&&/^p[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==='string').slice(0,3)
-  .map(p=>({id:p.id,name:p.name.slice(0,12),av:typeof p.av==='string'?p.av.slice(0,8):'🦁'}));
+  .map(p=>({id:p.id,name:p.name.replace(/[<>]/g,'').slice(0,12),av:typeof p.av==='string'?p.av.slice(0,8):'🦁'}));
  if(!list.length||new Set(list.map(p=>p.id)).size!==list.length)return null;
  const data={};for(const p of list){const d=b.data[p.id];if(d!==undefined&&!obj(d))return null;data[p.id]=d||{}}
  return{profiles:{list,active:list.some(p=>p.id===b.profiles.active)?b.profiles.active:list[0].id},data}}
@@ -1064,11 +1102,13 @@ function dash(sel){
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ h+='<div class="dh">رمز الأهل 🔒</div><div class="say" style="text-align:start">'+(pinGet()?'الرمز مفعّل: يُطلب بدل سؤال الضرب.':'بدل سؤال الضرب، يمكنك وضع رمز من ٤ أرقام.')+'</div><div class="row"><button class="btn alt" id="dpin">'+(pinGet()?'تغيير أو إزالة الرمز':'ضع رمزًا')+'</button></div>';
  h+='<div class="dh">نسخة احتياطية 💾</div><div class="say" style="text-align:start">احفظ تقدّم كل الأطفال في ملف، واستعده على هذا الجهاز أو على جهاز آخر. التسجيلات الصوتية لا تُحفظ في الملف.</div><div class="row"><button class="btn alt" id="dbk">💾 حفظ نسخة</button><button class="btn alt" id="drs">📥 استعادة نسخة</button></div><input type="file" id="dfile" accept="application/json,.json" hidden>';
  ov(h);
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
+ $('dpin').onclick=()=>pinForm(()=>dash(sel));
  $('dbk').onclick=bkSave;$('drs').onclick=()=>$('dfile').click();$('dfile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(bkAsk).catch(()=>toast('تعذّر قراءة الملف'))};
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
@@ -1491,13 +1531,13 @@ let wl=-1;
 function wrCard(o,ch){
  const d=document.createElement('div');d.className='rc'+(P.wr[o.w]?' ok':'');
  d.innerHTML='<span class="re">'+o.e+'</span><span class="rwd">'+hlWord(o.w,ch)+'</span>';
- const mk=(t,col,f)=>{const b=document.createElement('button');b.className='ib';b.style.color=col;b.textContent=t;b.onclick=f;d.appendChild(b);return b};
+ const mk=(t,col,f,lb)=>{const b=document.createElement('button');b.className='ib';b.style.color=col;b.textContent=t;b.setAttribute('aria-label',lb);b.onclick=f;d.appendChild(b);return b};
  const mark=()=>{const first=!P.wr[o.w];P.wr[o.w]=1;save();if(first)reward(4);
   const r=rw(ch),all=[...r.i,...r.m,...r.f];P.wrd=P.wrd||{};
   if(all.every(x=>P.wr[x.w])&&!P.wrd[ch]){P.wrd[ch]=1;save();toast('⭐ '+ch);reward(12)}wrDraw()};
- mk('🔊','var(--ink)',()=>speak(o.w));
- mk('🎤','var(--ink)',()=>listen([strip(o.w)],$('wrmsg'),mark));
- mk(P.wr[o.w]?'✅':'☐','var(--c2)',()=>{if(P.wr[o.w]){delete P.wr[o.w];save();wrDraw()}else mark()});
+ mk('🔊','var(--ink)',()=>speak(o.w),'استمع إلى '+o.w);
+ mk('🎤','var(--ink)',()=>listen([strip(o.w)],$('wrmsg'),mark),'انطق '+o.w);
+ mk(P.wr[o.w]?'✅':'☐','var(--c2)',()=>{if(P.wr[o.w]){delete P.wr[o.w];save();wrDraw()}else mark()},'قرأتُ '+o.w).setAttribute('aria-pressed',!!P.wr[o.w]);
  return d}
 function wrDraw(){
  const el=$('wrc');el.innerHTML='';P.wr=P.wr||{};
@@ -1519,13 +1559,13 @@ function paintWords(){
  Object.keys(WG).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).forEach(l=>{const b=document.createElement('button');b.textContent=l;b.className=l===WORDS[wi].l?'sel':'';
   b.onclick=()=>{wi=WORDS.findIndex(x=>x.l===l);paintWords();startWord()};gl.appendChild(b)});
  const el=$('words');el.innerHTML='';
- WORDS.forEach((w,i)=>{if(w.l!==WORDS[wi].l)return;const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
+ WORDS.forEach((w,i)=>{if(w.l!==WORDS[wi].l)return;const b=document.createElement('button');b.textContent=w.e;b.setAttribute('aria-label',wSay(w.w));b.style.fontSize='34px';
   b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
 }
 let wi=0,placed=[],cnt=0;
 function paintWordsOld(){
  const el=$('words');el.innerHTML='';
- WORDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
+ WORDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.e;b.setAttribute('aria-label',wSay(w.w));b.style.fontSize='34px';
   b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}

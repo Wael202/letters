@@ -25,7 +25,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, daily challenge `dc*`, coins `addCoins()`, shop `shop()`.
-- Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`, backup and restore `bk*`.
+- Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out in localStorage `harf-gate`, code hash in `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
 
 ## Rules
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.

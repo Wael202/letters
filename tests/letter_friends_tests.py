@@ -199,6 +199,27 @@ def main():
             ev(pr, "P.xp=77;P.coins=33;save()"); pr.reload(); pr.wait_for_timeout(400)
             return ev(pr, "[P.xp,P.coins]") == [77, 33]
 
+        @check('A17', 'N6', 'Every visible button has a readable name; pop-ups are dialogs; Escape presses the close button')
+        def _():
+            pr = new_page(b)
+            scan = """()=>{const bad=[];document.querySelectorAll('button').forEach(b=>{if(b.offsetParent===null)return;
+                const t=(b.getAttribute('aria-label')||b.textContent||'').replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D\\s·\\d\\/✓✕●■▶☐✅⏹↩›‹+＋\\-]/gu,'');
+                if(!t.length)bad.push((b.id||b.className)+':'+b.textContent.slice(0,6))});return bad}"""
+            bad = []
+            ev(pr, "document.getElementById('ov').hidden=true")
+            for js in ["tab(1)", "tab(2)", "tab(3)", "tab(4)", "tab(5)", "tab(6)", "level(2)", "level(3)", "level(4)",
+                       "document.getElementById('aud').click()", "document.getElementById('sheet').hidden=true;pgOk=Date.now();dash()", "sndTest(true)"]:
+                ev(pr, js); pr.wait_for_timeout(120)
+                bad += ev(pr, scan)
+            ev(pr, "document.getElementById('ov').hidden=true")
+            hud = ev(pr, "document.getElementById('cx').getAttribute('aria-label')")
+            role = ev(pr, "[document.getElementById('ov').getAttribute('role'),document.getElementById('ov').getAttribute('aria-modal'),document.getElementById('toast').getAttribute('aria-live')]")
+            ev(pr, "level(4);P.coins=0;shop()"); pr.wait_for_timeout(100)
+            inside = ev(pr, "document.getElementById('ov').contains(document.activeElement)")
+            pr.keyboard.press('Escape'); pr.wait_for_timeout(100)
+            closed = ev(pr, "document.getElementById('ov').hidden")
+            return not bad and 'العملات' in (hud or '') and role == ['dialog', 'true', 'polite'] and inside and closed, [bad[:8], hud, role, inside, closed]
+
         # ------------------------------------------------------------------ B: letters (F1, F2, F7)
         pg = new_page(b)
 
@@ -658,7 +679,7 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true;pals()")
             return ev(pg, "document.getElementById('ovc').innerText.length") > 10
 
-        @check('E11', 'F13.5', 'Backup file: holds every child; a broken or foreign file is refused')
+        @check('E11', 'F13.5', 'Backup file: holds every child; a broken, foreign or markup-carrying file is refused; a name with a quote restores')
         def _():
             ev(pg, "document.getElementById('ov').hidden=true;P.xp=77;save()")
             r = ev(pg, """()=>{const b=bkData();const ok=b.app==='harf-friends'&&b.profiles.list.length===PR.list.length&&PR.list.every(p=>b.data[p.id])&&b.data[PR.active].xp===77;
@@ -667,8 +688,9 @@ def main():
                 bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:[1]}})),
                 bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a',av:'<img src=x onerror=alert(1)>'}]},data:{p1:{}}})),
                 bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:{xp:'<b>1</b>'}}}))].every(x=>x===null);
-              return [ok,bad,!!bkCheck(JSON.stringify(b))]}""")
-            return r == [True, True, True], r
+              const q=bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:"Du'a <b>",av:'🦁'}],active:'p1'},data:{p1:{xp:3}}}));
+              return [ok,bad,!!bkCheck(JSON.stringify(b)),q&&q.profiles.list[0].name,q&&q.data.p1.xp]}""")
+            return r == [True, True, True, "Du'a b", 3], r
 
         @check('E12', 'F13.5', 'Restore replaces progress after the parent confirms, and survives a reload')
         def _():
@@ -680,6 +702,44 @@ def main():
             ask = ev(pg, "document.getElementById('ovc').innerText.includes('سيحلّ')") and ev(pg, "P.xp") == 1
             pg.click('#bkgo'); pg.wait_for_timeout(800)
             return has and ask and ev(pg, "P.xp") == 77 and ev(pg, "PR.list.length") >= 1, [has, ask, ev(pg, "P.xp")]
+
+        @check('E13', 'F13.6', 'Parent gate: 3 wrong answers lock it for a minute, and a reload does not clear the lock')
+        def _():
+            pr = new_page(b)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
+            for _i in range(3):
+                pr.fill('#gin', '1'); pr.click('#gok'); pr.wait_for_timeout(80)
+            locked = ev(pr, "!!document.getElementById('glock')&&!document.getElementById('gin')")
+            pr.reload(); pr.wait_for_timeout(400)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
+            still = ev(pr, "!!document.getElementById('glock')&&!window.__in")
+            ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{window.__in=1})})()")
+            m = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
+            pr.fill('#gin', str(m)); pr.click('#gok'); pr.wait_for_timeout(80)
+            opened = ev(pr, "[window.__in,gGet().f,gGet().k]")
+            return locked and still and opened == [1, 0, 0], [locked, still, opened]
+
+        @check('E14', 'F13.6', 'Parent code: once set it replaces the question; a forgotten code gets a harder question; the code is not in the backup')
+        def _():
+            pr = new_page(b)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
+            pr.click('#dpin'); pr.wait_for_timeout(80)
+            pr.fill('#pn1', '4826'); pr.fill('#pn2', '4826'); pr.click('#pnok'); pr.wait_for_timeout(120)
+            back = ev(pr, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})")
+            asks = ev(pr, "document.getElementById('ovc').innerText.includes('رمز الأهل')&&!/\\d × \\d/.test(document.getElementById('ovc').innerText)")
+            pr.fill('#gin', '1111'); pr.click('#gok'); pr.wait_for_timeout(60)
+            wrong = ev(pr, "!window.__in&&document.getElementById('gmsg').textContent.includes('غير صحيح')")
+            pr.fill('#gin', '4826'); pr.click('#gok'); pr.wait_for_timeout(60)
+            right = ev(pr, "window.__in") == 1
+            ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})"); pr.click('#gfg'); pr.wait_for_timeout(60)
+            hard = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return t&&+t[1]>=12&&+t[2]>=12?+t[1]*+t[2]:0})()")
+            pr.fill('#gin', str(hard)); pr.click('#gok'); pr.wait_for_timeout(60)
+            forgot = hard > 0 and ev(pr, "window.__in") == 1
+            nobk = 'harf-pin' not in ev(pr, "JSON.stringify(bkData())") and ev(pr, "pinGet()") not in (None, '4826')
+            ev(pr, "pinForm(()=>{})"); pr.click('#pndel'); pr.wait_for_timeout(60)
+            removed = ev(pr, "pinGet()") is None
+            return all([back, asks, wrong, right, forgot, nobk, removed]), [back, asks, wrong, right, forgot, nobk, removed]
 
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)

@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 8 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 357 s.
+Last full run: 8 Dec 2026, Chromium headless, 110 checks, 110 pass, 0 fail, 362 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 186 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 192 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 28 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -21,6 +21,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | A14 | N6 | Tap targets: buttons smaller than 44 px (informational) | PASS | 0 small:  |
 | A15 | N9 | Corrupted saved data does not crash the app | PASS |  |
 | A16 | N9 | Progress survives a reload | PASS |  |
+| A17 | N6 | Every visible button has a readable name; pop-ups are dialogs; Escape presses the close button | PASS | [[], 'المتجر، العملات: 0', ['dialog', 'true', 'polite'], True, True] |
 | B01 | F1.1 | Letter picker shows 30 letters | PASS |  |
 | B02 | F1.2 | All 30 letters build a guide with at least one arrow chain | PASS | [] |
 | B03 | F1.3 | Following the arrows completes every letter | PASS | not completed: [] |
@@ -77,8 +78,10 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E08 | F12.1 | Daily mission counts to 5 and the chest opens at 5 | PASS | stickers 1 |
 | E09 | F12.2 | Streak survives one rest day and breaks after two | PASS | with rest day 3, two missed 1 |
 | E10 | F12.3 | Stickers are kept in the album | PASS |  |
-| E11 | F13.5 | Backup file: holds every child; a broken or foreign file is refused | PASS | [True, True, True] |
+| E11 | F13.5 | Backup file: holds every child; a broken, foreign or markup-carrying file is refused; a name with a quote restores | PASS | [True, True, True, "Du'a b", 3] |
 | E12 | F13.5 | Restore replaces progress after the parent confirms, and survives a reload | PASS | [True, True, 77] |
+| E13 | F13.6 | Parent gate: 3 wrong answers lock it for a minute, and a reload does not clear the lock | PASS | [True, True, [1, 0, 0]] |
+| E14 | F13.6 | Parent code: once set it replaces the question; a forgotten code gets a harder question; the code is not in the backup | PASS | [True, True, True, True, True, True, True] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
