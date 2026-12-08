@@ -86,3 +86,13 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Live prototype: Claude artifact "أصدقاء الحروف".
 - Installable web app: `harf-friends-pwa/`. TestFlight: `harf-friends-ios/` (needs a Mac, Xcode and an Apple Developer account).
 - Shared doc with the full report; a copy is in `docs/requirements-plans-test-report.md`.
+
+## Teacher review pack (Claude Code, 8 Dec 2026)
+
+- `docs/teacher-review.pdf` (printable, 48 pages) and `docs/teacher-review.html` list all the Arabic teaching content, read from the running app:
+  30 letters with their accepted spoken forms and example words, 93 word-building words, the 235-word list, 12 sentences,
+  19 stories (69 lines and their questions), the harakat syllables, and Level 3 (madd and the four rules with every word the app picks for them).
+- Each row has an ID (L01, W001, X001, N01, S01.2, M1.05, TN01 ...) and boxes for right or wrong and a correction.
+- Automatic hints flag words with no marks, letters without a mark, and fathatan without alif. The current content has none; a teacher still decides.
+- Level 3 has its own sign-off line for a qualified Quran teacher.
+- Not in the pack: button and instruction text in the app.

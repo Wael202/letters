@@ -308,7 +308,7 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 **Next steps**
 
 - [ ] Run the 7-item manual checklist on your iPhone
-- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher
+- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher: the pack is ready in `docs/teacher-review.pdf` (made by `scripts/review_pack.py`)
 - [ ] Re-run `tests/letter_friends_tests.py` after every change
 - [x] Move the project to Claude Code as a repository, with the test suite
 - [ ] Start phase 2 of the roadmap after gate 1

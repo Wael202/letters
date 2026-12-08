@@ -8,6 +8,8 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
   run `python3 scripts/build.py` after every change (it also bumps the service-worker cache, which installed apps need).
 - After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
   Add or update a check in the same group when you add or change a feature.
+- After changing any Arabic content, run `python3 scripts/review_pack.py` to rebuild the teacher review pack
+  (`docs/teacher-review.html` and `.pdf`), and record what changed since the last review in `docs/product-decisions.md`.
 
 ## Plans and decisions
 - Read `docs/product-decisions.md` before changing content or behaviour: it records the owner's decisions.
