@@ -57,6 +57,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 ## Safety and accessibility (Claude Code, 8 Dec 2026), for the owner to confirm
 
 - Parent gate: 3 wrong answers lock it for 1 minute, then 2, 4, 8, up to 10 minutes. The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
+- Note: a child's wrong guesses can lock the gate for up to 10 minutes, which also keeps the parent out of the dashboard and backup for that time.
+- Answers and codes typed in Arabic-Indic digits (٠-٩) are accepted.
 - Parent code: optional, 4 digits, set in the dashboard. Once set it replaces the multiplication question. It is stored as a hash on its own key, not in a child's data and not in the backup file.
 - Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Owner to confirm this is hard enough for the oldest children.
 - Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
@@ -68,9 +70,9 @@ The owner's decisions made while building the prototype, so future work keeps th
 - What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round, and a missed pronunciation of the letter's name. Harakat mistakes are about the vowel, so they do not count.
 - Order: letters with the most mistakes first, then mastered letters not seen for longest (up to 4 letters), then up to 2 help words from the stories that have a picture.
 - Rounds: «أين حرف «...»؟» with 4 letters to choose from, and picture to word. A right answer lowers that letter's mistakes by 1; a right picture answer counts a help word down by 1.
-- It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP.
+- It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP, paid once a day (later sessions that day pay nothing), so wrong-then-right taps cannot be farmed.
 - The dashboard lists letters with recent mistakes.
-- New instruction lines for teacher review: «مراجعة», «أين حرف «...»؟».
+- New lines for teacher review: «مراجعة», «أين حرف «...»؟», «تدرّب على ما أخطأت فيه · بلا ميكروفون», «حصلت على جائزة المراجعة اليوم. التدريب مفيد دائمًا!», and the gate lines «أدخل رمز الأهل (٤ أرقام)», «نسيت الرمز؟», «محاولات خاطئة كثيرة. حاول مرة أخرى بعد 1:00».
 
 ## Deferred or open (not started)
 

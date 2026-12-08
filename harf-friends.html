@@ -830,7 +830,7 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
  const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);
  const dd=(P.dc||{}).d===today(),db=document.createElement('button');db.className='gmbig';db.id='gdc';db.style.background='linear-gradient(135deg,#2fa84f,#b07d00)';db.innerHTML='<span>🏅</span><span><b>تحدّي اليوم</b>'+(dd?'✅ أكملته اليوم · عد غدًا لتحدٍّ جديد':DCN+' أسئلة · الجائزة '+DCPRIZE+' 🪙 وملصق')+'</span>';db.onclick=dcStart;el.appendChild(db);
- const rl=rvLetters().length+rvWords().length;if(rl){const rb=document.createElement('button');rb.className='gmbig';rb.id='grv';rb.style.background='linear-gradient(135deg,#4c9be8,#7b5cff)';rb.innerHTML='<span>🔁</span><span><b>مراجعة</b>'+rl+' أشياء تحتاج تدريبًا · بلا ميكروفون</span>';rb.onclick=rvStart;el.appendChild(rb)}
+ const rl=rvLetters().length+rvWords().length;if(rl){const rb=document.createElement('button');rb.className='gmbig';rb.id='grv';rb.style.background='linear-gradient(135deg,#4c9be8,#7b5cff)';rb.innerHTML='<span>🔁</span><span><b>مراجعة</b>تدرّب على ما أخطأت فيه · بلا ميكروفون</span>';rb.onclick=rvStart;el.appendChild(rb)}
  el.appendChild(sh)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
@@ -1034,9 +1034,10 @@ function rvTap(ok,b){if(!RV||RV.busy)return;const q=RV.qs[RV.i];
  if(q.t==='let'){const x=P.wk[q.ans]=P.wk[q.ans]||{m:0,t:''};x.m=Math.max(0,(x.m||0)-1);x.t=today();const L=LET.find(l=>l.ch===q.ans);if(L)speak(L.name)}
  else{const h=(P.help||{})[strip(q.w)];if(h&&h.n>0)h.n--;speak(q.w)}
  save();setTimeout(()=>{if(!RV)return;RV.busy=false;RV.i++;if(RV.i>=RV.qs.length)rvWin();else rvDraw()},900)}
-function rvWin(){const st=RV.mist===0?3:RV.mist<=2?2:1;RV=null;addCoins(8);confetti(120);chime(2);
- ov('<div class="big">🔁</div><div class="say">أحسنت! أنهيت المراجعة</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">+8 🪙</div><div class="row"><button class="btn" id="ovx">القائمة</button></div>');
- $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw();reward(10,false,true)}}
+/* the prize is paid once a day, so wrong-then-right taps cannot be farmed for coins or the daily chest */
+function rvWin(){const st=RV.mist===0?3:RV.mist<=2?2:1,first=P.rvd!==today();RV=null;if(first){P.rvd=today();addCoins(8)}save();confetti(120);chime(2);
+ ov('<div class="big">🔁</div><div class="say">أحسنت! أنهيت المراجعة</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">'+(first?'+8 🪙':'حصلت على جائزة المراجعة اليوم. التدريب مفيد دائمًا!')+'</div><div class="row"><button class="btn" id="ovx">القائمة</button></div>');
+ $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw();if(first)reward(10,false,true)}}
 function shop(){P.own=P.own||[];const c=P.coins||0;
  let h='<div class="top"><h1>المتجر 🛍️<small>رصيدك: '+c+' 🪙</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="cards" style="grid-template-columns:repeat(4,1fr)">';
  SHOPAV.forEach(([a,pr])=>{const o=P.own.includes(a);h+='<button class="shi'+(o?' own':'')+'" data-a="'+a+'" data-p="'+pr+'"><b>'+a+'</b><small>'+(o?'✅ ملكك':pr+' 🪙')+'</small></button>'});
@@ -1062,6 +1063,8 @@ function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>step
 /* parent gate: a multiplication question, or the parent's 4-digit code once one is set.
    3 wrong answers lock the gate for 1 minute, then 2, 4 ... up to 10 (kept on the device, so a reload does not clear it).
    A forgotten code is replaced by a two-digit multiplication (owner to confirm). */
+/* phones set to Arabic type ٠-٩ (or ۰-۹ in Persian layouts): read them as 0-9 */
+const toEn=x=>String(x).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).trim();
 const GKEY='harf-gate',PINK='harf-pin',GIN='width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)';
 const gGet=()=>{try{return Object.assign({f:0,u:0,k:0},JSON.parse(localStorage.getItem(GKEY))||{})}catch(e){return{f:0,u:0,k:0}}};
 const gSet=g=>{try{localStorage.setItem(GKEY,JSON.stringify(g))}catch(e){}};
@@ -1072,13 +1075,13 @@ const GHEAD='<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Par
 function gate(next,forgot){
  if(Date.now()-pgOk<6e5)return next();
  const g=gGet(),left=Math.ceil((g.u-Date.now())/1000);
- if(left>0){ov(GHEAD+'<div class="say" id="glock">🔒 محاولات خاطئة كثيرة. حاول بعد '+(left>90?Math.ceil(left/60)+' دقائق':left+' ثانية')+'.</div><div class="row"><button class="btn" id="gcl">حسنًا</button></div>');
+ if(left>0){ov(GHEAD+'<div class="say" id="glock">🔒 محاولات خاطئة كثيرة. حاول مرة أخرى بعد '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</div><div class="row"><button class="btn" id="gcl">حسنًا</button></div>');
   $('gcl').onclick=()=>{$('ov').hidden=true};return}
  const pin=!forgot&&pinGet();let a=0,b=0;
  if(!pin){const big=!!forgot;a=big?12+Math.random()*80|0:3+Math.random()*6|0;b=big?12+Math.random()*80|0:3+Math.random()*6|0}
  ov(GHEAD+'<div class="say">'+(pin?'أدخل رمز الأهل (٤ أرقام)':'كم حاصل '+a+' × '+b+' ؟')+'</div><input id="gin" '+(pin?'type="password" maxlength="4" autocomplete="off" ':'')+'inputmode="numeric" aria-label="الإجابة" style="'+GIN+'"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg" role="alert"></div>'
   +(pin?'<div class="row"><button class="btn alt" id="gfg">نسيت الرمز؟</button></div>':''));
- const go=()=>{const v=$('gin').value.trim(),ok=pin?pinH(v)===pinGet():v!==''&&+v===a*b;
+ const go=()=>{const v=toEn($('gin').value),ok=pin?pinH(v)===pinGet():v!==''&&+v===a*b;
   if(ok){gSet({f:0,u:0,k:0});pgOk=Date.now();next();return}
   const h=gGet();h.f++;if(h.f>=3){h.u=Date.now()+6e4*Math.min(10,2**h.k);h.k++;h.f=0;gSet(h);gate(next,forgot);return}
   gSet(h);$('gmsg').textContent=(pin?'الرمز غير صحيح':'إجابة غير صحيحة')+'، حاول مرة أخرى';$('gin').value=''};
@@ -1089,8 +1092,8 @@ function pinForm(back){const has=!!pinGet();
  ov('<div class="top"><h1>رمز الأهل 🔒</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">اختر ٤ أرقام لا يعرفها طفلك. إن نسيته ستجيب عن سؤال ضرب أصعب.</div>'
   +'<input id="pn1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="الرمز الجديد" placeholder="الرمز" style="'+GIN+'"><input id="pn2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="أعد كتابة الرمز" placeholder="أعد كتابته" style="'+GIN+';margin-top:8px">'
   +'<div class="row"><button class="btn" id="pnok">حفظ الرمز</button>'+(has?'<button class="btn alt" id="pndel">إزالة الرمز</button>':'')+'</div><div class="say" id="pnmsg" role="alert"></div>');
- $('pnok').onclick=()=>{const x=$('pn1').value.trim();if(!/^\d{4}$/.test(x))return $('pnmsg').textContent='الرمز ٤ أرقام';
-  if(x!==$('pn2').value.trim())return $('pnmsg').textContent='الرمزان مختلفان';try{localStorage.setItem(PINK,pinH(x))}catch(e){}toast('تم حفظ الرمز 🔒');back()};
+ $('pnok').onclick=()=>{const x=toEn($('pn1').value);if(!/^\d{4}$/.test(x))return $('pnmsg').textContent='الرمز ٤ أرقام';
+  if(x!==toEn($('pn2').value))return $('pnmsg').textContent='الرمزان مختلفان';try{localStorage.setItem(PINK,pinH(x))}catch(e){}toast('تم حفظ الرمز 🔒');back()};
  if($('pndel'))$('pndel').onclick=()=>{try{localStorage.removeItem(PINK)}catch(e){}toast('أُزيل الرمز');back()}}
 /* ---------- BACKUP AND RESTORE (parent dashboard): all children's progress in one JSON file, no network ---------- */
 const BKAPP='harf-friends';

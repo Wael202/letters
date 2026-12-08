@@ -703,7 +703,7 @@ def main():
             pg.click('#bkgo'); pg.wait_for_timeout(800)
             return has and ask and ev(pg, "P.xp") == 77 and ev(pg, "PR.list.length") >= 1, [has, ask, ev(pg, "P.xp")]
 
-        @check('E13', 'F13.6', 'Parent gate: 3 wrong answers lock it for a minute, and a reload does not clear the lock')
+        @check('E13', 'F13.6', 'Parent gate: 3 wrong answers lock it for a minute, a reload does not clear the lock, and Arabic-Indic digits are accepted')
         def _():
             pr = new_page(b)
             ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
@@ -715,7 +715,7 @@ def main():
             still = ev(pr, "!!document.getElementById('glock')&&!window.__in")
             ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{window.__in=1})})()")
             m = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
-            pr.fill('#gin', str(m)); pr.click('#gok'); pr.wait_for_timeout(80)
+            pr.fill('#gin', str(m).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))); pr.click('#gok'); pr.wait_for_timeout(80)
             opened = ev(pr, "[window.__in,gGet().f,gGet().k]")
             return locked and still and opened == [1, 0, 0], [locked, still, opened]
 
@@ -724,7 +724,7 @@ def main():
             pr = new_page(b)
             ev(pr, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
             pr.click('#dpin'); pr.wait_for_timeout(80)
-            pr.fill('#pn1', '4826'); pr.fill('#pn2', '4826'); pr.click('#pnok'); pr.wait_for_timeout(120)
+            pr.fill('#pn1', '٤٨٢٦'); pr.fill('#pn2', '٤٨٢٦'); pr.click('#pnok'); pr.wait_for_timeout(120)
             back = ev(pr, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
             ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})")
             asks = ev(pr, "document.getElementById('ovc').innerText.includes('رمز الأهل')&&!/\\d × \\d/.test(document.getElementById('ovc').innerText)")
@@ -993,7 +993,7 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true")
             return r == [True, 1, True, True, True] and dok, [r, dok]
 
-        @check('G19', 'F7.3', 'Review session: card shows when needed; a wrong answer keeps the round; right answers lower mistakes; help words count down; mastery is untouched')
+        @check('G19', 'F7.3', 'Review session: card shows when needed; a wrong answer keeps the round; right answers lower mistakes; help words count down; mastery is untouched; the prize is paid once a day')
         def _():
             ev(pg, """document.getElementById('ov').hidden=true;P.wk={'ب':{m:3,t:''},'ج':{m:1,t:''}};P.md={};LET.forEach(l=>{P.md[l.ch]=today()});P.help={};
                       const w=LEX.find(([v,e])=>e&&strip(v)==='بيت');P.help['بيت']={w:w[0],n:1};P.coins=0;level(4)""")
@@ -1011,9 +1011,13 @@ def main():
             want = [2 + (first == 'ب'), True, 0 + (first == 'ج'), 0, 8]
             same = ev(pg, "JSON.stringify([P.prog,P.letters])") == snap
             pg.click('#ovx'); pg.wait_for_timeout(150)
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk={'ب':{m:1,t:''}};P.help={};window.__c0=[P.coins,P.xp];rvStart()")
+            ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===RV.qs[RV.i].ans).click()"); pg.wait_for_timeout(1000)
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            once = ev(pg, "P.coins===window.__c0[0]&&P.xp===window.__c0[1]")
             ev(pg, "P.wk={};P.help={};P.md={};const t=today();LET.forEach(l=>{P.md[l.ch]=t});gmDraw()")
             gone = ev(pg, "!document.getElementById('grv')")
-            return card and n == 3 and kept and after == want and gone and same, [card, n, kept, after, want, gone, same]
+            return card and n == 3 and kept and after == want and gone and same and once, [card, n, kept, after, want, gone, same, once]
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')

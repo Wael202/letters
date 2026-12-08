@@ -235,6 +235,8 @@ Update, 7 Dec 2026 (Claude Code): the daily challenge (G16, G17) and backup and 
 
 Update 2, 7 Dec 2026 (Claude Code): the Arabic voice and speech work added C12 to C17 and D13 to D15; all 107 pass in 354 s. B06 now follows each letter's guide path 6 px to one side for all 30 letters: the old version started on the top pixel of the letter, which for أ is the separate hamza, so its result depended on timing. G10 now builds 60 boards per level and checks every board type; this found a real defect (an Odd One Out board with no odd cell), now fixed.
 
+Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-out and code (E13, E14) and adaptive review (G18, G19) added 5 checks; all 112 pass in 364 s. E13 and E14 type answers and the code in Arabic-Indic digits, as phones set to Arabic do.
+
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |
 | A Non-functional | 16 | 15 pass, 1 warning | 16 pass |
