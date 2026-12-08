@@ -239,6 +239,8 @@ Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-ou
 
 Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate lock is 1 minute every time, and a missed pronunciation shows and plays the right name without counting as a mistake. C14 and E13 now check both; all 112 pass in 367 s.
 
+Update 5, 8 Dec 2026 (Claude Code): the content review fixed 13 items (see `docs/content-review-2026-12-08.md`). F10 is a new check for those fixes, and F01 now checks that a doubled ya is not madd. All 113 pass in 367 s.
+
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |
 | A Non-functional | 16 | 15 pass, 1 warning | 16 pass |

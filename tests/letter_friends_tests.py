@@ -755,8 +755,8 @@ def main():
 
         @check('F01', 'F14.2', 'Madd detection follows the vowel marks')
         def _():
-            r = ev(pg, """()=>{const f=w=>Object.values(maddIdx(w)).join('');return [f('نَار'),f('نُور'),f('دِيك'),f('بَيْت'),f('يَوْم'),f('كُرْسِي'),f('قَلَم')]}""")
-            return r == ['ا', 'و', 'ي', '', '', 'ي', ''], r
+            r = ev(pg, """()=>{const f=w=>Object.values(maddIdx(w)).join('');return [f('نَار'),f('نُور'),f('دِيك'),f('بَيْت'),f('يَوْم'),f('كُرْسِي'),f('قَلَم'),f('كُرْسِيّ')]}""")
+            return r == ['ا', 'و', 'ي', '', '', 'ي', '', ''], r
 
         @check('F02', 'F14.1', 'Four madd chapters, each with a lesson and three games, can all be finished')
         def _():
@@ -841,6 +841,16 @@ def main():
 
         # ------------------------------------------------------------------ G: games, coins, shop
         pg = new_page(b)
+
+        @check('F10', 'F14.2', 'Content review: doubled-ya words (كُرْسِيّ) are not madd; no picture shows a wrong or unsuitable object; story questions fixed')
+        def _():
+            r = ev(pg, """()=>{const L=LEX.map(x=>x[0]),E=LEX.map(x=>x[1]).join(''),M=mpool()['ي'].map(o=>o.w);
+               const D=['كُرْسِيّ','بُنِّيّ','قَوِيّ','وَرْدِيّ'],noMadd=D.every(w=>L.includes(w)&&!M.includes(w));
+               const pics=!/[🍾🍈]/u.test(E)&&LEX.find(x=>x[0]==='شُبَّاك')[1]==='🪟';
+               const words=WORDS.every(w=>wSay(w.w)!==w.w||VW0[w.w])&&!WORDS.some(w=>w.w==='طاسة'||w.w==='تين');
+               const qs=STORIES.map(s=>s.q[0]);const q=!qs.some(t=>/^مَا [أر]/.test(t)||/^إِلَى مَنْ/.test(t));
+               return [noMadd,pics,words,q]}""")
+            return r == [True, True, True, True], r
 
         @check('G01', 'F15.1', 'Rewards add coins and the top bar shows them')
         def _():

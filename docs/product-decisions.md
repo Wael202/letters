@@ -96,3 +96,10 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Automatic hints flag words with no marks, letters without a mark, and fathatan without alif. The current content has none; a teacher still decides.
 - Level 3 has its own sign-off line for a qualified Quran teacher.
 - Not in the pack: button and instruction text in the app.
+
+## Content review by Claude, acting as teacher (8 Dec 2026)
+
+- The owner asked Claude to do the teacher review. The findings and all changes are in `docs/content-review-2026-12-08.md`.
+- Fixed: four doubled-ya words that were taught as madd (كُرْسِيّ، بُنِّيّ، قَوِيّ، وَرْدِيّ), بالون spelling, two word swaps (تمساح for تين, طائرة for طاسة), four pictures, and five story lines or questions.
+- This does not replace the human sign-off: Gate 1 still needs an Arabic teacher, and Level 3 still needs a qualified Quran teacher.
+- Six points are left for the owner or teacher to decide (listed in the review file).
