@@ -1003,6 +1003,7 @@ function dcWin(){const first=P.dc.d!==DC.day,st=DC.mist===0?3:DC.mist<=3?2:1;let
 /* ---------- ADAPTIVE REVIEW: brings back letters the child got wrong and letters mastered long ago, plus help words ----------
    Data: P.wk = {letter:{m:mistakes (0 to 9), t:last seen in review}}, P.md = {letter: date mastered}.
    Review never changes P.prog or P.letters: a mastered letter stays mastered. It is optional and needs no microphone or voice. */
+/* counted as mistakes: a wrong word tile, a wrong first-letter answer (daily challenge, review). Not a missed pronunciation. */
 function wkMiss(ch){if(!LET.some(l=>l.ch===ch))return;P.wk=P.wk||{};const x=P.wk[ch]=P.wk[ch]||{m:0,t:''};x.m=Math.min(9,(x.m||0)+1);save()}
 function wkMastered(ch){P.md=P.md||{};if(!P.md[ch])P.md[ch]=today()}
 const dAgo=d=>d?Math.max(0,Math.round((Date.parse(today())-Date.parse(d))/864e5)):60;
@@ -1061,8 +1062,8 @@ const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'}
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
 function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
 /* parent gate: a multiplication question, or the parent's 4-digit code once one is set.
-   3 wrong answers lock the gate for 1 minute, then 2, 4 ... up to 10 (kept on the device, so a reload does not clear it).
-   A forgotten code is replaced by a two-digit multiplication (owner to confirm). */
+   3 wrong answers lock the gate for 1 minute, every time (owner's decision; kept on the device, so a reload does not clear it).
+   A forgotten code is replaced by a two-digit multiplication (owner's decision). */
 /* phones set to Arabic type ٠-٩ (or ۰-۹ in Persian layouts): read them as 0-9 */
 const toEn=x=>String(x).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).trim();
 const GKEY='harf-gate',PINK='harf-pin',GIN='width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)';
@@ -1083,7 +1084,7 @@ function gate(next,forgot){
   +(pin?'<div class="row"><button class="btn alt" id="gfg">نسيت الرمز؟</button></div>':''));
  const go=()=>{const v=toEn($('gin').value),ok=pin?pinH(v)===pinGet():v!==''&&+v===a*b;
   if(ok){gSet({f:0,u:0,k:0});pgOk=Date.now();next();return}
-  const h=gGet();h.f++;if(h.f>=3){h.u=Date.now()+6e4*Math.min(10,2**h.k);h.k++;h.f=0;gSet(h);gate(next,forgot);return}
+  const h=gGet();h.f++;if(h.f>=3){h.u=Date.now()+6e4;h.f=0;gSet(h);gate(next,forgot);return}
   gSet(h);$('gmsg').textContent=(pin?'الرمز غير صحيح':'إجابة غير صحيحة')+'، حاول مرة أخرى';$('gin').value=''};
  $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};if($('gfg'))$('gfg').onclick=()=>gate(next,true);
  setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
@@ -1704,8 +1705,8 @@ function listen(targets,out,onOk){
  const finish=()=>{clearTimeout(wd);if(srBusy===id)srBusy++};
  const result=alts=>{if(got||srBusy!==id)return;got=true;finish();
   if(heardOk(alts,targets)){MISS[key]=0;onOk();return}
-  {const L=LET.find(l=>l.name===key);if(L)wkMiss(L.ch)}
-  MISS[key]=(MISS[key]||0)+1;out.textContent=alts[0]?'سمعتُ: «'+alts[0]+'» — جرّب مرة أخرى':'لم أسمعك، حاول مرة أخرى';
+  /* a missed pronunciation is not a mistake (owner's decision): show and play the right one, then let the child try again */
+  MISS[key]=(MISS[key]||0)+1;out.textContent=(alts[0]?'سمعتُ: «'+alts[0]+'» — ':'')+'اسمع: «'+key+'» ثم جرّب مرة أخرى';speak(key);
   if(MISS[key]>=3)parentOk(out,onOk,key)};
  const fail=(e,hard)=>{if(got||srBusy!==id)return;got=true;finish();
   if(hard){P.nomic=true;save();lvl();out.textContent='اسمح باستخدام الميكروفون ثم حاول. تخطّينا هذه الخطوة الآن';return}

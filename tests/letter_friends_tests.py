@@ -458,12 +458,15 @@ def main():
                       heardOk(['باب'],T('ب')),heardOk(['تاء'],T('ب')),heardOk(['كاف'],T('ق')),heardOk([''],T('ب'))]}""")
             return r == [True] * 6 + [False] * 4, r
 
-        @check('C14', 'F5.5', 'Pronunciation: after 3 misses a parent can confirm, only after the parent question')
+        @check('C14', 'F5.5', 'Pronunciation: a miss shows and plays the right name and is not counted as a mistake; after 3 misses a parent can confirm, only after the parent question')
         def _():
-            ev(pg, "document.getElementById('ov').hidden=true;tab(1);P.prog={};P.nomic=false;pgOk=0;cur=0;Object.keys(MISS).forEach(k=>delete MISS[k]);window.__heard='كلمة خاطئة'")
+            ev(pg, "document.getElementById('ov').hidden=true;tab(1);P.prog={};P.wk={};P.nomic=false;pgOk=0;cur=0;Object.keys(MISS).forEach(k=>delete MISS[k]);window.__heard='كلمة خاطئة'")
             ch = ev(pg, "LET[0].ch")
-            for _i in range(3):
+            pg.click('#mic'); pg.wait_for_timeout(250)
+            fix = ev(pg, "document.getElementById('say').innerText.includes('اسمع: «'+LET[0].name+'»')")
+            for _i in range(2):
                 pg.click('#mic'); pg.wait_for_timeout(250)
+            nomiss = ev(pg, "!Object.keys(P.wk||{}).length")
             btn = ev(pg, "!!document.querySelector('#say .pok')")
             pg.click('#say .pok'); pg.wait_for_timeout(150)
             asked = ev(pg, "document.getElementById('ovc').innerText.includes('حاصل')") and ev(pg, "!(P.prog[LET[0].ch]||{}).s")
@@ -471,7 +474,7 @@ def main():
             pg.fill('#gin', str(m)); pg.click('#gok'); pg.wait_for_timeout(150)
             ok = ev(pg, "(P.prog[LET[0].ch]||{}).s") == 1 and ev(pg, "document.getElementById('ov').hidden")
             ev(pg, "window.__heard=''")
-            return btn and asked and ok, [ch, btn, asked, ok]
+            return fix and nomiss and btn and asked and ok, [ch, fix, nomiss, btn, asked, ok]
 
         @check('C15', 'F5.6', 'Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message')
         def _():
@@ -703,7 +706,7 @@ def main():
             pg.click('#bkgo'); pg.wait_for_timeout(800)
             return has and ask and ev(pg, "P.xp") == 77 and ev(pg, "PR.list.length") >= 1, [has, ask, ev(pg, "P.xp")]
 
-        @check('E13', 'F13.6', 'Parent gate: 3 wrong answers lock it for a minute, a reload does not clear the lock, and Arabic-Indic digits are accepted')
+        @check('E13', 'F13.6', 'Parent gate: 3 wrong answers lock it for one minute (never longer, also the second time), a reload does not clear the lock, and Arabic-Indic digits are accepted')
         def _():
             pr = new_page(b)
             ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
@@ -713,11 +716,17 @@ def main():
             pr.reload(); pr.wait_for_timeout(400)
             ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
             still = ev(pr, "!!document.getElementById('glock')&&!window.__in")
+            t1 = ev(pr, "gGet().u-Date.now()")
+            ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{})})()")
+            for _i in range(3):
+                pr.fill('#gin', '1'); pr.click('#gok'); pr.wait_for_timeout(80)
+            t2 = ev(pr, "gGet().u-Date.now()")
+            minute = 0 < t1 <= 60000 and 0 < t2 <= 60000
             ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{window.__in=1})})()")
             m = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
             pr.fill('#gin', str(m).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))); pr.click('#gok'); pr.wait_for_timeout(80)
             opened = ev(pr, "[window.__in,gGet().f,gGet().k]")
-            return locked and still and opened == [1, 0, 0], [locked, still, opened]
+            return locked and still and minute and opened == [1, 0, 0], [locked, still, t1, t2, opened]
 
         @check('E14', 'F13.6', 'Parent code: once set it replaces the question; a forgotten code gets a harder question; the code is not in the backup')
         def _():

@@ -54,7 +54,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks, and accepts common ways to say a letter name («باء» or «با», «زاي» or «زين») | match flags step s; no microphone marks it done; a near miss such as «باب» for ب is refused |
 | F5.4 | The best Arabic voice on the device is used, and the family can choose another voice and a slower or faster speed in the sound check | choice is kept on the device and used for all speech |
-| F5.5 | After 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the step is flagged only after the right answer to the parent question |
+| F5.5 | A missed try shows and plays the right name and is not counted as a mistake; after 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the miss message names the right answer; no letter mistake is recorded; the step is flagged only after the right answer to the parent question |
 | F5.6 | Listening stops after 8 seconds if the recogniser never answers | a message is shown and the child can try again |
 | F5.7 | Inside the iOS app, the native speech plugin checks pronunciation | the plugin listens in ar-SA; refused permission skips the step (tested with a stand-in; real iPhone pending) |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
@@ -86,7 +86,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
 | F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; a child name with a quote restores; restore asks first and replaces progress |
-| F13.6 | The parent gate locks after 3 wrong answers (1 minute, doubling to 10), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
+| F13.6 | The parent gate locks after 3 wrong answers (1 minute each time), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
@@ -236,6 +236,8 @@ Update, 7 Dec 2026 (Claude Code): the daily challenge (G16, G17) and backup and 
 Update 2, 7 Dec 2026 (Claude Code): the Arabic voice and speech work added C12 to C17 and D13 to D15; all 107 pass in 354 s. B06 now follows each letter's guide path 6 px to one side for all 30 letters: the old version started on the top pixel of the letter, which for أ is the separate hamza, so its result depended on timing. G10 now builds 60 boards per level and checks every board type; this found a real defect (an Odd One Out board with no odd cell), now fixed.
 
 Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-out and code (E13, E14) and adaptive review (G18, G19) added 5 checks; all 112 pass in 364 s. E13 and E14 type answers and the code in Arabic-Indic digits, as phones set to Arabic do.
+
+Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate lock is 1 minute every time, and a missed pronunciation shows and plays the right name without counting as a mistake. C14 and E13 now check both; all 112 pass in 367 s.
 
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |

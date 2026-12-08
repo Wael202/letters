@@ -56,18 +56,18 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 ## Safety and accessibility (Claude Code, 8 Dec 2026), for the owner to confirm
 
-- Parent gate: 3 wrong answers lock it for 1 minute, then 2, 4, 8, up to 10 minutes. The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
-- Note: a child's wrong guesses can lock the gate for up to 10 minutes, which also keeps the parent out of the dashboard and backup for that time.
+- Parent gate: 3 wrong answers lock it for 1 minute, every time (owner, 8 Dec 2026: "1 minute is enough"; the earlier doubling up to 10 minutes is removed). The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
+- Note: a child's wrong guesses can lock the gate for 1 minute, which also keeps the parent out for that minute.
 - Answers and codes typed in Arabic-Indic digits (٠-٩) are accepted.
 - Parent code: optional, 4 digits, set in the dashboard. Once set it replaces the multiplication question. It is stored as a hash on its own key, not in a child's data and not in the backup file.
-- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Owner to confirm this is hard enough for the oldest children.
+- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Confirmed by the owner, 8 Dec 2026.
 - Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
 - Backup: a child's name may contain a quote (Du'a) and still restores; progress text with markup or quotes is still refused.
 
 ## Adaptive review (Claude Code, 8 Dec 2026), for the owner to confirm
 
 - A «مراجعة» card appears in the games hub only when there is something to review. It is optional and needs no microphone or voice.
-- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round, and a missed pronunciation of the letter's name. Harakat mistakes are about the vowel, so they do not count.
+- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round. A missed pronunciation is not counted (owner, 8 Dec 2026): the app shows and plays the right name and the child tries again. Harakat mistakes are about the vowel, so they do not count.
 - Order: letters with the most mistakes first, then mastered letters not seen for longest (up to 4 letters), then up to 2 help words from the stories that have a picture.
 - Rounds: «أين حرف «...»؟» with 4 letters to choose from, and picture to word. A right answer lowers that letter's mistakes by 1; a right picture answer counts a help word down by 1.
 - It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP, paid once a day (later sessions that day pay nothing), so wrong-then-right taps cannot be farmed.
