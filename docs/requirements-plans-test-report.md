@@ -70,7 +70,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
-| F9.6 | «Read to me» reads the page word by word and lights the word being read | words are spoken in order; a tap on a word stops the reading |
+| F9.6 | «Read to me» reads the whole line in one go (joined speech) and lights each word as it is said | one utterance; words lit in order with and without voice word events; a tap on a word stops the reading |
 | F9.7 | Stage 4: six longer stories, 8 pages each, a drawn scene per page, three questions with written answers | D16 passes |
 | F9.8 | Stars 1 to 3 per story from mistakes and help taps; best kept and shown on the card | D17 passes |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
@@ -204,7 +204,7 @@ Every requirement in section 2 maps to at least one automated check, 112 in tota
 | A Non-functional | A01 to A17 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, button names and dialogs |
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C17 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, voice choice, letter-name forms, parent confirm, listening time limit, iOS plugin |
-| D Advanced, stories, words | D01 to D17 | F8 to F10 | forms, ladders, sentences, stories under 40 words (stage 4: 40 to 90), stage 4 structure and stars, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
+| D Advanced, stories, words | D01 to D18 | F8 to F10 | forms, ladders, sentences, stories under 40 words (stage 4: 40 to 90), stage 4 structure and stars, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
 | E Profiles, rewards, dashboard | E01 to E14 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore, gate lock-out and parent code |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G19 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge, adaptive review |
@@ -244,6 +244,8 @@ Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate 
 Update 6, 9 Dec 2026 (Claude Code): a deep audit of all games found wrong reading and wrong boards (see `docs/product-decisions.md`, "Games audit"). G20 to G23 now build thousands of rounds of every game at every level and check them; all 117 pass in 369 s.
 
 Update 7, 9 Dec 2026 (Claude Code): story stage 4 (F9.7, F9.8) added D16 (eight pages, a scene per page, three questions with three different options, full marks) and D17 (quiz flow and stars); D05 now allows 40 to 90 words in stage 4. All 119 pass in 369 s.
+
+Update 8, 10 Dec 2026 (Claude Code): «Read to me» now reads a whole line as one utterance; D13 now checks one utterance lit by voice word events, and D18 checks the timed light for voices without word events and the new speeds (0.6, 0.9, 1.1). All 120 pass in 371 s.
 
 Update 5, 8 Dec 2026 (Claude Code): the content review fixed 13 items (see `docs/content-review-2026-12-08.md`). F10 is a new check for those fixes, and F01 now checks that a doubled ya is not madd. All 113 pass in 367 s. F10 then grew to cover the owner's decisions on endings, pictures and example words; all 113 still pass.
 

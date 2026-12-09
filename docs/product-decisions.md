@@ -123,3 +123,9 @@ The owner asked for a harder story level with more words and better pictures.
 - Stars (1 to 3) for every story: one star is lost for any wrong answer, and one more for using help more than twice (help words or showing the marks). The best result is kept and shown on the story card.
 - New drawn characters and backgrounds (beach, sea, desert, wind, rain, snow, a room). The camel has one hump (Arabian camel).
 - A page slides in when it turns, and dots show the page you are on; reduced motion turns the slide off.
+
+## Story reading speed and accuracy (Claude Code, 10 Dec 2026), for the owner to confirm
+The owner found «اقرأ لي» a bit slow.
+- «اقرأ لي» used to send every word to the voice on its own, with a pause after each, so pages were slow and the words did not join (for example the alif of «الْ» was said after «فِي» instead of being dropped). It now reads the whole line in one go, as a reader would, and still lights each word as it is said. Where the voice reports word positions they move the light; where it does not, the light follows a timed estimate.
+- A recording of the whole line is used if a parent made one; recordings of single words keep the word-by-word reading, with a shorter pause.
+- The normal speed is now 0.9 (was 0.8) and the fast speed 1.1 (was 1); slow stays 0.6. A family that had picked normal or fast keeps the same button.

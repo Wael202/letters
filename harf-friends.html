@@ -339,22 +339,25 @@ let VOX=[],curSR=null,ttsU=null,noArT=0;
 function loadVox(){try{VOX=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVox();speechSynthesis.addEventListener('voiceschanged',loadVox)}catch(e){}
 function stopSR(){if(curSR){try{curSR.abort()}catch(e){}curSR=null}}
-function stopRead(){RA=null;document.querySelectorAll('.wd.now').forEach(x=>x.classList.remove('now'))}let RA=null;
+function stopRead(){RA=null;if(curA){try{curA.pause()}catch(e){}curA=null}document.querySelectorAll('.wd.now').forEach(x=>x.classList.remove('now'))}let RA=null;
 /* voice settings for this device (shared by all children): chosen Arabic voice and speed */
-const VKEY='harf-voice',VRATES=[['🐢 بطيء',.6],['عادي',.8],['🐇 أسرع',1]];let VS={name:'',rate:.8};
+const VKEY='harf-voice',VRATES=[['🐢 بطيء',.6],['عادي',.9],['🐇 أسرع',1.1]];let VS={name:'',rate:.9};
 try{VS=Object.assign(VS,JSON.parse(localStorage.getItem(VKEY))||{})}catch(e){}
+/* normal was .8 and fast 1 before 10 Dec 2026: a saved choice keeps its button */
+if(VS.rate===.8)VS.rate=.9;else if(VS.rate===1)VS.rate=1.1;
 function saveVS(){try{localStorage.setItem(VKEY,JSON.stringify(VS))}catch(e){}}
 /* best Arabic voice first: on-device voices (work offline), then higher-quality names, then Saudi/Gulf Arabic */
 const vScore=v=>(v.localService?4:0)+(/premium|enhanced|natural|neural|siri|google/i.test(v.name||'')?2:0)+(/^ar[-_]SA/i.test(v.lang)?1:0);
 function arVoices(){return VOX.filter(v=>/^ar/i.test(v.lang||'')).sort((a,b)=>vScore(b)-vScore(a))}
 function arVoice(){const a=arVoices();return a.find(v=>v.name===VS.name)||a[0]||null}
 /* speaks Arabic text; the promise ends when speech ends, fails, or a safety timer runs out (some engines never fire onend) */
-function tts(t,rate){return new Promise(done=>{let end=false,tm=0;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}};
+function tts(t,rate,o){return new Promise(done=>{let end=false,tm=0;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}};
  try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');return fin()}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=rate||VS.rate||.8;const av=arVoice();if(av){u.voice=av;u.lang=av.lang}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=rate||VS.rate||.9;const av=arVoice();if(av){u.voice=av;u.lang=av.lang}
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
- u.onend=fin;u.onerror=fin;tm=setTimeout(fin,1500+[...t].length*160/(u.rate||.8));
+ u.onend=fin;u.onerror=fin;tm=setTimeout(fin,1500+[...t].length*160/(u.rate||.9));
+ if(o){u.onstart=()=>o.s&&o.s();u.onboundary=e=>{if(o.b&&(!e.name||e.name==='word'))o.b(e.charIndex)}}
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){fin()}})}
 
@@ -379,8 +382,8 @@ function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
  const c=clipOf(t);t=sayForm(t);if(!c)return tts(t);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- return new Promise(done=>{const a=new Audio(c.url);curA=a;let end=false;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}},tm=setTimeout(fin,8000);
-  a.onended=fin;a.onerror=()=>{if(curA===a)tts(t).then(fin);else fin()};a.play().catch(()=>{if(curA===a)tts(t).then(fin);else fin()})})}
+ return new Promise(done=>{const a=new Audio(c.url);curA=a;let end=false,tm=0;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}};tm=setTimeout(fin,8000);
+  a.onloadedmetadata=()=>{if(!end&&isFinite(a.duration)){clearTimeout(tm);tm=setTimeout(fin,a.duration*1000+1500)}};a.onended=fin;a.onerror=()=>{if(curA===a)tts(t).then(fin);else fin()};a.play().catch(()=>{if(curA===a)tts(t).then(fin);else fin()})})}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
 async function loadClips(){try{db=await idb();const st=db.transaction('c').objectStore('c');
  await new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){clips.set(c.key,{url:URL.createObjectURL(c.value)});c.continue()}else res()};q.onerror=()=>res()})}catch(e){}}
@@ -642,7 +645,7 @@ function sndTest(again){
  const vl=$('vlist');if(vl)ar.slice(0,8).forEach(v=>{const b=document.createElement('button');b.className='vopt'+(v===cv?' sel':'');b.setAttribute('aria-pressed',v===cv);
   b.innerHTML='<b>'+esc(v.name)+'</b><small>'+esc(v.lang)+(v.localService?' · يعمل بلا إنترنت':' · يحتاج إنترنت')+'</small>';
   b.onclick=()=>{VS.name=v.name;saveVS();tts(VSAMPLE);sndTest(true)};vl.appendChild(b)});
- const vr=$('vrate');if(vr)VRATES.forEach(([n,x])=>{const b=aBtn(n,()=>{VS.rate=x;saveVS();tts(VSAMPLE);sndTest(true)},Math.abs((VS.rate||.8)-x)<.01?'x':'alt');b.setAttribute('aria-pressed',Math.abs((VS.rate||.8)-x)<.01);vr.appendChild(b)});
+ const vr=$('vrate');if(vr)VRATES.forEach(([n,x])=>{const b=aBtn(n,()=>{VS.rate=x;saveVS();tts(VSAMPLE);sndTest(true)},Math.abs((VS.rate||.9)-x)<.01?'x':'alt');b.setAttribute('aria-pressed',Math.abs((VS.rate||.9)-x)<.01);vr.appendChild(b)});
  const vt=$('vtry');if(vt)vt.onclick=()=>tts(VSAMPLE)}
 $('csnd').onclick=sndTest;
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name}
@@ -1711,10 +1714,25 @@ function rdPage(el){
   else rdQuiz(el,st)}
  else el.appendChild(aDiv('say','المس كل كلمة لتسمعها، والمسها مرة ثانية لترى الحركات'));
  el.appendChild(aDiv('row')).appendChild(aBtn('‹ القصص',()=>{stopRead();rs=null;rdDraw()}))}
-/* reads the page word by word and lights each word, so the child can follow; a tap on any word stops it */
+/* reads the whole page line in one go, as a reader says it (words joined, hamzat al-wasl dropped, no gaps), and lights each word as it is said.
+   The voice's word-boundary events move the light; a voice that sends none gets a timed estimate from word lengths and speed.
+   A recording of the whole line is used if there is one; recordings of single words keep the word-by-word reading. A tap on any word stops it. */
 async function readAloud(words){const me={pg:rs+':'+rp};RA=me;rdDraw();
- for(let k=0;k<words.length;k++){const bs=document.querySelectorAll('#rd .sline .wd');if(RA!==me||!bs[k]||$('rd').hidden||rs+':'+rp!==me.pg){if(RA===me)RA=null;break}
-  bs.forEach((x,j)=>x.classList.toggle('now',j===k));await speak(words[k]);if(RA!==me)break;await new Promise(r=>setTimeout(r,180))}
+ const live=()=>RA===me&&!$('rd').hidden&&rs+':'+rp===me.pg;
+ const lit=k=>{if(live())document.querySelectorAll('#rd .sline .wd').forEach((x,j)=>x.classList.toggle('now',j===k))};
+ const line=words.join(' '),off=[];let n=0;words.forEach(w=>{off.push(n);n+=w.length+1});
+ const tot=words.reduce((a,w)=>a+unmk(w).length+1,0);
+ let byB=false,tm=0,t0=0;
+ const est=()=>{if(byB||!live())return;const d=curA&&isFinite(curA.duration)&&curA.duration,r=d?tot/d:10*(VS.rate||.9),el=(Date.now()-t0)/1000;
+  let s=0,k=0;for(;k<words.length-1;k++){s+=(unmk(words[k]).length+1)/r;if(el<s)break}lit(k);tm=setTimeout(est,60)};
+ const start=()=>{if(!t0){t0=Date.now();est()}};
+ lit(0);
+ if(clipOf(line)){start();await speak(line)}
+ else if(words.some(w=>clipOf(w))){
+  for(let k=0;k<words.length;k++){if(!live())break;lit(k);await speak(words[k]);if(RA!==me)break;await new Promise(r=>setTimeout(r,60))}}
+ else{const sf=setTimeout(start,500);
+  await tts(line,0,{s:start,b:i=>{byB=true;clearTimeout(tm);let k=0;while(k+1<off.length&&off[k+1]<=i)k++;lit(k)}});clearTimeout(sf)}
+ clearTimeout(tm);
  if(RA===me){RA=null;rdDraw()}}
 function rdQuiz(el,st){
  const Q=st.qs||[st.q],q=Q[Math.min(rq,Q.length-1)];

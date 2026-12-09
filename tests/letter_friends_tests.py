@@ -642,23 +642,49 @@ def main():
             bad = ev(pg, "LEX.filter(x=>!x[1]||x[1].length<1).length")
             return bad == 0, '%d without emoji, %d words' % (bad, ev(pg, "LEX.length"))
 
-        @check('D13', 'F9.6', 'Story read-aloud: speaks every word in order and lights the word being read; a tap stops it')
+        @check('D13', 'F9.6', 'Story read-aloud: reads the whole line in one go, lights each word as the voice says it; a tap stops it')
         def _():
-            ev(pg, "document.getElementById('ov').hidden=true;level(2);rs=0;rp=0;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0")
+            # this voice sends a word-boundary event at the start of every word, 40 ms apart
+            ev(pg, """document.getElementById('ov').hidden=true;window.__ss0=speechSynthesis.speak;
+              speechSynthesis.speak=function(u){window.__spoken.push(u.text);window.__lastU=u;u.onstart&&u.onstart();let i=0,t=0;
+               u.text.split(' ').forEach((w,k)=>{const c=i;setTimeout(()=>{u.onboundary&&u.onboundary({name:'word',charIndex:c})},40*k);i+=w.length+1;t=40*k});
+               setTimeout(()=>{u.onend&&u.onend()},t+80)};
+              level(2);rs=0;rp=0;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0""")
             words = ev(pg, "STORIES[0].p[0].split(' ')")
             seen = []
             pg.locator('#rd .btn', has_text='اقرأ لي').click()
-            for _i in range(40):
+            for _i in range(60):
                 lit = ev(pg, "[...document.querySelectorAll('#rd .sline .wd')].findIndex(x=>x.classList.contains('now'))")
                 if lit >= 0 and (not seen or seen[-1] != lit): seen.append(lit)
                 if ev(pg, "RA===null"): break
-                pg.wait_for_timeout(60)
+                pg.wait_for_timeout(10)
             spoken = ev(pg, "window.__spoken.slice()")
             # a second read is stopped by tapping a word
-            pg.locator('#rd .btn', has_text='اقرأ لي').click(); pg.wait_for_timeout(120)
+            pg.locator('#rd .btn', has_text='اقرأ لي').click(); pg.wait_for_timeout(20)
             pg.locator('#rd .sline .wd').first.click(); pg.wait_for_timeout(500)
             stopped = ev(pg, "RA===null&&!document.querySelector('#rd .wd.now')")
-            return spoken == words and seen == list(range(len(words))) and stopped, [spoken, seen, stopped]
+            ev(pg, "speechSynthesis.speak=window.__ss0;0")
+            return spoken == [' '.join(words)] and seen == list(range(len(words))) and stopped, [spoken, seen, stopped]
+
+        @check('D18', 'F9.6', 'Story read-aloud with a voice that sends no word events: one utterance, words lit in order by timing; speed setting is faster')
+        def _():
+            # this voice sends no boundary events and speaks about 11 letters a second at the fast speed
+            ev(pg, """window.__ss0=speechSynthesis.speak;speechSynthesis.speak=function(u){window.__spoken.push(u.text);u.onstart&&u.onstart();
+              setTimeout(()=>{u.onend&&u.onend()},u.text.split(' ').reduce((a,w)=>a+unmk(w).length+1,0)/11*1000+300)};
+              VS.rate=1.1;rs=STORIES.findIndex(x=>x.s===4);rp=1;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0""")
+            words = ev(pg, "STORIES[rs].p[1].split(' ')")
+            seen = []
+            pg.locator('#rd .btn', has_text='اقرأ لي').click()
+            for _i in range(400):
+                lit = ev(pg, "[...document.querySelectorAll('#rd .sline .wd')].findIndex(x=>x.classList.contains('now'))")
+                if lit >= 0 and (not seen or seen[-1] != lit): seen.append(lit)
+                if ev(pg, "RA===null"): break
+                pg.wait_for_timeout(25)
+            spoken = ev(pg, "window.__spoken.slice()")
+            ev(pg, "speechSynthesis.speak=window.__ss0;VS.rate=.9")
+            rates = ev(pg, "VRATES.map(x=>x[1])")
+            ok = spoken == [' '.join(words)] and seen == sorted(seen) and seen[0] == 0 and len(seen) >= len(words) - 2 and rates == [0.6, 0.9, 1.1]
+            return ok, [len(words), seen, rates]
 
         @check('D14', 'F3.1', 'Word building: the finished word is shown and spoken with full vowel marks')
         def _():
