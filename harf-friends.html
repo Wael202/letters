@@ -354,12 +354,24 @@ function tts(t,rate){return new Promise(done=>{let end=false,tm=0;const fin=()=>
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
-/* a recording of the same word without vowel marks also counts, so clips survive when marks are added to a word */
-const clipOf=t=>clips.get(t)||clips.get(String(t).replace(/[\u064B-\u065F\u0670\u0640]/g,''));
+/* a recording made for the same word or line with no marks (or older marks) also counts, so clips survive when marks change.
+   That fallback is only for the canonical form (canon()): a look-alike such as قَلَمٌ or بَيَت never plays the recording of قلم or بيت. */
+const unmk=t=>String(t).replace(/[\u064B-\u065F\u0670\u0640]/g,'');
+let CANON=null;const NAMEV={'ألف':'أَلِف','باء':'بَاء','تاء':'تَاء','ثاء':'ثَاء','جيم':'جِيم','حاء':'حَاء','خاء':'خَاء','دال':'دَال','ذال':'ذَال','راء':'رَاء','زاي':'زَاي','سين':'سِين','شين':'شِين','صاد':'صَاد','ضاد':'ضَاد','طاء':'طَاء','ظاء':'ظَاء','عين':'عَيْن','غين':'غَيْن','فاء':'فَاء','قاف':'قَاف','كاف':'كَاف','لام':'لَام','ميم':'مِيم','نون':'نُون','هاء':'هَاء','واو':'وَاو','ياء':'يَاء','تاء مربوطة':'تَاء مَرْبُوطَة','همزة':'هَمْزَة'};
+/* unmarked text -> its one marked form: letter names, the word list, word building, sentences and stories */
+function canon(){if(CANON)return CANON;CANON=new Map();const add=t=>{const k=unmk(t);if(!CANON.has(k))CANON.set(k,t)};
+ Object.values(NAMEV).forEach(add);LEX.forEach(([w])=>add(w));Object.values(VW0).forEach(add);SEN.forEach(([x])=>add(x));
+ STORIES.forEach(st=>{add(st.t);st.p.forEach(add)});return CANON}
+function clipOf(t){t=String(t);const c=clips.get(t);if(c)return c;const k=unmk(t);if(k!==t&&canon().get(k)!==t)return null;
+ if(clips.has(k))return clips.get(k);for(const[key,v]of clips)if(unmk(key)===k)return v;return null}
+/* what the voice reads: an unmarked letter name or word gets its marks (so «ألف» is never read as أَلْف, a thousand);
+   a lone letter with sukun or shadda is read after a hamza with fatha (أَبْ، أَبَّ), as the harakat lesson does, since a voice cannot say «بْ» alone */
+function sayForm(t){t=String(t);const m=canon().get(t);if(m)return m;
+ if(/^[\u0621-\u064A](\u0652|\u0651[\u064E-\u0650]|[\u064E-\u0650]\u0651)$/.test(t))return '\u0623\u064E'+t;return t}
 /* plays the recorded voice if there is one, else the synthetic voice; the promise ends when it finishes */
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clipOf(t);if(!c)return tts(t);
+ const c=clipOf(t);t=sayForm(t);if(!c)return tts(t);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  return new Promise(done=>{const a=new Audio(c.url);curA=a;let end=false;const fin=()=>{if(!end){end=true;clearTimeout(tm);done()}},tm=setTimeout(fin,8000);
   a.onended=fin;a.onerror=()=>{if(curA===a)tts(t).then(fin);else fin()};a.play().catch(()=>{if(curA===a)tts(t).then(fin);else fin()})})}
@@ -770,7 +782,7 @@ const RULES={
   cmp:c=>[[c+'َوْ',c+'َيْ','لين بالواو','لين بالياء',1,1],[c+'ُو',c+'َوْ','مدّ بالواو (حركتان)','لين بالواو (سريع)',2,1]],letters:null},
  ql:{n:'القلقلة',ic:'قْ',sm:'حروف قطب جد',rule:'حروف القلقلة: ق ط ب ج د — إذا سكنت ارتدّ صوتها قليلًا',idx:mk((x,i,t)=>QL.includes(x.c)&&(x.m.includes('ْ')||(i===t.length-1&&!/[ً-ّ]/.test(x.m)))),pos:()=>LEX,neg:()=>LEX,
   lab:['✅ فيه قلقلة','❌ لا يوجد قلقلة'],hint:'ابحث عن حرف من «قطب جد» ساكن',
-  vr:w=>{const t=toks(w),i=RULES.ql.idx(w)[0];if(i!==undefined){if(t[i].m.includes('ْ'))t[i].m=t[i].m.replace('ْ','َ');else t[i].m+='َ'}return rebuild(t)},
+  vr:w=>{const t=toks(w);/* every qalqalah letter gets a vowel, so the look-alike has none left */RULES.ql.idx(w).forEach(i=>{if(t[i].m.includes('ْ'))t[i].m=t[i].m.replace('ْ','َ');else t[i].m+='َ'});return rebuild(t)},
   cmp:c=>[[c+'َ',c+'ْ','حرف متحرك','ساكن: يرتدّ الصوت قليلًا',1,1]],letters:QL}};
 const RP={};
 function rpool(k){if(RP[k])return RP[k];const R=RULES[k],pos=R.pos().filter(([w])=>R.idx(w).length),neg=R.neg().filter(([w])=>!R.idx(w).length&&(k!=='ql'||true));
@@ -814,7 +826,7 @@ function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
 /* ---------- GAMES HUB: WORD BLOCKS + COINS + SHOP ---------- */
 const WBC=['#e8505b','#ff8a3d','#2fa84f','#2f8fe0','#8a5cf0','#d94fa0','#1aa6a6','#b07d00'],wcol=c=>WBC[c.charCodeAt(0)%8];
 const WBL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية';
-const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل','او'];
+const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل'];
 /* a look-alike letter, never the letter itself (letters with no look-alike group, such as م, get a random different letter) */
 const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL].filter(z=>z!==c))};
 const SHOPAV=[['🐲',60],['🤖',60],['🧚',80],['🦖',80],['🐙',100],['👑',150],['🚀',150],['🦸',200]];
@@ -926,19 +938,23 @@ function flWin(){const F=FL,lv=P.fl.lv,st=F.mist===0?3:F.mist<=3?2:1,bon=st*5;ad
  $('wbn').onclick=()=>{$('ov').hidden=true;P.fl.lv=lv+1;save();flStart();if(lv%3===0)setTimeout(chest,300)};
  $('ovx').onclick=()=>{$('ov').hidden=true;P.fl.lv=lv+1;save();FL=null;gmDraw();if(lv%3===0)setTimeout(chest,300)}}
 /* ---------- ODD ONE OUT ---------- */
-const OMK=['َ','ُ','ِ','ْ','ّ','َّ','ُّ','ِّ','ً','ٌ','ٍ'];
+/* marks a letter can really carry: alif takes none; ة takes no sukun or shadda; hamza alone takes no fathatan;
+   fathatan is written with its alif except on ة (CLAUDE.md); a shadda always has its vowel */
+const OMK=['\u064E','\u064F','\u0650','\u0652','\u0651\u064E','\u0651\u064F','\u0651\u0650','\u064B','\u064C','\u064D'];
+const mkOk=(c,m)=>c!=='ا'&&!(c==='ة'&&/[\u0651\u0652]/.test(m))&&!(c==='ء'&&m==='\u064B');
+const withMk=(c,m)=>c+m+(m==='\u064B'&&c!=='ة'?'ا':'');
+const mkFor=(c,ex)=>mPick(OMK.filter(m=>m!==ex&&mkOk(c,m)));
 const OAL=['ا','أ','إ','آ'],OHZ=['ء','ؤ','ئ'];
 let OD=null;
-const rndMk=ex=>mPick(OMK.filter(m=>m!==ex));
 function odMake(lv){
  const n=lv<3?9:lv<5?12:lv<7?16:lv<11?20:25,cs=n===9?3:n===12?3:n===16?4:n===20?4:5;
  let type=lv<3?'L':lv<5?'S':lv<7?'M':lv<9?'F':mPick(['X','X','M','F','S']);if(lv>=4&&Math.random()<.2)type='A';
- const J=[...WBL].filter(c=>!NJ.includes(c)),a=mPick(type==='F'?J:[...WBL]);let A,B,note,nm;
+ const J=[...WBL].filter(c=>!NJ.includes(c)),a=mPick(type==='F'?J:type==='M'||type==='X'?[...WBL].filter(c=>c!=='ا'):[...WBL]);let A,B,note,nm;
  if(type==='L'){let b=mPick([...WBL]);while(b===a)b=mPick([...WBL]);A=()=>a;B=()=>b;note='اضغط على الحرف المختلف';nm=b}
  else if(type==='S'){const b=simOf(a);A=()=>a;B=()=>b;note='اضغط على الحرف المختلف (الأشكال متقاربة!)';nm=b}
- else if(type==='M'){const m1=rndMk(),m2=rndMk(m1);A=()=>a+m1;B=()=>a+m2;note='الحرف نفسه، لكن علامته مختلفة. جدها!';nm=a}
+ else if(type==='M'){const m1=mkFor(a),m2=mkFor(a,m1);A=()=>withMk(a,m1);B=()=>withMk(a,m2);note='الحرف نفسه، لكن علامته مختلفة. جدها!';nm=a}
  else if(type==='F'){const f=1+(Math.random()*3|0),b=simOf(a),bb=J.includes(b)?b:mPick(J.filter(z=>z!==a)),F=forms(a),G=forms(bb);A=()=>F[f];B=()=>G[f];note='اضغط على الحرف المختلف (ببداية أو وسط أو نهاية الكلمة)';nm=bb}
- else if(type==='X'){const b=simOf(a);A=()=>a+mPick(OMK);B=()=>b+mPick(OMK);note='ابحث عن الحرف المختلف، والحركات تتغيّر لتشتّتك!';nm=b}
+ else if(type==='X'){let b=simOf(a);while(b==='ا'||b===a)b=mPick([...WBL]);A=()=>withMk(a,mkFor(a));B=()=>withMk(b,mkFor(b));note='ابحث عن الحرف المختلف، والحركات تتغيّر لتشتّتك!';nm=b}
  else{const g=Math.random()<.6?OAL:OHZ,x=mPick(g),y=mPick(g.filter(z=>z!==x));A=()=>x;B=()=>y;note='ألف أو همزة بشكل مختلف: جد المختلف';nm=y}
  const odd=Math.random()*n|0,cells=Array.from({length:n},(_,i)=>i===odd?B():A());
  return{type,cells,odd,cols:cs,note,nm,t0:Date.now(),hint:false}}
@@ -972,7 +988,7 @@ function dcMake(day){const r0=Math.random;Math.random=dcRng('harf-dc:'+day);
    if(t==='pic'){const [w,e]=pickW(),o=[w];while(o.length<3){const y=mPick(ws);if(!o.includes(y[0])&&y[1]!==e)o.push(y[0])}
     qs.push({t,w,e,opts:o.sort(()=>Math.random()-.5),ans:w})}
    else if(t==='first'){const [w,e]=pickW(),a=lt(w)[0],o=[a];let k=0;
-    while(o.length<4&&k++<200){const y=nz(k===1?simOf(a):mPick([...WBL]));if(!o.includes(y)&&y!=='ة')o.push(y)}
+    while(o.length<4&&k++<200){const y=nz(k===1?simOf(a):mPick([...WBL]));if(!o.includes(y)&&y!=='ة'&&LET.some(l=>l.ch===y))o.push(y)}
     qs.push({t,w,e,opts:o.sort(()=>Math.random()-.5),ans:a})}
    else{const q=Object.assign({t},odMake(5));delete q.t0;qs.push(q)}});
   return qs}finally{Math.random=r0}}

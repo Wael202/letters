@@ -63,6 +63,68 @@ def check(tid, req, name):
     return deco
 
 
+# Deep game audit: builds thousands of rounds of every game at every level and lists what is wrong, by category.
+# od-* Odd One Out, wb/fl Word Blocks and Falling Letters, dc daily challenge, rv review, say/clip speech, madd/rule Level 3.
+GAME_AUDIT = r"""()=>{
+const out={};const bad=(k,x)=>{(out[k]=out[k]||[]).push(x)};
+const MK=/[ً-ْ]/;const HAS=w=>MK.test(w);
+// --- validity of one displayed cell: letter (+ZWJ) + marks (+ alif after fathatan)
+const cellOk=t=>{const s=t.replace(/‍/g,'');const m=s.match(/^([ء-ي])([ً-ْ]*)(ا?)$/);if(!m)return 'shape';
+  const [,c,mk,al]=m;if(!mk)return al?'alif':'';if(c==='ا')return 'alif+mark';if(/ّ/.test(mk)&&!/[ً-ِ]/.test(mk))return 'bare shadda';
+  if(c==='ة'&&/[ّْ]/.test(mk))return 'ta marbuta+'+mk;if(mk.includes('ً')&&c!=='ة'&&c!=='ء'&&!al)return 'fathatan no alif';if(al&&!mk.includes('ً'))return 'stray alif';return ''};
+// ---- Odd One Out
+const realRand=Math.random;
+for(let lv=1;lv<=16;lv++)for(let k=0;k<400;k++){const q=odMake(lv),c=q.cells,o=q.odd,A=c[(o+1)%c.length];
+ if(c.filter(x=>x===c[o]).length!==1)bad('od-not-unique',[lv,q.type,c[o],A]);
+ if(q.type!=='X'&&c.some((x,i)=>i!==o&&x!==A))bad('od-mixed',[lv,q.type]);if(q.type==='X'){const base=x=>x.replace(/[\u064B-\u0652]/g,'').replace(/ا$/,'');if(c.some((x,i)=>i!==o&&base(x)!==base(A))||base(c[o])===base(A))bad('od-x',[lv,c[o],A])}
+ for(const x of [A,c[o]]){const e=cellOk(x);if(e)bad('od-cell',[lv,q.type,x,e])}
+ if(q.type!=='M'&&q.type!=='A'){const nmL=nz(q.nm),od=c[o].replace(/[‍ً-ْ]/g,'').replace(/ا$/,'');if(nmL!==nz(od))bad('od-name',[lv,q.type,q.nm,c[o]])}}
+// ---- speech forms
+const said=[];const t0=window.tts;window.tts=(t)=>{said.push(t);return Promise.resolve()};
+LET.forEach(l=>{said.length=0;speak(l.name);if(!HAS(said[0]||''))bad('say-name',l.name)});
+WORDS.forEach(w=>{said.length=0;speak(w.w);if(!HAS(said[0]||''))bad('say-word',w.w)});
+// ---- Word Blocks and Falling Letters
+for(let lv=1;lv<=16;lv++)for(let k=0;k<60;k++){const W=wbMake(lv),tiles=W.cols.flat().map(t=>t.c);
+ W.words.forEach(x=>{if(!HAS(x.w))bad('wb-unmarked',x.w);if(!x.e)bad('wb-nopic',x.w);const pool=tiles.slice();for(const ch of x.L){const i=pool.indexOf(ch);if(i<0){bad('wb-missing-tile',[lv,x.w,ch]);break}pool.splice(i,1)}});
+ const f=W.words.map(x=>x.L[0]);if(new Set(f).size!==f.length)bad('wb-same-first',f);
+ flWords(lv).forEach(x=>{if(!HAS(x.w))bad('fl-unmarked',x.w);if(!x.e)bad('fl-nopic',x.w)})}
+// ---- Daily challenge
+for(let d=0;d<400;d++){const day='2027-'+String(1+d%12).padStart(2,'0')+'-'+String(1+d%28).padStart(2,'0')+'-'+d;const D=dcMake(day);
+ D.forEach(q=>{if(q.t==='pic'){if(q.opts.filter(o=>o===q.ans).length!==1)bad('dc-pic',q);const em=q.opts.map(o=>(LEX.find(x=>x[0]===o)||[])[1]);if(em.filter(e=>e===q.e).length!==1)bad('dc-pic-emoji',[q.w,q.opts,em]);if(!HAS(q.w))bad('dc-unmarked',q.w)}
+  else if(q.t==='first'){const a=nz(lt(q.w)[0]);if(q.ans!==a)bad('dc-first-ans',[q.w,q.ans]);if(new Set(q.opts).size!==q.opts.length||!q.opts.includes(q.ans))bad('dc-first-opts',[q.w,q.opts]);
+   if(q.opts.some(o=>!LET.some(l=>l.ch===o)))bad('dc-first-notletter',[q.w,q.opts])}
+  else if(q.t==='odd'){const c=q.cells||q.q&&q.q.cells;if(c){const o=q.odd!==undefined?q.odd:q.q.odd;for(const x of c){const e=cellOk(x);if(e){bad('dc-odd-cell',[x,e]);break}}}}})}
+// ---- Review
+P.wk={'ب':{m:3,t:''},'ج':{m:2,t:''},'ص':{m:1,t:''}};P.help={};LEX.slice(0,40).forEach(([w])=>P.help[strip(w)]={w:strip(w),n:2});
+for(let k=0;k<200;k++){rvMake().forEach(q=>{if(new Set(q.opts).size!==q.opts.length||q.opts.filter(o=>o===q.ans).length!==1)bad('rv-opts',q);
+ if(q.t==='pic'){const em=q.opts.map(o=>(LEX.find(x=>x[0]===o)||[])[1]);if(em.filter(e=>e===q.e).length!==1)bad('rv-emoji',[q.w,q.opts]);if(!HAS(q.w))bad('rv-unmarked',q.w)}})}
+// ---- Level 3
+const mp=mpool();['ا','و','ي'].forEach(ch=>mp[ch].forEach(o=>{if(!Object.values(maddIdx(o.w)).includes(ch))bad('madd-pool',[ch,o.w])}));
+mp.none.forEach(o=>{if(Object.keys(maddIdx(o.w)).length)bad('madd-none',o.w)});
+Object.keys(RULES).forEach(k=>{const R=RULES[k],p=rpool(k);p.pos.forEach(o=>{if(!R.idx(o.w).length)bad('rule-pos',[k,o.w]);const v=R.vr(o.w);if(v===o.w)bad('rule-vr-same',[k,o.w]);if(R.idx(v).length&&k!=='sd'&&k!=='tn')bad('rule-vr-still',[k,o.w,v])});
+ p.neg.forEach(o=>{if(R.idx(o.w).length)bad('rule-neg',[k,o.w])});
+ R.cmp('ب').forEach(c=>{[c[0],c[1]].forEach(x=>{said.length=0;speak(x);if(said[0]&&/^[ء-ي][ّْ]$/.test(said[0]))bad('say-lone',[k,x,said[0]])})})});
+// recordings: a look-alike must not play the word's recording
+clips.set('قلم',{url:'x'});clips.set('بيت',{url:'y'});clips.set('هَذِهِ قِطَّةْ',{url:'z'});
+const cl=[!!clipOf('قَلَم'),!clipOf('قَلَمٌ'),!clipOf('قَلَمُ'),!!clipOf('بَيْت'),!clipOf('بَيَت'),!!clipOf('هَذِهِ قِطَّةٌ'),!!clipOf('قلم')];
+if(cl.some(x=>!x))bad('clip',cl);clips.delete('قلم');clips.delete('بيت');clips.delete('هَذِهِ قِطَّةْ');
+window.tts=t0;return out}"""
+AUDIT = {}
+
+
+def audit(b):
+    if 'r' not in AUDIT:
+        pa = new_page(b)
+        AUDIT['r'] = ev(pa, GAME_AUDIT)
+        pa.context.close()
+    return AUDIT['r']
+
+
+def audit_keys(b, *prefixes):
+    r = audit(b)
+    return {k: v[:3] for k, v in r.items() if k.startswith(prefixes)}
+
+
 def new_page(b, w=390, h=900, store=None, reduced=False):
     ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=False,
                         reduced_motion='reduce' if reduced else 'no-preference')
@@ -1039,6 +1101,26 @@ def main():
             ev(pg, "P.wk={};P.help={};P.md={};const t=today();LET.forEach(l=>{P.md[l.ch]=t});gmDraw()")
             gone = ev(pg, "!document.getElementById('grv')")
             return card and n == 3 and kept and after == want and gone and same and once, [card, n, kept, after, want, gone, same, once]
+
+        @check('G20', 'F15.4', 'Odd One Out, 6,400 boards over 16 levels: one odd cell, only real letter-and-mark pairs (no mark on alif, no bare shadda, fathatan with its alif), the spoken name is the odd letter')
+        def _():
+            bad = audit_keys(b, 'od-')
+            return not bad, bad
+
+        @check('G21', 'F15.9', 'Word Blocks, Falling Letters, daily challenge (400 days) and review: marked words with pictures, every needed tile present, one right option, real letters only, no picture shared with the answer')
+        def _():
+            bad = audit_keys(b, 'wb-', 'fl-', 'dc-', 'rv-')
+            return not bad, bad
+
+        @check('G22', 'F5.4', 'Speech: letter names and words are read with their marks; a lone sukun or shadda is read after a hamza; a look-alike never plays the recording of the real word')
+        def _():
+            bad = audit_keys(b, 'say-', 'clip')
+            return not bad, bad
+
+        @check('G23', 'F14.3', 'Level 3 word pools: every madd word has that madd, every rule word has the rule, look-alikes differ and lose the rule')
+        def _():
+            bad = audit_keys(b, 'madd-', 'rule-')
+            return not bad, bad
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')

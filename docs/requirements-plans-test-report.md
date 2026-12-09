@@ -95,7 +95,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
-| F15.4 | Odd One Out: one different cell among 9 to 25 | tapping it scores; wrong taps cost no coins |
+| F15.4 | Odd One Out: one different cell among 9 to 25, showing only real letter-and-mark pairs | tapping it scores; wrong taps cost no coins; no mark on alif, no bare shadda, fathatan with its alif; the spoken name is the odd letter |
 | F15.5 | Hints and shuffle cost coins and are refused when coins are short | balance below price shows a message and spends nothing |
 | F15.6 | Levels end with 1 to 3 stars and a bonus; every third level gives a chest | star count follows mistakes |
 | F15.7 | The shop sells avatars and a mystery sticker box | purchase deducts coins and equips the avatar |
@@ -238,6 +238,8 @@ Update 2, 7 Dec 2026 (Claude Code): the Arabic voice and speech work added C12 t
 Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-out and code (E13, E14) and adaptive review (G18, G19) added 5 checks; all 112 pass in 364 s. E13 and E14 type answers and the code in Arabic-Indic digits, as phones set to Arabic do.
 
 Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate lock is 1 minute every time, and a missed pronunciation shows and plays the right name without counting as a mistake. C14 and E13 now check both; all 112 pass in 367 s.
+
+Update 6, 9 Dec 2026 (Claude Code): a deep audit of all games found wrong reading and wrong boards (see `docs/product-decisions.md`, "Games audit"). G20 to G23 now build thousands of rounds of every game at every level and check them; all 117 pass in 369 s.
 
 Update 5, 8 Dec 2026 (Claude Code): the content review fixed 13 items (see `docs/content-review-2026-12-08.md`). F10 is a new check for those fixes, and F01 now checks that a doubled ya is not madd. All 113 pass in 367 s. F10 then grew to cover the owner's decisions on endings, pictures and example words; all 113 still pass.
 

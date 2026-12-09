@@ -103,3 +103,15 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Fixed: four doubled-ya words that were taught as madd (كُرْسِيّ، بُنِّيّ، قَوِيّ، وَرْدِيّ), بالون spelling, two word swaps (تمساح for تين, طائرة for طاسة), four pictures, and five story lines or questions.
 - This does not replace the human sign-off: Gate 1 still needs an Arabic teacher, and Level 3 still needs a qualified Quran teacher.
 - The owner then asked Claude to apply its recommendations on the six open points ("do"). Applied: full case endings on all sentences and story lines; four pictures fixed; eight hard words replaced by خَطَأ، مَرْفَأ، دَلْو; رَقْص removed. Kept: مَامَا and بَابَا, and no qalqalah on a final shadda (to confirm with the Quran teacher).
+
+## Games audit (Claude Code, 9 Dec 2026)
+
+The owner reported that Odd One Out (اكتشف المختلف) read wrong words, and asked for a deep check of all games. Found and fixed:
+- **Letter names were spoken without marks**, in every game and lesson, so a voice could read «ألف» as أَلْف ("thousand"). Every name and word is now read in its marked form (`sayForm()`, `NAMEV`).
+- **Recordings ignored marks**, so a parent's recording of «قلم» or «بيت» played for the look-alikes قَلَمٌ، قَلَمُ and بَيَت in the Level 3 listening game. A recording without marks now plays only for the word's own marked form (`canon()`, `clipOf()`). Sentence recordings made before the full endings still play.
+- **A lone «بْ» or «بَّ» was spoken alone** (qalqalah and shadda lessons). A voice cannot say that, so it is read after a hamza with fatha (أَبْ، أَبَّ), as the harakat lesson already did.
+- **Odd One Out showed letter-and-mark pairs that do not exist in Arabic**: a mark on alif (اَ), a shadda with no vowel, a sukun or shadda on ة, and fathatan without its alif (بً). In the audit, 993 of 6,400 boards had one. Now only real pairs are shown, and fathatan is written with its alif (بًا) except on ة. The daily challenge uses the same boards.
+- **ا and و were treated as look-alikes** in the "similar letters" rounds; they are not, and that group is removed.
+- **The daily challenge's first-letter round could offer «ئ»**, which is not a letter of the alphabet; only alphabet letters are offered now.
+- **The qalqalah look-alike of إِبْرِيق still had qalqalah** (on the final ق). Every qalqalah letter in the look-alike now gets a vowel.
+Checked and correct: Word Blocks, Falling Letters, review, all Level 3 word pools, and 80 Odd One Out rounds over 16 levels played through the real buttons.
