@@ -596,9 +596,9 @@ def main():
             n = ev(pg, "STORIES.length"); b2 = ev(pg, "document.querySelectorAll('#rdc button').length")
             return ('PASS' if n >= 19 and b2 >= 5 else 'FAIL', '%d stories, %d buttons' % (n, b2))
 
-        @check('D05', 'F9.2', 'Every story has 40 words or fewer')
+        @check('D05', 'F9.2', 'Stories in stages 1 to 3 have 40 words or fewer; stage 4 stories have 40 to 90')
         def _():
-            bad = ev(pg, """()=>STORIES.filter(s=>{const w=(s.p||s.pages||[]).flat?(s.p||s.pages).flat().join(' ').split(/\\s+/).filter(Boolean).length:0;return w>40}).map(s=>s.t)""")
+            bad = ev(pg, """()=>STORIES.filter(s=>{const w=s.p.join(' ').split(/\\s+/).filter(Boolean).length;return s.s<4?w>40:(w<40||w>90)}).map(s=>s.t)""")
             return len(bad) == 0, bad
 
         @check('D06', 'F9.3', 'Vowel marks fade through the stages')
@@ -675,6 +675,34 @@ def main():
             bad = ev(pg, """()=>{const mk=/[\\u064B-\\u0652]/;const b=[];WORDS.forEach(w=>{const v=wSay(w.w);if(strip(v)!==w.w||!mk.test(v))b.push(w.w)});
                SEN.forEach(x=>x[0].split(' ').forEach(w=>{if(!mk.test(w))b.push(w)}));return b}""")
             return len(bad) == 0, bad[:10]
+
+        @check('D16', 'F9.7', 'Stage 4: at least 6 stories of 8 pages, a drawn scene for every page, 3 questions each with 3 different options and a valid answer, every word and question fully marked')
+        def _():
+            r = ev(pg, """()=>{const mk=/[\\u064B-\\u0652]/,ar=/[\\u0621-\\u064A]/,b=[],S4=STORIES.filter(s=>s.s===4);
+               S4.forEach(s=>{if(s.p.length!==8)b.push(s.t+': pages');if(!s.sc||s.sc.length!==s.p.length)b.push(s.t+': scenes');
+                (s.sc||[]).forEach((sp,i)=>{try{const h=scene(sp);if(!h.startsWith('<svg')||h.includes('undefined'))b.push(s.t+': scene '+i)}catch(e){b.push(s.t+': scene '+i+' '+e)}});
+                if(!s.qs||s.qs.length!==3)b.push(s.t+': questions');
+                (s.qs||[]).forEach(q=>{if(new Set(q[1]).size!==3||!(q[2]>=0&&q[2]<3))b.push(s.t+': '+q[0]);[q[0]].concat(q[1].filter(o=>ar.test(o))).join(' ').split(' ').forEach(w=>{if(ar.test(w)&&!mk.test(w))b.push(w)})});
+                s.p.join(' ').split(' ').forEach(w=>{if(ar.test(w)&&!mk.test(w))b.push(w)})});
+               return [S4.length,b]}""")
+            return r[0] >= 6 and not r[1], r
+
+        @check('D17', 'F9.8', 'Stage 4 quiz: a wrong answer keeps the question; three right answers finish; stars follow mistakes and help; a stage 1 story still ends after one question with 3 stars; cards show the scene and stars')
+        def _():
+            close_ov(pg)
+            r = ev(pg, """()=>{window.tts=()=>Promise.resolve();level(2);P.reads={};P.rst={};const i=STORIES.findIndex(s=>s.s===4);
+               rs=i;rp=7;rt=new Set(STORIES[i].p[7].split(' ').map((_,k)=>k));rh=new Set();rshow=false;rq=0;rmis=0;rhelp=0;rdDraw();
+               const pick=right=>{const q=STORIES[i].qs[rq],bs=[...document.querySelectorAll('#rdc .qtxt button, #rdc .row button')].filter(b=>q[1].includes(b.textContent));
+                 bs.find(b=>(b.textContent===q[1][q[2]])===right).click()};
+               pick(false);const kept=rq===0&&rs===i&&rmis===1;pick(true);const q2=rq===1;pick(true);pick(true);
+               const done=rs===null&&P.reads[i]===1&&P.rst[i]===2;
+               const j=STORIES.findIndex(s=>s.s===1);rs=j;rp=STORIES[j].p.length-1;rt=new Set(STORIES[j].p[rp].split(' ').map((_,k)=>k));rq=0;rmis=0;rhelp=0;rdDraw();
+               const q=STORIES[j].q,b=[...document.querySelectorAll('#rdc .row button')].find(x=>x.textContent===q[1][q[2]]);b.click();
+               const one=rs===null&&P.rst[j]===3;rdDraw();
+               const card=[...document.querySelectorAll('#rdc .scard')].find(c=>c.textContent.includes(STORIES[i].t));
+               return [kept,q2,done,one,!!(card&&card.querySelector('.sth svg')),!!(card&&card.textContent.includes('⭐⭐☆'))]}""")
+            close_ov(pg)
+            return r == [True] * 6, r
 
         # ------------------------------------------------------------------ E: profiles, rewards, dashboard
         pg = new_page(b)

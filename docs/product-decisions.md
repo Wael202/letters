@@ -12,7 +12,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | حَظّ removed from the letter ح | `LEX` |
 | ة is end-only: it shows 2 end words and a note | `wrDraw()` |
 | Fathatan is written with a final alif (بًا), except on ة (قِطَّةً) | `RULES.tn` |
-| Short stories are 40 words or fewer and illustrated | `STORIES` |
+| Short stories are 40 words or fewer and illustrated (stage 4 stories, added 9 Dec 2026, run 40 to 90 words) | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
 
@@ -115,3 +115,11 @@ The owner reported that Odd One Out (اكتشف المختلف) read wrong words
 - **The daily challenge's first-letter round could offer «ئ»**, which is not a letter of the alphabet; only alphabet letters are offered now.
 - **The qalqalah look-alike of إِبْرِيق still had qalqalah** (on the final ق). Every qalqalah letter in the look-alike now gets a vowel.
 Checked and correct: Word Blocks, Falling Letters, review, all Level 3 word pools, and 80 Odd One Out rounds over 16 levels played through the real buttons.
+
+## Stage 4 stories (Claude Code, 9 Dec 2026), for the owner and a teacher to confirm
+The owner asked for a harder story level with more words and better pictures.
+- Six new stories, written by Claude and **not yet checked by a teacher**: الطَّائِرَةُ الْوَرَقِيَّةُ، الْجَمَلُ الصَّبُورُ، يَوْمٌ مَاطِرٌ، السُّلَحْفَاةُ وَالْأَرْنَبُ، النَّمْلَةُ النَّشِيطَةُ، قَارِبُ جَدِّي. Each has 8 pages (40 to 90 words), full vowel marks with full case endings, and a drawn scene on every page. They are in the teacher review pack.
+- Each stage 4 story ends with three questions; the answers are written words, not pictures. A wrong answer is not marked as a mistake for the child: the button shakes and the child tries again.
+- Stars (1 to 3) for every story: one star is lost for any wrong answer, and one more for using help more than twice (help words or showing the marks). The best result is kept and shown on the story card.
+- New drawn characters and backgrounds (beach, sea, desert, wind, rain, snow, a room). The camel has one hump (Arabian camel).
+- A page slides in when it turns, and dots show the page you are on; reduced motion turns the slide off.

@@ -37,7 +37,7 @@ EXTRACT = r"""()=>{
   lex:pairs(LEX).map(([w,e])=>({w,e})),
   sen:SEN.map(([s,e])=>({s,e})),
   stg:STG,
-  stories:STORIES.map(s=>({s:s.s,e:s.e,t:s.t,p:s.p,q:s.q?{t:s.q[0],o:s.q[1],a:s.q[2]}:null})),
+  stories:STORIES.map(s=>({s:s.s,e:s.e,t:s.t,p:s.p,qs:(s.qs||(s.q?[s.q]:[])).map(q=>({t:q[0],o:q[1],a:q[2]}))})),
   harakat:{letters:HL.map(h=>h[0]),marks:HV.map(v=>({n:v.n,m:v.m}))},
   madd:MCH.map(([ch,n,d,v])=>({ch,n,d,ex:(mp[ch]||[]).map(o=>({w:o.w,e:o.e}))})),
   maddHard:words(mp.hard),
@@ -165,13 +165,13 @@ def build(d):
                      E(hints(s['t'])), BOX, NOTE])
         for i, line in enumerate(s['p'], 1):
             rows.append(['%s.%d' % (sid, i), ar(line, 'big'), E(hints(line)), BOX, NOTE])
-        if s['q']:
-            q = s['q']
-            opts = ' '.join(('<u>%s</u>' if j == q['a'] else '%s') % o for j, o in enumerate(q['o']))
-            rows.append(['%s.Q' % sid, '%s<br><small>الخيارات (الصحيح تحته خط):</small> %s' % (ar(q['t'], 'big'), opts), E(hints(q['t'], False)), BOX, NOTE])
+        for j, q in enumerate(s['qs'], 1):
+            opts = ' · '.join(('<u>%s</u>' if k == q['a'] else '%s') % (ar(o) if any('\u0621' <= c <= '\u064A' for c in o) else E(o)) for k, o in enumerate(q['o']))
+            rows.append(['%s.Q%s' % (sid, j if len(s['qs']) > 1 else ''), '%s<br><small>الخيارات (الصحيح تحته خط):</small> %s' % (ar(q['t'], 'big'), opts),
+                         E('؛ '.join(x for x in [hints(q['t'], False)] + [hints(o, False) for o in q['o'] if any('\u0621' <= c <= '\u064A' for c in o)] if x)), BOX, NOTE])
     S.append(section('stories', '٥. القصص', 'Stories',
         'عنوان كل قصة، ثم سطورها، ثم سؤال الفهم والإجابة الصحيحة (تحتها خط). '
-        'Each story: title, lines in order, then the comprehension question with the right answer underlined.',
+        'Each story: title, lines in order, then its comprehension questions (three in stage 4) with the right answer underlined.',
         table(['رقم', 'النص<small>Text</small>', 'تنبيه آلي<small>Auto hint</small>'] + REV, rows)))
     # 6 harakat
     h = d['harakat']

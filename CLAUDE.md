@@ -24,7 +24,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
   Listening: `listen()`, `heardOk()`, `nameTargets()`, iOS plugin `capSR()`, parent confirm `parentOk()`. Recordings in IndexedDB (`clips`, `clipOf()`).
 - Stories read-aloud: `readAloud()`, `stopRead()`. Marked form of a word-building word: `wSay()`.
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
-- Stories: `STORIES`, `rdDraw()`, help words `P.help`.
+- Stories: `STORIES` (stage 4 has `qs`, three questions), `rdDraw()`, `rdQuiz()`, stars `rStars()` saved in `P.rst`, help words `P.help`. Scenes: `SYM`, `scene()`, `SC`, backgrounds `BG2`, characters `person()`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, daily challenge `dc*`, adaptive review `rv*` (data `P.wk` mistakes, `P.md` mastery dates, `wkMiss()`), coins `addCoins()`, shop `shop()`.
 - Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out in localStorage `harf-gate`, code hash in `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
