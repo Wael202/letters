@@ -54,7 +54,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks, and accepts common ways to say a letter name («باء» or «با», «زاي» or «زين») | match flags step s; no microphone marks it done; a near miss such as «باب» for ب is refused |
 | F5.4 | The best Arabic voice on the device is used, and the family can choose another voice and a slower or faster speed in the sound check | choice is kept on the device and used for all speech |
-| F5.5 | After 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the step is flagged only after the right answer to the parent question |
+| F5.5 | A missed try shows and plays the right name and is not counted as a mistake; after 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the miss message names the right answer; no letter mistake is recorded; the step is flagged only after the right answer to the parent question |
 | F5.6 | Listening stops after 8 seconds if the recogniser never answers | a message is shown and the child can try again |
 | F5.7 | Inside the iOS app, the native speech plugin checks pronunciation | the plugin listens in ar-SA; refused permission skips the step (tested with a stand-in; real iPhone pending) |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
@@ -66,11 +66,13 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
 | F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
-| F9.2 | Each story has 40 words or fewer | word count check passes |
+| F9.2 | Each story in stages 1 to 3 has 40 words or fewer; stage 4 stories have 40 to 90 | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
-| F9.6 | «Read to me» reads the page word by word and lights the word being read | words are spoken in order; a tap on a word stops the reading |
+| F9.6 | «Read to me» reads the whole line in one go (joined speech) and lights each word as it is said | one utterance; words lit in order with and without voice word events; a tap on a word stops the reading |
+| F9.7 | Stage 4: six longer stories, 8 pages each, a drawn scene per page, three questions with written answers | D16 passes |
+| F9.8 | Stars 1 to 3 per story from mistakes and help taps; best kept and shown on the card | D17 passes |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
@@ -86,7 +88,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
 | F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; a child name with a quote restores; restore asks first and replaces progress |
-| F13.6 | The parent gate locks after 3 wrong answers (1 minute, doubling to 10), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
+| F13.6 | The parent gate locks after 3 wrong answers (1 minute each time), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
@@ -95,7 +97,7 @@ There are 68 requirements, each with an acceptance criterion that a test can che
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
-| F15.4 | Odd One Out: one different cell among 9 to 25 | tapping it scores; wrong taps cost no coins |
+| F15.4 | Odd One Out: one different cell among 9 to 25, showing only real letter-and-mark pairs | tapping it scores; wrong taps cost no coins; no mark on alif, no bare shadda, fathatan with its alif; the spoken name is the odd letter |
 | F15.5 | Hints and shuffle cost coins and are refused when coins are short | balance below price shows a message and spends nothing |
 | F15.6 | Levels end with 1 to 3 stars and a bonus; every third level gives a chest | star count follows mistakes |
 | F15.7 | The shop sells avatars and a mystery sticker box | purchase deducts coins and equips the avatar |
@@ -202,7 +204,7 @@ Every requirement in section 2 maps to at least one automated check, 112 in tota
 | A Non-functional | A01 to A17 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, button names and dialogs |
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C17 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, voice choice, letter-name forms, parent confirm, listening time limit, iOS plugin |
-| D Advanced, stories, words | D01 to D15 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
+| D Advanced, stories, words | D01 to D18 | F8 to F10 | forms, ladders, sentences, stories under 40 words (stage 4: 40 to 90), stage 4 structure and stars, six words per letter in the right positions, madd exclusion, read-aloud, vowel marks on words and sentences |
 | E Profiles, rewards, dashboard | E01 to E14 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers, backup and restore, gate lock-out and parent code |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G19 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars, daily challenge, adaptive review |
@@ -236,6 +238,16 @@ Update, 7 Dec 2026 (Claude Code): the daily challenge (G16, G17) and backup and 
 Update 2, 7 Dec 2026 (Claude Code): the Arabic voice and speech work added C12 to C17 and D13 to D15; all 107 pass in 354 s. B06 now follows each letter's guide path 6 px to one side for all 30 letters: the old version started on the top pixel of the letter, which for أ is the separate hamza, so its result depended on timing. G10 now builds 60 boards per level and checks every board type; this found a real defect (an Odd One Out board with no odd cell), now fixed.
 
 Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-out and code (E13, E14) and adaptive review (G18, G19) added 5 checks; all 112 pass in 364 s. E13 and E14 type answers and the code in Arabic-Indic digits, as phones set to Arabic do.
+
+Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate lock is 1 minute every time, and a missed pronunciation shows and plays the right name without counting as a mistake. C14 and E13 now check both; all 112 pass in 367 s.
+
+Update 6, 9 Dec 2026 (Claude Code): a deep audit of all games found wrong reading and wrong boards (see `docs/product-decisions.md`, "Games audit"). G20 to G23 now build thousands of rounds of every game at every level and check them; all 117 pass in 369 s.
+
+Update 7, 9 Dec 2026 (Claude Code): story stage 4 (F9.7, F9.8) added D16 (eight pages, a scene per page, three questions with three different options, full marks) and D17 (quiz flow and stars); D05 now allows 40 to 90 words in stage 4. All 119 pass in 369 s.
+
+Update 8, 10 Dec 2026 (Claude Code): «Read to me» now reads a whole line as one utterance; D13 now checks one utterance lit by voice word events, and D18 checks the timed light for voices without word events and the new speeds (0.6, 0.9, 1.1). All 120 pass in 371 s.
+
+Update 5, 8 Dec 2026 (Claude Code): the content review fixed 13 items (see `docs/content-review-2026-12-08.md`). F10 is a new check for those fixes, and F01 now checks that a doubled ya is not madd. All 113 pass in 367 s. F10 then grew to cover the owner's decisions on endings, pictures and example words; all 113 still pass.
 
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |
@@ -306,7 +318,7 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 **Next steps**
 
 - [ ] Run the 7-item manual checklist on your iPhone
-- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher
+- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher: the pack is ready in `docs/teacher-review.pdf` (made by `scripts/review_pack.py`)
 - [ ] Re-run `tests/letter_friends_tests.py` after every change
 - [x] Move the project to Claude Code as a repository, with the test suite
 - [ ] Start phase 2 of the roadmap after gate 1

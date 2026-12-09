@@ -12,7 +12,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | حَظّ removed from the letter ح | `LEX` |
 | ة is end-only: it shows 2 end words and a note | `wrDraw()` |
 | Fathatan is written with a final alif (بًا), except on ة (قِطَّةً) | `RULES.tn` |
-| Short stories are 40 words or fewer and illustrated | `STORIES` |
+| Short stories are 40 words or fewer and illustrated (stage 4 stories, added 9 Dec 2026, run 40 to 90 words) | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
 
@@ -56,18 +56,18 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 ## Safety and accessibility (Claude Code, 8 Dec 2026), for the owner to confirm
 
-- Parent gate: 3 wrong answers lock it for 1 minute, then 2, 4, 8, up to 10 minutes. The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
-- Note: a child's wrong guesses can lock the gate for up to 10 minutes, which also keeps the parent out of the dashboard and backup for that time.
+- Parent gate: 3 wrong answers lock it for 1 minute, every time (owner, 8 Dec 2026: "1 minute is enough"; the earlier doubling up to 10 minutes is removed). The lock is kept on the device, so reloading or switching child does not clear it. A right answer resets it. A child's guesses at «للأهل: نطقها صحيحًا» count too; the child's own step is never locked (they can keep trying the microphone).
+- Note: a child's wrong guesses can lock the gate for 1 minute, which also keeps the parent out for that minute.
 - Answers and codes typed in Arabic-Indic digits (٠-٩) are accepted.
 - Parent code: optional, 4 digits, set in the dashboard. Once set it replaces the multiplication question. It is stored as a hash on its own key, not in a child's data and not in the backup file.
-- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Owner to confirm this is hard enough for the oldest children.
+- Forgotten code: «نسيت الرمز؟» asks a two-digit multiplication (12 to 91 × 12 to 91) instead. Confirmed by the owner, 8 Dec 2026.
 - Accessibility: icon-only buttons have spoken names (the top bar includes the numbers), pop-ups are dialogs that take focus and return it, Escape presses the close button, and messages are announced. Larger-text support is not done yet.
 - Backup: a child's name may contain a quote (Du'a) and still restores; progress text with markup or quotes is still refused.
 
 ## Adaptive review (Claude Code, 8 Dec 2026), for the owner to confirm
 
 - A «مراجعة» card appears in the games hub only when there is something to review. It is optional and needs no microphone or voice.
-- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round, and a missed pronunciation of the letter's name. Harakat mistakes are about the vowel, so they do not count.
+- What counts as a mistake on a letter: a wrong tile in word building (the letter that was needed), a wrong answer in the daily challenge's first-letter round. A missed pronunciation is not counted (owner, 8 Dec 2026): the app shows and plays the right name and the child tries again. Harakat mistakes are about the vowel, so they do not count.
 - Order: letters with the most mistakes first, then mastered letters not seen for longest (up to 4 letters), then up to 2 help words from the stories that have a picture.
 - Rounds: «أين حرف «...»؟» with 4 letters to choose from, and picture to word. A right answer lowers that letter's mistakes by 1; a right picture answer counts a help word down by 1.
 - It never removes a mastered letter or changes the level steps. The prize is 8 coins and 10 XP, paid once a day (later sessions that day pay nothing), so wrong-then-right taps cannot be farmed.
@@ -86,3 +86,46 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Live prototype: Claude artifact "أصدقاء الحروف".
 - Installable web app: `harf-friends-pwa/`. TestFlight: `harf-friends-ios/` (needs a Mac, Xcode and an Apple Developer account).
 - Shared doc with the full report; a copy is in `docs/requirements-plans-test-report.md`.
+
+## Teacher review pack (Claude Code, 8 Dec 2026)
+
+- `docs/teacher-review.pdf` (printable, 48 pages) and `docs/teacher-review.html` list all the Arabic teaching content, read from the running app:
+  30 letters with their accepted spoken forms and example words, 93 word-building words, the 235-word list, 12 sentences,
+  19 stories (69 lines and their questions), the harakat syllables, and Level 3 (madd and the four rules with every word the app picks for them).
+- Each row has an ID (L01, W001, X001, N01, S01.2, M1.05, TN01 ...) and boxes for right or wrong and a correction.
+- Automatic hints flag words with no marks, letters without a mark, and fathatan without alif. The current content has none; a teacher still decides.
+- Level 3 has its own sign-off line for a qualified Quran teacher.
+- Not in the pack: button and instruction text in the app.
+
+## Content review by Claude, acting as teacher (8 Dec 2026)
+
+- The owner asked Claude to do the teacher review. The findings and all changes are in `docs/content-review-2026-12-08.md`.
+- Fixed: four doubled-ya words that were taught as madd (كُرْسِيّ، بُنِّيّ، قَوِيّ، وَرْدِيّ), بالون spelling, two word swaps (تمساح for تين, طائرة for طاسة), four pictures, and five story lines or questions.
+- This does not replace the human sign-off: Gate 1 still needs an Arabic teacher, and Level 3 still needs a qualified Quran teacher.
+- The owner then asked Claude to apply its recommendations on the six open points ("do"). Applied: full case endings on all sentences and story lines; four pictures fixed; eight hard words replaced by خَطَأ، مَرْفَأ، دَلْو; رَقْص removed. Kept: مَامَا and بَابَا, and no qalqalah on a final shadda (to confirm with the Quran teacher).
+
+## Games audit (Claude Code, 9 Dec 2026)
+
+The owner reported that Odd One Out (اكتشف المختلف) read wrong words, and asked for a deep check of all games. Found and fixed:
+- **Letter names were spoken without marks**, in every game and lesson, so a voice could read «ألف» as أَلْف ("thousand"). Every name and word is now read in its marked form (`sayForm()`, `NAMEV`).
+- **Recordings ignored marks**, so a parent's recording of «قلم» or «بيت» played for the look-alikes قَلَمٌ، قَلَمُ and بَيَت in the Level 3 listening game. A recording without marks now plays only for the word's own marked form (`canon()`, `clipOf()`). Sentence recordings made before the full endings still play.
+- **A lone «بْ» or «بَّ» was spoken alone** (qalqalah and shadda lessons). A voice cannot say that, so it is read after a hamza with fatha (أَبْ، أَبَّ), as the harakat lesson already did.
+- **Odd One Out showed letter-and-mark pairs that do not exist in Arabic**: a mark on alif (اَ), a shadda with no vowel, a sukun or shadda on ة, and fathatan without its alif (بً). In the audit, 993 of 6,400 boards had one. Now only real pairs are shown, and fathatan is written with its alif (بًا) except on ة. The daily challenge uses the same boards.
+- **ا and و were treated as look-alikes** in the "similar letters" rounds; they are not, and that group is removed.
+- **The daily challenge's first-letter round could offer «ئ»**, which is not a letter of the alphabet; only alphabet letters are offered now.
+- **The qalqalah look-alike of إِبْرِيق still had qalqalah** (on the final ق). Every qalqalah letter in the look-alike now gets a vowel.
+Checked and correct: Word Blocks, Falling Letters, review, all Level 3 word pools, and 80 Odd One Out rounds over 16 levels played through the real buttons.
+
+## Stage 4 stories (Claude Code, 9 Dec 2026), for the owner and a teacher to confirm
+The owner asked for a harder story level with more words and better pictures.
+- Six new stories, written by Claude and **not yet checked by a teacher**: الطَّائِرَةُ الْوَرَقِيَّةُ، الْجَمَلُ الصَّبُورُ، يَوْمٌ مَاطِرٌ، السُّلَحْفَاةُ وَالْأَرْنَبُ، النَّمْلَةُ النَّشِيطَةُ، قَارِبُ جَدِّي. Each has 8 pages (40 to 90 words), full vowel marks with full case endings, and a drawn scene on every page. They are in the teacher review pack.
+- Each stage 4 story ends with three questions; the answers are written words, not pictures. A wrong answer is not marked as a mistake for the child: the button shakes and the child tries again.
+- Stars (1 to 3) for every story: one star is lost for any wrong answer, and one more for using help more than twice (help words or showing the marks). The best result is kept and shown on the story card.
+- New drawn characters and backgrounds (beach, sea, desert, wind, rain, snow, a room). The camel has one hump (Arabian camel).
+- A page slides in when it turns, and dots show the page you are on; reduced motion turns the slide off.
+
+## Story reading speed and accuracy (Claude Code, 10 Dec 2026), for the owner to confirm
+The owner found «اقرأ لي» a bit slow.
+- «اقرأ لي» used to send every word to the voice on its own, with a pause after each, so pages were slow and the words did not join (for example the alif of «الْ» was said after «فِي» instead of being dropped). It now reads the whole line in one go, as a reader would, and still lights each word as it is said. Where the voice reports word positions they move the light; where it does not, the light follows a timed estimate.
+- A recording of the whole line is used if a parent made one; recordings of single words keep the word-by-word reading, with a shorter pause.
+- The normal speed is now 0.9 (was 0.8) and the fast speed 1.1 (was 1); slow stays 0.6. A family that had picked normal or fast keeps the same button.
