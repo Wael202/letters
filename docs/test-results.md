@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 7 Dec 2026, Chromium headless, 94 checks, 94 pass, 0 fail, 293 s.
+Last full run: 10 Dec 2026, Chromium headless, 105 checks, 105 pass, 0 fail, 296 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 169 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 238 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.12s, tap 19 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -49,15 +49,15 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | D01 | F8.1 | Letter forms: non-joining letters show isolated and end forms only | PASS |  |
 | D02 | F8.2 | Madd ladder: tapping the right syllable awards XP | PASS |  |
 | D03 | F8.3 | Sentence builder renders and accepts the right order | PASS |  |
-| D04 | F9.1 | Level 2 lists the stories | PASS | 19 stories, 20 buttons |
-| D05 | F9.2 | Every story has 40 words or fewer | PASS | [] |
+| D04 | F9.1 | Level 2 lists the stories | PASS | 25 stories, 26 buttons |
+| D05 | F9.2 | Short stories (up to 6 pages) have 40 words or fewer; 8-page stories 60 or fewer | PASS | [] |
 | D06 | F9.3 | Vowel marks fade through the stages | PASS |  |
 | D07 | F9.4 | Help words are recorded and can be cleared | PASS |  |
 | D08 | F10.1 | Six words per letter (2 start, 2 middle, 2 end): all letters except ة | PASS | ['ة:002'] |
 | D09 | F10.2 | Every listed word really has the letter in the listed position | PASS | [] |
 | D10 | F10.3 | Madd letters never count as the consonant (alif, waw, yaa) | PASS | [] |
 | D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 48 buttons |
-| D12 | F10.1 | Content list: hamza word set, zero words missing an emoji | PASS | 0 without emoji, 235 words |
+| D12 | F10.1 | Content list: hamza word set, zero words missing an emoji | PASS | 0 without emoji, 230 words |
 | E01 | F11.1 | Up to 3 profiles; the add button disappears at 3 | PASS |  |
 | E02 | F11.2 | Each profile has separate progress | PASS |  |
 | E03 | F11.3 | Editing a profile asks the parent question first; wrong answer keeps it closed | PASS |  |
@@ -72,7 +72,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
 | F04 | F14.3 | Tanween, shadda, leen and qalqalah: all 12 games can be finished | PASS | [] |
-| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 235, True], 'sd': [18, 217, True], 'ln': [25, 210, True], 'ql': [45, 190, True]} |
+| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 230, True], 'sd': [21, 209, True], 'ln': [24, 206, True], 'ql': [43, 187, True]} |
 | F06 | F14.4 | Fathatan is written with a final alif except on ة; hear game variant drops it | PASS | ['بًا', 'كِتَابَ', 'كُرَةَ'] |
 | F07 | F14.4 | No tanween word ends in an alif after ة (ة takes no alif) | PASS | [] |
 | F08 | F14.5 | A wrong answer in a game keeps the round open | PASS |  |
@@ -92,6 +92,17 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G13 | F15.7 | Shop: avatar purchase deducts coins and equips; too few coins is refused | PASS | [[10, 0], [440, 1, '🐲']] |
 | G14 | F15.7 | Shop: mystery box gives a new sticker and costs 25 | PASS |  |
 | G15 | F15.7 | Bought avatars appear in the profile editor | PASS |  |
+| R01 | F16.3 | Review learns from tracing off-track, harakat challenge and all three games | PASS | {'trace': 1, 'harakat': 1, 'blocks': 1} |
+| R02 | F16.3 | Odd One Out: a wrong tap counts the odd letter, but not on boards that differ only in marks | PASS | [1, 0] |
+| R03 | F16.3 | Falling Letters: a wrong tap counts the letter that was needed | PASS | 1 |
+| R04 | F17.3 | Weekly goal counts days played since Monday and shows on the home strip | PASS | [2, 2, 7, 'هدف الأسبوع 2 / 7 · أسبوع جديد قريبًا 💪', 7] |
+| R05 | F17.3 | Days before this Monday do not count toward the weekly goal | PASS | 0 |
+| R06 | F17.3 | Reaching the weekly goal pays the prize once per week | PASS | [15, 15, True] |
+| R07 | F17.3 | Parent sets the weekly target from 1 to 7 for the active and for another child | PASS | [5, 7, 1] |
+| R08 | F17.4 | Without the iOS app: no reminder calls, the dashboard explains it, nothing breaks | PASS | [False, True, True] |
+| R09 | F17.4 | Inside the iOS app: enabling asks permission and schedules one daily reminder; disabling cancels it | PASS | {'calls': '["req",["can",7001],["sch",7001,17,0],["can",7001],["sch",7001,18,30],["can",7001]]', 'on': True, 'off': False} |
+| R10 | F17.4 | Permission refused: the reminder stays off and the parent is told | PASS | [False, 0, 'اسمح بالإشعارات من إعدادات الآيفون'] |
+| R11 | N8 | Weekly goal and reminder add no overlay at start and no script errors | PASS |  |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |

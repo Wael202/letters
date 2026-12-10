@@ -39,6 +39,13 @@ UPDATING AFTER CHANGES
      npx cap sync ios
    Increase the Build number in Xcode, Archive and upload again.
 
+DAILY REMINDER (local notifications)
+- package.json includes @capacitor/local-notifications (v6); `npm install` and `npx cap sync ios` add it.
+- The parent switches it on in the parent dashboard (behind the parent gate) and picks a time.
+  iOS asks the parent for permission the first time. Nothing is scheduled until then.
+- Untested on a device so far: check that the reminder arrives at the chosen time and that switching it
+  off removes it (Settings > Notifications shows the app once permission is asked).
+
 KNOWN LIMITS OF THE WRAPPED APP
 - Arabic speech OUTPUT (the voice that reads words) works.
 - Recording your own voice works once the microphone key above is set.

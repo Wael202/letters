@@ -25,6 +25,15 @@ The owner's decisions made while building the prototype, so future work keeps th
 - ع and غ: number 1 at the top of the small upper half circle on the right, go down to finish it, then from the lower right go left for the big half circle (hand-set `WP` waypoints).
 - Trace colour can be changed; arrows can be hidden.
 
+## Phase 2 round 1 (10 Dec 2026)
+
+- Scope chosen by the owner: feed more mistakes into the existing adaptive review; weekly goal; in-app reminder plus iOS notifications.
+  Not chosen this round: spaced repetition, a review strip on the home screen, Noorani noon and lam.
+- Build before the teacher review (gate 1); new Arabic strings go to `docs/teacher-review.md`.
+- Weekly goal counts **days played** (any activity), week starts **Monday**, target set by the parent (1 to 7, default 4, my default: please confirm), prize 15 coins once a week (my choice: please confirm).
+- Stories: the 8-page stories may have up to 60 words; short stories stay at 40 or fewer.
+- Delivery: branch and pull request on GitHub; the live prototype is published right away.
+
 ## Levels and features
 
 - Level 1 letters, Level 2 short stories, Level 3 Noorani Qaida, Games tab.
@@ -37,9 +46,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
-- Daily challenge game.
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
-- Native speech-recognition plugin for the iOS app.
+- Native speech-recognition plugin: the page already calls it (`capSR()`), but `@capacitor-community/speech-recognition` is not yet in `harf-friends-ios/package.json`.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
 - Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
 

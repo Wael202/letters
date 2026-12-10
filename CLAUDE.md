@@ -23,13 +23,16 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
-- Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`.
+- Parent dashboard: `gate()` (maths question or PIN, 10 minutes), `dash()`, `dataOf()`.
+- Review: `wkMiss()` (every mistake source calls it), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
+- Weekly goal and reminder: `wgOf()`, `wgDraw()` (strip `#wgs`), `wgSet()`; reminder `rmGet()`, `rmSync()`, `rmEnable()`, `capLN()`.
+- The live artifact can be edited from inside the page: before each round, pull it and merge it first.
 
 ## Rules
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.
 - Arabic text must carry full vowel marks. Fathatan is written with a final alif except on ة.
   Madd letters (ا after fatha, و after damma, ي after kasra) never count as consonant examples.
-- Do not invent Arabic content without flagging it for teacher review. Religious content (Quranic text) needs
+- Do not invent Arabic content without flagging it for teacher review: list every new Arabic string in `docs/teacher-review.md`. Religious content (Quranic text) needs
   a qualified reviewer before release.
 - Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
 - Adult-only areas (profile edit, dashboard) stay behind `gate()`.
