@@ -13,6 +13,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | ة is end-only: it shows 2 end words and a note | `wrDraw()` |
 | Fathatan is written with a final alif (بًا), except on ة (قِطَّةً) | `RULES.tn` |
 | Short stories are 40 words or fewer and illustrated | `STORIES` |
+| Stories are written with full case endings (i'rab), not a stop-sukun: الْبَابُ كَبِيرٌ (khabar, marfu'). Questions use مَاذَا / إِلَى أَيْنَ where مَا or مَنْ would read wrongly. Titles also carry their endings | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
 | Sukun hat examples are true sukun words: نَمْر was wrong (tiger is نَمِر) and was replaced by وَرْدَة; the list is كَلْب، وَرْدَة، تَمْر | `exFill()` |

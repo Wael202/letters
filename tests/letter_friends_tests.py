@@ -481,6 +481,13 @@ def main():
         def _():
             return ev(pg, "typeof strip==='function'")
 
+        @check('D20', 'F9.2', 'Stories carry full case endings (الْبَابُ كَبِيرٌ, not كَبِيرْ); a final sukun only where grammar needs it')
+        def _():
+            r = ev(pg, """()=>{const ws=STORIES.flatMap(s=>[s.t,...s.p,s.q[0]]).join(' ').split(/\\s+/).map(w=>w.replace(/[؟:،.]/g,''));
+               const bad=[...new Set(ws.filter(w=>/\\u0652$/.test(w)&&!['مَنْ','أَنْ'].includes(w)&&!/تْ$/.test(w)))];
+               const has=STORIES.some(s=>s.p.includes('الْبَابُ كَبِيرٌ'));return {bad,has}}""")
+            return not r['bad'] and r['has'], r
+
         @check('D07', 'F9.4', 'Help words are recorded and can be cleared')
         def _():
             ev(pg, "P.help={};addHelp('كَلْب')")
