@@ -33,6 +33,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Weekly goal counts **days played** (any activity), week starts **Monday**, target set by the parent (1 to 7, default 4, my default: please confirm), prize 15 coins once a week (my choice: please confirm).
 - Stories: the 8-page stories may have up to 60 words; short stories stay at 40 or fewer.
 - Delivery: branch and pull request on GitHub; the live prototype is published right away.
+- iOS plugins are reached through `Capacitor.Plugins` or, if missing, `Capacitor.registerPlugin(name)` (`capPlug()`); unverified on a device.
+- The backup download added in the live page does nothing inside the Claude artifact viewer (no download permission there); it should work in the web app and the iOS app.
 
 ## Levels and features
 

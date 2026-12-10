@@ -1,6 +1,6 @@
 # Automated test results
 
-Last full run: 10 Dec 2026, Chromium headless, 105 checks, 105 pass, 0 fail, 296 s.
+Last full run: 10 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 298 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
@@ -8,7 +8,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | A01 | N8 | Page loads with no script errors | PASS |  |
 | A02 | N2 | Single file under 250 KB | PASS | 238 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.12s, tap 19 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.14s, tap 34 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -79,7 +79,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |
@@ -92,16 +92,18 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G13 | F15.7 | Shop: avatar purchase deducts coins and equips; too few coins is refused | PASS | [[10, 0], [440, 1, '🐲']] |
 | G14 | F15.7 | Shop: mystery box gives a new sticker and costs 25 | PASS |  |
 | G15 | F15.7 | Bought avatars appear in the profile editor | PASS |  |
-| R01 | F16.3 | Review learns from tracing off-track, harakat challenge and all three games | PASS | {'trace': 1, 'harakat': 1, 'blocks': 1} |
-| R02 | F16.3 | Odd One Out: a wrong tap counts the odd letter, but not on boards that differ only in marks | PASS | [1, 0] |
-| R03 | F16.3 | Falling Letters: a wrong tap counts the letter that was needed | PASS | 1 |
-| R04 | F17.3 | Weekly goal counts days played since Monday and shows on the home strip | PASS | [2, 2, 7, 'هدف الأسبوع 2 / 7 · أسبوع جديد قريبًا 💪', 7] |
-| R05 | F17.3 | Days before this Monday do not count toward the weekly goal | PASS | 0 |
-| R06 | F17.3 | Reaching the weekly goal pays the prize once per week | PASS | [15, 15, True] |
-| R07 | F17.3 | Parent sets the weekly target from 1 to 7 for the active and for another child | PASS | [5, 7, 1] |
-| R08 | F17.4 | Without the iOS app: no reminder calls, the dashboard explains it, nothing breaks | PASS | [False, True, True] |
-| R09 | F17.4 | Inside the iOS app: enabling asks permission and schedules one daily reminder; disabling cancels it | PASS | {'calls': '["req",["can",7001],["sch",7001,17,0],["can",7001],["sch",7001,18,30],["can",7001]]', 'on': True, 'off': False} |
-| R10 | F17.4 | Permission refused: the reminder stays off and the parent is told | PASS | [False, 0, 'اسمح بالإشعارات من إعدادات الآيفون'] |
+| R01 | F18.1 | Review learns from tracing off-track, harakat challenge and all three games | PASS | {'trace': 1, 'harakat': 1, 'blocks': 1} |
+| R02 | F18.1 | Odd One Out: a wrong tap counts the odd letter, but not on boards that differ only in marks | PASS | [1, 0] |
+| R03 | F18.1 | Falling Letters: a wrong tap counts the letter that was needed | PASS | 1 |
+| R04 | F19.2 | Weekly goal counts days played since Monday and shows on the home strip | PASS | [2, 2, 7, 'هدف الأسبوع 2 / 7 · أسبوع جديد قريبًا 💪', 7] |
+| R05 | F19.1 | Days before this Monday do not count toward the weekly goal | PASS | 0 |
+| R06 | F19.3 | Reaching the weekly goal pays the prize once per week | PASS | [15, 15, True] |
+| R07 | F19.4 | Parent sets the weekly target from 1 to 7 for the active and for another child | PASS | [5, 7, 1] |
+| R08 | F19.5 | Without the iOS app: no reminder calls, the dashboard explains it, nothing breaks | PASS | [False, True, True] |
+| R09 | F19.5 | Inside the iOS app: enabling asks permission and schedules one daily reminder; disabling cancels it | PASS | {'calls': '["req",["can",7001],["sch",7001,17,0],["can",7001],["sch",7001,18,30],["can",7001]]', 'on': True, 'off': False} |
+| R10 | F19.5 | Permission refused: the reminder stays off and the parent is told | PASS | [False, 0, 'اسمح بالإشعارات من إعدادات الآيفون'] |
+| R12 | F19.5 | Inside the iOS app without Capacitor.Plugins: the plugin is reached through registerPlugin | PASS | reg:LocalNotifications,can,sch,can |
+| R13 | F18.1 | A fed mistake puts the letter in the next review, and the review round can be finished | PASS | [True, True, 0] |
 | R11 | N8 | Weekly goal and reminder add no overlay at start and no script errors | PASS |  |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |

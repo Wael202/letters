@@ -239,6 +239,7 @@ def main():
         @check('B06', 'F1.4', 'A small wobble beside the letter does not reset it')
         def _():
             close_ov(pg); ev(pg, "cur=0;setup();document.getElementById('pad').scrollIntoView()")
+            pg.wait_for_timeout(500)  # let the shake animation from B05 finish
             bx = pg.locator('#pad').bounding_box()
             pt = ev(pg, "(()=>{for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)return[x,y]})()")
             pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1] + 4); pg.mouse.down(); pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 30, steps=5)
@@ -755,7 +756,7 @@ def main():
         # ------------------------------------------------------------------ R: review feeding, weekly goal, reminder (phase 2)
         pg = new_page(b)
 
-        @check('R01', 'F16.3', 'Review learns from tracing off-track, harakat challenge and all three games')
+        @check('R01', 'F18.1', 'Review learns from tracing off-track, harakat challenge and all three games')
         def _():
             out = ev(pg, """()=>{const r={};const m=c=>((P.wk||{})[c]||{}).m||0;P.wk={};
               cur=1;setup();offTrack();r.trace=m(LET[1].ch);
@@ -766,7 +767,7 @@ def main():
             ok = out['trace'] >= 1 and out['harakat'] >= 1 and (out['blocks'] == 'skip' or out['blocks'] >= 1)
             return ok, out
 
-        @check('R02', 'F16.3', 'Odd One Out: a wrong tap counts the odd letter, but not on boards that differ only in marks')
+        @check('R02', 'F18.1', 'Odd One Out: a wrong tap counts the odd letter, but not on boards that differ only in marks')
         def _():
             out = ev(pg, """()=>{P.wk={};level(4);P.od={lv:1,w:0};odStart();OD.q=odMake(1);const L=nz(OD.q.nm);
               odTap((OD.q.odd+1)%OD.q.cells.length,document.createElement('button'));const a=((P.wk||{})[L]||{}).m||0;
@@ -774,31 +775,31 @@ def main():
               return [a,Object.keys(P.wk).length]}""")
             return out[0] >= 1 and out[1] == 0, out
 
-        @check('R03', 'F16.3', 'Falling Letters: a wrong tap counts the letter that was needed')
+        @check('R03', 'F18.1', 'Falling Letters: a wrong tap counts the letter that was needed')
         def _():
             close_ov(pg)
             out = ev(pg, """()=>{P.wk={};P.fl={lv:1,w:0};flStart();const need=nz(flNeed());const el=document.createElement('button');
               const it={c:[...WBL].find(c=>c!==flNeed()),el};FL.items.push(it);flTap(it);const r=((P.wk||{})[need]||{}).m||0;FL=null;gmDraw();return r}""")
             return out >= 1, out
 
-        @check('R04', 'F17.3', 'Weekly goal counts days played since Monday and shows on the home strip')
+        @check('R04', 'F19.2', 'Weekly goal counts days played since Monday and shows on the home strip')
         def _():
             out = ev(pg, """()=>{P.days={};const off=(new Date().getDay()+6)%7;for(let i=0;i<=off;i++)if(i%2===0)P.days[dk(i)]=1;
               P.wg=7;hud();const g=wgOf(P);let exp=0;for(let i=0;i<=off;i++)if(i%2===0)exp++;
               return [g.n,exp,g.t,document.getElementById('wgs').textContent,document.querySelectorAll('#wgs .wd7 i').length]}""")
             return out[0] == out[1] and out[2] == 7 and '/ 7' in out[3] and out[4] == 7, out
 
-        @check('R05', 'F17.3', 'Days before this Monday do not count toward the weekly goal')
+        @check('R05', 'F19.1', 'Days before this Monday do not count toward the weekly goal')
         def _():
             out = ev(pg, """()=>{P.days={};const off=(new Date().getDay()+6)%7;P.days[dk(off+1)]=9;P.days[dk(off+3)]=9;return wgOf(P).n}""")
             return out == 0, out
 
-        @check('R06', 'F17.3', 'Reaching the weekly goal pays the prize once per week')
+        @check('R06', 'F19.3', 'Reaching the weekly goal pays the prize once per week')
         def _():
             out = ev(pg, """()=>{P.days={};P.days[today()]=1;P.wg=1;P.wgw='';P.coins=0;hud();const a=P.coins;hud();hud();return [a,P.coins,P.wgw===wkKey()]}""")
             return out == [15, 15, True], out
 
-        @check('R07', 'F17.3', 'Parent sets the weekly target from 1 to 7 for the active and for another child')
+        @check('R07', 'F19.4', 'Parent sets the weekly target from 1 to 7 for the active and for another child')
         def _():
             out = ev(pg, """()=>{if(!PR.list.find(x=>x.id==='pz')){PR.list.push({id:'pz',name:'منى',av:'🐼'});savePR()}
               localStorage.setItem('harf-v1:pz',JSON.stringify({days:{},prog:{},letters:[],stk:[]}));
@@ -809,32 +810,49 @@ def main():
               document.getElementById('ov').hidden=true;return [a,b,c]}""")
             return out == [5, 7, 1], out
 
-        @check('R08', 'F17.4', 'Without the iOS app: no reminder calls, the dashboard explains it, nothing breaks')
+        @check('R08', 'F19.5', 'Without the iOS app: no reminder calls, the dashboard explains it, nothing breaks')
         def _():
             out = ev(pg, """async()=>{const r=await rmSync();pgOk=Date.now();dash(PR.active);const t=document.getElementById('ovc').innerText;
               document.getElementById('ov').hidden=true;return [r,!document.getElementById('drm'),t.includes('تطبيق الآيفون')]}""")
             return out == [False, True, True], out
 
-        @check('R09', 'F17.4', 'Inside the iOS app: enabling asks permission and schedules one daily reminder; disabling cancels it')
+        @check('R09', 'F19.5', 'Inside the iOS app: enabling asks permission and schedules one daily reminder; disabling cancels it')
         def _():
-            out = ev(pg, """async()=>{const calls=[];window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:{
+            out = ev(pg, """async()=>{LNP=null;const calls=[];window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:{
                 checkPermissions:async()=>({display:'prompt'}),requestPermissions:async()=>{calls.push('req');return{display:'granted'}},
                 schedule:async o=>{calls.push(['sch',o.notifications[0].id,o.notifications[0].schedule.on.hour,o.notifications[0].schedule.on.minute])},
                 cancel:async o=>{calls.push(['can',o.notifications[0].id])}}}};
               localStorage.removeItem('harf-remind');await rmEnable(true);const on=rmGet().on;
-              const r=rmGet();r.h=18;r.m=30;rmPut(r);await rmSync();await rmEnable(false);const off=rmGet().on;delete window.Capacitor;
+              const r=rmGet();r.h=18;r.m=30;rmPut(r);await rmSync();await rmEnable(false);const off=rmGet().on;delete window.Capacitor;LNP=null;
               return {calls:JSON.stringify(calls),on,off}}""")
             c = out['calls']
             ok = out['on'] is True and out['off'] is False and '"req"' in c and '["sch",7001,17,0]' in c and '["sch",7001,18,30]' in c and c.count('["can",7001]') >= 3
             return ok, out
 
-        @check('R10', 'F17.4', 'Permission refused: the reminder stays off and the parent is told')
+        @check('R10', 'F19.5', 'Permission refused: the reminder stays off and the parent is told')
         def _():
-            out = ev(pg, """async()=>{let sched=0;window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:{
+            out = ev(pg, """async()=>{LNP=null;let sched=0;window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:{
                 checkPermissions:async()=>({display:'denied'}),requestPermissions:async()=>({display:'denied'}),
                 schedule:async()=>{sched++},cancel:async()=>{}}}};localStorage.removeItem('harf-remind');await rmEnable(true);
-              delete window.Capacitor;return [rmGet().on,sched,document.getElementById('toast').textContent]}""")
+              delete window.Capacitor;LNP=null;return [rmGet().on,sched,document.getElementById('toast').textContent]}""")
             return out[0] is False and out[1] == 0 and 'الإشعارات' in out[2], out
+
+        @check('R12', 'F19.5', 'Inside the iOS app without Capacitor.Plugins: the plugin is reached through registerPlugin')
+        def _():
+            out = ev(pg, """async()=>{LNP=null;const calls=[];window.Capacitor={isNativePlatform:()=>true,Plugins:{},registerPlugin:n=>{calls.push('reg:'+n);return{
+                checkPermissions:async()=>({display:'granted'}),requestPermissions:async()=>({display:'granted'}),
+                schedule:async o=>{calls.push('sch')},cancel:async()=>{calls.push('can')}}}};
+              localStorage.removeItem('harf-remind');await rmEnable(true);await rmEnable(false);delete window.Capacitor;LNP=null;return calls.join(',')}""")
+            return out.startswith('reg:LocalNotifications') and 'sch' in out, out
+
+        @check('R13', 'F18.1', 'A fed mistake puts the letter in the next review, and the review round can be finished')
+        def _():
+            close_ov(pg)
+            out = ev(pg, """async()=>{P.wk={};P.help={};cur=5;setup();offTrack();const ch=LET[5].ch;const inList=rvLetters().includes(ch);
+              level(4);rvStart();let n=0;while(RV&&n<20){const q=RV.qs[RV.i];const b=[...document.querySelectorAll('#gmc .dcb')].find(x=>x.textContent===q.ans);b.click();
+                await new Promise(r=>setTimeout(r,1000));n++}
+              const fin=!document.getElementById('ov').hidden;document.getElementById('ov').hidden=true;return [inList,fin,((P.wk||{})[ch]||{}).m]}""")
+            return out[0] is True and out[1] is True and out[2] == 0, out
 
         @check('R11', 'N8', 'Weekly goal and reminder add no overlay at start and no script errors')
         def _():

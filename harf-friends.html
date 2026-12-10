@@ -1109,7 +1109,11 @@ function wgSet(id,t){t=Math.min(7,Math.max(1,t));if(id===PR.active){P.wg=t;save(
 const RMKEY='harf-remind';
 function rmGet(){let r={on:false,h:17,m:0};try{r=Object.assign(r,JSON.parse(localStorage.getItem(RMKEY))||{})}catch(e){}return r}
 function rmPut(r){try{localStorage.setItem(RMKEY,JSON.stringify(r))}catch(e){}}
-function capLN(){try{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.LocalNotifications||null}catch(e){return null}}
+/* a page without a bundler: use the plugin from Capacitor.Plugins if the bridge put it there, else register its proxy by name */
+let LNP=null;
+function capPlug(n){try{const c=window.Capacitor;if(!(c&&c.isNativePlatform&&c.isNativePlatform()))return null;
+ return c.Plugins&&c.Plugins[n]||(c.registerPlugin?c.registerPlugin(n):null)}catch(e){return null}}
+function capLN(){return LNP||(LNP=capPlug('LocalNotifications'))}
 const RMID=7001;
 function rmBody(){const g=wgOf(P),nm=(PR.list.find(x=>x.id===PR.active)||{}).name||'';
  return g.met?'أحسنتم! تحقق هدف الأسبوع. ٥ دقائق اليوم تحفظ السلسلة 🔥':(nm?nm+': ':'')+'هدف الأسبوع '+g.n+' / '+g.t+' أيام. ٥ دقائق من التعلّم اليوم؟'}
@@ -1946,7 +1950,7 @@ function heardOk(alts,targets){const t=targets.map(norm).filter(Boolean);
  return alts.some(a=>{const ws=[norm(a)].concat(String(a).split(/\s+/).map(norm));
   return ws.some(w=>w&&t.some(x=>w===x||(x.length>=3&&w.includes(x))))})}
 /* native recogniser inside the iOS app (Capacitor plugin @capacitor-community/speech-recognition), if installed */
-function capSR(){try{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.SpeechRecognition||null}catch(e){return null}}
+function capSR(){return capPlug('SpeechRecognition')}
 const MISS={};let srBusy=0;
 function listen(targets,out,onOk){
  const N=capSR(),SR=window.SpeechRecognition||window.webkitSpeechRecognition,key=targets[0];
