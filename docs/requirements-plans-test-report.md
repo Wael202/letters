@@ -84,6 +84,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
+| F14.6 | Noorani Qaida path: the 17 lessons of Sheikh Haqqani's book in 6 stages, each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice | 17 lessons open; links work; progress saved in `P.nql` |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
@@ -193,7 +194,7 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
-| D Advanced, stories, words | D01 to D17 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words, tanween examples on the chosen letter, no ماما/بابا, vowelled voice text, challenge questions read aloud |
+| D Advanced, stories, words | D01 to D19 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words, tanween examples on the chosen letter, no ماما/بابا, vowelled voice text, challenge questions read aloud |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |

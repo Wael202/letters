@@ -657,8 +657,54 @@ let N3={v:'home',ch:'ا',g:null,c:'ب',q:null,n:0,busy:false};
 const GN={h:['⏱','شدّ الصوت'],s:['🧺','فرز المد'],t:['👆','اعثر على المد']};
 const stars=ch=>['h','s','t'].filter(g=>(P.nq||{})[ch+g]).length;
 function nqDraw(){P.nq=P.nq||{};const el=$('nqc');el.innerHTML='';
- if(N3.v==='home')nqHome(el);else if(N3.v==='menu')nqMenu(el);else if(N3.v==='lesson')(RULES[N3.ch]?rLesson:nqLesson)(el);else if(N3.v==='done')nqDone(el);else if(RULES[N3.ch])(N3.g==='h'?rHear:N3.g==='s'?rSort:rTap)(el);else if(N3.g==='h')nqHold(el);else if(N3.g==='s')nqSort(el);else nqTap(el)}
+ if(N3.v==='home')nqHome(el);else if(N3.v==='menu')nqMenu(el);else if(N3.v==='lesson')(RULES[N3.ch]?rLesson:nqLesson)(el);else if(N3.v==='done')nqDone(el);else if(N3.v==='path')nqPath(el);else if(N3.v==='nl')nqNl(el);else if(RULES[N3.ch])(N3.g==='h'?rHear:N3.g==='s'?rSort:rTap)(el);else if(N3.g==='h')nqHold(el);else if(N3.g==='s')nqSort(el);else nqTap(el)}
+
+/* ---------- NOORANI QAIDA PATH: the 17 lessons of «القاعدة النورانية» (Sheikh Noor Muhammad Haqqani),
+   summarised and simplified in our own words from the teacher's commentary «الرياض الندية».
+   The book's examples are Quranic; none are copied here. Our examples are everyday words.
+   Lessons 3 and 17 are taught by a teacher (تلقٍّ). All text needs teacher review before release. ---------- */
+const goR=k=>()=>{N3.ch=k;N3.v='menu';nqDraw()};
+const goT=(n,f)=>()=>{level(1);tab(n);if(f)f()};
+const LQS=[['١','الحروف',[0,1,2]],['٢','الحركات والتنوين',[3,4,5]],['٣','المدّ واللين',[6,7,8]],['٤','السكون',[9,10]],['٥','الشدّة',[11,12,13,14,15]],['٦','النون الساكنة والتنوين',[16]]];
+const LQ=[
+ {t:'الحروف المفردة',k:'نتعلّم كل حرف باسمه وصوته، ونفرّق بين الحروف الخفيفة والحروف الثقيلة.',sp:['أَلِفْ','بَا','تَا','ثَا'],tip:'يقرأ الطفل الحرف باسمه (هجاءً) لا بصوته. الحروف الثقيلة (خ ص ض غ ط ق ظ) تُفخَّم، وتُعلَّم بالسماع والتكرار.',go:[['✍️ ارسم الحروف',goT(1)]]},
+ {t:'الحروف المركّبة',k:'الحروف تتّصل ببعضها فيتغيّر شكلها، ونقرؤها حرفًا حرفًا.',sp:['لا = لَامْ أَلِفْ','بلب = بَا لَامْ بَا'],tip:'يتهجّى الطفل كل حرف باسمه. المهم أن يعرف الحرف في أوّل الكلمة ووسطها وآخرها.',go:[['🚀 أشكال الحروف',goT(4,()=>{am='f';aQ=null;advDraw()})]]},
+ {t:'الحروف المقطّعة',k:'حروف في أوائل بعض السور، نقرؤها بأسمائها كما نسمعها من المعلّم.',sp:[],tip:'هذا الدرس من القرآن الكريم، فيُؤخذ بالتلقّي من معلّم مُجاز. لم نضع أمثلته في التطبيق.',teach:1,go:[]},
+ {t:'الحركات',k:'الفتحة نفتح فيها الفم، والكسرة نكسره، والضمّة نضمّه.',sp:['بَ: بَا فَتْحَة بَ','بِ: بَا كَسْرَة بِ','بُ: بَا ضَمَّة بُ'],say:'بَ بِ بُ',tip:'نقول اسم الحرف ثم اسم الحركة ثم الصوت، ونكرّر حتى يثبت.',go:[['🎩 قبّعات الحركات',goT(3)]]},
+ {t:'التنوين',k:'التنوين نون ساكنة نسمعها ولا نكتبها: فتحتان، كسرتان، ضمّتان.',sp:['بًا: بَا فَتْحَتَيْن بَنْ','بٍ: بَا كَسْرَتَيْن بِنْ','بٌ: بَا ضَمَّتَيْن بُنْ'],say:'بًا بٍ بٌ',tip:'ما لا يُنطق لا يُتهجّى: الألف بعد تنوين الفتح لا تُقرأ في الوصل.',go:[['📘 درس التنوين',goR('tn')]]},
+ {t:'تدريب: الحركات والتنوين في كلمات',k:'نقرأ الكلمة حرفًا حرفًا ثم نجمعها.',sp:['بَا فَتْحَة بَ','قَاف فَتْحَة قَ: بَقَ','رَا فَتْحَة رَ: بَقَرَ','تَا ضَمَّتَيْن تُنْ: بَقَرَةٌ'],say:'بَقَرَةٌ',tip:'يقرأ الطفل الحرف الأوّل بحركته، ثم يضيف الثاني ويصل، وهكذا إلى آخر الكلمة.',go:[['🚀 سلّم التنوين',goT(4,()=>{am='t';aQ=null;advDraw()})],['📘 تنوين: استمع واختر',goR('tn')]]},
+ {t:'الألف والياء والواو الصغيرة',k:'ألف صغيرة فوق الحرف تعني فتحة طويلة، وياء صغيرة كسرة طويلة، وواو صغيرة ضمّة طويلة. نمدّها حركتين.',sp:['هَٰذَا: هَا فَتْحَة أَلِف صَغِيرَة هَا','ذَٰلِكَ','لَٰكِنْ'],say:'هَٰذَا',tip:'مقدار المدّ حركتان، ويعدّهما الطفل ببسط إصبعين أو قبضهما.',go:[['🎵 المدّ',()=>{N3.ch='x';N3.v='menu';nqDraw()}]]},
+ {t:'حروف المدّ',k:'الألف بعد فتحة، والواو الساكنة بعد ضمّة، والياء الساكنة بعد كسرة: نمدّ الصوت حركتين.',sp:['بَا: بَا فَتْحَة أَلِف بَا','بُو: بَا ضَمَّة وَاو بُو','بِي: بَا كَسْرَة يَاء بِي'],say:'بَا بُو بِي',tip:'حرف المدّ ساكن ويسبقه حرف حركته من جنسه. نعلّمه بالسماع قبل الشرح.',go:[['🎵 مدّ الألف',()=>{N3.ch='ا';N3.v='menu';nqDraw()}],['🎵 مدّ الواو',()=>{N3.ch='و';N3.v='menu';nqDraw()}],['🎵 مدّ الياء',()=>{N3.ch='ي';N3.v='menu';nqDraw()}]]},
+ {t:'تدريب على المدّ، وحرفا اللين',k:'الواو والياء الساكنتان بعد فتحة حرفا لين: ننطقهما بسهولة ولا نمدّهما.',sp:['بَيْت: بَا فَتْحَة يَاء سُكُون بَيْ، تَا: بَيْت','يَوْم: يَا فَتْحَة وَاو سُكُون يَوْ، مِيم: يَوْم'],say:'بَيْت',tip:'الحرف الساكن يُنطق مع الحرف الذي قبله. لا نمدّ حرف المدّ أكثر من حركتين إلا بسبب يعرفه المعلّم.',go:[['📘 حروف اللين',goR('ln')],['🌟 كل المدود',()=>{N3.ch='x';N3.v='menu';nqDraw()}]]},
+ {t:'السكون',k:'الحرف الساكن لا حركة عليه، فنقرؤه مع الحرف الذي قبله.',sp:['أَبْ: هَمْزَة فَتْحَة بَا سُكُون أَبْ','إِبْ','أُبْ'],say:'أَبْ',tip:'الساكن لا يُتهجّى وحده، فنضع قبله همزة متحرّكة. حروف «قطب جد» إذا سكنت تقلقل، أي يرتدّ صوتها قليلًا.',go:[['🎩 قبّعة السكون',goT(3,()=>hat(3))],['📘 القلقلة',goR('ql')]]},
+ {t:'تدريب: السكون والغنّة والحروف الثقيلة',k:'نقرأ كلمات فيها ساكن. النون الساكنة تُقرأ بغنّة (صوت من الأنف) إلا قبل حروف الحلق، والحروف «خص ضغط قظ» ثقيلة نفخّمها.',sp:['نَمْلَة: نُون فَتْحَة مِيم سُكُون نَمْ، لَام فَتْحَة لَ: نَمْلَ، تَاء مَرْبُوطَة: نَمْلَة'],say:'نَمْلَة',tip:'نصل الكلمة بالتي بعدها في التهجّي. أحكام الغنّة تُعلَّم بالتطبيق والسماع من المعلّم.',go:[['📘 القلقلة',goR('ql')]]},
+ {t:'الشدّة',k:'الحرف المشدّد حرفان: الأوّل ساكن والثاني متحرّك.',sp:['أَبَّ: هَمْزَة فَتْحَة بَا سُكُون أَبْ، بَا فَتْحَة: أَبَّ','إِبِّ','أُبُّ'],say:'أَبَّ',tip:'في التهجّي لا قلقلة في الحرف المشدّد. النون والميم المشدّدتان فيهما غنّة كاملة.',go:[['📘 درس الشدّة',goR('sd')]]},
+ {t:'الشدّة في كلمات، واللام الشمسية',k:'نقرأ كلمات فيها شدّة. اللام قبل الحرف الشمسي لا تُقرأ، ويُشدّد الحرف بعدها.',sp:['الشَّمْسُ: نقرأ أَشْ شَمْسُ','قِطَّة: قَاف كَسْرَة طَاء سُكُون قِطْ، طَاء فَتْحَة: قِطَّة'],say:'الشَّمْسُ',tip:'الشدّة تُتهجّى حرفين: ساكنًا ثم متحرّكًا.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
+ {t:'تدريب على الشدّة',k:'نتدرّب على قراءة كلمات أطول فيها شدّة وسكون ومدّ.',sp:['دَرَّاجَة','سَيَّارَة','نَظَّارَة'],say:'دَرَّاجَة',tip:'أمثلة الكتاب من القرآن الكريم؛ نتدرّب هنا على كلمات يومية، ثم يكمل المعلّم بالأمثلة القرآنية.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
+ {t:'شدّتان متتاليتان، والشدّة بعد المدّ',k:'قد تأتي شدّتان متتاليتان، وقد تأتي الشدّة بعد حرف مدّ فيطول المدّ.',sp:['الدَّبَّابَة','حَارَّة: المدّ قبل الشدّة يطول'],say:'حَارَّة',tip:'المدّ قبل الحرف المشدّد مدّ لازم يُمدّ ستّ حركات، ويُعلَّم بالسماع من المعلّم.',teach:1,go:[['📘 الشدّة: تمارين',goR('sd')]]},
+ {t:'تدريب: قراءة متّصلة',k:'نجمع كل ما تعلّمنا: الحركات، والتنوين، والمدّ، والسكون، والشدّة.',sp:['الْقِطَّةُ تَشْرَبُ اللَّبَنَ'],say:'الْقِطَّةُ تَشْرَبُ اللَّبَنَ',tip:'نقرأ ببطء ثم نسرّع قليلًا. أمثلة هذا الدرس في الكتاب قرآنية ويقرؤها المعلّم.',go:[['🧩 رتّب الجمل',goT(4,()=>{am='s';aS=null;advDraw()})]]},
+ {t:'أحكام النون الساكنة والتنوين',k:'النون الساكنة والتنوين: تُظهَر عند حروف الحلق، وتُدغم في حروف «يرملون»، وتُقلب ميمًا قبل الباء، وتُخفى عند باقي الحروف.',sp:[],tip:'هذه أحكام تجويد تُطبَّق على القرآن الكريم، فتُؤخذ من معلّم مُجاز. لم نضع أمثلة قرآنية في التطبيق.',teach:1,go:[]}];
+function nqPath(el){P.nql=P.nql||{};const n=Object.keys(P.nql).length;
+ el.appendChild(aDiv('say','📘 دروس القاعدة النورانية · '+n+' / '+LQ.length));
+ LQS.forEach(([sn,st,ix])=>{el.appendChild(aDiv('avh','المرحلة '+sn+': '+st));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
+  ix.forEach(i=>{const L=LQ[i],b=document.createElement('button');b.className='scard';b.style.cssText='display:flex;align-items:center;gap:12px;text-align:start';
+   b.innerHTML='<span style="font-size:22px;min-width:44px;text-align:center"><b>'+(i+1)+'</b></span><span style="flex:1"><b style="font-size:18px">'+L.t+'</b>'+(L.teach?'<br><small>👩‍🏫 مع المعلّم</small>':'')+'</span><span>'+(P.nql[i]?'✅':'○')+'</span>';
+   b.onclick=()=>{N3.li=i;N3.v='nl';nqDraw()};g.appendChild(b)});el.appendChild(g)});
+ const r=aDiv('row');r.appendChild(aBtn('↩ رجوع',()=>{N3.v='home';nqDraw()}));el.appendChild(r)}
+function nqNl(el){const i=N3.li,L=LQ[i];P.nql=P.nql||{};
+ el.appendChild(aDiv('say','الدرس '+(i+1)+' من '+LQ.length));
+ const h=aDiv('word');h.style.fontSize='26px';h.textContent=L.t;el.appendChild(h);
+ el.appendChild(aDiv('say',L.k));
+ if(L.sp.length){el.appendChild(aDiv('avh','طريقة التهجّي'));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
+  L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>speak(x.split(':')[0].replace(/ = .*/,''));g.appendChild(b)});el.appendChild(g)}
+ if(L.say){const r0=aDiv('row');r0.appendChild(aBtn('🔊 استمع',()=>speak(L.say)));el.appendChild(r0)}
+ const tp=aDiv('say','👩‍🏫 للمعلّم والأهل: '+L.tip);tp.style.textAlign='start';tp.style.fontSize='14px';el.appendChild(tp);
+ L.go.forEach(([t,f])=>{const b=aBtn(t,f,'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)});
+ const r=aDiv('row');
+ r.appendChild(aBtn(P.nql[i]?'✅ أنهيت الدرس':'✅ فهمت الدرس',()=>{if(!P.nql[i]){P.nql[i]=1;reward(8);toast('⭐ أحسنت')}else save();N3.v=i+1<LQ.length?'nl':'path';if(i+1<LQ.length)N3.li=i+1;nqDraw()},'alt'));
+ r.appendChild(aBtn('↩ الدروس',()=>{N3.v='path';nqDraw()}));el.appendChild(r)}
 function nqHome(el){
+ const pb=document.createElement('button');pb.className='gmbig';pb.id='nqpath';pb.innerHTML='<span>📘</span><span><b>دروس القاعدة النورانية</b>١٧ درسًا في ٦ مراحل · '+Object.keys(P.nql||{}).length+' / 17</span>';pb.onclick=()=>{N3.v='path';nqDraw()};el.appendChild(pb);
  el.appendChild(aDiv('say','القاعدة النورانية: المدّ — نمدّ الصوت حركتين 🎵'));
  const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
  MCH.concat([['x','كل المدود معًا','ألف + واو + ياء']]).forEach(c=>{const b=document.createElement('button');b.className='scard';b.style.cssText='display:flex;align-items:center;gap:12px;text-align:start';
