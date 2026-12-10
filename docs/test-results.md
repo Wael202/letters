@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 10 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 298 s.
+Last full run: 10 Dec 2026, Chromium headless, 107 checks, 107 pass, 0 fail, 297 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 238 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 239 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.14s, tap 34 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.14s, tap 33 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -26,7 +26,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | B03 | F1.3 | Following the arrows completes every letter | PASS | not completed: [] |
 | B04 | F1.3 | Covering only the first stroke of a dotted letter does not complete it | PASS | 23 dotted letters tested; wrongly completed: [] |
 | B05 | F1.4 | A line far outside the letter clears the pad and shows a message | PASS | drew=True cleared=True |
-| B06 | F1.4 | A small wobble beside the letter does not reset it | PASS |  |
+| B06 | F1.4 | A small wobble beside the letter does not reset it | PASS | start [150, 180] |
 | B07 | F1.5 | Pen colour setting is used for strokes | PASS | #e85d9a |
 | B08 | F1.6 | Completing a trace flags the step once and awards XP | PASS | ok=True step=1 xp=10 then 13 |
 | B09 | F2.1 | Practice rows: 12 cells in 3 rows with the right guides | PASS | 12 cells |
@@ -79,7 +79,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |

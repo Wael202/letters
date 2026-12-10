@@ -241,11 +241,13 @@ def main():
             close_ov(pg); ev(pg, "cur=0;setup();document.getElementById('pad').scrollIntoView()")
             pg.wait_for_timeout(500)  # let the shake animation from B05 finish
             bx = pg.locator('#pad').bounding_box()
-            pt = ev(pg, "(()=>{for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)return[x,y]})()")
-            pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1] + 4); pg.mouse.down(); pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 30, steps=5)
+            # start in the middle of the letter body (not on the edge of the hamza), then wobble 14 px sideways
+            pt = ev(pg, "(()=>{const y=Math.round(S*.6);const xs=[];for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)xs.push(x);return[xs[xs.length>>1],y]})()")
+            pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1]); pg.mouse.down()
+            pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 20, steps=5)
             still = ev(pg, "drawing")
             pg.mouse.up()
-            return still
+            return still, 'start %s' % pt
 
         @check('B07', 'F1.5', 'Pen colour setting is used for strokes')
         def _():

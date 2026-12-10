@@ -380,8 +380,10 @@ function clipOf(t){t=String(t);const c=clips.get(t);if(c)return c;const k=unmk(t
  if(clips.has(k))return clips.get(k);for(const[key,v]of clips)if(unmk(key)===k)return v;return null}
 /* what the voice reads: an unmarked letter name or word gets its marks (so «ألف» is never read as أَلْف, a thousand);
    a lone letter with sukun or shadda is read after a hamza with fatha (أَبْ، أَبَّ), as the harakat lesson does, since a voice cannot say «بْ» alone */
-function sayForm(t){t=String(t);const m=canon().get(t);if(m)return m;
- if(/^[\u0621-\u064A](\u0652|\u0651[\u064E-\u0650]|[\u064E-\u0650]\u0651)$/.test(t))return '\u0623\u064E'+t;return t}
+/* a single word whose last letter has no mark is read in pause form (sukun), so the voice says نَمِرْ «namir», not «namiru» or «nammero» */
+const pausal=r=>(!/\s/.test(r)&&[...unmk(r)].length>1&&/[ء-ي]$/.test(r)&&!/[اىوية]$/.test(r))?r+'ْ':r;
+function sayForm(t){t=String(t);const m=canon().get(t);if(m)return pausal(m);
+ if(/^[\u0621-\u064A](\u0652|\u0651[\u064E-\u0650]|[\u064E-\u0650]\u0651)$/.test(t))return '\u0623\u064E'+t;return pausal(t)}
 /* plays the recorded voice if there is one, else the synthetic voice; the promise ends when it finishes */
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
@@ -1868,8 +1870,10 @@ function paintWordsOld(){
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const FORMS=['منفصل (alone)','أول الكلمة (start)','وسط الكلمة (middle)','آخر الكلمة (end)'];
+/* wTok: a new word cancels the finish timer of the one before, so its caption and picture never land on the new word */
+let wTok=0;
 function startWord(){
- placed=[];const w=WORDS[wi];$('pic').textContent=w.e;$('pic').className='pic dim';
+ wTok++;placed=[];const w=WORDS[wi];$('pic').textContent=w.e;$('pic').className='pic dim';$('form').textContent=w.en;
  const letters=[...w.w];
  let order=shuffle(letters);if(order.join('')===letters.join(''))order.reverse();
  const t=$('tiles');t.innerHTML='';
@@ -1888,10 +1892,10 @@ function place(ch,btn){
   $('form').textContent='ليس الآن — جرّب حرفًا آخر';return}
  btn.disabled=true;placed.push(ch);drawWord();
  const prev=placed.length>1?'الحرف السابق غيّر شكله!':'';
- $('form').textContent=placed.length===w.length?'':prev;
+ $('form').textContent=placed.length===w.length?WORDS[wi].en:(prev?prev+' · ':'')+WORDS[wi].en;
  speak(LET.find(l=>l.ch===ch)?.name||ch);
  if(placed.length===w.length){
-  setTimeout(()=>{$('pic').className='pic pop';$('word').textContent=wSay(WORDS[wi].w);$('form').textContent='🎉 '+WORDS[wi].en;speak(wSay(WORDS[wi].w));flag('w',WORDS[wi].l)},500);
+  const tk=wTok;setTimeout(()=>{if(tk!==wTok)return;$('pic').className='pic pop';$('word').textContent=wSay(WORDS[wi].w);$('form').textContent='🎉 '+WORDS[wi].en;speak(wSay(WORDS[wi].w));flag('w',WORDS[wi].l)},500);
  }
 }
 $('reset').onclick=startWord;
