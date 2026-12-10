@@ -1,25 +1,25 @@
 # Letter Friends - Requirements, Plans and Test Report
 
-As of 7 Dec 2026. Exported from the shared doc "Letter Friends - Requirements, Plans and Test Report".
+As of 10 Dec 2026 (phase 2 round 1 added). Exported from the shared doc "Letter Friends - Requirements, Plans and Test Report".
 
 Contents: 1 Scope · 2 Functional requirements · 3 Non-functional requirements · 4 Roadmap · 5 Implementation plans ·
 6 Test strategy · 7 Test results · 8 Defects and fixes · 9 Risks and next steps
 
 ## 1. Scope and feature inventory
 
-Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 17 features in four areas: letters, reading, rewards and games, and adult tools.
+Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 19 features in four areas: letters, reading, rewards and games, and adult tools.
 
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
 | F1 | Letter tracing for 30 letters with direction arrows | Level 1, ارسم | steps done per letter |
-| F2 | 12 practice rows per letter | Level 1, ارسم, صفوف التدريب | steps done per letter |
+| F2 | 12 practice rows per letter | Level 1, ارسم, تدريب نسخ | steps done per letter |
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
 | F6 | Recording the child's or parent's voice | recording sheet | clips in IndexedDB |
 | F7 | Letter level rules: every step required | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
-| F9 | Level 2 illustrated stories, 40 words or fewer | Level 2 | stories read, help words |
+| F9 | Level 2 illustrated stories: short ones 40 words or fewer, 8-page ones 60 or fewer | Level 2 | stories read, help words |
 | F10 | Six words per letter: 2 start, 2 middle, 2 end | Level 1, اقرأ | none |
 | F11 | Up to 3 child profiles per device | profile chip | one record per child |
 | F12 | XP, streak, daily mission, chest, stickers | top bar | XP, days, stickers |
@@ -28,12 +28,14 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F15 | Games: Word Blocks, Falling Letters, Odd One Out, coins, shop | games tab | coins, levels, owned friends |
 | F16 | Offline install (PWA) and iOS wrapper | home screen, TestFlight | cache version |
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
+| F18 | Adaptive review fed by mistakes everywhere (phase 2) | games tab, 🔁 | mistakes per letter |
+| F19 | Weekly goal and daily reminder (phase 2) | strip under the daily mission; dashboard | target, prize week, reminder time |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
 ## 2. Functional requirements
 
-There are 59 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 65 requirements (59 from the first round, 6 added in phase 2), each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -60,8 +62,8 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
-| F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
-| F9.2 | Each story has 40 words or fewer | word count check passes |
+| F9.1 | Level 2 lists stories with titles and pictures | 25 stories listed; each page has a picture |
+| F9.2 | Short stories have 40 words or fewer; 8-page stories 60 or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
@@ -96,6 +98,12 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
+| F18.1 | Mistakes feed the review: off-track tracing (pad and rows), wrong harakat pick, wrong tile in Word Blocks, missed needed letter in Falling Letters, wrong cell in Odd One Out (not on marks-only boards), plus word tiles and challenge | each source raises the letter's mistake count |
+| F19.1 | The weekly goal counts days played since Monday | days before Monday do not count |
+| F19.2 | A strip under the daily mission shows the week and reminds the child | 7 day cells, today outlined; no overlay at start |
+| F19.3 | Reaching the goal pays 15 coins once per week | second time in the same week pays nothing |
+| F19.4 | The parent sets the target, 1 to 7 days, per child | dashboard − and + buttons, also for a child who is not active |
+| F19.5 | Inside the iOS app the parent can switch on one daily reminder at a chosen time | asks permission; schedules id 7001 daily; off cancels it; web shows an explanation and makes no call |
 
 ## 3. Non-functional requirements
 
@@ -135,9 +143,9 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
 | I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
-| I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
-| I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
-| I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
+| I5 | Adaptive review that brings back weak letters and words (built in the live page; fed by all mistake sources in phase 2 round 1) | Learning | High | Medium | 2 |
+| I6 | Daily challenge: one set puzzle a day with a bigger prize (built in the live page) | Habit | High | Low | 2 |
+| I7 | Weekly goal and local reminders (built in phase 2 round 1; iOS reminder untested on a device) | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
@@ -174,7 +182,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 94 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 107 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -197,6 +205,7 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
+| R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -220,6 +229,12 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 
 ## 7. Test results
 
+**Phase 2 round 1 (10 Dec 2026):** 107 of 107 checks pass in 298 seconds. The file is now 239 KB, close to the 250 KB limit in N2; the next feature needs either a higher limit or the file split (roadmap I4). Syncing the owner's in-page edits first made 2 checks fail: D05 (the 6 new 8-page stories have 45 to 52 words; the owner chose to allow up to 60 for 8-page stories, so the check was updated) and B06 (the test did not scroll the pad into view on the longer page; test fixed).
+
+**Not yet covered by requirements or checks:** features the owner added inside the live page between 7 and 10 Dec: the daily challenge, review rounds (only the parts above are checked), the parent PIN, backup and restore, voice settings, and the story quizzes. They reach `main` through the phase 2 pull request untested.
+
+**First test round (7 Dec 2026):**
+
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
 | Group | Checks | First run | Final run |
@@ -237,7 +252,7 @@ All 94 checks pass on the final build, including the 5 end-to-end journeys, in 2
 **Measured values from the final run**
 
 - Page ready in 0.09 s; a letter tap responds in 16 ms.
-- File size 170 KB; no network requests after load.
+- File size 170 KB at that time (239 KB after phase 2 round 1); no network requests after load.
 - No horizontal scroll at 360, 390 or 430 px on any of 8 main screens.
 - All 30 letters complete when the arrows are followed; none of 23 dotted letters completes without its dots.
 - 29 letters have the full 2+2+2 word set; ة has its 2 end words, as designed.
@@ -286,7 +301,7 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 | Religious content in Level 3 | Errors are sensitive for families | Review by a qualified Quran teacher |
 | Children's privacy rules | Store rejection or legal exposure | Privacy policy and kids-category checks in phase 3 |
 | Coins and prizes | Rewards can pull attention from learning | Daily coin cap; review after the pilot |
-| Single 170 KB file | Changes get harder and riskier | Split into modules; run this suite on every change |
+| Single 239 KB file, near the 250 KB limit | Changes get harder and riskier | Raise the limit or split into modules; run this suite on every change |
 
 **Next steps**
 
