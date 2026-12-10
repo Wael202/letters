@@ -32,12 +32,12 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Do not invent Arabic content without flagging it for teacher review.
 - No Quranic text in the app, and no lesson that only a teacher can pass on by recitation (تلقٍّ), e.g. الحروف المقطّعة,
   المدّ اللازم, noon sakinah rules (owner's decision).
+- Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
+- Adult-only areas (profile edit, dashboard) stay behind `gate()`.
+- Never block a child: a missing microphone or voice must skip the step, not stop it.
 
 ## Before publishing (remind the owner every time)
 - Whenever the owner talks about publishing or releasing the app (App Store, TestFlight, web), remind them first:
   contact the publisher of «الرياض الندية شرح القاعدة النورانية» (صلاح بن محمد حمد) for permission, as its notice asks
   ("حقوق الطبع مكفولة لكل مسلم بشرط مراسلتنا"). The contact details are at the end of the book file the owner has.
 - Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words) is still open.
-- Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
-- Adult-only areas (profile edit, dashboard) stay behind `gate()`.
-- Never block a child: a missing microphone or voice must skip the step, not stop it.

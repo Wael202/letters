@@ -32,6 +32,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 - ه starts at the top and circles to the left; أ shows its hamza.
 - ع and غ: number 1 at the top of the small upper half circle on the right, go down to finish it, then from the lower right go left for the big half circle (hand-set `WP` waypoints).
 - Trace colour can be changed; arrows can be hidden.
+- Practice rows made easier (owner found them too hard): 3 bigger cells per row in 4 rows (full guide with arrows, full guide, faded guide, no guide); a wider allowed band; every touch point is used so quick strokes are not cut short; going far outside undoes only that stroke, not the whole cell; lower coverage thresholds.
 
 ## Levels and features
 

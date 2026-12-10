@@ -262,11 +262,12 @@ def main():
             xp2 = ev(pg, "P.xp")
             return r['ok'] and f == 1 and xp > 0, 'ok=%s step=%s xp=%d then %d' % (r['ok'], f, xp, xp2)
 
-        @check('B09', 'F2.1', 'Practice rows: 12 cells in 3 rows with the right guides')
+        @check('B09', 'F2.1', 'Practice rows: 12 bigger cells, 3 per row (full guide, full, faded, none)')
         def _():
             ev(pg, "tab(1);mode(2)"); pg.wait_for_timeout(300)
             n = ev(pg, "document.querySelectorAll('#rgrid canvas').length")
-            return n == 12, '%d cells' % n
+            cols = ev(pg, "getComputedStyle(document.getElementById('rgrid')).gridTemplateColumns.split(' ').length")
+            return n == 12 and cols == 3, '%d cells, %d columns' % (n, cols)
 
         @check('B10', 'F2.2', 'All 12 practice cells can be completed and flag the rows step')
         def _():
@@ -295,6 +296,31 @@ def main():
             had = ev(pg, "document.querySelectorAll('#rgrid canvas')[0].getContext('2d').getImageData(0,0,40,40).data.length>0")
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
+
+        @check('B15', 'F2.2', 'Practice rows are forgiving: a quick stroke drawn a little beside the guide still completes; going far outside undoes only that stroke')
+        def _():
+            close_ov(pg); ev(pg, "cur=LET.findIndex(l=>l.ch==='ب');setup();rowsBuild();mode(2)"); pg.wait_for_timeout(300)
+            ev(pg, "document.querySelectorAll('#rgrid canvas')[3].scrollIntoView({block:'center'})")
+            c = pg.locator('#rgrid canvas').nth(3); bx = c.bounding_box()
+            chains = ev(pg, "RW.AR.map(c=>c.map(p=>[p.x,p.y]))"); s = ev(pg, "RW.s"); off = s * 0.07
+            n0 = ev(pg, "RW.n")
+            for ch in chains:
+                pg.mouse.move(bx['x'] + ch[0][0] * bx['width'] / s, bx['y'] + (ch[0][1] + off) * bx['height'] / s); pg.mouse.down()
+                for pnt in ch[1::2] + [ch[-1]]:
+                    pg.mouse.move(bx['x'] + pnt[0] * bx['width'] / s, bx['y'] + (pnt[1] + off) * bx['height'] / s, steps=1)
+                pg.mouse.up()
+            done = ev(pg, "RW.n") - n0
+            # far outside: draw a stroke on the letter, then a second one that runs off the cell
+            ev(pg, "document.querySelectorAll('#rgrid canvas')[4].scrollIntoView({block:'center'})")
+            c2 = pg.locator('#rgrid canvas').nth(4); b2 = c2.bounding_box(); p0 = chains[0][0]; p1 = chains[0][len(chains[0])//2]
+            pg.mouse.move(b2['x'] + p0[0] * b2['width'] / s, b2['y'] + p0[1] * b2['height'] / s); pg.mouse.down()
+            pg.mouse.move(b2['x'] + p1[0] * b2['width'] / s, b2['y'] + p1[1] * b2['height'] / s, steps=3); pg.mouse.up()
+            ink = lambda: ev(pg, "(()=>{const c=document.querySelectorAll('#rgrid canvas')[4],d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>0)n++;return n})()")
+            before = ink()
+            pg.mouse.move(b2['x'] + p1[0] * b2['width'] / s, b2['y'] + p1[1] * b2['height'] / s); pg.mouse.down()
+            pg.mouse.move(b2['x'] + 2, b2['y'] + 2, steps=4); pg.mouse.up()
+            after = ink()
+            return done == 1 and after == before, {'done': done, 'ink_before': before, 'ink_after': after}
 
         @check('B12', 'F7.1', 'A letter needs all required steps; harakat only where the letter has them')
         def _():

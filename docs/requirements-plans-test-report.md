@@ -43,7 +43,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F1.4 | A line drawn well outside the letter clears the drawing, shakes the pad and shows a message | pen centre outside the tolerance area resets ink |
 | F1.5 | The pen colour can be changed | colour choice persists and applies to new strokes |
 | F1.6 | Completing the trace wakes the mascot and awards XP | step t flagged once; XP rises |
-| F2.1 | Twelve cells in three rows: faint letter, lighter letter, blank | 12 cells; rows 1 and 2 show guides |
+| F2.1 | Twelve bigger cells, 3 per row: guide with arrows, guide, faded guide, blank | 12 cells in 3 columns; rows 1 to 3 show guides |
 | F2.2 | Each cell is accepted on coverage, direction and staying inside | 12 accepted cells flag step r |
 | F2.3 | A cell can be cleared with its own button | ink and progress for that cell reset |
 | F3.1 | The child builds a word from letter tiles | correct order completes the word and flags step w |

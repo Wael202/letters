@@ -1196,28 +1196,29 @@ function rcount(){const n=RW?RW.n:0;$('rmsg').textContent=n===12?'🎉 أحسن�
 function rowsBuild(){
  if($('rows').hidden)return;
  const g=$('rgrid'),w=g.clientWidth;if(!w)return;
- const cols=4,s=Math.floor((w-8*(cols-1))/cols);
+ const cols=3,s=Math.floor((w-8*(cols-1))/cols);
  const m=document.createElement('canvas');m.width=m.height=s;const mc=m.getContext('2d');
  glyph(mc,LET[cur].ch,s);
  const mk=mc.getImageData(0,0,s,s).data,sk=skel(mk,s);
  const A=document.createElement('canvas');A.width=A.height=s;const ac=A.getContext('2d');glyph(ac,LET[cur].ch,s);ac.lineWidth=s*.1+4;ac.lineJoin='round';glyph(ac,LET[cur].ch,s,'stroke');const al=ac.getImageData(0,0,s,s).data;
  g.innerHTML='';g.style.gridTemplateColumns='repeat('+cols+',1fr)';
- const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,LET[cur].ch,s);a2.lineWidth=s*.2+6;a2.lineJoin='round';glyph(a2,LET[cur].ch,s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
+ const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,LET[cur].ch,s);a2.lineWidth=s*.36+10;a2.lineJoin='round';glyph(a2,LET[cur].ch,s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
  RW={s,mk,al,lm,G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s)),n:0};
  for(let i=0;i<12;i++)mkCell(i);
  rcount();
 }
 function mkCell(i){
- const {s,mk,G,st}=RW,row=i/4|0,d=window.devicePixelRatio||1;
+ /* rows of 3: 0 full guide with arrows, 1 full guide, 2 faded guide, 3 no guide */
+ const {s,mk,G,st}=RW,row=i/3|0,d=window.devicePixelRatio||1;
  const wrap=document.createElement('div');wrap.className='cell';
  const c=document.createElement('canvas');c.width=c.height=s*d;c.style.width=c.style.height=s+'px';
  const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','امسح');
  wrap.appendChild(c);wrap.appendChild(xb);$('rgrid').appendChild(wrap);
  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
  const ik=document.createElement('canvas');ik.width=ik.height=s;const ic=ik.getContext('2d');
- let gh=G.map(()=>false),dn=false,dr=false,last=null;
+ let gh=G.map(()=>false),dn=false,dr=false,last=null,snap=null,gsnap=null;
  const draw=()=>{x.clearRect(0,0,s,s);
-  if(row<2){x.fillStyle=cssVar('--ghost');x.globalAlpha=row?.5:1;glyph(x,LET[cur].ch,s);x.globalAlpha=1}
+  if(row<3){x.fillStyle=cssVar('--ghost');x.globalAlpha=row===2?.45:1;glyph(x,LET[cur].ch,s);x.globalAlpha=1}
   x.drawImage(ik,0,0,s,s);if(row===0&&!dn&&P.arr!==false)drawArr(x,RW.AR,s);
   if(false){G.forEach((g,k)=>{x.beginPath();x.arc(g.x,g.y,gh[k]?2.8:2.2,0,7);x.fillStyle=gh[k]?'#3bb6a5':cssVar('--soft');x.fill()});
    if(G.length&&!gh[st]){x.beginPath();x.arc(G[st].x,G[st].y,7,0,7);x.fillStyle='#ff7a59';x.fill();x.fillStyle='#fff';x.font='bold 9px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('1',G[st].x,G[st].y+.5)}}
@@ -1225,17 +1226,18 @@ function mkCell(i){
  const pt=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*s/r.width,y:(e.clientY-r.top)*s/r.height}};
  const seg=(a,b)=>{ic.strokeStyle=penCol();ic.lineWidth=s*.1;ic.lineCap=ic.lineJoin='round';
   ic.beginPath();ic.moveTo(a.x,a.y);ic.lineTo(b.x,b.y);ic.stroke();
-  const r=s*.09,dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;
+  const r=s*.13,dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;
   G.forEach((g,k)=>{let t=((g.x-a.x)*dx+(g.y-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));if(Math.hypot(g.x-a.x-t*dx,g.y-a.y-t*dy)<r)gh[k]=true});draw()};
- c.addEventListener('pointerdown',e=>{if(dn)return;c.setPointerCapture(e.pointerId);dr=true;last=pt(e);seg(last,last)});
- c.addEventListener('pointermove',e=>{if(!dr)return;const p=pt(e);seg(last,p);last=p;
-  const X=Math.round(p.x),Y=Math.round(p.y);if(X<0||Y<0||X>=s||Y>=s||!(RW.lm[(Y*s+X)*4+3]>100)){dr=false;ic.clearRect(0,0,s,s);gh=G.map(()=>false);draw();wrap.classList.add('shake');setTimeout(()=>wrap.classList.remove('shake'),400);toast('ابقَ داخل الحرف')}});
+ c.addEventListener('pointerdown',e=>{if(dn)return;c.setPointerCapture(e.pointerId);dr=true;snap=ic.getImageData(0,0,s,s);gsnap=gh.slice();last=pt(e);seg(last,last)});
+ c.addEventListener('pointermove',e=>{if(!dr)return;const evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];
+  for(const ev of evs){const p=pt(ev);seg(last,p);last=p;
+   const X=Math.round(p.x),Y=Math.round(p.y);if(X<0||Y<0||X>=s||Y>=s||!(RW.lm[(Y*s+X)*4+3]>100)){dr=false;ic.putImageData(snap,0,0);gh=gsnap;draw();wrap.classList.add('shake');setTimeout(()=>wrap.classList.remove('shake'),400);toast('قريب! اكتب على الحرف');return}}});
  const up=()=>{if(!dr)return;dr=false;
   const id=ic.getImageData(0,0,s,s).data;let ig=0,h=0,ia=0,io=0;
   for(let k=0;k<s*s;k++){const g=mk[k*4+3]>100,q=id[k*4+3]>100;if(g){ig++;if(q)h++}if(q){ia++;if(!(RW.al[k*4+3]>100))io++}}
   const cov=ig?h/ig:0,out=ia?io/ia:0,gr=RW.AR.flat().filter(p=>gh[G.indexOf(p)]).length/(RW.AR.flat().length||1);
-  const sd=RW.AR.every(c=>c.filter(p=>gh[G.indexOf(p)]).length>=Math.ceil(c.length*.6));
-  if(cov>=.5&&out<.4&&(row===2||gr>=.6)&&sd){dn=true;wrap.classList.add('ok');RW.n++;draw();rcount();
+  const sd=RW.AR.every(c=>c.filter(p=>gh[G.indexOf(p)]).length>=Math.ceil(c.length*.5));
+  if(cov>=.4&&out<.5&&(row===3||gr>=.5)&&sd){dn=true;wrap.classList.add('ok');RW.n++;draw();rcount();
    if(RW.n===12){speak(LET[cur].name);flag('r')}}};
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  xb.onclick=()=>{if(dn)return;ic.clearRect(0,0,s,s);gh=G.map(()=>false);draw()};
