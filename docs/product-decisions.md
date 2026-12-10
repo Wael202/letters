@@ -15,6 +15,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Short stories are 40 words or fewer and illustrated | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
+| The practice-rows step and tab are called «تدريب نسخ», not «صفوف» | letter steps, mode tab, dashboard |
 
 ## Tracing (decided by the owner)
 

@@ -30,6 +30,10 @@ Phone notification (iOS app only):
 - [ ] ‹name›: هدف الأسبوع ‹n› / ‹t› أيام. ٥ دقائق من التعلّم اليوم؟
 - [ ] أحسنتم! تحقق هدف الأسبوع. ٥ دقائق اليوم تحفظ السلسلة 🔥
 
+## 10 Dec 2026: renamed label
+
+- [ ] تدريب نسخ (was صفوف / صفوف التدريب)
+
 ## Earlier content still waiting for review
 
 - [ ] The word list `LEX` (about 240 words) and the six words per letter

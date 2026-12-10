@@ -208,7 +208,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div class="steps" id="lvl"></div>
 <div class="pens" id="pens"></div>
 <button class="step" id="arr" style="display:block;margin:0 auto 10px"></button>
-<div class="tabs"><button id="m1" aria-selected="true">حرف كبير</button><button id="m2" aria-selected="false">صفوف التدريب</button></div>
+<div class="tabs"><button id="m1" aria-selected="true">حرف كبير</button><button id="m2" aria-selected="false">تدريب نسخ</button></div>
 <div class="stage" id="big">
 <div class="creature"><div class="blob sleep" id="blob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
 <div class="say" id="say">ارسم الحرف بإصبعك لتوقظ صديقك</div>
@@ -522,7 +522,7 @@ function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const n
 function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<hv);if((f.m&7)===7&&!f.h)flag('h',ch)}
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
  if(!done.has(cur)&&lvDone(ch)){done.add(cur);wkMastered(ch);save();reward(30,ch);paintPicker();return}
- const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
+ const it=[['t','✍️','ارسم'],['r','🔁','تدريب نسخ'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
  $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('');
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
 function goStep(k){const ch=LET[cur].ch;
@@ -1137,7 +1137,7 @@ function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[]
 const dk=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA');
 function streakOf(d){let n=0,miss=0;for(let i=0;i<400;i++){if(((d.days||{})[dk(i)]||0)>=GOAL){n++;miss=0}else if(i>0){if(++miss>1)break}}return n}
 function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return i;return -1}
-const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'};
+const STEPN={t:'ارسم',r:'تدريب نسخ',w:'كلمة',h:'حركات',s:'انطق'};
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
 function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
 /* parent gate: a multiplication question, or the parent's 4-digit code once one is set.

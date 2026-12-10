@@ -12,7 +12,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
 | F1 | Letter tracing for 30 letters with direction arrows | Level 1, ارسم | steps done per letter |
-| F2 | 12 practice rows per letter | Level 1, ارسم, صفوف التدريب | steps done per letter |
+| F2 | 12 practice rows per letter | Level 1, ارسم, تدريب نسخ | steps done per letter |
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
