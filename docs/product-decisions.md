@@ -22,7 +22,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Challenge games (vowel hats, ladders, letter forms) read the question aloud, then the sound | `askThen()`, `startChal()`, `advQuiz()` |
 | The sleeping blob in the Letters screen is replaced by the child's own avatar (greyed with 💤 while asleep, full colour when the letter is traced). The avatar picker has 6 girls and 6 boys, then animals and shop friends. The vowel-hat friend keeps its blob, because its mouth shows each vowel | `#blob`, `AVG`, `AVB`, `profForm()` |
 | The device voice may ignore marks (reads ذَيْل as ذِيل). Mitigations: the voice gets an explicit pausal sukun on the last letter; the parent can pick the clearest Arabic voice and compare ذَيْل/ذِيل, بَا/بَ in the sound check; the recording sheet has a «النورانية» tab (leen syllables and all lesson words) so a teacher's recording replaces the device voice. Recordings are the only guaranteed fix | `pausal()`, `tts()`, `sndTest()`, `sItems()` |
-| Noorani Qaida path (Level 3 → «دروس القاعدة النورانية»): the 17 lessons of Sheikh Noor Muhammad Haqqani's book, summarised in our own words from the owner-supplied commentary «الرياض الندية» (صلاح بن محمد حمد). 6 stages: letters (1–3), harakat and tanween (4–6), madd and leen (7–9), sukun (10–11), shadda (12–16), noon sakinah and tanween rules (17). The book's Quranic examples are not copied; everyday words are used instead. Lessons 3 (الحروف المقطّعة), 15 and 17 are marked «مع المعلّم». The commentary's notice says printing is free for every Muslim on condition of contacting the publisher. All lesson text needs teacher review before release | `LQ`, `LQS`, `nqPath()`, `nqNl()` |
+| Noorani Qaida path (Level 3 → «دروس القاعدة النورانية»): based on the 17 lessons of Sheikh Noor Muhammad Haqqani's book, summarised in our own words from the owner-supplied commentary «الرياض الندية» (صلاح بن محمد حمد). 14 lessons in 5 stages: letters, harakat and tanween, madd and leen, sukun, shadda. Owner's decision: no Quranic text and nothing only a teacher can pass on by recitation, so الحروف المقطّعة, shadda after madd (المدّ اللازم), noon sakinah and tanween rules, and ghunna notes were removed. Examples are everyday words. Needs teacher review before release | `LQ`, `LQS`, `nqPath()`, `nqNl()` |
 
 ## Tracing (decided by the owner)
 
@@ -46,10 +46,15 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
 - Daily challenge game.
-- Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
+- Noorani: noon sakinah rules and Quranic phrases are out of scope (owner: no Quranic text, nothing that needs a teacher's recitation).
 - Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
 - Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
+
+## Before publishing (owner asked to be reminded)
+
+- Contact the publisher of «الرياض الندية شرح القاعدة النورانية» (صلاح بن محمد حمد) for permission before release, as the book's notice asks.
+- Teacher review of the Noorani lessons, the word list and the tanween words.
 
 ## Delivery
 

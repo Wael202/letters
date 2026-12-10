@@ -84,7 +84,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
-| F14.6 | Noorani Qaida path: the 17 lessons of Sheikh Haqqani's book in 6 stages, each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice | 17 lessons open; links work; progress saved in `P.nql` |
+| F14.6 | Noorani Qaida path: 14 lessons from Sheikh Haqqani's book in 5 stages (no Quranic text, no teacher-only lessons), each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice | 14 lessons open; links work; progress saved in `P.nql` |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
@@ -140,7 +140,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
-| I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
+| I9 | More Noorani lessons (no Quranic text, nothing that needs a teacher's recitation) | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 |

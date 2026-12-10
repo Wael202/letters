@@ -516,14 +516,14 @@ def main():
             ev(pg, "sw='l'")
             return r['a'] == 'ذَيْلْ' and r['b'] == 'ذِيلْ' and r['c'] == 'بِي' and r['d'] == 'بَا' and r['e'] == 'مرحبا بكم' and r['k'] and r['q'] > 200, r
 
-        @check('D19', 'F14.6', 'Noorani Qaida path: 17 lessons in 6 stages, each opens and its practice links work; finishing a lesson saves')
+        @check('D19', 'F14.6', 'Noorani Qaida path: 14 lessons in 5 stages, no Quranic text or teacher-only lessons, each opens and its practice links work; finishing a lesson saves')
         def _():
             r = ev(pg, """()=>{const all=LQS.flatMap(x=>x[2]).sort((a,b)=>a-b),bad=[];
                LQ.forEach((L,i)=>{try{level3();N3.v='nl';N3.li=i;nqDraw();if(!document.querySelector('#nqc .word'))bad.push(i);L.go.forEach(g=>{level3();g[1]()})}catch(e){bad.push(i+':'+e.message)}});
                level3();N3.v='nl';N3.li=0;P.nql={};nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
-               const quran=[2,16].every(i=>LQ[i].teach&&!LQ[i].sp.length);
+               const txt=JSON.stringify(LQ),quran=/قرآن|القرآن|مقطّعة|معلّم|تلقّي|الإقلاب|الإخفاء/.test(txt)||LQ.some(L=>L.teach);
                return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
-            return r['n'] == 17 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and r['quran'], r
+            return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
 
         @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
         def _():
