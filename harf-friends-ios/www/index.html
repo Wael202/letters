@@ -1461,7 +1461,7 @@ let hl=2,hv=-1,chal=null,dbl=false;
 const syl=()=>HL[hl][0]+(dbl?'\u0651':'')+HV[hv].m;
 const sp=()=>hv===3?'أَ'+HL[hl][0]+'\u0652':syl();
 function exFill(){const el=$('hex');el.innerHTML='';
- const L=chal?[]:hv===3?[['كَلْب','🐶'],['نَمْر','🐯'],['تَمْر','🌴']]:dbl?[['قِطَّة','🐱'],['بَطَّة','🦆']]:[];
+ const L=chal?[]:hv===3?[['كَلْب','🐶'],['وَرْدَة','🌹'],['تَمْر','🌴']]:dbl?[['قِطَّة','🐱'],['بَطَّة','🦆']]:[];
  L.forEach(([w,e])=>{const b=document.createElement('button');b.className='btn alt';b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.textContent=e+' '+w;b.onclick=()=>speak(w);el.appendChild(b)});}
 function hInit(){
  const hs=$('hats');HV.forEach((h,i)=>{const b=document.createElement('button');b.className='hat';b.style.borderColor=h.c;

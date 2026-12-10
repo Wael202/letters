@@ -193,7 +193,7 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
-| D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| D Advanced, stories, words | D01 to D13 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |

@@ -479,6 +479,12 @@ def main():
             bad = ev(pg, "LEX.filter(x=>!x[1]||x[1].length<1).length")
             return bad == 0, '%d without emoji, %d words' % (bad, ev(pg, "LEX.length"))
 
+        @check('D13', 'F10.1', 'Sukun hat examples are real sukun words (no نَمْر; tiger is نَمِر)')
+        def _():
+            r = ev(pg, """()=>{chal=null;hv=3;dbl=false;exFill();const t=[...document.querySelectorAll('#hex button')].map(b=>b.textContent);
+               const bad=t.filter(x=>!x.includes('\\u0652')||x.includes('نَمْر'));hv=-1;exFill();return {t,bad}}""")
+            return len(r['t']) >= 3 and len(r['bad']) == 0, r
+
         # ------------------------------------------------------------------ E: profiles, rewards, dashboard
         pg = new_page(b)
 
