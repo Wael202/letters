@@ -1492,7 +1492,7 @@ function paintWords(){
  WORDS.forEach((w,i)=>{if(w.l!==WORDS[wi].l)return;const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
   b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
 }
-let wi=0,placed=[],cnt=0;
+let wi=0,placed=[],cnt=0,wtok=0;
 function paintWordsOld(){
  const el=$('words');el.innerHTML='';
  WORDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
@@ -1501,7 +1501,7 @@ function paintWordsOld(){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const FORMS=['منفصل (alone)','أول الكلمة (start)','وسط الكلمة (middle)','آخر الكلمة (end)'];
 function startWord(){
- placed=[];const w=WORDS[wi];$('pic').textContent=w.e;$('pic').className='pic dim';
+ placed=[];wtok++;const w=WORDS[wi];$('pic').textContent=w.e;$('pic').className='pic dim';$('form').textContent='';
  const letters=[...w.w];
  let order=shuffle(letters);if(order.join('')===letters.join(''))order.reverse();
  const t=$('tiles');t.innerHTML='';
@@ -1523,7 +1523,8 @@ function place(ch,btn){
  $('form').textContent=placed.length===w.length?'':prev;
  speak(LET.find(l=>l.ch===ch)?.name||ch);
  if(placed.length===w.length){
-  setTimeout(()=>{$('pic').className='pic pop';$('form').textContent='🎉 '+WORDS[wi].en;speak(WORDS[wi].say);flag('w',WORDS[wi].l)},500);
+  const W=WORDS[wi],tk=wtok;/* the word that was finished, even if the child has moved on */
+  setTimeout(()=>{if(tk!==wtok)return;$('pic').className='pic pop';$('form').textContent='🎉 '+(VOC[W.w]||W.w)+' · '+W.en;speak(W.say);flag('w',W.l)},500);
  }
 }
 $('reset').onclick=startWord;

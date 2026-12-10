@@ -355,6 +355,19 @@ def main():
             l = ev(pg, "WORDS[wi].l")
             return wrong and ev(pg, "(P.prog[%s]||{}).w" % json.dumps(l, ensure_ascii=False)) == 1, 'letter %s' % l
 
+        @check('C12', 'F3.1', 'Word building: a new word starts with an empty message, and a finished word never labels the next one')
+        def _():
+            ev(pg, "tab(2);wi=WORDS.findIndex(x=>x.w==='كرة');startWord()"); pg.wait_for_timeout(100)
+            for ch in ev(pg, "[...WORDS[wi].w]"):
+                ev(pg, """(c)=>{[...document.querySelectorAll('#tiles button')].find(b=>!b.disabled&&b.textContent===c).click()}""", ch)
+            ev(pg, "wi=WORDS.findIndex(x=>x.w==='مطر');paintWords();startWord()"); pg.wait_for_timeout(800)
+            a = ev(pg, "document.getElementById('form').textContent")
+            for ch in ev(pg, "[...WORDS[wi].w]"):
+                ev(pg, """(c)=>{[...document.querySelectorAll('#tiles button')].find(b=>!b.disabled&&b.textContent===c).click()}""", ch)
+            pg.wait_for_timeout(800)
+            b = ev(pg, "document.getElementById('form').textContent")
+            return a == '' and 'ball' not in b and 'rain' in b and 'مَطَر' in b, {'after switch': a, 'after finish': b}
+
         @check('C02', 'F4.1', 'Harakat: three marks show the right syllable and flag the step after all three')
         def _():
             ev(pg, "P.prog={};tab(3);hl=2;hPick();hDraw()"); pg.wait_for_timeout(200)
