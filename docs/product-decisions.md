@@ -16,6 +16,10 @@ The owner's decisions made while building the prototype, so future work keeps th
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
 | Sukun hat examples are true sukun words: نَمْر was wrong (tiger is نَمِر) and was replaced by وَرْدَة; the list is كَلْب، وَرْدَة، تَمْر | `exFill()` |
+| The voice always gets fully vowelled text: letter names and the word list are spoken from `VOC` (keys stay unvowelled so saved recordings still play); sentence-builder sentences are vowelled | `speak()`, `VOC`, `SEN` |
+| Rule lessons show only examples on the chosen letter: tanween on ت shows بَيْتٌ، صَوْتًا، حُوتٍ… Tanween examples are built from `LEX` nouns (diptotes أَبْيَض، طَمَاطِم skipped). If a letter has no example (shadda, leen), the lesson says so instead of showing other letters. Needs teacher review | `tnw()`, `rLesson()` |
+| No مَامَا / بَابَا: replaced by أُمِّي and أَبِي. دُب corrected to دُبّ | `LEX` |
+| Challenge games (vowel hats, ladders, letter forms) read the question aloud, then the sound | `askThen()`, `startChal()`, `advQuiz()` |
 
 ## Tracing (decided by the owner)
 

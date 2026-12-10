@@ -485,6 +485,35 @@ def main():
                const bad=t.filter(x=>!x.includes('\\u0652')||x.includes('نَمْر'));hv=-1;exFill();return {t,bad}}""")
             return len(r['t']) >= 3 and len(r['bad']) == 0, r
 
+        @check('D14', 'F10.1', 'Tanween lesson: every example word has tanween on the chosen letter, for every letter')
+        def _():
+            r = ev(pg, """()=>{const R=RULES.tn,bad=[],empty=[];for(const c of HL.map(h=>h[0])){
+               const ex=rpool('tn').pos.filter(x=>x.n===1&&toks(x.w)[R.idx(x.w)[0]].c===c);if(!ex.length)empty.push(c);
+               ex.forEach(x=>{const t=toks(x.w),i=R.idx(x.w)[0];if(t[i].c!==c)bad.push(x.w)})}
+               N3.ch='tn';N3.v='l';N3.c='ت';const d=document.createElement('div');rLesson(d);
+               const shown=[...d.querySelectorAll('.mw')].map(b=>b.textContent);
+               const off=shown.filter(w=>!/ت[ًٌٍ]/.test(w));return {bad,empty,shown,off}}""")
+            return not r['bad'] and not r['empty'] and r['shown'] and not r['off'], r
+
+        @check('D15', 'F10.1', 'No ماما or بابا anywhere; أُمِّي and أَبِي are used instead')
+        def _():
+            r = ev(pg, "(()=>{const h=document.documentElement.outerHTML;return {m:/مَامَا|بَابَا|ماما|بابا/.test(h),u:LEX.some(x=>x[0]==='أُمِّي'),a:LEX.some(x=>x[0]==='أَبِي')}})()")
+            return not r['m'] and r['u'] and r['a'], r
+
+        @check('D16', 'F10.4', 'The voice always gets vowelled text: letter names, word list, sentences')
+        def _():
+            r = ev(pg, """()=>{window.__spoken.length=0;speak('نمر');speak('باء');speak('وردة');
+               const sp=window.__spoken.slice();const noV=w=>/[\\u0621-\\u064A]{2}/.test(w.replace(/[\\u064B-\\u0652]/g,'x').replace(/[اوي]/g,'x'));
+               const wb=WORDS.filter(w=>!VOC[w.say]).map(w=>w.say),lb=LET.filter(l=>!VOC[l.name]).map(l=>l.name);
+               const sb=SEN.filter(x=>!/[\\u064B-\\u0652]/.test(x[0])).map(x=>x[0]);return {sp,wb,lb,sb}}""")
+            return r['sp'] == ['نَمِر', 'بَاء', 'وَرْدَة'] and not r['wb'] and not r['lb'] and not r['sb'], r
+
+        @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
+        def _():
+            r = ev(pg, """()=>new Promise(res=>{window.__spoken.length=0;startChal();setTimeout(()=>{const a=window.__spoken.slice();
+               window.__spoken.length=0;advQuiz();res({hat:a,forms:window.__spoken.slice()})},5000)})""")
+            return len(r['hat']) >= 2 and r['hat'][0].startswith('مَا الْحَرَكَةُ') and r['forms'] and r['forms'][0].startswith('أَيْنَ'), r
+
         # ------------------------------------------------------------------ E: profiles, rewards, dashboard
         pg = new_page(b)
 

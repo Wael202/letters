@@ -291,9 +291,6 @@ const LET=[
 ];
 const ORD='أابتثجحخدذرزسشصضطظعغفقكلمنهويةء';
 LET.sort((a,b)=>ORD.indexOf(a.ch)-ORD.indexOf(b.ch));
-const OLDW=[{w:'قطة',e:'🐱',say:'قطة',en:'cat'},{w:'بطة',e:'🦆',say:'بطة',en:'duck'},
- {w:'قمر',e:'🌙',say:'قمر',en:'moon'},{w:'سمك',e:'🐟',say:'سمك',en:'fish'},{w:'كلب',e:'🐶',say:'كلب',en:'dog'},
- {w:'نمر',e:'🐯',say:'نمر',en:'tiger'},{w:'تمر',e:'🌴',say:'تمر',en:'dates'},{w:'باب',e:'🚪',say:'باب',en:'door'},{w:'قلم',e:'✏️',say:'قلم',en:'pen'}];
 const done=new Set();
 const WG={
  'ق':[['قطة','🐱','cat'],['قمر','🌙','moon'],['قلم','✏️','pen'],['قرد','🐒','monkey']],
@@ -327,26 +324,32 @@ const WG={
  'ي':[['يد','✋','hand'],['يوم','📅','day']],
  'ء':[['ماء','💧','water'],['سماء','🌌','sky']]
 };
+/* VOC: vowelled text for the voice; keys stay unvowelled so saved recordings still match */
+const VOC={'قاف':'قَاف','طاء':'طَاء','تاء مربوطة':'تَاءٌ مَرْبُوطَة','باء':'بَاء','ألف':'أَلِف','تاء':'تَاء','ميم':'مِيم','نون':'نُون','راء':'رَاء','لام':'لَام','سين':'سِين','كاف':'كَاف','ثاء':'ثَاء','جيم':'جِيم','حاء':'حَاء','خاء':'خَاء','دال':'دَال','ذال':'ذَال','زاي':'زَاي','شين':'شِين','صاد':'صَاد','ضاد':'ضَاد','ظاء':'ظَاء','عين':'عَيْن','غين':'غَيْن','فاء':'فَاء','هاء':'هَاء','واو':'وَاو','ياء':'يَاء','همزة':'هَمْزَة','قطة':'قِطَّة','قمر':'قَمَر','قلم':'قَلَم','قرد':'قِرْد','طبل':'طَبْل','طاسة':'طَاسَة','طير':'طَيْر','كرة':'كُرَة','نملة':'نَمْلَة','بقرة':'بَقَرَة','سمكة':'سَمَكَة','بطة':'بَطَّة','باب':'بَاب','بيت':'بَيْت','بحر':'بَحْر','أرنب':'أَرْنَب','أسد':'أَسَد','أذن':'أُذُن','تمر':'تَمْر','تاج':'تَاج','تين':'تِين','توت':'تُوت','مطر':'مَطَر','موز':'مَوْز','ماء':'مَاء','نمر':'نَمِر','نمل':'نَمْل','نجم':'نَجْم','نحل':'نَحْل','رمل':'رَمْل','رقم':'رَقْم','ريح':'رِيح','لبن':'لَبَن','لسان':'لِسَان','لعبة':'لُعْبَة','سمك':'سَمَك','سلة':'سَلَّة','ساعة':'سَاعَة','كلب':'كَلْب','كتاب':'كِتَاب','كأس':'كَأْس','ثعلب':'ثَعْلَب','ثلج':'ثَلْج','ثوب':'ثَوْب','جمل':'جَمَل','جزر':'جَزَر','جبل':'جَبَل','حصان':'حِصَان','حوت':'حُوت','حليب':'حَلِيب','خبز':'خُبْز','خيمة':'خَيْمَة','خروف':'خَرُوف','دب':'دُبّ','ديك':'دِيك','دار':'دَار','ذرة':'ذُرَة','ذئب':'ذِئْب','ذهب':'ذَهَب','زهرة':'زَهْرَة','زيت':'زَيْت','زر':'زِرّ','شمس':'شَمْس','شجرة':'شَجَرَة','شاي':'شَاي','صقر':'صَقْر','صورة':'صُورَة','صوت':'صَوْت','ضفدع':'ضِفْدَع','ضوء':'ضَوْء','ضرس':'ضِرْس','ظرف':'ظَرْف','ظل':'ظِلّ','ظبي':'ظَبْي','عسل':'عَسَل','عنب':'عِنَب','غيمة':'غَيْمَة','غزال':'غَزَال','غابة':'غَابَة','فيل':'فِيل','فأر':'فَأْر','فم':'فَم','هلال':'هِلَال','هاتف':'هَاتِف','هدية':'هَدِيَّة','وردة':'وَرْدَة','ورقة':'وَرَقَة','وجه':'وَجْه','يد':'يَد','يوم':'يَوْم','سماء':'سَمَاء'};
 const WORDS=[];Object.entries(WG).forEach(([l,a])=>a.forEach(([w,e,en])=>WORDS.push({w,e,say:w,en,l})));
 const $=id=>document.getElementById(id);
 let VOX=[],curSR=null,ttsU=null,noArT=0;
 function loadVox(){try{VOX=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVox();speechSynthesis.addEventListener('voiceschanged',loadVox)}catch(e){}
 function stopSR(){if(curSR){try{curSR.abort()}catch(e){}curSR=null}}
-function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');return}
+function tts(t,done){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
  const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;const av=VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
+ if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
- if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
+ if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){fin()}}
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
-function speak(t){
+let spSeq=0;
+function speak(t,done){const my=++spSeq,cb=done?()=>{if(my===spSeq)done()}:null,v=VOC[t]||t;
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t);if(!c)return tts(t);
+ const c=clips.get(t);if(!c)return tts(v,cb);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
+ curA=new Audio(c.url);if(cb)curA.onended=cb;curA.play().catch(()=>tts(v,cb))}
+/* say a vowelled question, then the sound to judge */
+function askThen(q,t){speak(q,()=>setTimeout(()=>speak(t),250))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
 async function loadClips(){try{db=await idb();const st=db.transaction('c').objectStore('c');
  await new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){clips.set(c.key,{url:URL.createObjectURL(c.value)});c.continue()}else res()};q.onerror=()=>res()})}catch(e){}}
@@ -719,11 +722,18 @@ function nqTap(el){const need=5,pl=mpool();
 /* ---------- NOORANI: MORE RULES (tanween, shadda, leen, qalqalah) ---------- */
 const TK=/[ًٌٍ]/;
 const NW='قَلَمٌ|✏️ بَيْتٌ|🏠 كِتَابٌ|📖 وَلَدٌ|👦 كَلْبٌ|🐶 جَمَلٌ|🐪 شَمْسٌ|☀️ قَمَرٌ|🌙 بَابٌ|🚪 شَجَرَةٌ|🌳 قِطَّةٌ|🐱 كُرَةٌ|⚽ سَمَكَةٌ|🐟 وَرْدَةٌ|🌹 طَائِرٌ|🐦 بَيْتًا|🏠 قَلَمًا|✏️ كِتَابًا|📖 وَلَدًا|👦 كَلْبًا|🐶 شَمْسًا|☀️ قَمَرًا|🌙 بَابًا|🚪 قِطَّةً|🐱 كُرَةً|⚽ وَرْدَةً|🌹 بَيْتٍ|🏠 قَلَمٍ|✏️ كِتَابٍ|📖 وَلَدٍ|👦 كَلْبٍ|🐶 بَابٍ|🚪 شَمْسٍ|☀️ قَمَرٍ|🌙 سَمَكَةٍ|🐟'.split(' ').map(x=>x.split('|'));
+/* tanween forms built from LEX nouns, so every letter has examples with tanween on that letter.
+   Skips: words that already end with a mark (shadda), madd/alif/hamza/ة endings, and diptotes (ممنوع من الصرف). */
+const TNX=new Set(['أَبْيَض','طَمَاطِم']);let TNW=null;
+function tnw(){if(TNW)return TNW;TNW=[];const hs=HL.map(h=>h[0]);
+ LEX.forEach(([w,e])=>{const t=toks(w),x=t[t.length-1],p=t[t.length-2];if(TNX.has(w)||x.m||!hs.includes(x.c)||!p)return;
+  if((x.c==='ي'&&p.m.includes('ِ'))||(x.c==='و'&&p.m.includes('ُ')))return;
+  TNW.push([w+'ٌ',e],[w+'ًا',e],[w+'ٍ',e])});return TNW}
 const mk=(f)=>w=>toks(w).map((x,i,t)=>f(x,i,t)?i:-1).filter(i=>i>=0);
 const rebuild=t=>t.map(x=>x.c+x.m).join('');
 const QL='قطبجد';
 const RULES={
- tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ً ٌ ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW,neg:()=>LEX,
+ tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ً ٌ ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW.concat(tnw()),neg:()=>LEX,
   lab:['✅ فيه تنوين','❌ لا يوجد تنوين'],hint:'ابحث عن الحرف الذي عليه علامتان (وبعد تنوين الفتح ألف)',
   vr:w=>w.replace(/ًا$/,'َ').replace(/ً/g,'َ').replace(/ٌ/g,'ُ').replace(/ٍ/g,'ِ'),
   cmp:c=>[[c+'َ',c+'ًا','فتحة','تنوين فتح: نضيف ألفًا (ـًا)',1,2],[c+'ُ',c+'ٌ','ضمّة','تنوين ضمّ (ـُنْ)',1,2],[c+'ِ',c+'ٍ','كسرة','تنوين كسر (ـِنْ)',1,2]],letters:null},
@@ -748,7 +758,9 @@ function rLesson(el){const k=N3.ch,R=RULES[k],hs=R.letters?[...R.letters]:HL.map
  R.cmp(N3.c).forEach(r=>{const row=aDiv('row');row.style.gap='10px';
   [[r[0],r[2],r[4],false],[r[1],r[3],r[5],true]].forEach(([t,lab,bt,hl])=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b>'+t+'</b><small>'+lab+'</small><div class="mbar">'+'<i></i>'.repeat(bt)+'</div>';b.onclick=()=>{speak(t);stretch(b.querySelector('.mbar'),bt)};row.appendChild(b)});el.appendChild(row)});
  el.appendChild(aDiv('say','اضغط على كل بطاقة لتسمع الفرق 🔊'));
- const ex=rpool(k).pos.filter(x=>x.n===1).sort(()=>Math.random()-.5).slice(0,4),ws=aDiv('row');ws.style.flexWrap='wrap';ws.style.gap='8px';
+ const tgt=x=>{const i=R.idx(x.w)[0],t=toks(x.w);return (k==='ln'?t[i-1]:t[i]).c};
+ const ex=rpool(k).pos.filter(x=>x.n===1&&tgt(x)===N3.c).sort(()=>Math.random()-.5).slice(0,4),ws=aDiv('row');
+ if(!ex.length)el.appendChild(aDiv('say','لا توجد كلمات لهذا الحرف بعد، جرّب حرفًا آخر'));ws.style.flexWrap='wrap';ws.style.gap='8px';
  ex.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.style.flex='1 1 40%';b.innerHTML='<b class="mw" style="font-size:36px;display:block">'+wHr(x.w,k,true)+'</b><small>'+x.e+'</small>';b.onclick=()=>speak(x.w);ws.appendChild(b)});el.appendChild(ws);
  const r=aDiv('row');r.appendChild(aBtn('✅ فهمت',()=>{if(!P.nq[k+'l']){P.nq[k+'l']=1;reward(8);toast('⭐ أحسنت')}else save();N3.v='menu';nqDraw()},'x'));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 function rBack(el,hear){const r=aDiv('row');if(hear)r.appendChild(aBtn('🔊 استمع',hear));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
@@ -1174,7 +1186,7 @@ $('rclear').onclick=rowsBuild;$('rhear').onclick=()=>speak(LET[cur].name);
 /* ---------- ADVANCED LEVEL: letter forms, long vowels, tanween, sentences ---------- */
 const NJ='أادذرزوءة',FN=['منفصل','بداية','وسط','نهاية'];
 const LADD={m:[['\u064E\u0627','aa'],['\u0650\u064A','ii'],['\u064F\u0648','uu']],t:[['\u064B','an'],['\u064D','in'],['\u064C','un']]};
-const SEN=[['هذه قطة','🐱'],['هذا كلب','🐶'],['القمر جميل','🌙'],['الشمس حارة','☀️'],['الماء بارد','💧'],['التمر لذيذ','🌴'],['البطة تسبح','🦆'],['الأسد قوي','🦁'],['الفيل كبير','🐘'],['السمك في الماء','🐟'],['الطائر في السماء','🐦'],['القطة تشرب اللبن','🥛']];
+const SEN=[['هَذِهِ قِطَّةٌ','🐱'],['هَذَا كَلْبٌ','🐶'],['الْقَمَرُ جَمِيلٌ','🌙'],['الشَّمْسُ حَارَّةٌ','☀️'],['الْمَاءُ بَارِدٌ','💧'],['التَّمْرُ لَذِيذٌ','🌴'],['الْبَطَّةُ تَسْبَحُ','🦆'],['الْأَسَدُ قَوِيٌّ','🦁'],['الْفِيلُ كَبِيرٌ','🐘'],['السَّمَكُ فِي الْمَاءِ','🐟'],['الطَّائِرُ فِي السَّمَاءِ','🐦'],['الْقِطَّةُ تَشْرَبُ اللَّبَنَ','🥛']];
 let am='f',aL=2,aM=2,aQ=null,aS=null,aF=0;
 const forms=ch=>NJ.includes(ch)?[ch,null,null,'\u200D'+ch]:[ch,ch+'\u200D','\u200D'+ch+'\u200D','\u200D'+ch];
 function aPick(list,sel,fn){const d=document.createElement('div');d.className='picker';
@@ -1187,7 +1199,7 @@ function advDraw(){
  if(am==='f')advForms(el);else if(am==='s')advSen(el);else advLad(el)}
 document.querySelectorAll('#advtabs button').forEach(b=>b.onclick=()=>{am=b.dataset.m;aQ=null;advDraw()});
 function advQuiz(){const js=LET.map(l=>l.ch).filter(c=>!NJ.includes(c)),c=js[Math.random()*js.length|0],i=Math.random()*4|0;
- aQ={s:forms(c)[i],i};advDraw()}
+ aQ={s:forms(c)[i],i};advDraw();speak('أَيْنَ يَقَعُ هَذَا الشَّكْلُ فِي الْكَلِمَةِ؟')}
 function advForms(el){
  const ch=LET[aL].ch;
  el.appendChild(aPick(LET.map(l=>l.ch),aL,i=>{aL=i;aQ=null;advDraw()}));
@@ -1214,7 +1226,7 @@ function advLad(el){
  el.appendChild(g);
  const r=aDiv('row');
  if(aQ)r.appendChild(aBtn('🔊 استمع',()=>speak(c+lad[aQ.v][0])));
- r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:Math.random()*hs.length|0,v:Math.random()*3|0};advDraw();speak(hs[aQ.l]+lad[aQ.v][0])},'x'));
+ r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:Math.random()*hs.length|0,v:Math.random()*3|0};advDraw();askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ',hs[aQ.l]+lad[aQ.v][0])},'x'));
  el.appendChild(r)}
 function advSen(el){
  if(!aS){const i=Math.random()*SEN.length|0,w=SEN[i][0].split(' ');let o=w.slice().sort(()=>Math.random()-.5);if(o.join(' ')===w.join(' '))o.reverse();aS={i,w,o,p:[]}}
@@ -1365,7 +1377,7 @@ function rdQuiz(el,st){
  el.appendChild(o)}
 
 /* ---------- WORDS UNDER EACH LETTER: at the start, in the middle, at the end ---------- */
-const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 مَامَا|👩 بَابَا|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُب|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِي|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّي|🤎 قَوِي|💪 وَرْدِي|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
+const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 أُمِّي|👩 أَبِي|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُبّ|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِي|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّي|🤎 قَوِي|💪 وَرْدِي|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
 const lt=w=>[...strip(w)].map(nz);
 const HZ='ءأإؤئ',rawL=w=>{const e=[];for(const c of w){if(/[\u064B-\u065F\u0670\u0640]/.test(c)){if(e.length)e[e.length-1].m+=c}else e.push({c,m:''})}
   return e.map((x,i)=>{const p=i?e[i-1].m:'';/* madd (long vowel) letters are not counted as the consonant */
@@ -1486,7 +1498,7 @@ function hDraw(){
 }
 function startChal(){
  chal={l:Math.random()*HL.length|0,v:Math.random()*3|0};hv=-1;dbl=false;
- $('hsay').textContent='ما الحركة؟ استمع ثم اختر القبّعة';hDraw();speak(HL[chal.l][0]+HV[chal.v].m);
+ $('hsay').textContent='ما الحركة؟ استمع ثم اختر القبّعة';hDraw();askThen('مَا الْحَرَكَةُ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْقُبَّعَةَ',HL[chal.l][0]+HV[chal.v].m);
 }
 function hat(i,btn){
  if(chal){
