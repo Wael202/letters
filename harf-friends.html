@@ -101,6 +101,12 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .picker button.done::after{content:"★";position:absolute;top:-6px;left:-4px;font-size:18px;color:var(--c4);font-family:system-ui}
 .stage{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:14px;text-align:center}
 .creature{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
+#blob{width:96px;height:90px;border-radius:50%}
+#blob .eye,#blob .mouth{display:none}
+#blob .av{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;transition:filter .3s,opacity .3s}
+#blob.sleep .av{filter:grayscale(.7);opacity:.7}
+#blob.sleep::after{content:"💤";position:absolute;top:-10px;left:-4px;font-size:22px}
+.avh{font-size:14px;color:var(--soft);margin:10px 0 4px;text-align:center}
 .blob{width:84px;height:70px;border-radius:50% 50% 46% 46%;background:var(--c2);position:relative;transition:transform .3s,background .3s}
 .eye{position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:#fff;overflow:hidden}
 .eye::after{content:"";position:absolute;left:3px;top:4px;width:7px;height:7px;border-radius:50%;background:#2b2350;transition:.2s}
@@ -195,7 +201,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <button class="step" id="arr" style="display:block;margin:0 auto 10px"></button>
 <div class="tabs"><button id="m1" aria-selected="true">حرف كبير</button><button id="m2" aria-selected="false">صفوف التدريب</button></div>
 <div class="stage" id="big">
-<div class="creature"><div class="blob sleep" id="blob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
+<div class="creature"><div class="blob sleep" id="blob"><span class="av" id="bav" aria-hidden="true"></span><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
 <div class="say" id="say">ارسم الحرف بإصبعك لتوقظ صديقك</div>
 <canvas id="pad"></canvas>
 <div class="meter"><i id="bar"></i></div>
@@ -595,7 +601,9 @@ function sndTest(){
  +'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
  const r=$('ovr');if(r)r.onclick=sndTest}
 $('csnd').onclick=sndTest;
-function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name}
+function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;const v=$('bav');if(v)v.textContent=a.av}
+/* avatars: 6 girls, 6 boys (the child's friend in the Letters screen), then animals and shop friends */
+const AVG=['👧','👧🏻','👧🏽','👧🏾','👸','🦸‍♀️'],AVB=['👦','👦🏻','👦🏽','👦🏾','🤴','🦸‍♂️'],AVA=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'];
 function profiles(){
  ov('<div class="top"><h1>من يلعب الآن؟<small>Who is playing?</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="prl"></div>');
  const l=$('prl');
@@ -608,12 +616,12 @@ function profiles(){
  if(PR.list.length<3){const a=aBtn('＋ إضافة طفل',()=>profForm(null),'x');l.appendChild(aDiv('row')).appendChild(a)}
  else l.appendChild(aDiv('say','الحد الأقصى ٣ أطفال على هذا الجهاز'));
  l.appendChild(aDiv('row')).appendChild(aBtn('👨‍👩‍👧 لوحة الأهل',()=>gate(()=>dash()),'alt'))}
-function profForm(p){const AV=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'].concat(P.own||[]);let av=p?p.av:AV[PR.list.length%AV.length];
+function profForm(p){const own=(P.own||[]).filter(a=>!AVA.includes(a)),AV=AVG.concat(AVB,AVA,own);let av=p?p.av:(PR.list.length%2?AVB:AVG)[PR.list.length%6];
  ov('<div class="top"><h1>'+(p?'تعديل الملف':'طفل جديد')+'</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<input id="pname" maxlength="12" placeholder="الاسم" value="'+(p?esc(p.name):'')+'" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)">'
-  +'<div class="picker" id="pav" style="margin-top:12px"></div><div class="row"><button class="btn" id="psv">حفظ</button></div>'
+  +'<div id="pav" style="margin-top:12px"></div><div class="row"><button class="btn" id="psv">حفظ</button></div>'
   +(p&&PR.list.length>1?'<div class="row"><button class="btn alt" id="pdel" style="color:#e5484d">🗑 حذف هذا الملف</button></div>':''));
- const row=$('pav'),draw=()=>{row.innerHTML='';AV.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a===av?'sel':'';b.onclick=()=>{av=a;draw()};row.appendChild(b)})};draw();
+ const row=$('pav'),draw=()=>{row.innerHTML='';[['👧 بنات',AVG],['👦 أولاد',AVB],['🐾 حيوانات وأصدقاء',AVA.concat(own)]].forEach(([h,L])=>{row.appendChild(aDiv('avh',h));const g=aDiv('picker');L.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a===av?'sel':'';b.setAttribute('aria-label',h+' '+a);b.style.fontSize='30px';b.onclick=()=>{av=a;draw()};g.appendChild(b)});row.appendChild(g)})};draw();
  $('psv').onclick=()=>{const n=$('pname').value.trim()||'طفل';if(p){p.name=n;p.av=av}else PR.list.push({id:'p'+Date.now().toString(36),name:n,av});savePR();paintProfile();profiles()};
  const d=$('pdel');if(d){let c=0;d.onclick=()=>{if(!c){c=1;d.textContent='اضغط مرة أخرى للتأكيد — سيُحذف تقدّمه';return}
   try{localStorage.removeItem('harf-v1:'+p.id)}catch(e){}PR.list=PR.list.filter(x=>x.id!==p.id);if(PR.active===p.id)PR.active=PR.list[0].id;savePR();location.reload()}}}

@@ -786,6 +786,13 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        @check('G16', 'F11.1', 'Avatar picker offers 6 girls and 6 boys; the chosen avatar is the friend in the Letters screen')
+        def _():
+            r = ev(pg, """()=>{pgOk=Date.now();profForm(PR.list[0]);const n=document.querySelectorAll('#pav button').length;
+               const b=[...document.querySelectorAll('#pav button')].find(x=>x.textContent==='👦🏽');b.click();document.getElementById('psv').click();
+               return {g:AVG.length,b:AVB.length,n,av:PR.list[0].av,friend:document.getElementById('bav').textContent}}""")
+            return r['g'] == 6 and r['b'] == 6 and r['n'] >= 12 and r['av'] == '👦🏽' and r['friend'] == '👦🏽', r
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():

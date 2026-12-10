@@ -20,6 +20,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Rule lessons show only examples on the chosen letter: tanween on ت shows بَيْتٌ، صَوْتًا، حُوتٍ… Tanween examples are built from `LEX` nouns (diptotes أَبْيَض، طَمَاطِم skipped). If a letter has no example (shadda, leen), the lesson says so instead of showing other letters. Needs teacher review | `tnw()`, `rLesson()` |
 | No مَامَا / بَابَا: replaced by أُمِّي and أَبِي. دُب corrected to دُبّ | `LEX` |
 | Challenge games (vowel hats, ladders, letter forms) read the question aloud, then the sound | `askThen()`, `startChal()`, `advQuiz()` |
+| The sleeping blob in the Letters screen is replaced by the child's own avatar (greyed with 💤 while asleep, full colour when the letter is traced). The avatar picker has 6 girls and 6 boys, then animals and shop friends. The vowel-hat friend keeps its blob, because its mouth shows each vowel | `#blob`, `AVG`, `AVB`, `profForm()` |
 
 ## Tracing (decided by the owner)
 
