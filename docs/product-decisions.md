@@ -21,6 +21,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 | No مَامَا / بَابَا: replaced by أُمِّي and أَبِي. دُب corrected to دُبّ | `LEX` |
 | Challenge games (vowel hats, ladders, letter forms) read the question aloud, then the sound | `askThen()`, `startChal()`, `advQuiz()` |
 | The sleeping blob in the Letters screen is replaced by the child's own avatar (greyed with 💤 while asleep, full colour when the letter is traced). The avatar picker has 6 girls and 6 boys, then animals and shop friends. The vowel-hat friend keeps its blob, because its mouth shows each vowel | `#blob`, `AVG`, `AVB`, `profForm()` |
+| The device voice may ignore marks (reads ذَيْل as ذِيل). Mitigations: the voice gets an explicit pausal sukun on the last letter; the parent can pick the clearest Arabic voice and compare ذَيْل/ذِيل, بَا/بَ in the sound check; the recording sheet has a «النورانية» tab (leen syllables and all lesson words) so a teacher's recording replaces the device voice. Recordings are the only guaranteed fix | `pausal()`, `tts()`, `sndTest()`, `sItems()` |
+| Noorani Qaida (Haqqani) lessons: requested; sources not reachable from the build environment yet. Do not write the lessons from memory; wait for the source (PDF) and a qualified reviewer | open |
 
 ## Tracing (decided by the owner)
 

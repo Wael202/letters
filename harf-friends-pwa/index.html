@@ -268,7 +268,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div id="sheet" hidden><div class="sin">
 <div class="top"><h1>سجّل صوتك<small>Record your own voice</small></h1><button class="btn alt" id="sclose" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>
 <div class="say">اضغط ● وانطق (حتى 4 ثوانٍ)، وسيسمع الطفل صوتك بدل الصوت الآلي. تُحفظ التسجيلات على هذا الجهاز فقط.</div>
-<div class="tabs"><button id="sl" aria-selected="true">الحروف</button><button id="sw" aria-selected="false">الكلمات</button><button id="ssy" aria-selected="false">المقاطع</button><button id="ssr" aria-selected="false">قراءة</button><button id="ssn" aria-selected="false">الجمل</button></div>
+<div class="tabs"><button id="sl" aria-selected="true">الحروف</button><button id="sw" aria-selected="false">الكلمات</button><button id="ssy" aria-selected="false">المقاطع</button><button id="ssr" aria-selected="false">قراءة</button><button id="ssn" aria-selected="false">الجمل</button><button id="snq" aria-selected="false">النورانية</button></div>
 <div class="say" id="scount"></div><div class="say" id="smsg" style="color:#e5484d"></div>
 <div id="slist"></div>
 <div id="sbar"><button class="btn" id="srec">●</button><button class="btn alt" id="sskip">تخطَّ ›</button></div>
@@ -338,9 +338,15 @@ let VOX=[],curSR=null,ttsU=null,noArT=0;
 function loadVox(){try{VOX=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVox();speechSynthesis.addEventListener('voiceschanged',loadVox)}catch(e){}
 function stopSR(){if(curSR){try{curSR.abort()}catch(e){}curSR=null}}
+/* pausal(): write the stop explicitly. A word whose last letter has no mark gets a sukun (ذَيْل -> ذَيْلْ),
+   so the voice does not guess a madd or a case ending. Madd endings (ـَا ـُو ـِي) and single letters are left alone. */
+function pausal(t){return String(t).split(' ').map(w=>{const e=[];for(const c of w){if(/[\u064B-\u0652\u0670]/.test(c)){if(e.length)e[e.length-1].m+=c}else e.push({c,m:''})}
+ if(e.length<2)return w;const x=e[e.length-1],p=e[e.length-2];if(x.m||!/[\u0621-\u064A]/.test(x.c)||'اىآأإ'.includes(x.c))return w;
+ if((x.c==='و'&&p.m.includes('ُ'))||(x.c==='ي'&&p.m.includes('ِ'))||!/[\u064B-\u0652]/.test(w))return w;return w+'\u0652'}).join(' ')}
 function tts(t,done){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;const av=VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
+ const u=new SpeechSynthesisUtterance(pausal(t));u.lang='ar-SA';u.rate=.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+ const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
@@ -351,7 +357,7 @@ const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 let spSeq=0;
 function speak(t,done){const my=++spSeq,cb=done?()=>{if(my===spSeq)done()}:null,v=VOC[t]||t;
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t);if(!c)return tts(v,cb);
+ const c=clips.get(t)||clips.get(String(t).replace(/[\u064B-\u0652]/g,''));if(!c)return tts(v,cb);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);if(cb)curA.onended=cb;curA.play().catch(()=>tts(v,cb))}
 /* say a vowelled question, then the sound to judge */
@@ -384,6 +390,7 @@ async function record(k,btn,done){
 function sItems(){
  if(sw==='r')return rwUnique();
  if(sw==='n')return SEN.map(s=>({k:s[0],b:s[1],s:s[0]}));
+ if(sw==='q'){const o=[];HL.forEach(([c,lat])=>[['َوْ','aw'],['َيْ','ay']].forEach(([m,l])=>o.push({k:c+m,b:c+m,s:lat+l+' · لين'})));LEX.forEach(([w,e])=>o.push({k:w,b:e,s:w}));return o}
  const o=sItems0();if(sw!=='s')return o;
  HL.forEach(([c,lat])=>['m','t'].forEach(m=>LADD[m].forEach(x=>o.push({k:c+x[0],b:c+x[0],s:lat+x[1]+' · '+(m==='m'?'مدّ':'تنوين')}))));
  return o}
@@ -400,7 +407,7 @@ function sheetDraw(go){
  if(lastSw!==sw){lastSw=sw;tgt=0}
  let n=0;while(n<items.length&&clips.has(items[tgt%items.length].k)){tgt++;n++}tgt%=items.length;
  const all=n>=items.length;
- $('sl').setAttribute('aria-selected',sw==='l');$('sw').setAttribute('aria-selected',sw==='w');$('ssy').setAttribute('aria-selected',sw==='s');$('ssn').setAttribute('aria-selected',sw==='n');$('ssr').setAttribute('aria-selected',sw==='r');
+ $('sl').setAttribute('aria-selected',sw==='l');$('sw').setAttribute('aria-selected',sw==='w');$('ssy').setAttribute('aria-selected',sw==='s');$('ssn').setAttribute('aria-selected',sw==='n');$('snq').setAttribute('aria-selected',sw==='q');$('ssr').setAttribute('aria-selected',sw==='r');
  $('scount').textContent='✓ '+items.filter(i=>clips.has(i.k)).length+' / '+items.length;
  const el=$('slist');el.innerHTML='';
  items.forEach((i,ix)=>{const r=document.createElement('div');r.className='rrow'+(ix===tgt&&!all?' cur':'');
@@ -419,7 +426,7 @@ function sheetDraw(go){
 }
 $('aud').onclick=()=>{$('sheet').hidden=false;sheetDraw()};
 $('sclose').onclick=()=>{if(rec)rec.stop();$('sheet').hidden=true};
-$('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()};
+$('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('snq').onclick=()=>{sw='q';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()};
 
 /* ---------- REWARDS & DAILY HABIT ---------- */
 /* ---------- PROFILES: up to 3 children on this device, each with their own progress ---------- */
@@ -600,8 +607,12 @@ function sndTest(){
  +'<div class="say">هل سمعت نغمة قصيرة ثم كلمة؟ إن لم تسمع شيئًا فجرّب الخطوات التالية:</div>'
  +'<div class="say">'+(ss?'✅ النطق متاح في هذا المتصفح':'❌ هذا المتصفح لا يدعم النطق')+'<br>'+(!vs.length?'❔ لم تُحمّل قائمة الأصوات بعد، جرّب مرة ثانية':(ar.length?'✅ يوجد صوت عربي: '+ar[0].name:'❌ لا يوجد صوت عربي مثبّت على الجهاز'))+'</div>'
  +'<div class="say" style="text-align:right;line-height:1.9">١. ارفع صوت الوسائط وأطفئ وضع الصامت (مفتاح الرنين على الآيفون).<br>٢. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم نزّل صوتًا.<br>٣. أندرويد: الإعدادات ← اللغة ← تحويل النص إلى كلام ← ثبّت العربية.<br>٤. افتح الصفحة مباشرة في Safari أو Chrome، فبعض التطبيقات المضمّنة تمنع الصوت.<br>٥. أو سجّل صوتك من زر 🎙️ — التسجيلات تعمل حتى بدون صوت عربي.</div>'
- +'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
- const r=$('ovr');if(r)r.onclick=sndTest}
+ +(ar.length?'<div class="say">اختر الصوت العربي الأوضح، ثم قارن: هل تسمع الفرق بين كل زوج؟</div><div class="picker" id="vch"></div><div class="picker" id="vcmp"></div><div class="say">إن لم تسمع الفرق فالصوت المثبّت لا يقرأ الحركات بدقة: سجّل النطق الصحيح من 🎙️ (تبويب «النورانية» و«المقاطع») وسيُستخدم تسجيلك دائمًا.</div>':'')+'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
+ const r=$('ovr');if(r)r.onclick=sndTest;
+ const vc=$('vch');if(vc){let cur='';try{cur=localStorage.getItem('harf-voice')||''}catch(e){}if(!ar.some(v=>v.name===cur))cur=ar[0].name;
+  ar.forEach(v=>{const b=document.createElement('button');b.textContent=v.name.replace(/\s*\(.*\)/,'').slice(0,18);b.style.width='auto';b.style.padding='0 12px';b.className=v.name===cur?'sel':'';
+   b.onclick=()=>{try{localStorage.setItem('harf-voice',v.name)}catch(e){}vc.querySelectorAll('button').forEach(x=>x.className='');b.className='sel';tts('ذَيْل')};vc.appendChild(b)});
+  [['ذَيْل','ذِيل'],['بَا','بَ'],['أَبْ','بِي']].forEach(([a,b2])=>[a,b2].forEach(w=>{const b=document.createElement('button');b.textContent=w;b.style.fontFamily='Amiri,serif';b.style.fontSize='24px';b.style.width='auto';b.style.padding='0 12px';b.onclick=()=>tts(w);$('vcmp').appendChild(b)}))}}
 $('csnd').onclick=sndTest;
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;const v=$('bav');if(v)v.textContent=a.av}
 /* avatars: 6 girls, 6 boys (the child's friend in the Letters screen), then animals and shop friends */
