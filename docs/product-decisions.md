@@ -27,6 +27,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Each path lesson shows 3 stars like the topic cards: ⭐ listened (a spelling line or «استمع»), ⭐ practised (a practice button), ⭐ finished («فهمت الدرس») (owner, Dec 2026) | Noorani path |
 | Each Noorani topic menu has a short line above the lesson and each game: what the child does and how many right answers earn the star (owner, Dec 2026) | Noorani menus |
 | The madd letter is highlighted by colour and a soft background, never underlined: a line under ا looked like a kasra (تَاِ) on iPhone (owner, Dec 2026) | Noorani madd |
+| Madd lesson examples follow the chosen letter: under ت only words where ت carries the madd (تَا، تُو، تِي); if there are none, a note says so (owner, Dec 2026) | Noorani madd |
 
 ## Tracing (decided by the owner)
 

@@ -670,7 +670,7 @@ const MDIA=/[ً-ٰٟـ]/;
 function toks(w){const e=[];for(const c of w){if(MDIA.test(c)){if(e.length)e[e.length-1].m+=c}else e.push({c,m:''})}return e}
 function maddIdx(w){const e=toks(w),r={};e.forEach((x,i)=>{const p=i?e[i-1].m:'';
  if(x.c==='ا'&&!x.m&&p.includes('َ'))r[i]='ا';else if(x.c==='و'&&!x.m&&p.includes('ُ'))r[i]='و';else if(x.c==='ي'&&!x.m&&p.includes('ِ'))r[i]='ي'});return r}
-const wHTML=(w,hl)=>{const m=maddIdx(w);return toks(w).map((x,i)=>'<span data-i="'+i+'"'+(hl&&m[i]?' class="md"':'')+'>'+x.c+x.m+'</span>').join('')};
+const wHTML=(w,hl)=>{const m=maddIdx(w),on=i=>Array.isArray(hl)?hl.includes(i):hl&&m[i];return toks(w).map((x,i)=>'<span data-i="'+i+'"'+(on(i)?' class="md"':'')+'>'+x.c+x.m+'</span>').join('')};
 let MP=null;
 function mpool(){if(MP)return MP;MP={'ا':[],'و':[],'ي':[],none:[],hard:[]};
  LEX.forEach(([w,e])=>{const m=maddIdx(w),t=[...new Set(Object.values(m))],k=toks(w);
@@ -778,9 +778,12 @@ function nqLesson(el){const ch=N3.ch,all=ch==='x',hs=HL.map(h=>h[0]);if(!hs.incl
    b.onclick=()=>{speak(txt);stretch(b.querySelector('.mbar'),beats)};return b};
   row.appendChild(mk(sh,1,false,'قصير · حركة'));row.appendChild(mk(lg,2,true,'مدّ · حركتان'));el.appendChild(row)});
  el.appendChild(aDiv('say','اضغط على كل بطاقة لتسمع الفرق 🔊'));
- const pl=mpool(),ex=types.flatMap(t=>pl[t].filter(x=>x.n===1).sort(()=>Math.random()-.5).slice(0,all?2:4));
+ /* examples: only words where the chosen letter carries this madd (تَا → words with تَا), and only that madd is highlighted */
+ const pl=mpool(),at=(x,t)=>{const m=maddIdx(x.w),k=toks(x.w);return Object.keys(m).map(Number).filter(i=>m[i]===t&&k[i-1]&&k[i-1].c===N3.c)},
+  ex=types.flatMap(t=>pl[t].map(x=>({...x,hi:at(x,t)})).filter(x=>x.hi.length).sort((a,b)=>a.n-b.n||Math.random()-.5).slice(0,all?2:4));
+ if(!ex.length)el.appendChild(aDiv('say','لا توجد كلمات فيها هذا المدّ مع حرف «'+N3.c+'» بعد، جرّب حرفًا آخر'));
  const ws=aDiv('row');ws.style.flexWrap='wrap';ws.style.gap='8px';
- ex.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.style.flex='1 1 40%';b.innerHTML='<b class="mw" style="font-size:36px;display:block">'+wHTML(x.w,true)+'</b><small>'+x.e+'</small>';b.onclick=()=>speak(x.w);ws.appendChild(b)});
+ ex.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.style.flex='1 1 40%';b.innerHTML='<b class="mw" style="font-size:36px;display:block">'+wHTML(x.w,x.hi)+'</b><small>'+x.e+'</small>';b.onclick=()=>speak(x.w);ws.appendChild(b)});
  el.appendChild(ws);
  const r=aDiv('row');r.appendChild(aBtn('✅ فهمت',()=>{if(!P.nq[ch+'l']){P.nq[ch+'l']=1;reward(8);toast('⭐ أحسنت')}else save();N3.v='menu';nqDraw()},'x'));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 const GNR={h:['👂','اسمع واختر'],s:['🧺','فرز'],t:['👆','اعثر على']};const GNX=()=>RULES[N3.ch]?GNR:GN;

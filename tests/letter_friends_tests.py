@@ -591,6 +591,15 @@ def main():
                return {n:m.length,lines:m.filter(e=>getComputedStyle(e).textDecorationLine!=='none').length,col:m.length?getComputedStyle(m[0]).color:''}}""")
             return r['n'] > 0 and r['lines'] == 0 and r['col'] != 'rgb(0, 0, 0)', r
 
+        @check('D28', 'F14.2', 'Madd lesson examples match the chosen letter: under ت only words where ت carries the madd, with only that madd highlighted')
+        def _():
+            r = ev(pg, """()=>{const bad=[];let shown=0,empty=0;for(const ch of ['ا','و','ي','x'])for(const [c] of HL){level3();N3.ch=ch;N3.c=c;N3.v='lesson';nqDraw();
+               const cards=[...document.querySelectorAll('#nqc b.mw')];if(!cards.length){empty++;if(!document.querySelector('#nqc').textContent.includes('لا توجد كلمات'))bad.push(ch+c+':no note');continue}
+               cards.forEach(b=>{shown++;const sp=[...b.children],md=sp.filter(e=>e.classList.contains('md'));
+                 if(!md.length||md.some(e=>{const p=e.previousElementSibling;return !p||p.textContent[0]!==c}))bad.push(ch+c+':'+b.textContent)})}
+               return {bad:bad.slice(0,8),shown,empty}}""")
+            return not r['bad'] and r['shown'] > 50, r
+
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
             r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);
