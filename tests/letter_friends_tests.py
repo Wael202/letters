@@ -608,10 +608,10 @@ def main():
                btn('تَسْبَحُ').click();btn('الْبَطَّةُ').click();return {n:SEN.length,bad,done:aS.p.join(' ')}}""")
             return r['n'] >= 30 and not r['bad'] and r['done'] == 'تَسْبَحُ الْبَطَّةُ', r
 
-        @check('D30', 'F3.1', 'Hat examples follow the chosen letter (shadda or sukun on that letter); the madd and tanween challenge asks about the chosen letter')
+        @check('D30', 'F3.1', 'Hat examples follow the chosen letter (shadda or sukun on that letter, or a practice syllable such as أَجُّ when no word exists); the madd and tanween challenge asks about the chosen letter')
         def _():
             r = ev(pg, """()=>{const bad=[];for(const [d,v] of [[true,0],[false,3]])HL.forEach((h,i)=>{hl=i;hv=v;dbl=d;chal=null;exFill();
-                 [...document.querySelectorAll('#hex button')].forEach(b=>{const w=b.textContent.split(' ')[1];if(!toks(w).some(x=>x.c===h[0]&&x.m.includes(d?'\u0651':'\u0652')))bad.push(h[0]+':'+w)})});
+                 const bs=[...document.querySelectorAll('#hex button')];if(!bs.length)bad.push(h[0]+':none');bs.forEach(b=>{const w=b.textContent.split(' ')[1];if(!toks(w).some(x=>x.c===h[0]&&x.m.includes(d?'\u0651':'\u0652')))bad.push(h[0]+':'+w)})});
                level(1);tab(4);am='m';aM=HL.findIndex(h=>h[0]==='ض');aQ=null;advDraw();[...document.querySelectorAll('button')].find(b=>b.textContent.includes('تحدَّ')).click();
                const q=[...document.querySelectorAll('.fc b')].map(b=>b.textContent[0]);aQ=null;am='f';advDraw();
                return {bad:bad.slice(0,6),q:q.join('')}}""")
