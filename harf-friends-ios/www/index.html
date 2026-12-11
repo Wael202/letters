@@ -362,10 +362,14 @@ function tts(t,done){let fired=false;const fin=()=>{if(fired)return;fired=true;i
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
+/* Built-in teacher recordings (filled by scripts/import_recordings.py; empty until recordings are supplied).
+   Keys are bkey() forms of the spoken syllable; a parent's own recording still wins. */
+/* BUILTIN-CLIPS-START */const BUILTIN={};/* BUILTIN-CLIPS-END */
+const bkey=t=>String(t).normalize('NFC').trim().replace(/\u064B\u0627$/,'\u064B');
 let spSeq=0;
 function speak(t,done){const my=++spSeq,cb=done?()=>{if(my===spSeq)done()}:null,v=VOC[t]||t;
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t)||clips.get(String(t).replace(/[\u064B-\u0652]/g,''));if(!c)return tts(v,cb);
+ const bu=BUILTIN[bkey(t)],c=clips.get(t)||clips.get(String(t).replace(/[\u064B-\u0652]/g,''))||(bu?{url:bu}:null);if(!c)return tts(v,cb);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);if(cb)curA.onended=cb;curA.play().catch(()=>tts(v,cb))}
 /* say a vowelled question, then the sound to judge */

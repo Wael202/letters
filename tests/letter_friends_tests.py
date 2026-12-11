@@ -590,6 +590,14 @@ def main():
             want = [unicodedata.normalize('NFC', w) for w in want]
             return r == want, r
 
+        @check('D24', 'F6.1', 'Built-in teacher recordings play before the device voice (بًا and بً share one); a parent recording still wins')
+        def _():
+            r = ev(pg, """()=>{const pl=[],P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){pl.push(this.src);return Promise.resolve()};
+               BUILTIN[bkey('نًا')]='data:audio/mpeg;base64,AAAA';window.__spoken.length=0;speak('نً');speak('نًا');const a=pl.length,sp=window.__spoken.length;
+               clips.set('نً',{url:'data:audio/mpeg;base64,UEFS'});speak('نً');const own=pl[pl.length-1];clips.delete('نً');delete BUILTIN[bkey('نًا')];
+               window.__spoken.length=0;speak('نً');const back=window.__spoken.length;HTMLMediaElement.prototype.play=P0;return {a,sp,own,back}}""")
+            return r['a'] == 2 and r['sp'] == 0 and r['own'] == 'data:audio/mpeg;base64,UEFS' and r['back'] == 1, r
+
         @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
         def _():
             r = ev(pg, """()=>new Promise(res=>{window.__spoken.length=0;startChal();setTimeout(()=>{const a=window.__spoken.slice();

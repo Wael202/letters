@@ -18,7 +18,8 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
 - Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
-- Speech: `speak()`, `tts()`, `listen()`, recordings in IndexedDB (`clips`).
+- Speech: `speak()`, `tts()` (with `tanw()`, `pausal()`, `maddSyl()`), `listen()`, recordings in IndexedDB (`clips`);
+  built-in teacher recordings in `BUILTIN` (only via `scripts/import_recordings.py`, list in `docs/recording-script.md`).
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
