@@ -84,7 +84,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
-| F14.6 | Noorani Qaida path: 14 lessons from Sheikh Haqqani's book in 5 stages (no Quranic text, no teacher-only lessons), each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice; each lesson shows 3 stars (listened, practised, finished) | 14 lessons open; links work; progress saved in `P.nql` and stars in `P.nqls` (D19, D25) |
+| F14.6 | Noorani Qaida path: 14 lessons from Sheikh Haqqani's book in 5 stages (no Quranic text, no teacher-only lessons), each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice; each lesson shows 3 stars (listened, practised, finished) | 14 lessons open; links work; progress saved in `P.nql` and stars in `P.nqls` (D19, D25); topic menus explain each activity (D26) |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |

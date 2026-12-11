@@ -157,6 +157,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .hbar{position:relative;height:26px;border-radius:13px;background:var(--line);overflow:hidden;direction:ltr;margin:10px 0}.hbar .z{position:absolute;top:0;bottom:0;background:rgba(59,182,165,.35)}.hbar .f{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff7a59}.hbar .k{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);opacity:.5}
 .hbar .t{position:absolute;top:4px;font-size:12px;font-weight:700}
 .mstars{font-size:22px;letter-spacing:2px}
+.nqd{display:flex;flex-direction:column;gap:4px}.nqdt{font-size:14px;text-align:start;margin:0;line-height:1.5}
 
 #lvs button{font-size:13px;padding:12px 2px}
 .wg{display:flex;gap:5px;direction:ltr;justify-content:center;align-items:flex-end;margin:10px 0}.wc{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;flex:1;max-width:58px}
@@ -751,10 +752,22 @@ function nqHome(el){
   b.innerHTML='<span style="font-family:Amiri,serif;font-size:40px;min-width:56px;text-align:center">'+R.ic+'</span><span style="flex:1"><b style="font-size:19px">'+R.n+'</b><br><small>'+R.sm+'</small></span><span class="mstars">'+'⭐'.repeat(n)+'☆'.repeat(3-n)+'</span>';
   b.onclick=()=>{N3.ch=k;N3.v='menu';nqDraw()};g2.appendChild(b)});
  el.appendChild(g2)}
+/* a short line above each activity in a topic menu: what the child does and what earns the star */
+function nqDesc(ch){const R=RULES[ch];
+ if(R)return {l:'اختر حرفًا واضغط البطاقات لتسمع الأمثلة والفرق، ثم اضغط «فهمت» ✅',
+  h:'تسمع كلمة، فاختر كتابتها الصحيحة من اثنتين. ٥ إجابات صحيحة = ⭐',
+  s:'تظهر كلمة، فاضغط «'+R.lab[0].replace(/^\S+\s/,'')+'» أو «'+R.lab[1].replace(/^\S+\s/,'')+'». ٦ إجابات صحيحة = ⭐',
+  t:'اضغط الحرف الذي فيه '+R.n+' في الكلمة. ٥ إجابات صحيحة = ⭐'};
+ return {l:'اختر حرفًا واضغط البطاقات لتسمع الفرق بين الصوت القصير والصوت الممدود، ثم اضغط «فهمت» ✅',
+  h:'يظهر مقطع. إن كان فيه مدّ فاضغط مطوّلًا (حركتين) ثم ارفع، وإن كان قصيرًا فاضغط ضغطة سريعة. ٥ إجابات صحيحة = ⭐',
+  s:'تظهر كلمة، فقرّر: فيها مدّ أم لا؟ ٦ إجابات صحيحة = ⭐',
+  t:'اضغط حرف المدّ في الكلمة. ٥ إجابات صحيحة = ⭐'}}
 function nqMenu(el){const ch=N3.ch,c=MCH.find(x=>x[0]===ch);
  el.appendChild(aDiv('say',RULES[ch]?RULES[ch].n+': '+RULES[ch].rule:(c?c[1]+': '+c[2]:'كل المدود معًا: ألف + واو + ياء')));
  const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
- [['l','📚','الدرس']].concat(Object.entries(RULES[ch]?GNR:GN).map(([k,v])=>[k,v[0],v[1]])).forEach(([k,ic,t])=>{const b=aBtn(ic+' '+t+((P.nq||{})[ch+k]?'  ✅':''),()=>{N3.g=k;N3.n=0;N3.q=null;N3.v=k==='l'?'lesson':'play';nqDraw()},k==='l'?'alt':'x');b.style.width='100%';g.appendChild(b)});
+ const ds=nqDesc(ch);el.appendChild(aDiv('avh','ابدأ بالدرس، ثم العب الألعاب الثلاث لتجمع ٣ نجوم ⭐'));
+ [['l','📚','الدرس']].concat(Object.entries(RULES[ch]?GNR:GN).map(([k,v])=>[k,v[0],v[1]])).forEach(([k,ic,t])=>{const w=aDiv('');w.className='nqd';const d=aDiv('say',ds[k]);d.className='say nqdt';w.appendChild(d);
+  const b=aBtn(ic+' '+t+((P.nq||{})[ch+k]?'  ✅':''),()=>{N3.g=k;N3.n=0;N3.q=null;N3.v=k==='l'?'lesson':'play';nqDraw()},k==='l'?'alt':'x');b.style.width='100%';w.appendChild(b);g.appendChild(w)});
  el.appendChild(g);const r=aDiv('row');r.appendChild(aBtn('↩ رجوع',()=>{N3.v='home';nqDraw()}));el.appendChild(r)}
 function stretch(bar,k){const b=[...bar.children];b.forEach(x=>x.classList.remove('on'));b.slice(0,k).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*450))}
 function nqLesson(el){const ch=N3.ch,all=ch==='x',hs=HL.map(h=>h[0]);if(!hs.includes(N3.c))N3.c=hs[0];

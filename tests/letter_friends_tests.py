@@ -578,6 +578,13 @@ def main():
                return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
             return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
 
+        @check('D26', 'F14.6', 'Each Noorani topic menu explains every activity (lesson and 3 games) in a line above its button')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const ch of ['ا','و','ي','x'].concat(Object.keys(RULES))){level3();N3.ch=ch;N3.v='menu';nqDraw();
+               const w=[...document.querySelectorAll('#nqc .nqd')];if(w.length!==4||w.some(x=>!x.querySelector('.nqdt')||x.querySelector('.nqdt').textContent.trim().length<15||!x.querySelector('button')))bad.push(ch)}
+               return bad}""")
+            return len(r) == 0, r
+
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
             r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);
