@@ -10,7 +10,7 @@ Speech synthesis, speech recognition, microphone and MediaRecorder are replaced 
 stubs so the tests are deterministic. Real iPhone Safari is NOT covered here: see
 the manual checklist in the test report.
 """
-import json, os, sys, time, re
+import json, unicodedata, os, sys, time, re
 from playwright.sync_api import sync_playwright
 
 HTML = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else \
@@ -582,6 +582,13 @@ def main():
                ['تُو','بُو','بَا بُو بِي','تُ','بَقَرَةٌ','نُور'].forEach(w=>tts(w));window.SpeechSynthesisUtterance=S;return rates.map(u=>[u.text,u.rate])}""")
             sl = [x[1] for x in r]
             return sl[:3] == [0.4, 0.4, 0.4] and sl[3:] == [0.8, 0.8, 0.8], r
+
+        @check('D23', 'F14.3', 'Tanween is spoken as its sound (بٍ -> بِنْ, بَيْتٍ -> بَيْتِنْ, قِطَّةً -> قِطَّتَنْ); screen text unchanged')
+        def _():
+            r = ev(pg, """()=>{window.__spoken.length=0;['بٍ','بًا','بٌ','بَيْتٍ','قِطَّةً','قَوِيٌّ','الْبَابُ كَبِيرٌ','نَمِر'].forEach(w=>tts(w));return window.__spoken.map(x=>x.normalize('NFC'))}""")
+            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتِنْ', 'قِطَّتَنْ', 'قَوِيُّنْ', 'الْبَابُ كَبِيرُنْ', 'نَمِرْ']
+            want = [unicodedata.normalize('NFC', w) for w in want]
+            return r == want, r
 
         @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
         def _():

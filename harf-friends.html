@@ -344,9 +344,14 @@ function pausal(t){return String(t).split(' ').map(w=>{const e=[];for(const c of
 /* a madd syllable on its own (بَا، تُو، بِي, or several of them): the voice says it as short as بَ, so it is
    spoken at half speed to stretch the vowel to two beats */
 const maddSyl=t=>{const p=String(t).trim().split(/\s+/);return p.length>0&&p.length<=3&&p.every(x=>/^[\u0621-\u064A](\u064E\u0627|\u064F\u0648|\u0650\u064A)$/.test(x))};
+/* tanw(): tanween is a nun sakinah that is said but not written, and the voice often drops it or reads the
+   letter's name (بٍ). Give the voice the sound as said: بٍ -> بِنْ, بَيْتًا -> بَيْتَنْ, قَوِيٌّ -> قَوِيُّنْ, قِطَّةً -> قِطَّتَنْ. Screen text is unchanged. */
+function tanw(t){return String(t).split(' ').map(w=>{const m=w.match(/^(.*?)(\u064B\u0627|[\u064B-\u064D])(\u0651?)([\u061F:،.!]*)$/)||w.match(/^(.*?)(\u0651)([\u064B-\u064D])([\u061F:،.!]*)$/);
+ if(!m)return w;let body=m[1],tn,sh;if(m[2]==='\u0651'){sh='\u0651';tn=m[3]}else{tn=m[2][0];sh=m[3]}
+ if(!body)return w;if(body.endsWith('\u0629'))body=body.slice(0,-1)+'\u062A';return body+sh+({'\u064B':'\u064E','\u064C':'\u064F','\u064D':'\u0650'})[tn]+'\u0646\u0652'+m[4]}).join(' ')}
 function tts(t,done){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(pausal(t));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+ const u=new SpeechSynthesisUtterance(pausal(tanw(t)));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
  const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
