@@ -41,4 +41,4 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Whenever the owner talks about publishing or releasing the app (App Store, TestFlight, web), remind them first:
   contact the publisher of «الرياض الندية شرح القاعدة النورانية» (صلاح بن محمد حمد) for permission, as its notice asks
   ("حقوق الطبع مكفولة لكل مسلم بشرط مراسلتنا"). The contact details are at the end of the book file the owner has.
-- Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words) is still open.
+- Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words, `SEN` sentences, `HEXW` hat words) is still open.

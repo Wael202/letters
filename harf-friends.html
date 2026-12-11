@@ -1600,10 +1600,12 @@ const HV=[{n:'فتحة',m:'\u064E',v:'a',c:'#ff7a59',k:'ma'},{n:'كسرة',m:'\u
 let hl=2,hv=-1,chal=null,dbl=false;
 const syl=()=>HL[hl][0]+(dbl?'\u0651':'')+HV[hv].m;
 const sp=()=>hv===3?'أَ'+HL[hl][0]+'\u0652':syl();
+/* extra hat examples so more letters have a shadda/sukun word (sun letters take a shadda after ال). Added Dec 2026: needs teacher review. */
+const HEXW="التُّفَّاح|🍎 الثَّعْلَب|🦊 الدِّيك|🐓 الذِّئْب|🐺 الزَّرَافَة|🦒 السَّمَكَة|🐟 الشَّمْس|☀️ الضِّفْدَع|🐸 الصَّقْر|🦅 الطَّائِرَة|✈️ الظَّرْف|✉️ النَّحْلَة|🐝 فَخّ|🪤 بَقَّال|🏪 مُلَوَّن|🌈 كَتْكُوت|🐣 جِذْع|🪵 مَضْرِب|🏸 بَغْل|🫏 مِكْنَسَة|🧹".split(' ').map(x=>x.split('|'));
 function exFill(){const el=$('hex');el.innerHTML='';
  /* examples follow the chosen letter: words where it carries a sukun (not a madd letter) or a shadda (same vowel first) */
  const c=HL[hl][0],m=HV[hv]?HV[hv].m:'',has=w=>toks(w).some((x,i)=>x.c===c&&(hv===3&&!dbl?x.m.includes('\u0652'):dbl&&x.m.includes('\u0651')));
- const L=chal||!(hv===3||dbl)?[]:LEX.filter(([w])=>has(w)).sort((a,b)=>(dbl?(toks(b[0]).some(x=>x.c===c&&x.m.includes(m))-toks(a[0]).some(x=>x.c===c&&x.m.includes(m))):0)||a[0].length-b[0].length).slice(0,3);
+ const L=chal||!(hv===3||dbl)?[]:LEX.concat(HEXW).filter(([w])=>has(w)).sort((a,b)=>(dbl?(toks(b[0]).some(x=>x.c===c&&x.m.includes(m))-toks(a[0]).some(x=>x.c===c&&x.m.includes(m))):0)||a[0].length-b[0].length).slice(0,3);
  if(!chal&&(hv===3||dbl)&&!L.length){const n=document.createElement('div');n.className='say';n.textContent='لا توجد كلمات لهذا الحرف بعد';el.appendChild(n)}
  L.forEach(([w,e])=>{const b=document.createElement('button');b.className='btn alt';b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.textContent=e+' '+w;b.onclick=()=>speak(w);el.appendChild(b)});}
 function hInit(){
