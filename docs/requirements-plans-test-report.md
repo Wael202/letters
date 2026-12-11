@@ -116,6 +116,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N10 | Content quality | All Arabic words, vowel marks and rules are reviewed by an Arabic teacher | review sign-off, not testable by script |
 | N11 | Motion | Confetti and animations respect the reduced-motion setting | setting check |
 | N12 | Audio | Sounds never autoplay without a tap | speech starts only after a user action |
+| N13 | Numbers | Numbers are shown in English digits (1 2 3), never Arabic-Indic (١ ٢ ٣) | page text and stroke numbers use 0-9 (A17) |
 
 ## 4. Improvement roadmap
 
@@ -191,7 +192,7 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 
 | Group | Checks | Requirements covered | What is exercised |
 | --- | --- | --- | --- |
-| A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
+| A Non-functional | A01 to A17 | N1 to N13, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, English digits |
 | B Letters | B01 to B16 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules, ه direction |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D19 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words, tanween examples on the chosen letter, no ماما/بابا, vowelled voice text, challenge questions read aloud |

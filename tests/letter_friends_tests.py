@@ -193,6 +193,14 @@ def main():
             ok = ev(pc, "document.querySelectorAll('#letters button').length") == 30
             return ok and len(pc.__errs) == 0, '; '.join(pc.__errs)[:150]
 
+        @check('A17', 'N13', 'Numbers use English digits: none of ٠-٩ in the page, the stroke numbers or a saved child name')
+        def _():
+            r = ev(pg, """()=>{const ar=/[\u0660-\u0669]/;const src=document.documentElement.outerHTML;const scr=[];
+               [()=>tab(1),()=>level(2),()=>{level3();N3.v='path';nqDraw()},()=>{level3();N3.ch='tn';N3.v='menu';nqDraw()},()=>{level(1);tab(4)}].forEach(f=>{f();if(ar.test(document.body.innerText))scr.push(f.toString())});
+               const nm=String('طفل \u0661').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);level(1);tab(1);
+               return {src:ar.test(src),scr,nm}}""")
+            return not r['src'] and not r['scr'] and r['nm'] == 'طفل 1', r
+
         @check('A16', 'N9', 'Progress survives a reload')
         def _():
             pr = new_page(b)

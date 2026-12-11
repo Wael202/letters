@@ -11,7 +11,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 
 ## Plans and decisions
 - Read `docs/product-decisions.md` before changing content or behaviour: it records the owner's decisions.
-- The roadmap, requirements (F1.1 to F17.2, N1 to N12) and test plan are in `docs/requirements-plans-test-report.md`.
+- The roadmap, requirements (F1.1 to F17.2, N1 to N13) and test plan are in `docs/requirements-plans-test-report.md`.
   Keep them in step when you add or change a feature.
 
 ## Code map (search for these comment banners in harf-friends.html)
