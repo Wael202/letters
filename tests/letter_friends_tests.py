@@ -578,6 +578,17 @@ def main():
                return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
             return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
 
+        @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
+        def _():
+            r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);
+               N3.li=2;N3.v='nl';nqDraw();const st=()=>document.querySelector('#lqst .mstars').textContent;const s0=st();
+               document.querySelector('#nqc .mcard').click();const s1=st();
+               [...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('قبّعات')).click();
+               level3();N3.li=2;N3.v='nl';nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
+               N3.v='path';nqDraw();const row=[...document.querySelectorAll('#nqc .mstars')][2].textContent,saved=JSON.parse(localStorage.getItem(KEY)).nqls;
+               return {n:z.length,empty:z.every(x=>x==='☆☆☆'),s0,s1,row,saved:!!(saved&&saved[2]&&saved[2].h&&saved[2].p)}}""")
+            return r['n'] == 14 and r['empty'] and r['s0'] == '☆☆☆' and r['s1'] == '⭐☆☆' and r['row'] == '⭐⭐⭐' and r['saved'], r
+
         @check('D21', 'F14.6', 'Noorani spelling lines: a word ending in ة spells it as «تَاء مَرْبُوطَة», never «تَا»')
         def _():
             r = ev(pg, """()=>LQ.flatMap(L=>L.sp).filter(x=>x.includes(':')&&/ة[\\u064B-\\u0652]*$/.test(x.split(':').pop().trim())&&/[ًٌٍ]/.test(x.split(':').pop())&&!x.includes('مَرْبُوطَة'))""")

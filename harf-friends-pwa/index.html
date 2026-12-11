@@ -712,22 +712,28 @@ const LQ=[
  {t:'تدريب: قراءة متّصلة',k:'نجمع كل ما تعلّمنا: الحركات، والتنوين، والمدّ، والسكون، والشدّة.',sp:['الْقِطَّةُ تَشْرَبُ اللَّبَنَ'],say:'الْقِطَّةُ تَشْرَبُ اللَّبَنَ',tip:'نقرأ ببطء ثم نسرّع قليلًا.',go:[['🧩 رتّب الجمل',goT(4,()=>{am='s';aS=null;advDraw()})]]}];
 /* the text a spelling card speaks (and its recording key): the part before ':' */
 const spKey=x=>x.split(':')[0].replace(/ = .*/,'').trim();
+/* path lesson stars: listened (a spelling line or «استمع»), practised (a practice button), finished («فهمت الدرس») */
+const lqSt=i=>{const x=(P.nqls||{})[i]||{};return [x.h,x.p,(P.nql||{})[i]].filter(Boolean).length};
+const lqMark=(i,k)=>{P.nqls=P.nqls||{};const x=P.nqls[i]=P.nqls[i]||{};if(!x[k]){x[k]=1;save()}};
+const lqStars=i=>{const n=lqSt(i);return '<span class="mstars" aria-label="'+n+' / 3">'+'⭐'.repeat(n)+'☆'.repeat(3-n)+'</span>'};
 function nqPath(el){P.nql=P.nql||{};const n=Object.keys(P.nql).filter(k=>k<LQ.length).length;
  el.appendChild(aDiv('say','📘 دروس القاعدة النورانية · '+n+' / '+LQ.length));
  LQS.forEach(([sn,st,ix])=>{el.appendChild(aDiv('avh','المرحلة '+sn+': '+st));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
   ix.forEach(i=>{const L=LQ[i],b=document.createElement('button');b.className='scard';b.style.cssText='display:flex;align-items:center;gap:12px;text-align:start';
-   b.innerHTML='<span style="font-size:22px;min-width:44px;text-align:center"><b>'+(i+1)+'</b></span><span style="flex:1"><b style="font-size:18px">'+L.t+'</b>'+'</span><span>'+(P.nql[i]?'✅':'○')+'</span>';
+   b.innerHTML='<span style="font-size:22px;min-width:44px;text-align:center"><b>'+(i+1)+'</b></span><span style="flex:1"><b style="font-size:18px">'+L.t+'</b>'+'</span>'+lqStars(i);
    b.onclick=()=>{N3.li=i;N3.v='nl';nqDraw()};g.appendChild(b)});el.appendChild(g)});
  const r=aDiv('row');r.appendChild(aBtn('↩ رجوع',()=>{N3.v='home';nqDraw()}));el.appendChild(r)}
 function nqNl(el){const i=N3.li,L=LQ[i];P.nql=P.nql||{};
  el.appendChild(aDiv('say','الدرس '+(i+1)+' من '+LQ.length));
  const h=aDiv('word');h.style.fontSize='26px';h.textContent=L.t;el.appendChild(h);
+ const sr=aDiv('say');sr.id='lqst';sr.innerHTML=lqStars(i)+'<br><small>⭐ استمع · ⭐ تدرّب · ⭐ أنهِ الدرس</small>';el.appendChild(sr);
+ const lqUp=k=>{lqMark(i,k);sr.querySelector('.mstars').outerHTML=lqStars(i)};
  el.appendChild(aDiv('say',L.k));
  if(L.sp.length){el.appendChild(aDiv('avh','طريقة التهجّي'));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
-  L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>speak(spKey(x));g.appendChild(b)});el.appendChild(g)}
- if(L.say){const r0=aDiv('row');r0.appendChild(aBtn('🔊 استمع',()=>speak(L.say)));el.appendChild(r0)}
+  L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>{lqUp('h');speak(spKey(x))};g.appendChild(b)});el.appendChild(g)}
+ if(L.say){const r0=aDiv('row');r0.appendChild(aBtn('🔊 استمع',()=>{lqUp('h');speak(L.say)}));el.appendChild(r0)}
  const tp=aDiv('say','👨‍👩‍👧 للأهل: '+L.tip);tp.style.textAlign='start';tp.style.fontSize='14px';el.appendChild(tp);
- L.go.forEach(([t,f])=>{const b=aBtn(t,f,'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)});
+ L.go.forEach(([t,f])=>{const b=aBtn(t,()=>{lqMark(i,'p');f()},'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)});
  const r=aDiv('row');
  r.appendChild(aBtn(P.nql[i]?'✅ أنهيت الدرس':'✅ فهمت الدرس',()=>{if(!P.nql[i]){P.nql[i]=1;reward(8);toast('⭐ أحسنت')}else save();N3.v=i+1<LQ.length?'nl':'path';if(i+1<LQ.length)N3.li=i+1;nqDraw()},'alt'));
  r.appendChild(aBtn('↩ الدروس',()=>{N3.v='path';nqDraw()}));el.appendChild(r)}
