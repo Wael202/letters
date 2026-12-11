@@ -351,9 +351,18 @@ const maddSyl=t=>{const p=String(t).trim().split(/\s+/);return p.length>0&&p.len
 function tanw(t){return String(t).split(' ').map(w=>{const m=w.match(/^(.*?)(\u064B\u0627|[\u064B-\u064D])(\u0651?)([\u061F:،.!]*)$/)||w.match(/^(.*?)(\u0651)([\u064B-\u064D])([\u061F:،.!]*)$/);
  if(!m)return w;let body=m[1],tn,sh;if(m[2]==='\u0651'){sh='\u0651';tn=m[3]}else{tn=m[2][0];sh=m[3]}
  if(!body)return w;if(body.endsWith('\u0629'))body=body.slice(0,-1)+'\u062A';return body+sh+({'\u064B':'\u064E','\u064C':'\u064F','\u064D':'\u0650'})[tn]+'\u0646\u0652'+m[4]}).join(' ')}
-function tts(t,done){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
+/* waqf(): read the way Arabic is read aloud: stop on the last word (كَبِيرٌ -> كَبِيرْ, كِتَابًا -> كِتَابَا,
+   سَعِيدَةٌ -> سَعِيدَةْ). Middle words keep their endings. Used for sentences and story words. */
+function waqf(t){const p=String(t).trim().split(/\s+/),i=p.length-1,m=p[i].match(/^(.*?)([\u061F:،.!]*)$/);let w=m[1];
+ if(/\u064B\u0627$/.test(w))w=w.replace(/\u064B\u0627$/,'\u064E\u0627');
+ else if(/[\u064B-\u0651]+$/.test(w)){const sh=/\u0651/.test(w.match(/[\u064B-\u0651]+$/)[0]);w=w.replace(/[\u064B-\u0651]+$/,'')+(sh?'\u0651':'')+'\u0652'}
+ p[i]=w+m[2];return p.join(' ')}
+/* voiceText(): isolated lesson sounds (بٍ، بًا بٍ بٌ، بَيْتٍ) say tanween as نون; sentences and story words stop on the last word */
+function voiceText(t,o){const x=String(t).trim(),ws=x.split(/\s+/),syl=ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2);
+ return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):tanw(x)}
+function tts(t,done,o){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(pausal(tanw(t)));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+ const u=new SpeechSynthesisUtterance(pausal(voiceText(t,o)));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
  const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
@@ -367,11 +376,11 @@ const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 /* BUILTIN-CLIPS-START */const BUILTIN={};/* BUILTIN-CLIPS-END */
 const bkey=t=>String(t).normalize('NFC').trim().replace(/\u064B\u0627$/,'\u064B');
 let spSeq=0;
-function speak(t,done){const my=++spSeq,cb=done?()=>{if(my===spSeq)done()}:null,v=VOC[t]||t;
+function speak(t,done,o){const my=++spSeq,cb=done?()=>{if(my===spSeq)done()}:null,v=VOC[t]||t;
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const bu=BUILTIN[bkey(t)],c=clips.get(t)||clips.get(String(t).replace(/[\u064B-\u0652]/g,''))||(bu?{url:bu}:null);if(!c)return tts(v,cb);
+ const bu=BUILTIN[bkey(t)],c=clips.get(t)||clips.get(String(t).replace(/[\u064B-\u0652]/g,''))||(bu?{url:bu}:null);if(!c)return tts(v,cb,o);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- curA=new Audio(c.url);if(cb)curA.onended=cb;curA.play().catch(()=>tts(v,cb))}
+ curA=new Audio(c.url);if(cb)curA.onended=cb;curA.play().catch(()=>tts(v,cb,o))}
 /* say a vowelled question, then the sound to judge */
 function askThen(q,t){speak(q,()=>setTimeout(()=>speak(t),250))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -1441,7 +1450,7 @@ function rdPage(el){
  const line=aDiv('sline');
  words.forEach((w,k)=>{const hp=(P.help||{})[strip(w)],helped=hp&&hp.n>0,show=rshow||rh.has(k)||st.s===1||(st.s===2&&k%2===0)||helped;
   const b=document.createElement('button');b.className='wd'+(rt.has(k)?' hit':'')+(helped?' help':'');b.textContent=show?w:strip(w);
-  b.onclick=()=>{if(rt.has(k)&&!show){rh.add(k);addHelp(w)}rt.add(k);speak(w);rdDraw()};line.appendChild(b)});
+  b.onclick=()=>{if(rt.has(k)&&!show){rh.add(k);addHelp(w)}rt.add(k);speak(w,null,{waqf:1});rdDraw()};line.appendChild(b)});
  el.appendChild(line);
  const r=aDiv('row');r.appendChild(aBtn('🔊 اقرأ لي',()=>speak(txt)));
  if(st.s>1)r.appendChild(aBtn(rshow?'🙈 أخفِ الحركات':'💡 أظهر الحركات',()=>{if(!rshow)words.forEach((w,k)=>{if(!(st.s===1||(st.s===2&&k%2===0)||rh.has(k)))addHelp(w)});rshow=!rshow;rdDraw()}));
