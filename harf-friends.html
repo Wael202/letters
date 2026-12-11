@@ -1352,7 +1352,7 @@ function advLad(el){
  el.appendChild(g);
  const r=aDiv('row');
  if(aQ)r.appendChild(aBtn('🔊 استمع',()=>speak(c+lad[aQ.v][0])));
- r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:Math.random()*hs.length|0,v:Math.random()*3|0};advDraw();askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ',hs[aQ.l]+lad[aQ.v][0])},'x'));
+ r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:aM,v:Math.random()*3|0};advDraw();askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ',hs[aQ.l]+lad[aQ.v][0])},'x'));
  el.appendChild(r)}
 let aF2=-1;
 function advSen(el){
@@ -1601,7 +1601,10 @@ let hl=2,hv=-1,chal=null,dbl=false;
 const syl=()=>HL[hl][0]+(dbl?'\u0651':'')+HV[hv].m;
 const sp=()=>hv===3?'أَ'+HL[hl][0]+'\u0652':syl();
 function exFill(){const el=$('hex');el.innerHTML='';
- const L=chal?[]:hv===3?[['كَلْب','🐶'],['وَرْدَة','🌹'],['تَمْر','🌴']]:dbl?[['قِطَّة','🐱'],['بَطَّة','🦆']]:[];
+ /* examples follow the chosen letter: words where it carries a sukun (not a madd letter) or a shadda (same vowel first) */
+ const c=HL[hl][0],m=HV[hv]?HV[hv].m:'',has=w=>toks(w).some((x,i)=>x.c===c&&(hv===3&&!dbl?x.m.includes('\u0652'):dbl&&x.m.includes('\u0651')));
+ const L=chal||!(hv===3||dbl)?[]:LEX.filter(([w])=>has(w)).sort((a,b)=>(dbl?(toks(b[0]).some(x=>x.c===c&&x.m.includes(m))-toks(a[0]).some(x=>x.c===c&&x.m.includes(m))):0)||a[0].length-b[0].length).slice(0,3);
+ if(!chal&&(hv===3||dbl)&&!L.length){const n=document.createElement('div');n.className='say';n.textContent='لا توجد كلمات لهذا الحرف بعد';el.appendChild(n)}
  L.forEach(([w,e])=>{const b=document.createElement('button');b.className='btn alt';b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.textContent=e+' '+w;b.onclick=()=>speak(w);el.appendChild(b)});}
 function hInit(){
  const hs=$('hats');HV.forEach((h,i)=>{const b=document.createElement('button');b.className='hat';b.style.borderColor=h.c;
@@ -1621,7 +1624,7 @@ function hDraw(){
  const s=document.createElement('b');
  if(hv<0){b.className='blob sleep';b.style.background='';s.textContent=HL[hl][0];s.style.color='var(--ghost)';$('hsyl').textContent='';$('hsay').textContent='ألبِس صديقك قبّعة سحرية'}
  else{const V=HV[hv];b.className='blob awake '+V.k+(dbl?' dbl':'');b.style.background=V.c;s.textContent=syl();
-  $('hsyl').textContent=(dbl?HL[hl][1]+HL[hl][1]:HL[hl][1])+V.v+(V.v?'':' (no vowel)');$('hsay').textContent=(dbl?'شدّة + ':'')+V.n}
+  $('hsyl').textContent=(dbl?HL[hl][1]+(HL[hl][1].length>1?'-':'')+HL[hl][1]:HL[hl][1])+V.v+(V.v?'':' (no vowel)');$('hsay').textContent=(dbl?'شدّة + ':'')+V.n}
  show.appendChild(s);exFill();
 }
 function startChal(){

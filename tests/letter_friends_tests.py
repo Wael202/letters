@@ -534,7 +534,7 @@ def main():
 
         @check('D13', 'F10.1', 'Sukun hat examples are real sukun words (no نَمْر; tiger is نَمِر)')
         def _():
-            r = ev(pg, """()=>{chal=null;hv=3;dbl=false;exFill();const t=[...document.querySelectorAll('#hex button')].map(b=>b.textContent);
+            r = ev(pg, """()=>{chal=null;hl=HL.findIndex(h=>h[0]==='ب');hv=3;dbl=false;exFill();const t=[...document.querySelectorAll('#hex button')].map(b=>b.textContent);
                const bad=t.filter(x=>!x.includes('\\u0652')||x.includes('نَمْر'));hv=-1;exFill();return {t,bad}}""")
             return len(r['t']) >= 3 and len(r['bad']) == 0, r
 
@@ -607,6 +607,15 @@ def main():
                level(1);tab(4);am='s';advDraw();const btn=t=>[...document.querySelectorAll('button')].find(b=>b.textContent===t);
                btn('تَسْبَحُ').click();btn('الْبَطَّةُ').click();return {n:SEN.length,bad,done:aS.p.join(' ')}}""")
             return r['n'] >= 30 and not r['bad'] and r['done'] == 'تَسْبَحُ الْبَطَّةُ', r
+
+        @check('D30', 'F3.1', 'Hat examples follow the chosen letter (shadda or sukun on that letter); the madd and tanween challenge asks about the chosen letter')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const [d,v] of [[true,0],[false,3]])HL.forEach((h,i)=>{hl=i;hv=v;dbl=d;chal=null;exFill();
+                 [...document.querySelectorAll('#hex button')].forEach(b=>{const w=b.textContent.split(' ')[1];if(!toks(w).some(x=>x.c===h[0]&&x.m.includes(d?'\u0651':'\u0652')))bad.push(h[0]+':'+w)})});
+               level(1);tab(4);am='m';aM=HL.findIndex(h=>h[0]==='ض');aQ=null;advDraw();[...document.querySelectorAll('button')].find(b=>b.textContent.includes('تحدَّ')).click();
+               const q=[...document.querySelectorAll('.fc b')].map(b=>b.textContent[0]);aQ=null;am='f';advDraw();
+               return {bad:bad.slice(0,6),q:q.join('')}}""")
+            return not r['bad'] and r['q'] == 'ضضض', r
 
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():

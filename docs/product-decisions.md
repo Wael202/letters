@@ -30,6 +30,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Madd lesson examples follow the chosen letter: under ت only words where ت carries the madd (تَا، تُو، تِي); if there are none, a note says so (owner, Dec 2026) | Noorani madd |
 | Tanween is spelled out as نْ for the voice only in short syllables (بٌ → بُنْ); whole words go to the voice as written (ثُومًا), because ثُومَنْ was read wrongly on iPhone (owner, Dec 2026) | Voice |
 | Sentence game has 35 sentences (23 added Dec 2026, need teacher review); for verbal sentences both orders (الْبَطَّةُ تَسْبَحُ / تَسْبَحُ الْبَطَّةُ) count as right (owner, Dec 2026) | Sentence game |
+| Hat examples (shadda, sukun) and the madd/tanween challenge follow the chosen letter; with no word for that letter a note says so (owner, Dec 2026) | Harakat, Advanced |
 
 ## Tracing (decided by the owner)
 
