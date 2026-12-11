@@ -28,6 +28,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Each Noorani topic menu has a short line above the lesson and each game: what the child does and how many right answers earn the star (owner, Dec 2026) | Noorani menus |
 | The madd letter is highlighted by colour and a soft background, never underlined: a line under ا looked like a kasra (تَاِ) on iPhone (owner, Dec 2026) | Noorani madd |
 | Madd lesson examples follow the chosen letter: under ت only words where ت carries the madd (تَا، تُو، تِي); if there are none, a note says so (owner, Dec 2026) | Noorani madd |
+| Tanween is spelled out as نْ for the voice only in short syllables (بٌ → بُنْ); whole words go to the voice as written (ثُومًا), because ثُومَنْ was read wrongly on iPhone (owner, Dec 2026) | Voice |
 
 ## Tracing (decided by the owner)
 

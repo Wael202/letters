@@ -357,9 +357,10 @@ function waqf(t){const p=String(t).trim().split(/\s+/),i=p.length-1,m=p[i].match
  if(/\u064B\u0627$/.test(w))w=w.replace(/\u064B\u0627$/,'\u064E\u0627');
  else if(/[\u064B-\u0651]+$/.test(w)){const sh=/\u0651/.test(w.match(/[\u064B-\u0651]+$/)[0]);w=w.replace(/[\u064B-\u0651]+$/,'')+(sh?'\u0651':'')+'\u0652'}
  p[i]=w+m[2];return p.join(' ')}
-/* voiceText(): isolated lesson sounds (بٍ، بًا بٍ بٌ، بَيْتٍ) say tanween as نون; sentences and story words stop on the last word */
+/* voiceText(): short syllables (بٍ، بًا بٍ بٌ) say tanween as نون; whole words go as written; sentences and story words stop on the last word */
 function voiceText(t,o){const x=String(t).trim(),ws=x.split(/\s+/),syl=ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2);
- return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):tanw(x)}
+ /* tanween spelled out as نْ only for short syllables (بٌ → بُنْ); a whole word goes as written (ثُومًا), which the voice reads better than ثُومَنْ */
+ return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):syl?tanw(x):x}
 function tts(t,done,o){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
  const u=new SpeechSynthesisUtterance(pausal(voiceText(t,o)));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}

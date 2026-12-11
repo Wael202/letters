@@ -623,10 +623,10 @@ def main():
             sl = [x[1] for x in r]
             return sl[:3] == [0.4, 0.4, 0.4] and sl[3:] == [0.8, 0.8, 0.8], r
 
-        @check('D23', 'F14.3', 'Lesson sounds say tanween as نون (بٍ -> بِنْ); sentences and story words stop on the last word (الْبَابُ كَبِيرْ); screen text unchanged')
+        @check('D23', 'F14.3', 'Syllables say tanween as نون (بٍ -> بِنْ), whole words go as written (بَيْتٍ); sentences and story words stop on the last word (الْبَابُ كَبِيرْ); screen text unchanged')
         def _():
-            r = ev(pg, """()=>{window.__spoken.length=0;['بٍ','بًا','بٌ','بَيْتٍ','قِطَّةً','قَوِيٌّ','الْبَابُ كَبِيرٌ','نَمِر'].forEach(w=>tts(w));tts('كَبِيرٌ',null,{waqf:1});tts('جَمِيلًا',null,{waqf:1});tts('بًا بٍ بٌ');return window.__spoken.map(x=>x.normalize('NFC'))}""")
-            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتِنْ', 'قِطَّتَنْ', 'قَوِيُّنْ', 'الْبَابُ كَبِيرْ', 'نَمِرْ', 'كَبِيرْ', 'جَمِيلَا', 'بَنْ بِنْ بُنْ']
+            r = ev(pg, """()=>{window.__spoken.length=0;['بٍ','بًا','بٌ','بَيْتٍ','قِطَّةً','قَوِيٌّ','الْبَابُ كَبِيرٌ','نَمِر'].forEach(w=>tts(w));tts('كَبِيرٌ',null,{waqf:1});tts('جَمِيلًا',null,{waqf:1});tts('بًا بٍ بٌ');tts('ثُومًا');return window.__spoken.map(x=>x.normalize('NFC'))}""")
+            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتٍ', 'قِطَّةً', 'قَوِيٌّ', 'الْبَابُ كَبِيرْ', 'نَمِرْ', 'كَبِيرْ', 'جَمِيلَا', 'بَنْ بِنْ بُنْ', 'ثُومًا']
             want = [unicodedata.normalize('NFC', w) for w in want]
             return r == want, r
 
