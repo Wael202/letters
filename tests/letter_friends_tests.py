@@ -571,6 +571,11 @@ def main():
                return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
             return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
 
+        @check('D21', 'F14.6', 'Noorani spelling lines: a word ending in ة spells it as «تَاء مَرْبُوطَة», never «تَا»')
+        def _():
+            r = ev(pg, """()=>LQ.flatMap(L=>L.sp).filter(x=>x.includes(':')&&/ة[\\u064B-\\u0652]*$/.test(x.split(':').pop().trim())&&/[ًٌٍ]/.test(x.split(':').pop())&&!x.includes('مَرْبُوطَة'))""")
+            return not r, r
+
         @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
         def _():
             r = ev(pg, """()=>new Promise(res=>{window.__spoken.length=0;startChal();setTimeout(()=>{const a=window.__spoken.slice();
