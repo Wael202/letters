@@ -297,6 +297,13 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
+        @check('B16', 'F1.3', 'The arrow for ha starts at the top and goes round the right side first, then back up the left')
+        def _():
+            r = ev(pg, """()=>{cur=LET.findIndex(l=>l.ch==='\u0647');setup();AR=post(chains(G,startFor(G,st),S));const c=AR[0],xs=G.map(p=>p.x),ys=G.map(p=>p.y);
+              const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),q=Math.floor(c.length/4),h=Math.floor(c.length*3/4);
+              const res={n:AR.length,top:(c[0].y-y0)/(y1-y0),right:(c[q].x-x0)/(x1-x0),left:(c[h].x-x0)/(x1-x0)};cur=0;setup();return res}""")
+            return r['n'] == 1 and r['top'] < .15 and r['right'] > .7 and r['left'] < .3, r
+
         @check('B15', 'F2.2', 'Practice rows are forgiving: a quick stroke drawn a little beside the guide still completes; going far outside undoes only that stroke')
         def _():
             close_ov(pg); ev(pg, "cur=LET.findIndex(l=>l.ch==='ب');setup();rowsBuild();mode(2)"); pg.wait_for_timeout(300)

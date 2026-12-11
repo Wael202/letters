@@ -538,10 +538,12 @@ function chainsOld(G,st,S){
  fx.forEach(c=>{const p=m[m.length-1];if(p&&Math.hypot(c[0].x-p[p.length-1].x,c[0].y-p[p.length-1].y)<lim*.9)m[m.length-1]=p.concat(c);else m.push(c)});
  return m}
 /* Arabic loops (و ه ف ق ص ض ع ...) are written counter-clockwise: if a closed loop was traced clockwise, reverse it */
-/* per-letter teaching rules: ه starts at the top and circles counter-clockwise (from the left); أ = body first (top to bottom), then the hamza */
+/* per-letter teaching rules: ه starts at the top and goes round to the right first, then back up the left (clockwise on screen); أ = body first (top to bottom), then the hamza */
 /* stroke extraction v2: body first, start at top-right, loops counter-clockwise, stray spurs dropped */
 /* ع غ: stroke 1 = small top half circle (start top right, go down and round); stroke 2 = big half circle from the right of the lower arm, going left */
 const WP={'\u0639':[[[.48,0],[.25,.02],[.05,.12],[.19,.27]],[[.82,.22],[.42,.36],[0,.6],[.2,.88],[.55,1],[1,.9]]]};WP['\u063a']=WP['\u0639'];
+/* ه: one stroke from the top, round the right side first (clockwise), along the bottom, up the left and back to the top */
+WP['\u0647']=[[[.45,0],[.85,.15],[1,.5],[.8,.88],[.45,1],[.05,.8],[0,.4],[.2,.06],[.4,0]]];
 /* hand-set stroke route (snapped onto the real centre line): start at the top, half circle, then down and round */
 function wpPath(G,g,wp,lim){
  const xs=g.map(i=>G[i].x),ys=g.map(i=>G[i].y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -573,8 +575,7 @@ function chains(G,st,S){
    /* start = top-right of what is left (ha: the very top) */
    let s;
    const L=LET[cur].ch,cx=(Math.min(...G.map(p=>p.x))+Math.max(...G.map(p=>p.x)))/2,loopFirst='\u0635\u0636'.includes(L)&&gi===0&&out.length===0;
-   if(L==='\u0647'&&gi===0&&out.length===0)s=u.reduce((a,i)=>G[i].y<G[a].y?i:a,u[0]);
-   else if(loopFirst){const r=u.filter(i=>G[i].x>cx);s=r.reduce((a,i)=>G[i].y<G[a].y?i:a,r[0])}
+   if(loopFirst){const r=u.filter(i=>G[i].x>cx);s=r.reduce((a,i)=>G[i].y<G[a].y?i:a,r[0])}
    else{const top=Math.min(...u.map(i=>G[i].y)),c=u.filter(i=>G[i].y<=top+R*2);s=c.reduce((a,i)=>G[i].x>G[a].x?i:a,c[0])}
    const A=walk(s);let b=-1,bd=lim;
    for(let j=0;j<G.length;j++)if(!vis[j]){const d=D(G[j],G[s]);if(d<bd){bd=d;b=j}}
