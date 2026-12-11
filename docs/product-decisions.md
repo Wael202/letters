@@ -26,6 +26,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Noorani Qaida path (Level 3 → «دروس القاعدة النورانية»): based on the 17 lessons of Sheikh Noor Muhammad Haqqani's book, summarised in our own words from the owner-supplied commentary «الرياض الندية» (صلاح بن محمد حمد). 14 lessons in 5 stages: letters, harakat and tanween, madd and leen, sukun, shadda. Owner's decision: no Quranic text and nothing only a teacher can pass on by recitation, so الحروف المقطّعة, shadda after madd (المدّ اللازم), noon sakinah and tanween rules, and ghunna notes were removed. Examples are everyday words. Needs teacher review before release | `LQ`, `LQS`, `nqPath()`, `nqNl()` |
 | Each path lesson shows 3 stars like the topic cards: ⭐ listened (a spelling line or «استمع»), ⭐ practised (a practice button), ⭐ finished («فهمت الدرس») (owner, Dec 2026) | Noorani path |
 | Each Noorani topic menu has a short line above the lesson and each game: what the child does and how many right answers earn the star (owner, Dec 2026) | Noorani menus |
+| The madd letter is highlighted by colour and a soft background, never underlined: a line under ا looked like a kasra (تَاِ) on iPhone (owner, Dec 2026) | Noorani madd |
 
 ## Tracing (decided by the owner)
 

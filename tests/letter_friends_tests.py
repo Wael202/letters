@@ -585,6 +585,12 @@ def main():
                return bad}""")
             return len(r) == 0, r
 
+        @check('D27', 'F14.2', 'The madd letter is marked by colour, never by a line under it (a line under ا looks like a kasra)')
+        def _():
+            r = ev(pg, """()=>{level3();N3.ch='ا';N3.c='ت';N3.v='lesson';nqDraw();const m=[...document.querySelectorAll('#nqc .md')];
+               return {n:m.length,lines:m.filter(e=>getComputedStyle(e).textDecorationLine!=='none').length,col:m.length?getComputedStyle(m[0]).color:''}}""")
+            return r['n'] > 0 and r['lines'] == 0 and r['col'] != 'rgb(0, 0, 0)', r
+
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
             r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);
