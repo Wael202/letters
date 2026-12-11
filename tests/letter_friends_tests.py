@@ -554,13 +554,13 @@ def main():
                const sb=SEN.filter(x=>!/[\\u064B-\\u0652]/.test(x[0])).map(x=>x[0]);return {sp,wb,lb,sb}}""")
             return r['sp'] == ['نَمِرْ', 'بَاءْ', 'وَرْدَةْ'] and not r['wb'] and not r['lb'] and not r['sb'], r
 
-        @check('D18', 'F10.4', 'Voice text: a final unmarked letter gets a sukun (ذَيْل -> ذَيْلْ); madd endings and old recording keys still work')
+        @check('D18', 'F10.4', 'Voice text: a final unmarked letter gets a sukun (ذَيْل -> ذَيْلْ); madd endings and old recording keys still work; every Noorani lesson sound can be recorded')
         def _():
             r = ev(pg, """()=>({a:pausal('ذَيْل'),b:pausal('ذِيل'),c:pausal('بِي'),d:pausal('بَا'),e:pausal('مرحبا بكم'),
                k:(()=>{clips.set('هذه قطة',{url:'x'});const ok=!!(clips.get('هَذِهِ قِطَّةٌ')||clips.get('هَذِهِ قِطَّةٌ'.replace(/[\u064B-\u0652]/g,'')));clips.delete('هذه قطة');return ok})(),
-               q:(sw='q',sItems().length)})""")
+               q:(sw='q',sItems().length),qs:(sw='q',LQ.every(L=>L.sp.every(x=>sItems().some(i=>i.k===spKey(x))))&&sItems().some(i=>i.k==='تَاء مَرْبُوطَة ضَمَّتَيْن تُنْ'))})""")
             ev(pg, "sw='l'")
-            return r['a'] == 'ذَيْلْ' and r['b'] == 'ذِيلْ' and r['c'] == 'بِي' and r['d'] == 'بَا' and r['e'] == 'مرحبا بكم' and r['k'] and r['q'] > 200, r
+            return r['a'] == 'ذَيْلْ' and r['b'] == 'ذِيلْ' and r['c'] == 'بِي' and r['d'] == 'بَا' and r['e'] == 'مرحبا بكم' and r['k'] and r['q'] > 200 and r['qs'], r
 
         @check('D19', 'F14.6', 'Noorani Qaida path: 14 lessons in 5 stages, no Quranic text or teacher-only lessons, each opens and its practice links work; finishing a lesson saves')
         def _():

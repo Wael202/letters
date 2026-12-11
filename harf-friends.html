@@ -388,7 +388,11 @@ async function record(k,btn,done){
 function sItems(){
  if(sw==='r')return rwUnique();
  if(sw==='n')return SEN.map(s=>({k:s[0],b:s[1],s:s[0]}));
- if(sw==='q'){const o=[];HL.forEach(([c,lat])=>[['َوْ','aw'],['َيْ','ay']].forEach(([m,l])=>o.push({k:c+m,b:c+m,s:lat+l+' · لين'})));LEX.forEach(([w,e])=>o.push({k:w,b:e,s:w}));return o}
+ if(sw==='q'){const o=[],seen=new Set(),add=(k,b,t)=>{if(!k||seen.has(k))return;seen.add(k);o.push({k,b,s:t})};
+  /* every sound the Noorani lessons play: spelling lines, lesson words, rule cards, leen syllables, lesson words */
+  LQ.forEach((L,i)=>{L.sp.forEach(x=>add(spKey(x),'📘'+(i+1),x));if(L.say)add(L.say,'📘'+(i+1),L.say)});
+  Object.values(RULES).forEach(R=>HL.forEach(([c])=>R.cmp(c).forEach(r=>{add(r[0],r[0],r[2]);add(r[1],r[1],r[3])})));
+  HL.forEach(([c,lat])=>[['َوْ','aw'],['َيْ','ay']].forEach(([m,l])=>add(c+m,c+m,lat+l+' · لين')));LEX.forEach(([w,e])=>add(w,e,w));return o}
  const o=sItems0();if(sw!=='s')return o;
  HL.forEach(([c,lat])=>['m','t'].forEach(m=>LADD[m].forEach(x=>o.push({k:c+x[0],b:c+x[0],s:lat+x[1]+' · '+(m==='m'?'مدّ':'تنوين')}))));
  return o}
@@ -682,6 +686,8 @@ const LQ=[
  {t:'الشدّة في كلمات، واللام الشمسية',k:'نقرأ كلمات فيها شدّة. اللام قبل الحرف الشمسي لا تُقرأ، ويُشدّد الحرف بعدها.',sp:['الشَّمْسُ: نَقْرَأُ أَشْ شَمْسُ','قِطَّةٌ: قَاف كَسْرَة طَاء سُكُون قِطْ، طَاء فَتْحَة: قِطَّ، تَاء مَرْبُوطَة ضَمَّتَيْن: قِطَّةٌ'],say:'الشَّمْسُ',tip:'الشدّة تُتهجّى حرفين: ساكنًا ثم متحرّكًا.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
  {t:'تدريب على الشدّة',k:'نتدرّب على قراءة كلمات أطول فيها شدّة وسكون ومدّ.',sp:['دَرَّاجَة','سَيَّارَة','نَظَّارَة'],say:'دَرَّاجَة',tip:'نقرأ ببطء، ونتهجّى الحرف المشدّد حرفين.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
  {t:'تدريب: قراءة متّصلة',k:'نجمع كل ما تعلّمنا: الحركات، والتنوين، والمدّ، والسكون، والشدّة.',sp:['الْقِطَّةُ تَشْرَبُ اللَّبَنَ'],say:'الْقِطَّةُ تَشْرَبُ اللَّبَنَ',tip:'نقرأ ببطء ثم نسرّع قليلًا.',go:[['🧩 رتّب الجمل',goT(4,()=>{am='s';aS=null;advDraw()})]]}];
+/* the text a spelling card speaks (and its recording key): the part before ':' */
+const spKey=x=>x.split(':')[0].replace(/ = .*/,'').trim();
 function nqPath(el){P.nql=P.nql||{};const n=Object.keys(P.nql).filter(k=>k<LQ.length).length;
  el.appendChild(aDiv('say','📘 دروس القاعدة النورانية · '+n+' / '+LQ.length));
  LQS.forEach(([sn,st,ix])=>{el.appendChild(aDiv('avh','المرحلة '+sn+': '+st));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
@@ -694,7 +700,7 @@ function nqNl(el){const i=N3.li,L=LQ[i];P.nql=P.nql||{};
  const h=aDiv('word');h.style.fontSize='26px';h.textContent=L.t;el.appendChild(h);
  el.appendChild(aDiv('say',L.k));
  if(L.sp.length){el.appendChild(aDiv('avh','طريقة التهجّي'));const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
-  L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>speak(x.split(':')[0].replace(/ = .*/,''));g.appendChild(b)});el.appendChild(g)}
+  L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>speak(spKey(x));g.appendChild(b)});el.appendChild(g)}
  if(L.say){const r0=aDiv('row');r0.appendChild(aBtn('🔊 استمع',()=>speak(L.say)));el.appendChild(r0)}
  const tp=aDiv('say','👨‍👩‍👧 للأهل: '+L.tip);tp.style.textAlign='start';tp.style.fontSize='14px';el.appendChild(tp);
  L.go.forEach(([t,f])=>{const b=aBtn(t,f,'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)});
