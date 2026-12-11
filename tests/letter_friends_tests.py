@@ -166,7 +166,7 @@ def main():
         for w in (360, 390, 430):
             pw = new_page(b, w)
 
-            @check('A1%d' % (1 + (360, 390, 430).index(w)), 'N7', 'No horizontal scroll at %d px in all main screens' % w)
+            @check('A1%d' % (1 + (360, 390, 430).index(w)), 'N7', 'No horizontal scroll at %d px in all main screens; word-reading rows keep their buttons inside' % w)
             def _():
                 bad = []
                 views = [('trace', "tab(1)"), ('build', "tab(2)"), ('harakat', "tab(3)"), ('adv', "tab(4)"), ('words', "tab(6)"),
@@ -175,6 +175,9 @@ def main():
                     ev(pw, js); pw.wait_for_timeout(120)
                     sw = ev(pw, "document.documentElement.scrollWidth-window.innerWidth")
                     if sw > 1: bad.append('%s +%dpx' % (n, sw))
+                ev(pw, "tab(6)"); pw.wait_for_timeout(120)
+                spill = ev(pw, """()=>{const b=[];document.querySelectorAll('.rc').forEach(rc=>{const R=rc.getBoundingClientRect();[...rc.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.left<R.left-1||r.right>R.right+1)b.push(rc.textContent.slice(0,6))})});return b}""")
+                if spill: bad.append('word rows spill: %s' % spill[:3])
                 return len(bad) == 0, ', '.join(bad)
 
         @check('A14', 'N6', 'Tap targets: buttons smaller than 44 px (informational)')

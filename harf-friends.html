@@ -31,10 +31,10 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .wd.hit{border-color:var(--c2);background:#3bb6a533}
 .scard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;background:var(--card);width:100%;text-align:right;color:var(--ink);font:inherit}
 .scard.lock{opacity:.75}
-.rc{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:8px}
+.rc{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px}
 .rc.ok{border-color:var(--c2);background:#3bb6a522}
-.re{font-size:34px}
-.rwd{flex:1;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:40px;text-align:center;line-height:1.5}
+.re{font-size:30px;flex-shrink:0}
+.rwd{flex:1;min-width:0;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(30px,10vw,40px);text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
 .ill{max-width:360px;margin:6px auto;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
 .ill svg{display:block;width:100%;height:auto}
@@ -54,7 +54,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .rrow{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:8px}
 .rb{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:30px;width:48px;text-align:center;line-height:1.2}
 .rs{flex:1;font-size:14px;color:var(--soft)}
-.ib{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:#e5484d;font-size:18px;padding:0}
+.ib{width:44px;height:44px;min-width:44px;flex-shrink:0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:#e5484d;font-size:18px;padding:0}
 .ib.rec{background:#e5484d;color:#fff;border-color:#e5484d}
 .rrow.cur{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}
 .btn.rec{background:#e5484d}
@@ -88,6 +88,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .cell::after{content:"";position:absolute;left:6px;right:6px;top:68%;border-top:2px dashed var(--line);pointer-events:none}
 .cell canvas{touch-action:none;display:block}
 .cell.ok{background:#3bb6a533;border-color:#3bb6a5}
+.cell .x::before{content:'';position:absolute;inset:-11px}/* 44px tap area around the small ✕ */
 .cell .x{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;border:0;background:var(--card);color:var(--soft);font-size:12px;line-height:22px;padding:0;z-index:2}
 .syl{direction:ltr;font-size:20px;font-weight:800;min-height:28px;color:var(--c3)}
 .blob.ms .mouth{width:20px;height:0;margin-left:-10px;border-radius:0}
@@ -168,7 +169,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .wt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}.wt.pop{animation:wpop .2s ease-in forwards}.wt.hint{animation:whint .5s ease-in-out infinite alternate}.wt.no{animation:shk .35s}
 @keyframes wpop{to{transform:scale(1.5);opacity:0}}@keyframes wdrop{from{transform:translateY(-14px);opacity:.4}}@keyframes whint{to{transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 0 8px #ffbf3c}}
 .wcd{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 10px;margin-bottom:6px;direction:rtl;transition:all .4s}.wcd.act{border-color:var(--c3)}.wcd.gone{transform:scale(.6);opacity:0;height:0;margin:0;padding:0;border:0;overflow:hidden}
-.wcd .em{font-size:34px;background:none;border:0;padding:0}.wsl{display:flex;gap:4px;flex:1;direction:rtl;flex-wrap:wrap}.wsl i{width:34px;height:40px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font:700 26px Amiri,serif;font-style:normal;color:#fff}.wsl i.f{border:0;background:var(--tc);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.wcd .em{font-size:34px;background:none;border:0;padding:0;min-width:44px;min-height:44px;flex-shrink:0}.wsl{display:flex;gap:4px;flex:1;direction:rtl;flex-wrap:wrap}.wsl i{width:34px;height:40px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font:700 26px Amiri,serif;font-style:normal;color:#fff}.wsl i.f{border:0;background:var(--tc);box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .wtx{font-family:Amiri,serif;font-size:20px;opacity:.5;margin-inline-start:auto}.wtx.dn{opacity:1;color:#2fa84f;font-weight:700}
 .flo{position:fixed;transform:translate(-50%,0);font-weight:800;font-size:22px;color:#b07d00;z-index:60;pointer-events:none;animation:flo .9s ease-out forwards;text-shadow:0 1px 0 #fff}@keyframes flo{to{transform:translate(-50%,-70px);opacity:0}}
 .coinbig{font-size:34px;font-weight:800}.shi{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 4px;font:inherit;color:var(--ink)}.shi b{font-size:38px}.shi.own{border-color:#3bb6a5}
@@ -743,7 +744,7 @@ function nqNl(el){const i=N3.li,L=LQ[i];P.nql=P.nql||{};
  r.appendChild(aBtn(P.nql[i]?'✅ أنهيت الدرس':'✅ فهمت الدرس',()=>{if(!P.nql[i]){P.nql[i]=1;reward(8);toast('⭐ أحسنت')}else save();N3.v=i+1<LQ.length?'nl':'path';if(i+1<LQ.length)N3.li=i+1;nqDraw()},'alt'));
  r.appendChild(aBtn('↩ الدروس',()=>{N3.v='path';nqDraw()}));el.appendChild(r)}
 function nqHome(el){
- const pb=document.createElement('button');pb.className='gmbig';pb.id='nqpath';pb.innerHTML='<span>📘</span><span><b>دروس القاعدة النورانية</b>'+LQ.length+' درسًا في '+LQS.length+' مراحل · '+Object.keys(P.nql||{}).filter(k=>k<LQ.length).length+' / '+LQ.length+'</span>';pb.onclick=()=>{N3.v='path';nqDraw()};el.appendChild(pb);
+ const pb=document.createElement('button');pb.className='gmbig';pb.id='nqpath';pb.innerHTML='<span>📘</span><span><b>دروس القاعدة النورانية</b>'+LQ.length+' درسًا في '+LQS.length+' مراحل · <span style="white-space:nowrap">'+Object.keys(P.nql||{}).filter(k=>k<LQ.length).length+' / '+LQ.length+'</span></span>';pb.onclick=()=>{N3.v='path';nqDraw()};el.appendChild(pb);
  el.appendChild(aDiv('say','القاعدة النورانية: المدّ — نمدّ الصوت حركتين 🎵'));
  const g=aDiv('cards');g.style.gridTemplateColumns='1fr';
  MCH.concat([['x','كل المدود معًا','ألف + واو + ياء']]).forEach(c=>{const b=document.createElement('button');b.className='scard';b.style.cssText='display:flex;align-items:center;gap:12px;text-align:start';
@@ -850,7 +851,7 @@ const mk=(f)=>w=>toks(w).map((x,i,t)=>f(x,i,t)?i:-1).filter(i=>i>=0);
 const rebuild=t=>t.map(x=>x.c+x.m).join('');
 const QL='قطبجد';
 const RULES={
- tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ً ٌ ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW.concat(tnw()),neg:()=>LEX,
+ tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ◌ً ◌ٌ ◌ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW.concat(tnw()),neg:()=>LEX,
   lab:['✅ فيه تنوين','❌ لا يوجد تنوين'],hint:'ابحث عن الحرف الذي عليه علامتان (وبعد تنوين الفتح ألف)',
   vr:w=>w.replace(/ًا$/,'َ').replace(/ً/g,'َ').replace(/ٌ/g,'ُ').replace(/ٍ/g,'ِ'),
   cmp:c=>[[c+'َ',c+'ًا','فتحة','تنوين فتح: نضيف ألفًا (ـًا)',1,2],[c+'ُ',c+'ٌ','ضمّة','تنوين ضمّ (ـُنْ)',1,2],[c+'ِ',c+'ٍ','كسرة','تنوين كسر (ـِنْ)',1,2]],letters:null},
@@ -920,10 +921,10 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  el.appendChild(aDiv('say','🎮 العب واجمع العملات 🪙 ثم اشترِ جوائزك!'));
  const c=aDiv('coinbig','🪙 '+(P.coins||0));el.appendChild(c);
  if(P.cd!==today()){const bn=10+Math.min(streak(),7)*2,b=aBtn('🎁 مكافأة اليوم +'+bn+' 🪙',()=>{P.cd=today();addCoins(bn);confetti(80);chime(2);toast('+'+bn+' 🪙');gmDraw()},'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)}
- const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات · المستوى '+P.wb.lv+'</span>';g.onclick=wbStart;el.appendChild(g);
+ const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات <span style="white-space:nowrap">· المستوى '+P.wb.lv+'</span></span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
- const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
- const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
+ const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط <span style="white-space:nowrap">· المستوى '+((P.fl||{}).lv||1)+'</span></span>';fb.onclick=flStart;el.appendChild(fb);
+ const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة <span style="white-space:nowrap">· المستوى '+((P.od||{}).lv||1)+'</span></span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
