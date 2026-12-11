@@ -1607,7 +1607,7 @@ const HEXW="التُّفَّاح|🍎 الثَّعْلَب|🦊 الدِّيك|�
 function exFill(){const el=$('hex');el.innerHTML='';
  /* examples follow the chosen letter: words where it carries a sukun (not a madd letter) or a shadda (same vowel first) */
  const c=HL[hl][0],m=HV[hv]?HV[hv].m:'',has=w=>toks(w).some((x,i)=>x.c===c&&(hv===3&&!dbl?x.m.includes('\u0652'):dbl&&x.m.includes('\u0651')));
- const L=chal||!(hv===3||dbl)?[]:LEX.concat(HEXW).filter(([w],i,A)=>has(w)&&A.findIndex(([v])=>v.replace(/^ال/,'').replace(/[\u064B-\u0652]/g,'')===w.replace(/^ال/,'').replace(/[\u064B-\u0652]/g,''))===i).sort((a,b)=>(dbl?(toks(b[0]).some(x=>x.c===c&&x.m.includes(m))-toks(a[0]).some(x=>x.c===c&&x.m.includes(m))):0)||a[0].length-b[0].length).slice(0,3);
+ const L=chal||!(hv===3||dbl)?[]:LEX.concat(HEXW).filter(([w])=>has(w)).filter(([w],i,A)=>A.findIndex(([v])=>v.replace(/^ال/,'').replace(/[\u064B-\u0652]/g,'')===w.replace(/^ال/,'').replace(/[\u064B-\u0652]/g,''))===i).sort((a,b)=>(dbl?(toks(b[0]).some(x=>x.c===c&&x.m.includes(m))-toks(a[0]).some(x=>x.c===c&&x.m.includes(m))):0)||a[0].length-b[0].length).slice(0,3);
  /* no word for this letter: practise syllables the Noorani way (أَبَّ = أَبْ + بَ; أَبْ إِبْ أُبْ) */
  if(!chal&&(hv===3||dbl)&&!L.length){const sy=dbl?[['أَ'+c+'\u0651'+m,'أَ'+c+'\u0652 + '+c+m]]:[['أَ'+c+'\u0652'],['إِ'+c+'\u0652'],['أُ'+c+'\u0652']];
   sy.forEach(([w,h])=>{const b=document.createElement('button');b.className='btn alt';b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.textContent='🔤 '+w+(h?' = '+h:'');b.onclick=()=>speak(w);el.appendChild(b)})}
