@@ -576,6 +576,13 @@ def main():
             r = ev(pg, """()=>LQ.flatMap(L=>L.sp).filter(x=>x.includes(':')&&/ة[\\u064B-\\u0652]*$/.test(x.split(':').pop().trim())&&/[ًٌٍ]/.test(x.split(':').pop())&&!x.includes('مَرْبُوطَة'))""")
             return not r, r
 
+        @check('D22', 'F14.1', 'Madd syllables are spoken slowly so the vowel lasts two beats (تُو، بُو); short syllables and words keep the normal speed')
+        def _():
+            r = ev(pg, """()=>{const rates=[];const S=window.SpeechSynthesisUtterance;window.SpeechSynthesisUtterance=function(t){S.call(this,t);rates.push(this)};
+               ['تُو','بُو','بَا بُو بِي','تُ','بَقَرَةٌ','نُور'].forEach(w=>tts(w));window.SpeechSynthesisUtterance=S;return rates.map(u=>[u.text,u.rate])}""")
+            sl = [x[1] for x in r]
+            return sl[:3] == [0.4, 0.4, 0.4] and sl[3:] == [0.8, 0.8, 0.8], r
+
         @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
         def _():
             r = ev(pg, """()=>new Promise(res=>{window.__spoken.length=0;startChal();setTimeout(()=>{const a=window.__spoken.slice();
