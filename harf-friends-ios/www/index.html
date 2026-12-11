@@ -1303,7 +1303,18 @@ $('rclear').onclick=rowsBuild;$('rhear').onclick=()=>speak(LET[cur].name);
 /* ---------- ADVANCED LEVEL: letter forms, long vowels, tanween, sentences ---------- */
 const NJ='أادذرزوءة',FN=['منفصل','بداية','وسط','نهاية'];
 const LADD={m:[['\u064E\u0627','aa'],['\u0650\u064A','ii'],['\u064F\u0648','uu']],t:[['\u064B','an'],['\u064D','in'],['\u064C','un']]};
-const SEN=[['هَذِهِ قِطَّةٌ','🐱'],['هَذَا كَلْبٌ','🐶'],['الْقَمَرُ جَمِيلٌ','🌙'],['الشَّمْسُ حَارَّةٌ','☀️'],['الْمَاءُ بَارِدٌ','💧'],['التَّمْرُ لَذِيذٌ','🌴'],['الْبَطَّةُ تَسْبَحُ','🦆'],['الْأَسَدُ قَوِيٌّ','🦁'],['الْفِيلُ كَبِيرٌ','🐘'],['السَّمَكُ فِي الْمَاءِ','🐟'],['الطَّائِرُ فِي السَّمَاءِ','🐦'],['الْقِطَّةُ تَشْرَبُ اللَّبَنَ','🥛']];
+/* sentence game: [sentence, picture, other correct word order (verb first)]. Sentences added Dec 2026 need teacher review. */
+const SEN=[['هَذِهِ قِطَّةٌ','🐱'],['هَذَا كَلْبٌ','🐶'],['الْقَمَرُ جَمِيلٌ','🌙'],['الشَّمْسُ حَارَّةٌ','☀️'],['الْمَاءُ بَارِدٌ','💧'],['التَّمْرُ لَذِيذٌ','🌴'],
+ ['الْبَطَّةُ تَسْبَحُ','🦆','تَسْبَحُ الْبَطَّةُ'],['الْأَسَدُ قَوِيٌّ','🦁'],['الْفِيلُ كَبِيرٌ','🐘'],['السَّمَكُ فِي الْمَاءِ','🐟'],['الطَّائِرُ فِي السَّمَاءِ','🐦'],
+ ['الْقِطَّةُ تَشْرَبُ اللَّبَنَ','🥛','تَشْرَبُ الْقِطَّةُ اللَّبَنَ'],
+ ['هَذَا بَيْتِي','🏠'],['هَذِهِ أُمِّي','👩'],['هَذَا أَبِي','👨'],['أَنَا أُحِبُّ أُمِّي','❤️'],
+ ['الْوَرْدَةُ جَمِيلَةٌ','🌹'],['التُّفَّاحَةُ لَذِيذَةٌ','🍎'],['الْكُرَةُ حَمْرَاءُ','🔴'],['الْمَوْزُ أَصْفَرُ','🍌'],['الْعُشْبُ أَخْضَرُ','🌿'],['الثَّلْجُ أَبْيَضُ','❄️'],
+ ['الْأَرْنَبُ سَرِيعٌ','🐇'],['السُّلَحْفَاةُ بَطِيئَةٌ','🐢'],['الزَّرَافَةُ طَوِيلَةٌ','🦒'],
+ ['الْكِتَابُ عَلَى الطَّاوِلَةِ','📖'],['الْعُصْفُورُ عَلَى الشَّجَرَةِ','🐦'],['الْقِطَّةُ تَحْتَ الْكُرْسِيِّ','🪑'],
+ ['الدِّيكُ يَصِيحُ','🐓','يَصِيحُ الدِّيكُ'],['النَّحْلَةُ تَطِيرُ','🐝','تَطِيرُ النَّحْلَةُ'],
+ ['الطِّفْلُ يَلْعَبُ بِالْكُرَةِ','⚽','يَلْعَبُ الطِّفْلُ بِالْكُرَةِ'],['الْبِنْتُ تَقْرَأُ قِصَّةً','📚','تَقْرَأُ الْبِنْتُ قِصَّةً'],
+ ['الْأَرْنَبُ يَأْكُلُ الْجَزَرَ','🥕','يَأْكُلُ الْأَرْنَبُ الْجَزَرَ'],['السَّمَكَةُ تَسْبَحُ فِي الْبَحْرِ','🐠','تَسْبَحُ السَّمَكَةُ فِي الْبَحْرِ'],
+ ['الْمَطَرُ يَنْزِلُ مِنَ السَّمَاءِ','🌧️','يَنْزِلُ الْمَطَرُ مِنَ السَّمَاءِ']];
 let am='f',aL=2,aM=2,aQ=null,aS=null,aF=0;
 const forms=ch=>NJ.includes(ch)?[ch,null,null,'\u200D'+ch]:[ch,ch+'\u200D','\u200D'+ch+'\u200D','\u200D'+ch];
 function aPick(list,sel,fn){const d=document.createElement('div');d.className='picker';
@@ -1345,14 +1356,15 @@ function advLad(el){
  if(aQ)r.appendChild(aBtn('🔊 استمع',()=>speak(c+lad[aQ.v][0])));
  r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:Math.random()*hs.length|0,v:Math.random()*3|0};advDraw();askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ',hs[aQ.l]+lad[aQ.v][0])},'x'));
  el.appendChild(r)}
+let aF2=-1;
 function advSen(el){
- if(!aS){const i=Math.random()*SEN.length|0,w=SEN[i][0].split(' ');let o=w.slice().sort(()=>Math.random()-.5);if(o.join(' ')===w.join(' '))o.reverse();aS={i,w,o,p:[]}}
+ if(!aS){let i=Math.random()*SEN.length|0;if(i===aF2)i=(i+1)%SEN.length;aF2=i;const w=SEN[i][0].split(' '),ok=[w].concat(SEN[i][2]?[SEN[i][2].split(' ')]:[]);let o=w.slice().sort(()=>Math.random()-.5);if(ok.some(x=>x.join(' ')===o.join(' ')))o.reverse();aS={i,w,ok,o,p:[]}}
  const s=aS,fin=s.p.length===s.w.length;
  const pic=aDiv('pic'+(fin?' pop':' dim'),SEN[s.i][1]);el.appendChild(pic);
  const l=aDiv('word',s.p.join(' ')||'…');l.style.fontSize='44px';l.style.minHeight='80px';l.style.flexWrap='wrap';el.appendChild(l);
  const t=aDiv('row');t.style.flexWrap='wrap';
  s.o.forEach(w=>{const b=aBtn(w,()=>{
-  if(w===s.w[s.p.length]){s.p.push(w);if(s.p.length===s.w.length){speak(SEN[s.i][0]);reward(10)}advDraw()}
+  if((s.ok||[s.w]).some(x=>x[s.p.length]===w&&s.p.every((y,k)=>x[k]===y))){s.p.push(w);if(s.p.length===s.w.length){speak(s.p.join(' '));reward(10)}advDraw()}
   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}});
   b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.disabled=s.p.includes(w);t.appendChild(b)});
  el.appendChild(t);

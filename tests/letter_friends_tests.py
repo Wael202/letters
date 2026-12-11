@@ -600,6 +600,14 @@ def main():
                return {bad:bad.slice(0,8),shown,empty}}""")
             return not r['bad'] and r['shown'] > 50, r
 
+        @check('D29', 'F8.3', 'Sentence game: at least 30 vowelled sentences; the other correct order (verb first) is also accepted')
+        def _():
+            r = ev(pg, """()=>{const bad=SEN.filter(x=>x[0].split(' ').some(w=>!/[\u064B-\u0652]/.test(w))).map(x=>x[0]);
+               const i=SEN.findIndex(x=>x[0]==='الْبَطَّةُ تَسْبَحُ');aS={i,w:SEN[i][0].split(' '),ok:[SEN[i][0].split(' '),SEN[i][2].split(' ')],o:['الْبَطَّةُ','تَسْبَحُ'],p:[]};
+               level(1);tab(4);am='s';advDraw();const btn=t=>[...document.querySelectorAll('button')].find(b=>b.textContent===t);
+               btn('تَسْبَحُ').click();btn('الْبَطَّةُ').click();return {n:SEN.length,bad,done:aS.p.join(' ')}}""")
+            return r['n'] >= 30 and not r['bad'] and r['done'] == 'تَسْبَحُ الْبَطَّةُ', r
+
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
             r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);

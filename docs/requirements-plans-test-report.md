@@ -59,7 +59,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
-| F8.3 | Sentence builder orders shuffled words | correct order completes |
+| F8.3 | Sentence builder orders shuffled words (35 vowelled sentences) | correct order completes; a verbal sentence also completes verb first (D29) |
 | F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
 | F9.2 | Each story has 40 words or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
