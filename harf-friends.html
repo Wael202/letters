@@ -102,11 +102,15 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .picker button.done::after{content:"★";position:absolute;top:-6px;left:-4px;font-size:18px;color:var(--c4);font-family:system-ui}
 .stage{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:14px;text-align:center}
 .creature{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
-#blob{width:96px;height:90px;border-radius:50%}
-#blob .eye,#blob .mouth{display:none}
-#blob .av{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;transition:filter .3s,opacity .3s}
-#blob.sleep .av{filter:grayscale(.7);opacity:.7}
-#blob.sleep::after{content:"💤";position:absolute;top:-10px;left:-4px;font-size:22px}
+#blob,#hblob{width:96px;height:90px;border-radius:50%}
+#blob .eye,#blob .mouth,#hblob .eye{display:none}
+/* hats screen: the child's avatar in the vowel colour; the mouth shape for the vowel sits in a small badge */
+#hblob::before{content:'';position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);z-index:1}
+#hblob .mouth{left:calc(100% - 11px);top:calc(100% - 11px);bottom:auto;transform:translateY(-50%) scale(.75);z-index:2}
+#hblob.sleep .mouth{display:none}#hblob.sleep::before{display:none}
+#blob .av,#hblob .av{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;transition:filter .3s,opacity .3s}
+#blob.sleep .av,#hblob.sleep .av{filter:grayscale(.7);opacity:.7}
+#blob.sleep::after,#hblob.sleep::after{content:"💤";position:absolute;top:-10px;left:-4px;font-size:22px}
 .avh{font-size:14px;color:var(--soft);margin:10px 0 4px;text-align:center}
 .blob{width:84px;height:70px;border-radius:50% 50% 46% 46%;background:var(--c2);position:relative;transition:transform .3s,background .3s}
 .eye{position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:#fff;overflow:hidden}
@@ -235,7 +239,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <section id="harakat" hidden>
 <div class="picker" id="hl"></div>
 <div class="stage">
-<div class="creature"><div class="blob sleep" id="hblob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
+<div class="creature"><div class="blob sleep" id="hblob"><span class="av" id="hav" aria-hidden="true"></span><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
 <div class="say" id="hsay">ألبِس صديقك قبّعة سحرية</div>
 <div class="word" id="hshow"></div>
 <div class="syl" id="hsyl" dir="ltr"></div>
@@ -646,7 +650,7 @@ function sndTest(){
    b.onclick=()=>{try{localStorage.setItem('harf-voice',v.name)}catch(e){}vc.querySelectorAll('button').forEach(x=>x.className='');b.className='sel';tts('ذَيْل')};vc.appendChild(b)});
   [['ذَيْل','ذِيل'],['بَا','بَ'],['أَبْ','بِي']].forEach(([a,b2])=>[a,b2].forEach(w=>{const b=document.createElement('button');b.textContent=w;b.style.fontFamily='Amiri,serif';b.style.fontSize='24px';b.style.width='auto';b.style.padding='0 12px';b.onclick=()=>tts(w);$('vcmp').appendChild(b)}))}}
 $('csnd').onclick=sndTest;
-function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;const v=$('bav');if(v)v.textContent=a.av}
+function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}
 /* avatars: 6 girls, 6 boys (the child's friend in the Letters screen), then animals and shop friends */
 const AVG=['👧','👧🏻','👧🏽','👧🏾','👸','🦸‍♀️'],AVB=['👦','👦🏻','👦🏽','👦🏾','🤴','🦸‍♂️'],AVA=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'];
 function profiles(){

@@ -30,6 +30,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Madd lesson examples follow the chosen letter: under ت only words where ت carries the madd (تَا، تُو، تِي); if there are none, a note says so (owner, Dec 2026) | Noorani madd |
 | Tanween is spelled out as نْ for the voice only in short syllables (بٌ → بُنْ); whole words go to the voice as written (ثُومًا), because ثُومَنْ was read wrongly on iPhone (owner, Dec 2026) | Voice |
 | Sentence game has 35 sentences (23 added Dec 2026, need teacher review); for verbal sentences both orders (الْبَطَّةُ تَسْبَحُ / تَسْبَحُ الْبَطَّةُ) count as right (owner, Dec 2026) | Sentence game |
+| The hats screen shows the child's avatar in the vowel colour; the mouth shape for the vowel stays as a small badge (owner, Dec 2026) | Harakat |
 | All numbers in the app use English digits (1 2 3), including stroke order, stages and counters (owner, Dec 2026) | Whole app |
 | Hat examples (shadda, sukun) and the madd/tanween challenge follow the chosen letter; with no word for that letter a note says so (owner, Dec 2026) | Harakat, Advanced |
 | Hats screen has its own extra example words `HEXW` (الثَّعْلَب، الشَّمْس، كَتْكُوت…) so every letter has a shadda word (for ح ع غ ه through فَعَّلَ verbs such as صَحَّحَ، طَعَّمَ، صَغَّرَ، جَهَّزَ) and most a sukun word; letters with no word show practice syllables the Noorani way (أَجُّ = أَجْ + جُ; أَثْ إِثْ أُثْ). Needs teacher review (Dec 2026) | Harakat |
