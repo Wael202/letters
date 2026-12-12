@@ -652,6 +652,16 @@ def main():
             return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
                 and r['m'] == {'تٍ': 0, 'بَ': 1} and r['f'] == {'u': 1}, r
 
+        @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled')
+        def _():
+            r = ev(pg, """()=>{const V=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'},{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.enhanced.ar-001.Maged'},{name:'Samantha',lang:'en-US',voiceURI:'x'}];
+               const og=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>V;localStorage.removeItem('harf-voice');sndTest();
+               const bs=[...document.querySelectorAll('#vch button')],lab=bs.map(b=>b.textContent);bs[1].click();const saved=localStorage.getItem('harf-voice'),cur=vCur().voiceURI;
+               sndTest();const sel=[...document.querySelectorAll('#vch button')].findIndex(b=>b.className==='sel');
+               speechSynthesis.getVoices=og;localStorage.removeItem('harf-voice');loadVox();close_=document.getElementById('ov').hidden=true;return {lab,saved,cur,sel}}""")
+            return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
+                and r['cur'] == r['saved'] and r['sel'] == 1, r
+
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 5 ways to send it; the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');

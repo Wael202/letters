@@ -345,6 +345,10 @@ const WORDS=[];Object.entries(WG).forEach(([l,a])=>a.forEach(([w,e,en])=>WORDS.p
 const $=id=>document.getElementById(id);
 let VOX=[],curSR=null,ttsU=null,noArT=0;
 function loadVox(){try{VOX=speechSynthesis.getVoices()||[]}catch(e){}}
+/* a voice is saved by its id (voiceURI): on iPhone the default and the Enhanced/Premium voice can share the name «Majed» */
+const vId=v=>v.voiceURI||v.name,vQ=v=>/premium/i.test(v.voiceURI+v.name)?' ⭐⭐':/enhanced|siri/i.test(v.voiceURI+v.name)?' ⭐':'',
+ vLabel=v=>v.name.replace(/\s*\(.*\)/,'').slice(0,16)+vQ(v)+' · '+v.lang,
+ vCur=()=>{let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}const ar=VOX.filter(x=>/^ar/i.test(x.lang));return ar.find(x=>x.voiceURI===vn)||ar.find(x=>x.name===vn)||ar[0]};
 try{loadVox();speechSynthesis.addEventListener('voiceschanged',loadVox)}catch(e){}
 function stopSR(){if(curSR){try{curSR.abort()}catch(e){}curSR=null}}
 /* pausal(): write the stop explicitly. A word whose last letter has no mark gets a sukun (ذَيْل -> ذَيْلْ),
@@ -398,8 +402,7 @@ function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PR
 function spokenText(t,o){return spokenRate(t,o)[0]}
 function tts(t,done,o){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const sr=spokenRate(t,o),u=new SpeechSynthesisUtterance(sr[0]);u.lang='ar-SA';u.rate=sr[1]||(maddSyl(t)?.4:.8);let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
- const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
+ const sr=spokenRate(t,o),u=new SpeechSynthesisUtterance(sr[0]);u.lang='ar-SA';u.rate=sr[1]||(maddSyl(t)?.4:.8);const av=vCur();if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
@@ -665,7 +668,7 @@ function drawArr(c,A,S){
 function paintArr(){$('arr').textContent=P.arr===false?'➡️ إظهار الأسهم':'➡️ إخفاء الأسهم'}
 $('arr').onclick=()=>{P.arr=P.arr===false;save();paintArr();render();if(RW&&RW.n===0)rowsBuild()};
 function sndTest(){
- const ss=window.speechSynthesis,vs=ss?(ss.getVoices()||[]):[],ar=vs.filter(v=>/^ar/i.test(v.lang));
+ const ss=window.speechSynthesis,vs=ss?(ss.getVoices()||[]):[],ar=vs.filter(v=>/^ar/i.test(v.lang));if(vs.length)VOX=vs;
  chime(2);if(ss)tts('مرحبا بكم');
  ov('<div class="top"><h1>فحص الصوت<small>Sound check</small></h1></div>'
  +'<div class="say">هل سمعت نغمة قصيرة ثم كلمة؟ إن لم تسمع شيئًا فجرّب الخطوات التالية:</div>'
@@ -674,9 +677,9 @@ function sndTest(){
  +(ar.length?'<div class="say">اختر الصوت العربي الأوضح، ثم قارن: هل تسمع الفرق بين كل زوج؟</div><div class="picker" id="vch"></div><div class="picker" id="vcmp"></div><div class="say">إن لم تسمع الفرق فالصوت المثبّت لا يقرأ الحركات بدقة: سجّل النطق الصحيح من 🎙️ (تبويب «النورانية» و«المقاطع») وسيُستخدم تسجيلك دائمًا.</div>':'')+'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
  const r=$('ovr');if(r)r.onclick=sndTest;
  {const pb=aBtn('📝 مراجعة النطق (للأهل والمعلّم)',()=>gate(prReview),'alt');pb.style.width='100%';$('ovc').appendChild(aDiv('row')).appendChild(pb)}
- const vc=$('vch');if(vc){let cur='';try{cur=localStorage.getItem('harf-voice')||''}catch(e){}if(!ar.some(v=>v.name===cur))cur=ar[0].name;
-  ar.forEach(v=>{const b=document.createElement('button');b.textContent=v.name.replace(/\s*\(.*\)/,'').slice(0,18);b.style.width='auto';b.style.padding='0 12px';b.className=v.name===cur?'sel':'';
-   b.onclick=()=>{try{localStorage.setItem('harf-voice',v.name)}catch(e){}vc.querySelectorAll('button').forEach(x=>x.className='');b.className='sel';tts('ذَيْل')};vc.appendChild(b)});
+ const vc=$('vch');if(vc){const cur=vCur();vc.insertAdjacentHTML('beforebegin','<div class="say" id="vcn">الأصوات العربية التي يراها التطبيق: '+ar.length+' (⭐ محسّن، ⭐⭐ ممتاز)</div>');
+  ar.forEach(v=>{const b=document.createElement('button');b.textContent=vLabel(v);b.dir='ltr';b.style.width='auto';b.style.padding='0 12px';b.className=vId(v)===vId(cur)?'sel':'';
+   b.onclick=()=>{try{localStorage.setItem('harf-voice',vId(v))}catch(e){}vc.querySelectorAll('button').forEach(x=>x.className='');b.className='sel';tts('ذَيْل')};vc.appendChild(b)});
   [['ذَيْل','ذِيل'],['بَا','بَ'],['أَبْ','بِي']].forEach(([a,b2])=>[a,b2].forEach(w=>{const b=document.createElement('button');b.textContent=w;b.style.fontFamily='Amiri,serif';b.style.fontSize='24px';b.style.width='auto';b.style.padding='0 12px';b.onclick=()=>tts(w);$('vcmp').appendChild(b)}))}}
 $('csnd').onclick=sndTest;
 /* ---------- PRONUNCIATION REVIEW (parents/teacher): listen to every text the app says, mark ✅/❌, copy the result ---------- */
@@ -742,8 +745,8 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
    const r=q[i++];[...l.children].forEach(x=>x.style.outline='');r.style.outline='3px solid var(--c1)';r.scrollIntoView({block:'center',behavior:'smooth'});
    speak(r.dataset.t,()=>setTimeout(next,900))};next()};
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
-  let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
-  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
+  if(!VOX.length)loadVox();const cv=vCur();
+  const txt='مراجعة النطق · الصوت: '+(cv?vLabel(cv)+' ['+vId(cv)+']':'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
    +(()=>{const G=pitGet(),e=Object.entries(G),mn={};Object.keys(m).forEach(t=>mn[ttsNorm(t).trim()]=m[t]);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(mn[k]===1?'✅ ':mn[k]===0?'❌ ':'· ')+k+' → '+(n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
