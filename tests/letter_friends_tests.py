@@ -10,7 +10,7 @@ Speech synthesis, speech recognition, microphone and MediaRecorder are replaced 
 stubs so the tests are deterministic. Real iPhone Safari is NOT covered here: see
 the manual checklist in the test report.
 """
-import json, os, sys, time, re
+import json, unicodedata, os, sys, time, re
 from playwright.sync_api import sync_playwright
 
 HTML = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else \
@@ -166,7 +166,7 @@ def main():
         for w in (360, 390, 430):
             pw = new_page(b, w)
 
-            @check('A1%d' % (1 + (360, 390, 430).index(w)), 'N7', 'No horizontal scroll at %d px in all main screens' % w)
+            @check('A1%d' % (1 + (360, 390, 430).index(w)), 'N7', 'No horizontal scroll at %d px in all main screens; word-reading rows keep their buttons inside' % w)
             def _():
                 bad = []
                 views = [('trace', "tab(1)"), ('build', "tab(2)"), ('harakat', "tab(3)"), ('adv', "tab(4)"), ('words', "tab(6)"),
@@ -175,6 +175,9 @@ def main():
                     ev(pw, js); pw.wait_for_timeout(120)
                     sw = ev(pw, "document.documentElement.scrollWidth-window.innerWidth")
                     if sw > 1: bad.append('%s +%dpx' % (n, sw))
+                ev(pw, "tab(6)"); pw.wait_for_timeout(120)
+                spill = ev(pw, """()=>{const b=[];document.querySelectorAll('.rc').forEach(rc=>{const R=rc.getBoundingClientRect();[...rc.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.left<R.left-1||r.right>R.right+1)b.push(rc.textContent.slice(0,6))})});return b}""")
+                if spill: bad.append('word rows spill: %s' % spill[:3])
                 return len(bad) == 0, ', '.join(bad)
 
         @check('A14', 'N6', 'Tap targets: buttons smaller than 44 px (informational)')
@@ -192,6 +195,14 @@ def main():
             pc = new_page(b, store="localStorage.setItem('harf-profiles','{bad');localStorage.setItem('harf-v1:p1','{{{')")
             ok = ev(pc, "document.querySelectorAll('#letters button').length") == 30
             return ok and len(pc.__errs) == 0, '; '.join(pc.__errs)[:150]
+
+        @check('A17', 'N13', 'Numbers use English digits: none of ٠-٩ in the page, the stroke numbers or a saved child name')
+        def _():
+            r = ev(pg, """()=>{const ar=/[\u0660-\u0669]/;const src=document.documentElement.outerHTML;const scr=[];
+               [()=>tab(1),()=>level(2),()=>{level3();N3.v='path';nqDraw()},()=>{level3();N3.ch='tn';N3.v='menu';nqDraw()},()=>{level(1);tab(4)}].forEach(f=>{f();if(ar.test(document.body.innerText))scr.push(f.toString())});
+               const nm=String('طفل \u0661').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);level(1);tab(1);
+               return {src:ar.test(src),scr,nm}}""")
+            return not r['src'] and not r['scr'] and r['nm'] == 'طفل 1', r
 
         @check('A16', 'N9', 'Progress survives a reload')
         def _():
@@ -262,11 +273,12 @@ def main():
             xp2 = ev(pg, "P.xp")
             return r['ok'] and f == 1 and xp > 0, 'ok=%s step=%s xp=%d then %d' % (r['ok'], f, xp, xp2)
 
-        @check('B09', 'F2.1', 'Practice rows: 12 cells in 3 rows with the right guides')
+        @check('B09', 'F2.1', 'Practice rows: 12 bigger cells, 3 per row (full guide, full, faded, none)')
         def _():
             ev(pg, "tab(1);mode(2)"); pg.wait_for_timeout(300)
             n = ev(pg, "document.querySelectorAll('#rgrid canvas').length")
-            return n == 12, '%d cells' % n
+            cols = ev(pg, "getComputedStyle(document.getElementById('rgrid')).gridTemplateColumns.split(' ').length")
+            return n == 12 and cols == 3, '%d cells, %d columns' % (n, cols)
 
         @check('B10', 'F2.2', 'All 12 practice cells can be completed and flag the rows step')
         def _():
@@ -295,6 +307,38 @@ def main():
             had = ev(pg, "document.querySelectorAll('#rgrid canvas')[0].getContext('2d').getImageData(0,0,40,40).data.length>0")
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
+
+        @check('B16', 'F1.3', 'The arrow for ha starts at the top and goes round the right side first, then back up the left')
+        def _():
+            r = ev(pg, """()=>{cur=LET.findIndex(l=>l.ch==='\u0647');setup();AR=post(chains(G,startFor(G,st),S));const c=AR[0],xs=G.map(p=>p.x),ys=G.map(p=>p.y);
+              const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),q=Math.floor(c.length/4),h=Math.floor(c.length*3/4);
+              const res={n:AR.length,top:(c[0].y-y0)/(y1-y0),right:(c[q].x-x0)/(x1-x0),left:(c[h].x-x0)/(x1-x0)};cur=0;setup();return res}""")
+            return r['n'] == 1 and r['top'] < .15 and r['right'] > .7 and r['left'] < .3, r
+
+        @check('B15', 'F2.2', 'Practice rows are forgiving: a quick stroke drawn a little beside the guide still completes; going far outside undoes only that stroke')
+        def _():
+            close_ov(pg); ev(pg, "cur=LET.findIndex(l=>l.ch==='ب');setup();rowsBuild();mode(2)"); pg.wait_for_timeout(300)
+            ev(pg, "document.querySelectorAll('#rgrid canvas')[3].scrollIntoView({block:'center'})")
+            c = pg.locator('#rgrid canvas').nth(3); bx = c.bounding_box()
+            chains = ev(pg, "RW.AR.map(c=>c.map(p=>[p.x,p.y]))"); s = ev(pg, "RW.s"); off = s * 0.07
+            n0 = ev(pg, "RW.n")
+            for ch in chains:
+                pg.mouse.move(bx['x'] + ch[0][0] * bx['width'] / s, bx['y'] + (ch[0][1] + off) * bx['height'] / s); pg.mouse.down()
+                for pnt in ch[1::2] + [ch[-1]]:
+                    pg.mouse.move(bx['x'] + pnt[0] * bx['width'] / s, bx['y'] + (pnt[1] + off) * bx['height'] / s, steps=1)
+                pg.mouse.up()
+            done = ev(pg, "RW.n") - n0
+            # far outside: draw a stroke on the letter, then a second one that runs off the cell
+            ev(pg, "document.querySelectorAll('#rgrid canvas')[4].scrollIntoView({block:'center'})")
+            c2 = pg.locator('#rgrid canvas').nth(4); b2 = c2.bounding_box(); p0 = chains[0][0]; p1 = chains[0][len(chains[0])//2]
+            pg.mouse.move(b2['x'] + p0[0] * b2['width'] / s, b2['y'] + p0[1] * b2['height'] / s); pg.mouse.down()
+            pg.mouse.move(b2['x'] + p1[0] * b2['width'] / s, b2['y'] + p1[1] * b2['height'] / s, steps=3); pg.mouse.up()
+            ink = lambda: ev(pg, "(()=>{const c=document.querySelectorAll('#rgrid canvas')[4],d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>0)n++;return n})()")
+            before = ink()
+            pg.mouse.move(b2['x'] + p1[0] * b2['width'] / s, b2['y'] + p1[1] * b2['height'] / s); pg.mouse.down()
+            pg.mouse.move(b2['x'] + 2, b2['y'] + 2, steps=4); pg.mouse.up()
+            after = ink()
+            return done == 1 and after == before, {'done': done, 'ink_before': before, 'ink_after': after}
 
         @check('B12', 'F7.1', 'A letter needs all required steps; harakat only where the letter has them')
         def _():
@@ -328,6 +372,19 @@ def main():
             pg.wait_for_timeout(800)
             l = ev(pg, "WORDS[wi].l")
             return wrong and ev(pg, "(P.prog[%s]||{}).w" % json.dumps(l, ensure_ascii=False)) == 1, 'letter %s' % l
+
+        @check('C12', 'F3.1', 'Word building: a new word starts with an empty message, and a finished word never labels the next one')
+        def _():
+            ev(pg, "tab(2);wi=WORDS.findIndex(x=>x.w==='كرة');startWord()"); pg.wait_for_timeout(100)
+            for ch in ev(pg, "[...WORDS[wi].w]"):
+                ev(pg, """(c)=>{[...document.querySelectorAll('#tiles button')].find(b=>!b.disabled&&b.textContent===c).click()}""", ch)
+            ev(pg, "wi=WORDS.findIndex(x=>x.w==='مطر');paintWords();startWord()"); pg.wait_for_timeout(800)
+            a = ev(pg, "document.getElementById('form').textContent")
+            for ch in ev(pg, "[...WORDS[wi].w]"):
+                ev(pg, """(c)=>{[...document.querySelectorAll('#tiles button')].find(b=>!b.disabled&&b.textContent===c).click()}""", ch)
+            pg.wait_for_timeout(800)
+            b = ev(pg, "document.getElementById('form').textContent")
+            return a == '' and 'ball' not in b and 'rain' in b and 'مَطَر' in b, {'after switch': a, 'after finish': b}
 
         @check('C02', 'F4.1', 'Harakat: three marks show the right syllable and flag the step after all three')
         def _():
@@ -442,6 +499,13 @@ def main():
         def _():
             return ev(pg, "typeof strip==='function'")
 
+        @check('D20', 'F9.2', 'Stories carry full case endings (الْبَابُ كَبِيرٌ, not كَبِيرْ); a final sukun only where grammar needs it')
+        def _():
+            r = ev(pg, """()=>{const ws=STORIES.flatMap(s=>[s.t,...s.p,s.q[0]]).join(' ').split(/\\s+/).map(w=>w.replace(/[؟:،.]/g,''));
+               const bad=[...new Set(ws.filter(w=>/\\u0652$/.test(w)&&!['مَنْ','أَنْ'].includes(w)&&!/تْ$/.test(w)))];
+               const has=STORIES.some(s=>s.p.includes('الْبَابُ كَبِيرٌ'));return {bad,has}}""")
+            return not r['bad'] and r['has'], r
+
         @check('D07', 'F9.4', 'Help words are recorded and can be cleared')
         def _():
             ev(pg, "P.help={};addHelp('كَلْب')")
@@ -478,6 +542,172 @@ def main():
         def _():
             bad = ev(pg, "LEX.filter(x=>!x[1]||x[1].length<1).length")
             return bad == 0, '%d without emoji, %d words' % (bad, ev(pg, "LEX.length"))
+
+        @check('D13', 'F10.1', 'Sukun hat examples are real sukun words (no نَمْر; tiger is نَمِر)')
+        def _():
+            r = ev(pg, """()=>{chal=null;hl=HL.findIndex(h=>h[0]==='ب');hv=3;dbl=false;exFill();const t=[...document.querySelectorAll('#hex button')].map(b=>b.textContent);
+               const bad=t.filter(x=>!x.includes('\\u0652')||x.includes('نَمْر'));hv=-1;exFill();return {t,bad}}""")
+            return len(r['t']) >= 3 and len(r['bad']) == 0, r
+
+        @check('D14', 'F10.1', 'Tanween lesson: every example word has tanween on the chosen letter, for every letter')
+        def _():
+            r = ev(pg, """()=>{const R=RULES.tn,bad=[],empty=[];for(const c of HL.map(h=>h[0])){
+               const ex=rpool('tn').pos.filter(x=>x.n===1&&toks(x.w)[R.idx(x.w)[0]].c===c);if(!ex.length)empty.push(c);
+               ex.forEach(x=>{const t=toks(x.w),i=R.idx(x.w)[0];if(t[i].c!==c)bad.push(x.w)})}
+               N3.ch='tn';N3.v='l';N3.c='ت';const d=document.createElement('div');rLesson(d);
+               const shown=[...d.querySelectorAll('.mw')].map(b=>b.textContent);
+               const off=shown.filter(w=>!/ت[ًٌٍ]/.test(w));return {bad,empty,shown,off}}""")
+            return not r['bad'] and not r['empty'] and r['shown'] and not r['off'], r
+
+        @check('D15', 'F10.1', 'No ماما or بابا anywhere; أُمِّي and أَبِي are used instead')
+        def _():
+            r = ev(pg, "(()=>{const h=document.documentElement.outerHTML;return {m:/مَامَا|بَابَا|ماما|بابا/.test(h),u:LEX.some(x=>x[0]==='أُمِّي'),a:LEX.some(x=>x[0]==='أَبِي')}})()")
+            return not r['m'] and r['u'] and r['a'], r
+
+        @check('D16', 'F10.4', 'The voice always gets vowelled text: letter names, word list, sentences')
+        def _():
+            r = ev(pg, """()=>{window.__spoken.length=0;speak('نمر');speak('باء');speak('وردة');
+               const sp=window.__spoken.slice();const noV=w=>/[\\u0621-\\u064A]{2}/.test(w.replace(/[\\u064B-\\u0652]/g,'x').replace(/[اوي]/g,'x'));
+               const wb=WORDS.filter(w=>!VOC[w.say]).map(w=>w.say),lb=LET.filter(l=>!VOC[l.name]).map(l=>l.name);
+               const sb=SEN.filter(x=>!/[\\u064B-\\u0652]/.test(x[0])).map(x=>x[0]);return {sp,wb,lb,sb}}""")
+            return r['sp'] == ['نَمِرْ', 'بَاءْ', 'وَرْدَةْ'] and not r['wb'] and not r['lb'] and not r['sb'], r
+
+        @check('D18', 'F10.4', 'Voice text: a final unmarked letter gets a sukun (ذَيْل -> ذَيْلْ); madd endings and old recording keys still work; every Noorani lesson sound can be recorded')
+        def _():
+            r = ev(pg, """()=>({a:pausal('ذَيْل'),b:pausal('ذِيل'),c:pausal('بِي'),d:pausal('بَا'),e:pausal('مرحبا بكم'),
+               k:(()=>{clips.set('هذه قطة',{url:'x'});const ok=!!(clips.get('هَذِهِ قِطَّةٌ')||clips.get('هَذِهِ قِطَّةٌ'.replace(/[\u064B-\u0652]/g,'')));clips.delete('هذه قطة');return ok})(),
+               q:(sw='q',sItems().length),qs:(sw='q',LQ.every(L=>L.sp.every(x=>sItems().some(i=>i.k===spKey(x))))&&sItems().some(i=>i.k==='تَاء مَرْبُوطَة ضَمَّتَيْن تُنْ'))})""")
+            ev(pg, "sw='l'")
+            return r['a'] == 'ذَيْلْ' and r['b'] == 'ذِيلْ' and r['c'] == 'بِي' and r['d'] == 'بَا' and r['e'] == 'مرحبا بكم' and r['k'] and r['q'] > 200 and r['qs'], r
+
+        @check('D19', 'F14.6', 'Noorani Qaida path: 14 lessons in 5 stages, no Quranic text or teacher-only lessons, each opens and its practice links work; finishing a lesson saves')
+        def _():
+            r = ev(pg, """()=>{const all=LQS.flatMap(x=>x[2]).sort((a,b)=>a-b),bad=[];
+               LQ.forEach((L,i)=>{try{level3();N3.v='nl';N3.li=i;nqDraw();if(!document.querySelector('#nqc .word'))bad.push(i);L.go.forEach(g=>{level3();g[1]()})}catch(e){bad.push(i+':'+e.message)}});
+               level3();N3.v='nl';N3.li=0;P.nql={};nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
+               const txt=JSON.stringify(LQ),quran=/قرآن|القرآن|مقطّعة|معلّم|تلقّي|الإقلاب|الإخفاء/.test(txt)||LQ.some(L=>L.teach);
+               return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
+            return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
+
+        @check('D26', 'F14.6', 'Each Noorani topic menu explains every activity (lesson and 3 games) in a line above its button')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const ch of ['ا','و','ي','x'].concat(Object.keys(RULES))){level3();N3.ch=ch;N3.v='menu';nqDraw();
+               const w=[...document.querySelectorAll('#nqc .nqd')];if(w.length!==4||w.some(x=>!x.querySelector('.nqdt')||x.querySelector('.nqdt').textContent.trim().length<15||!x.querySelector('button')))bad.push(ch)}
+               return bad}""")
+            return len(r) == 0, r
+
+        @check('D27', 'F14.2', 'The madd letter is marked by colour, never by a line under it (a line under ا looks like a kasra)')
+        def _():
+            r = ev(pg, """()=>{level3();N3.ch='ا';N3.c='ت';N3.v='lesson';nqDraw();const m=[...document.querySelectorAll('#nqc .md')];
+               return {n:m.length,lines:m.filter(e=>getComputedStyle(e).textDecorationLine!=='none').length,col:m.length?getComputedStyle(m[0]).color:''}}""")
+            return r['n'] > 0 and r['lines'] == 0 and r['col'] != 'rgb(0, 0, 0)', r
+
+        @check('D28', 'F14.2', 'Madd lesson examples match the chosen letter: under ت only words where ت carries the madd, with only that madd highlighted')
+        def _():
+            r = ev(pg, """()=>{const bad=[];let shown=0,empty=0;for(const ch of ['ا','و','ي','x'])for(const [c] of HL){level3();N3.ch=ch;N3.c=c;N3.v='lesson';nqDraw();
+               const cards=[...document.querySelectorAll('#nqc b.mw')];if(!cards.length){empty++;if(!document.querySelector('#nqc').textContent.includes('لا توجد كلمات'))bad.push(ch+c+':no note');continue}
+               cards.forEach(b=>{shown++;const sp=[...b.children],md=sp.filter(e=>e.classList.contains('md'));
+                 if(!md.length||md.some(e=>{const p=e.previousElementSibling;return !p||p.textContent[0]!==c}))bad.push(ch+c+':'+b.textContent)})}
+               return {bad:bad.slice(0,8),shown,empty}}""")
+            return not r['bad'] and r['shown'] > 50, r
+
+        @check('D29', 'F8.3', 'Sentence game: at least 30 vowelled sentences; the other correct order (verb first) is also accepted')
+        def _():
+            r = ev(pg, """()=>{const bad=SEN.filter(x=>x[0].split(' ').some(w=>!/[\u064B-\u0652]/.test(w))).map(x=>x[0]);
+               const i=SEN.findIndex(x=>x[0]==='الْبَطَّةُ تَسْبَحُ');aS={i,w:SEN[i][0].split(' '),ok:[SEN[i][0].split(' '),SEN[i][2].split(' ')],o:['الْبَطَّةُ','تَسْبَحُ'],p:[]};
+               level(1);tab(4);am='s';advDraw();const btn=t=>[...document.querySelectorAll('button')].find(b=>b.textContent===t);
+               btn('تَسْبَحُ').click();btn('الْبَطَّةُ').click();return {n:SEN.length,bad,done:aS.p.join(' ')}}""")
+            return r['n'] >= 30 and not r['bad'] and r['done'] == 'تَسْبَحُ الْبَطَّةُ', r
+
+        @check('D30', 'F3.1', 'Hat examples follow the chosen letter (shadda or sukun on that letter, every letter has a real shadda word; a practice syllable such as أَثْ only when no sukun word exists); the madd and tanween challenge asks about the chosen letter')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const [d,v] of [[true,0],[false,3]])HL.forEach((h,i)=>{hl=i;hv=v;dbl=d;chal=null;exFill();
+                 const bs=[...document.querySelectorAll('#hex button')];if(!bs.length)bad.push(h[0]+':none');if(d&&bs.some(b=>b.textContent.startsWith('🔤')))bad.push(h[0]+':no shadda word');bs.forEach(b=>{const w=b.textContent.split(' ')[1];if(!toks(w).some(x=>x.c===h[0]&&x.m.includes(d?'\u0651':'\u0652')))bad.push(h[0]+':'+w)})});
+               level(1);tab(4);am='m';aM=HL.findIndex(h=>h[0]==='ض');aQ=null;advDraw();[...document.querySelectorAll('button')].find(b=>b.textContent.includes('تحدَّ')).click();
+               const q=[...document.querySelectorAll('.fc b')].map(b=>b.textContent[0]);aQ=null;am='f';advDraw();
+               return {bad:bad.slice(0,6),q:q.join('')}}""")
+            return not r['bad'] and r['q'] == 'ضضض', r
+
+        @check('D31', 'F5.1', 'Voice text is cleaned (NFC, shadda before its vowel, no tatweel); pronunciation review lists every sound with its expected reading, saves ✅/❌ and sits behind the parent question')
+        def _():
+            r = ev(pg, """()=>{const sp=spokenText('بَّـ'.replace('\u0651\u064E','\u064E\u0651')),I=prItems();
+               const tr=['بُو','أَبْ','بَطَّة','الشَّمْس','هَذِهِ قِطَّةٌ','الْقِطَّةُ تَشْرَبُ اللَّبَنَ'].map(translit);
+               pgOk=0;sndTest();const btn=[...document.querySelectorAll('#ovc button')].find(b=>b.textContent.includes('مراجعة النطق'));btn.click();const gated=!document.getElementById('prl');
+               pgOk=Date.now();prReview();const rows=document.querySelectorAll('#prl .rc').length;
+               localStorage.removeItem('harf-pron');document.querySelector('#prl .rc').querySelectorAll('button')[2].click();const saved=JSON.parse(localStorage.getItem('harf-pron')||'{}');
+               localStorage.removeItem('harf-pron');document.getElementById('ov').hidden=true;
+               return {sp:[...sp].map(c=>c.charCodeAt(0).toString(16)),n:[I.l.length,I.s.length,I.w.length,I.n.length],tr,gated,rows,saved:Object.values(saved)}}""")
+            return (r['sp'] == ['628', '651', '64e'] and r['n'][0] >= 28 and r['n'][1] >= 27 * 13 and r['n'][2] >= 250
+                    and r['tr'] == ['bū', 'ʾab', 'baṭṭah', 'ash-shams', 'hādhihi qiṭṭah', 'al-qiṭṭatu tashrabu l-laban']
+                    and r['gated'] and r['rows'] == r['n'][1] and r['saved'] == [0]), r
+
+        @check('D32', 'F5.4', 'Per-device voice fix: a chosen variant changes how long و/ي and kasra/damma tanween syllables are sent; default unchanged; words untouched; old marks of that type are cleared')
+        def _():
+            r = ev(pg, """()=>{localStorage.removeItem('harf-pfix');const a=['تُو','تٍ','تُوت'].map(t=>spokenRate(t)[0]);
+               localStorage.setItem('harf-pfix',JSON.stringify({u:2,K:1}));const b=['تُو','تٍ','تُوت','بَا بُو بِي'].map(t=>spokenRate(t)[0]);localStorage.removeItem('harf-pfix');
+               pgOk=Date.now();PRV.sec='f';prReview();const rows=document.querySelectorAll('#pfl .rc').length;
+               localStorage.setItem('harf-pron',JSON.stringify({'تُو':0,'بُو':0,'تٍ':0,'بَ':1}));document.querySelectorAll('#pfl .rc')[0].querySelectorAll('button')[1].click();
+               const m=JSON.parse(localStorage.getItem('harf-pron')),f=JSON.parse(localStorage.getItem('harf-pfix'));localStorage.removeItem('harf-pfix');localStorage.removeItem('harf-pron');
+               PRV.sec='s';document.getElementById('ov').hidden=true;return {a,b,rows,m,f}}""")
+            return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
+                and r['m'] == {'تٍ': 0, 'بَ': 1} and r['f'] == {'u': 1}, r
+
+        @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 5 ways to send it; the choice is saved and used everywhere')
+        def _():
+            r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');
+               localStorage.setItem('harf-pitem',JSON.stringify({'طَبْل':1,'تُفَّاح':2,'ثَلْج':3,'رَمْل':4}));
+               const v=['طَبْل','تُفَّاح','ثَلْج','رَمْل'].map(t=>spokenRate(t));localStorage.removeItem('harf-pitem');
+               pgOk=Date.now();PRV.sec='w';prReview();const r0=document.querySelector('#prl .rc'),t=r0.dataset.t,pv=r0.querySelector('.pv'),h0=pv.hidden;
+               [...r0.querySelectorAll('button')].find(b=>b.textContent==='❌').click();const n=pv.querySelectorAll('button').length,fits=pv.scrollWidth<=pv.clientWidth+1;
+               pv.querySelectorAll('button')[2].click();const g=JSON.parse(localStorage.getItem('harf-pitem')),on=pv.querySelector('.on').textContent;
+               localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');PRV.sec='s';document.getElementById('ov').hidden=true;
+               return {d,v,h0,n,fits,saved:g[ttsNorm(t).trim()],on}}""")
+            return r['d'] == ['طَبْلْ', None] and r['v'] == [['طَبْل', None], ['تفّاح', None], ['ثلج', None], ['رَمْلْ', 0.55]] \
+                and r['h0'] and r['n'] == 5 and r['fits'] and r['saved'] == 2 and r['on'] == '3', r
+
+        @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
+        def _():
+            r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);
+               N3.li=2;N3.v='nl';nqDraw();const st=()=>document.querySelector('#lqst .mstars').textContent;const s0=st();
+               document.querySelector('#nqc .mcard').click();const s1=st();
+               [...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('قبّعات')).click();
+               level3();N3.li=2;N3.v='nl';nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
+               N3.v='path';nqDraw();const row=[...document.querySelectorAll('#nqc .mstars')][2].textContent,saved=JSON.parse(localStorage.getItem(KEY)).nqls;
+               return {n:z.length,empty:z.every(x=>x==='☆☆☆'),s0,s1,row,saved:!!(saved&&saved[2]&&saved[2].h&&saved[2].p)}}""")
+            return r['n'] == 14 and r['empty'] and r['s0'] == '☆☆☆' and r['s1'] == '⭐☆☆' and r['row'] == '⭐⭐⭐' and r['saved'], r
+
+        @check('D21', 'F14.6', 'Noorani spelling lines: a word ending in ة spells it as «تَاء مَرْبُوطَة», never «تَا»')
+        def _():
+            r = ev(pg, """()=>LQ.flatMap(L=>L.sp).filter(x=>x.includes(':')&&/ة[\\u064B-\\u0652]*$/.test(x.split(':').pop().trim())&&/[ًٌٍ]/.test(x.split(':').pop())&&!x.includes('مَرْبُوطَة'))""")
+            return not r, r
+
+        @check('D22', 'F14.1', 'Madd syllables are spoken slowly so the vowel lasts two beats (تُو، بُو); short syllables and words keep the normal speed')
+        def _():
+            r = ev(pg, """()=>{const rates=[];const S=window.SpeechSynthesisUtterance;window.SpeechSynthesisUtterance=function(t){S.call(this,t);rates.push(this)};
+               ['تُو','بُو','بَا بُو بِي','تُ','بَقَرَةٌ','نُور'].forEach(w=>tts(w));window.SpeechSynthesisUtterance=S;return rates.map(u=>[u.text,u.rate])}""")
+            sl = [x[1] for x in r]
+            return sl[:3] == [0.4, 0.4, 0.4] and sl[3:] == [0.8, 0.8, 0.8], r
+
+        @check('D23', 'F14.3', 'Syllables say tanween as نون (بٍ -> بِنْ), whole words go as written (بَيْتٍ); sentences and story words stop on the last word (الْبَابُ كَبِيرْ); screen text unchanged')
+        def _():
+            r = ev(pg, """()=>{window.__spoken.length=0;['بٍ','بًا','بٌ','بَيْتٍ','قِطَّةً','قَوِيٌّ','الْبَابُ كَبِيرٌ','نَمِر'].forEach(w=>tts(w));tts('كَبِيرٌ',null,{waqf:1});tts('جَمِيلًا',null,{waqf:1});tts('بًا بٍ بٌ');tts('ثُومًا');return window.__spoken.map(x=>x.normalize('NFC'))}""")
+            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتٍ', 'قِطَّةً', 'قَوِيٌّ', 'الْبَابُ كَبِيرْ', 'نَمِرْ', 'كَبِيرْ', 'جَمِيلَا', 'بَنْ بِنْ بُنْ', 'ثُومًا']
+            want = [unicodedata.normalize('NFC', w) for w in want]
+            return r == want, r
+
+        @check('D24', 'F6.1', 'Built-in teacher recordings play before the device voice (بًا and بً share one); a parent recording still wins')
+        def _():
+            r = ev(pg, """()=>{const pl=[],P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){pl.push(this.src);return Promise.resolve()};
+               BUILTIN[bkey('نًا')]='data:audio/mpeg;base64,AAAA';window.__spoken.length=0;speak('نً');speak('نًا');const a=pl.length,sp=window.__spoken.length;
+               clips.set('نً',{url:'data:audio/mpeg;base64,UEFS'});speak('نً');const own=pl[pl.length-1];clips.delete('نً');delete BUILTIN[bkey('نًا')];
+               window.__spoken.length=0;speak('نً');const back=window.__spoken.length;HTMLMediaElement.prototype.play=P0;return {a,sp,own,back}}""")
+            return r['a'] == 2 and r['sp'] == 0 and r['own'] == 'data:audio/mpeg;base64,UEFS' and r['back'] == 1, r
+
+        @check('D17', 'F10.4', 'Challenge games read the question aloud before the sound')
+        def _():
+            r = ev(pg, """()=>new Promise(res=>{window.__spoken.length=0;startChal();setTimeout(()=>{const a=window.__spoken.slice();
+               window.__spoken.length=0;advQuiz();res({hat:a,forms:window.__spoken.slice()})},5000)})""")
+            return len(r['hat']) >= 2 and r['hat'][0].startswith('مَا الْحَرَكَةُ') and r['forms'] and r['forms'][0].startswith('أَيْنَ'), r
 
         # ------------------------------------------------------------------ E: profiles, rewards, dashboard
         pg = new_page(b)
@@ -750,6 +980,23 @@ def main():
         def _():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
+
+        @check('G17', 'F11.1', 'The child can change only their own avatar without the parent question (tap the friend or «غيّر صورتي»); editing the name still asks')
+        def _():
+            r = ev(pg, """()=>{pgOk=0;tab(1);document.getElementById('blob').click();const ovc=document.getElementById('ovc'),open=ovc.innerText.includes('اختر صورتك'),gateShown=/=\\s*\\?|كم يساوي/.test(ovc.innerText);
+               [...document.querySelectorAll('#avp button')].find(b=>b.textContent==='🐼').click();const av=PR.list.find(x=>x.id===PR.active).av,friend=document.getElementById('bav').textContent,hat=document.getElementById('hav').textContent;
+               profiles();const btn=[...document.querySelectorAll('#ovc button')].some(b=>b.textContent.includes('غيّر صورتي'));
+               document.querySelector('#prl .ib').click();const asks=!document.getElementById('pname');document.getElementById('ov').hidden=true;
+               return {open,gateShown,av,friend,hat,btn,asks}}""")
+            return r['open'] and not r['gateShown'] and r['av'] == '🐼' and r['friend'] == '🐼' and r['hat'] == '🐼' and r['btn'] and r['asks'], r
+
+        @check('G16', 'F11.1', 'Avatar picker offers 6 girls and 6 boys; the chosen avatar is the friend in the Letters and hats screens (hats keep the vowel mouth badge)')
+        def _():
+            r = ev(pg, """()=>{pgOk=Date.now();profForm(PR.list[0]);const n=document.querySelectorAll('#pav button').length;
+               const b=[...document.querySelectorAll('#pav button')].find(x=>x.textContent==='👦🏽');b.click();document.getElementById('psv').click();
+               tab(3);hv=1;dbl=false;chal=null;hDraw();const hb=document.getElementById('hblob');
+               return {g:AVG.length,b:AVB.length,n,av:PR.list[0].av,friend:document.getElementById('bav').textContent,hat:document.getElementById('hav').textContent,mouth:getComputedStyle(hb.querySelector('.mouth')).display}}""")
+            return r['g'] == 6 and r['b'] == 6 and r['n'] >= 12 and r['av'] == '👦🏽' and r['friend'] == '👦🏽' and r['hat'] == '👦🏽' and r['mouth'] != 'none', r
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')

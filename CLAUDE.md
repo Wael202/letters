@@ -11,14 +11,17 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 
 ## Plans and decisions
 - Read `docs/product-decisions.md` before changing content or behaviour: it records the owner's decisions.
-- The roadmap, requirements (F1.1 to F17.2, N1 to N12) and test plan are in `docs/requirements-plans-test-report.md`.
+- The roadmap, requirements (F1.1 to F17.2, N1 to N13) and test plan are in `docs/requirements-plans-test-report.md`.
   Keep them in step when you add or change a feature.
 
 ## Code map (search for these comment banners in harf-friends.html)
 - Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
 - Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
-- Speech: `speak()`, `tts()`, `listen()`, recordings in IndexedDB (`clips`).
+- Speech: `speak()`, `tts()` → `spokenText()` (lexicon `PRON`, then `voiceText()`/`tanw()`/`pausal()`, then `ttsNorm()`), `maddSyl()`, `listen()`,
+  recordings in IndexedDB (`clips`); parents' pronunciation review `prReview()` with `translit()` (results in localStorage `harf-pron`;
+  per-device syllable fixes `PFX` via `spokenRate()`, chosen in the «🔧 إصلاح» tab, saved in `harf-pfix`; per-text fixes `IVX` for any item marked ❌, saved in `harf-pitem`);
+  built-in teacher recordings in `BUILTIN` (only via `scripts/import_recordings.py`, list in `docs/recording-script.md`).
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
@@ -29,8 +32,16 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.
 - Arabic text must carry full vowel marks. Fathatan is written with a final alif except on ة.
   Madd letters (ا after fatha, و after damma, ي after kasra) never count as consonant examples.
-- Do not invent Arabic content without flagging it for teacher review. Religious content (Quranic text) needs
-  a qualified reviewer before release.
+- Do not invent Arabic content without flagging it for teacher review.
+- No Quranic text in the app, and no lesson that only a teacher can pass on by recitation (تلقٍّ), e.g. الحروف المقطّعة,
+  المدّ اللازم, noon sakinah rules (owner's decision).
 - Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
-- Adult-only areas (profile edit, dashboard) stay behind `gate()`.
+- Adult-only areas (profile edit, dashboard) stay behind `gate()`. Exception (owner's decision): the child may change
+  their own avatar with `avPick()`; name, delete and adding a child still need the gate.
 - Never block a child: a missing microphone or voice must skip the step, not stop it.
+
+## Before publishing (remind the owner every time)
+- Whenever the owner talks about publishing or releasing the app (App Store, TestFlight, web), remind them first:
+  contact the publisher of «الرياض الندية شرح القاعدة النورانية» (صلاح بن محمد حمد) for permission, as its notice asks
+  ("حقوق الطبع مكفولة لكل مسلم بشرط مراسلتنا"). The contact details are at the end of the book file the owner has.
+- Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words, `SEN` sentences, `HEXW` hat words) is still open.

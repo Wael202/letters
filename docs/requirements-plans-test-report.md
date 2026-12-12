@@ -43,7 +43,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F1.4 | A line drawn well outside the letter clears the drawing, shakes the pad and shows a message | pen centre outside the tolerance area resets ink |
 | F1.5 | The pen colour can be changed | colour choice persists and applies to new strokes |
 | F1.6 | Completing the trace wakes the mascot and awards XP | step t flagged once; XP rises |
-| F2.1 | Twelve cells in three rows: faint letter, lighter letter, blank | 12 cells; rows 1 and 2 show guides |
+| F2.1 | Twelve bigger cells, 3 per row: guide with arrows, guide, faded guide, blank | 12 cells in 3 columns; rows 1 to 3 show guides |
 | F2.2 | Each cell is accepted on coverage, direction and staying inside | 12 accepted cells flag step r |
 | F2.3 | A cell can be cleared with its own button | ink and progress for that cell reset |
 | F3.1 | The child builds a word from letter tiles | correct order completes the word and flags step w |
@@ -53,13 +53,14 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F5.1 | Letter, word, syllable and sentence audio plays on tap | speech starts on tap when an Arabic voice exists |
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
+| F5.4 | Parents can review every sound (letters, syllables, words, sentences) against an expected Latin reading, mark ✅/❌ and copy the result | review behind the gate; marks saved; voice text cleaned (D31) |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
-| F8.3 | Sentence builder orders shuffled words | correct order completes |
+| F8.3 | Sentence builder orders shuffled words (35 vowelled sentences) | correct order completes; a verbal sentence also completes verb first (D29) |
 | F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
 | F9.2 | Each story has 40 words or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
@@ -69,7 +70,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
 | F10.4 | Each word can be heard and recorded | tap plays; recording replaces it |
-| F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
+| F11.1 | Up to 3 profiles with a name and an avatar; the child can change their own avatar without the parent question | a fourth profile cannot be added; avatar change needs no gate, name edit does (G17) |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
 | F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
@@ -84,6 +85,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
+| F14.6 | Noorani Qaida path: 14 lessons from Sheikh Haqqani's book in 5 stages (no Quranic text, no teacher-only lessons), each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice; each lesson shows 3 stars (listened, practised, finished) | 14 lessons open; links work; progress saved in `P.nql` and stars in `P.nqls` (D19, D25); topic menus explain each activity (D26) |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
@@ -115,6 +117,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N10 | Content quality | All Arabic words, vowel marks and rules are reviewed by an Arabic teacher | review sign-off, not testable by script |
 | N11 | Motion | Confetti and animations respect the reduced-motion setting | setting check |
 | N12 | Audio | Sounds never autoplay without a tap | speech starts only after a user action |
+| N13 | Numbers | Numbers are shown in English digits (1 2 3), never Arabic-Indic (١ ٢ ٣) | page text and stroke numbers use 0-9 (A17) |
 
 ## 4. Improvement roadmap
 
@@ -139,7 +142,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
-| I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
+| I9 | More Noorani lessons (no Quranic text, nothing that needs a teacher's recitation) | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 |
@@ -190,10 +193,10 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 
 | Group | Checks | Requirements covered | What is exercised |
 | --- | --- | --- | --- |
-| A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
-| B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
+| A Non-functional | A01 to A17 | N1 to N13, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, English digits |
+| B Letters | B01 to B16 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules, ه direction |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
-| D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| D Advanced, stories, words | D01 to D19 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words, tanween examples on the chosen letter, no ماما/بابا, vowelled voice text, challenge questions read aloud |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
