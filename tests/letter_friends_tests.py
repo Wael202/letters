@@ -628,6 +628,19 @@ def main():
                return {bad:bad.slice(0,6),q:q.join('')}}""")
             return not r['bad'] and r['q'] == 'ضضض', r
 
+        @check('D31', 'F5.1', 'Voice text is cleaned (NFC, shadda before its vowel, no tatweel); pronunciation review lists every sound with its expected reading, saves ✅/❌ and sits behind the parent question')
+        def _():
+            r = ev(pg, """()=>{const sp=spokenText('بَّـ'.replace('\u0651\u064E','\u064E\u0651')),I=prItems();
+               const tr=['بُو','أَبْ','بَطَّة','الشَّمْس','هَذِهِ قِطَّةٌ','الْقِطَّةُ تَشْرَبُ اللَّبَنَ'].map(translit);
+               pgOk=0;sndTest();const btn=[...document.querySelectorAll('#ovc button')].find(b=>b.textContent.includes('مراجعة النطق'));btn.click();const gated=!document.getElementById('prl');
+               pgOk=Date.now();prReview();const rows=document.querySelectorAll('#prl .rc').length;
+               localStorage.removeItem('harf-pron');document.querySelector('#prl .rc').querySelectorAll('button')[2].click();const saved=JSON.parse(localStorage.getItem('harf-pron')||'{}');
+               localStorage.removeItem('harf-pron');document.getElementById('ov').hidden=true;
+               return {sp:[...sp].map(c=>c.charCodeAt(0).toString(16)),n:[I.l.length,I.s.length,I.w.length,I.n.length],tr,gated,rows,saved:Object.values(saved)}}""")
+            return (r['sp'] == ['628', '651', '64e'] and r['n'][0] >= 28 and r['n'][1] >= 27 * 13 and r['n'][2] >= 250
+                    and r['tr'] == ['bū', 'ʾab', 'baṭṭah', 'ash-shams', 'hādhihi qiṭṭah', 'al-qiṭṭatu tashrabu l-laban']
+                    and r['gated'] and r['rows'] == r['n'][1] and r['saved'] == [0]), r
+
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
             r = ev(pg, """()=>{level3();P.nql={};P.nqls={};N3.v='path';nqDraw();const z=[...document.querySelectorAll('#nqc .mstars')].map(e=>e.textContent);

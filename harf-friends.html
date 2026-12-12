@@ -32,7 +32,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .scard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;background:var(--card);width:100%;text-align:right;color:var(--ink);font:inherit}
 .scard.lock{opacity:.75}
 .rc{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px}
-.rc.ok{border-color:var(--c2);background:#3bb6a522}
+.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc.bad{border-color:#e5484d;background:#e5484d18}
 .re{font-size:30px;flex-shrink:0}
 .rwd{flex:1;min-width:0;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(30px,10vw,40px);text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
@@ -368,9 +368,14 @@ function waqf(t){const p=String(t).trim().split(/\s+/),i=p.length-1,m=p[i].match
 function voiceText(t,o){const x=String(t).trim(),ws=x.split(/\s+/),syl=ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2);
  /* tanween spelled out as نْ only for short syllables (بٌ → بُنْ); a whole word goes as written (ثُومًا), which the voice reads better than ثُومَنْ */
  return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):syl?tanw(x):x}
+/* what the device voice receives: pronunciation lexicon first, then the vowel rules, then a clean form:
+   NFC, no tatweel or joiners, shadda written before its vowel (some voices drop marks in the other order) */
+const PRON={/* 'text as shown': 'spelling the voice reads correctly' — filled from the parents' pronunciation review */};
+const ttsNorm=t=>String(t).normalize('NFC').replace(/[\u0640\u200C\u200D]/g,'').replace(/([\u064B-\u0650\u0652])\u0651/g,'\u0651$1');
+function spokenText(t,o){const k=ttsNorm(t).trim();return ttsNorm(PRON[k]||pausal(voiceText(k,o)))}
 function tts(t,done,o){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(pausal(voiceText(t,o)));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+ const u=new SpeechSynthesisUtterance(spokenText(t,o));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
  const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
@@ -645,11 +650,60 @@ function sndTest(){
  +'<div class="say" style="text-align:right;line-height:1.9">1. ارفع صوت الوسائط وأطفئ وضع الصامت (مفتاح الرنين على الآيفون).<br>2. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم نزّل صوتًا.<br>3. أندرويد: الإعدادات ← اللغة ← تحويل النص إلى كلام ← ثبّت العربية.<br>4. افتح الصفحة مباشرة في Safari أو Chrome، فبعض التطبيقات المضمّنة تمنع الصوت.<br>5. أو سجّل صوتك من زر 🎙️ — التسجيلات تعمل حتى بدون صوت عربي.</div>'
  +(ar.length?'<div class="say">اختر الصوت العربي الأوضح، ثم قارن: هل تسمع الفرق بين كل زوج؟</div><div class="picker" id="vch"></div><div class="picker" id="vcmp"></div><div class="say">إن لم تسمع الفرق فالصوت المثبّت لا يقرأ الحركات بدقة: سجّل النطق الصحيح من 🎙️ (تبويب «النورانية» و«المقاطع») وسيُستخدم تسجيلك دائمًا.</div>':'')+'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
  const r=$('ovr');if(r)r.onclick=sndTest;
+ {const pb=aBtn('📝 مراجعة النطق (للأهل والمعلّم)',()=>gate(prReview),'alt');pb.style.width='100%';$('ovc').appendChild(aDiv('row')).appendChild(pb)}
  const vc=$('vch');if(vc){let cur='';try{cur=localStorage.getItem('harf-voice')||''}catch(e){}if(!ar.some(v=>v.name===cur))cur=ar[0].name;
   ar.forEach(v=>{const b=document.createElement('button');b.textContent=v.name.replace(/\s*\(.*\)/,'').slice(0,18);b.style.width='auto';b.style.padding='0 12px';b.className=v.name===cur?'sel':'';
    b.onclick=()=>{try{localStorage.setItem('harf-voice',v.name)}catch(e){}vc.querySelectorAll('button').forEach(x=>x.className='');b.className='sel';tts('ذَيْل')};vc.appendChild(b)});
   [['ذَيْل','ذِيل'],['بَا','بَ'],['أَبْ','بِي']].forEach(([a,b2])=>[a,b2].forEach(w=>{const b=document.createElement('button');b.textContent=w;b.style.fontFamily='Amiri,serif';b.style.fontSize='24px';b.style.width='auto';b.style.padding='0 12px';b.onclick=()=>tts(w);$('vcmp').appendChild(b)}))}}
 $('csnd').onclick=sndTest;
+/* ---------- PRONUNCIATION REVIEW (parents/teacher): listen to every text the app says, mark ✅/❌, copy the result ---------- */
+const TRL={'ء':'ʾ','أ':'ʾ','إ':'ʾ','ؤ':'ʾ','ئ':'ʾ','ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ','ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y'};
+const TRX={'هَذَا':'hādhā','هَذِهِ':'hādhihi','ذَلِكَ':'dhālika','لَكِنْ':'lākin','لَكِنَّ':'lākinna'};
+function trWord(w,last,mid){if(TRX[w.normalize('NFC')])return TRX[w.normalize('NFC')];const t=toks(w),m=maddIdx(w),V={'\u064E':'a','\u0650':'i','\u064F':'u','\u064B':'an','\u064D':'in','\u064C':'un'};let o='',sun=false;
+ t.forEach((x,i)=>{const c=x.c,mk=x.m,nx=t[i+1];
+  if(m[i]){o=o.replace(/[aiu]$/,v=>({a:'ā',i:'ī',u:'ū'})[v]);return}
+  if(c==='ى'){o=o.replace(/a$/,'ā');return}
+  if(c==='ا'){if(i===0)o+=mid&&nx&&nx.c==='ل'?'':(nx&&nx.c==='ل'?'a':'i');else if(c==='ا'&&i===t.length-1&&/an$/.test(o))return;return}
+  if(c==='آ'){o+='ʾā';return}
+  if(c==='ل'&&i===1&&t[0].c==='ا'){if(!mk&&nx&&nx.m.includes('\u0651')){sun=true;return}o+='l-';return}
+  if(c==='ة'&&last&&i===t.length-1){o+='h';return}
+  let k=c==='ة'?(mk&&!mk.includes('\u0652')?'t':'h'):(TRL[c]||c);
+  if(mk.includes('\u0651'))k=k+(k.length>1||sun?'-':'')+k;sun=false;
+  let v=[...mk].map(z=>V[z]||'').join('');if(mk.includes('\u0670'))v=v.replace(/a$/,'')+'ā';o+=k+v});
+ if(last)o=o.replace(/an$/,'ā').replace(/(in|un)$/,'').replace(/t[aiu]$/,'h').replace(/[aiu]$/,'');
+ return o}
+function translit(t){if(!/[\u064B-\u0652]/.test(t))return '—';const ws=String(t).trim().split(/\s+/),many=ws.length>1&&!ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2);
+ return ws.map((w,i)=>trWord(w,many&&i===ws.length-1,i>0)).join(' ')}
+function prItems(){const hs=HL.map(h=>h[0]),F='\u064E',K='\u0650',D='\u064F',S='\u0652',uniq=a=>[...new Set(a)];
+ return {
+  l:uniq(LET.map(l=>VOC[l.name]||l.name)),
+  s:uniq(hs.flatMap(c=>[c+F,c+K,c+D,c+'ًا',c+'ٍ',c+'ٌ',c+'َا',c+'ِي',c+'ُو','أَ'+c+S,c+'َوْ',c+'َيْ',c+'\u0651'+F])),
+  w:uniq(LEX.map(x=>x[0]).concat(HEXW.map(x=>x[0]))),
+  n:uniq(SEN.map(x=>x[0]).concat(LQ.flatMap(L=>L.sp.map(spKey).concat(L.say?[L.say]:[]))))}}
+let PRV={sec:'s',run:false};
+function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
+function prReview(){PRV.run=false;const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
+ ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
+  +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
+  +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
+  +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
+ const tb=$('prt');[['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
+ const l=$('prl'),cnt=()=>{const m=prMarks();$('prc').textContent='✅ '+L.filter(t=>m[t]===1).length+' · ❌ '+L.filter(t=>m[t]===0).length+' · '+L.length};
+ const set=(t,v,r)=>{const m=prMarks();if(m[t]===v)delete m[t];else m[t]=v;try{localStorage.setItem('harf-pron',JSON.stringify(m))}catch(e){}r.className='rc'+(m[t]===1?' ok':m[t]===0?' bad':'');cnt()};
+ L.forEach(t=>{const r=document.createElement('div');r.className='rc'+(M[t]===1?' ok':M[t]===0?' bad':'');r.dataset.t=t;
+  r.innerHTML='<span class="rwd" style="font-size:30px">'+t+'<br><small dir="ltr" style="font:600 14px system-ui;color:var(--soft)">'+translit(t)+'</small></span>';
+  const mk=(x,f)=>{const b=document.createElement('button');b.className='ib';b.textContent=x;b.onclick=f;r.appendChild(b)};
+  mk('🔊',()=>speak(t));mk('✅',()=>set(t,1,r));mk('❌',()=>set(t,0,r));l.appendChild(r)});
+ $('prall').onclick=()=>{if(PRV.run){PRV.run=false;$('prall').textContent='▶ شغّل الكل';return}PRV.run=true;$('prall').textContent='⏸ إيقاف';
+  const m=prMarks(),q=[...l.children].filter(r=>!(r.dataset.t in m));let i=0;
+  const next=()=>{if(!PRV.run||i>=q.length||$('ov').hidden){PRV.run=false;const b=$('prall');if(b)b.textContent='▶ شغّل الكل';return}
+   const r=q[i++];[...l.children].forEach(x=>x.style.outline='');r.style.outline='3px solid var(--c1)';r.scrollIntoView({block:'center',behavior:'smooth'});
+   speak(r.dataset.t,()=>setTimeout(next,900))};next()};
+ $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
+  let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n');
+  const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
+  try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}
 /* avatars: 6 girls, 6 boys (the child's friend in the Letters screen), then animals and shop friends */
 const AVG=['👧','👧🏻','👧🏽','👧🏾','👸','🦸‍♀️'],AVB=['👦','👦🏻','👦🏽','👦🏾','🤴','🦸‍♂️'],AVA=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'];
@@ -1520,7 +1574,7 @@ function rdQuiz(el,st){
  el.appendChild(o)}
 
 /* ---------- WORDS UNDER EACH LETTER: at the start, in the middle, at the end ---------- */
-const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 أُمِّي|👩 أَبِي|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُبّ|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِي|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّي|🤎 قَوِي|💪 وَرْدِي|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
+const LEX="أَسَد|🦁 أَرْنَب|🐰 أُذُن|👂 أَنْف|👃 أُمّ|👩 أُمِّي|👩 أَبِي|👨 عَصَا|🦯 دُنْيَا|🌍 نَار|🔥 قَارِب|⛵ فَأْر|🐭 بَاب|🚪 بَيْت|🏠 بَطَّة|🦆 بَحْر|🌊 بَقَرَة|🐄 بَيْضَة|🥚 بَلُّون|🎈 بَصَل|🧅 بُرْج|🗼 بَرْق|⚡ لَبَن|🥛 شُبَّاك|🖼️ طَبْل|🥁 قُبَّعَة|🎩 حَلِيب|🥛 كِتَاب|📖 دُبّ|🐻 كَلْب|🐶 قَلْب|❤️ عِنَب|🍇 ذَهَب|🥇 ثَعْلَب|🦊 بُسْتَان|🌳 بَبَّغَاء|🦜 تُفَّاح|🍎 تَمْر|🌴 تِلْفَاز|📺 تَاج|👑 تِين|🍈 تُوت|🍓 مِفْتَاح|🔑 فَتَاة|👧 حُوت|🐋 صَوْت|🔊 زَيْت|🍶 ثَلْج|❄️ ثَوْر|🐂 ثُوم|🧄 مُثَلَّث|🔺 ثُعْبَان|🐍 جَمَل|🐪 جَزَر|🥕 جَبَل|⛰️ جَرَس|🔔 جَوْرَب|🧦 دَجَاجَة|🐔 نَجْم|⭐ شَجَرَة|🌳 حِصَان|🐴 حَرْف|🔤 حِذَاء|👟 حَقِيبَة|🎒 نَحْلَة|🐝 سُلَحْفَاة|🐢 حَدِيقَة|🏞️ حَمَّام|🛁 خُبْز|🍞 خَرُوف|🐑 خَيْمَة|⛺ خَاتَم|💍 خَوْخ|🍑 نَخْلَة|🌴 مَطْبَخ|🍳 دِيك|🐓 دَرَّاجَة|🚲 وَرْدَة|🌹 ضِفْدَع|🐸 وَلَد|👦 يَد|✋ قِرْد|🐒 ذُرَة|🌽 ذَيْل|🐕 لَذِيذ|😋 تِلْمِيذ|🧒 رَمْل|🏖️ رَقْم|🔢 رَجُل|👨 سَرِير|🛏️ وَرَقَة|🍃 قَمَر|🌙 نَمِر|🐯 سُكَّر|🍬 زَهْرَة|🌸 زَرَافَة|🦒 زُجَاجَة|🍾 مَوْز|🍌 مِزْمَار|🎺 كَنْز|💎 سَمَكَة|🐟 سَاعَة|⌚ سَيَّارَة|🚗 مَسْجِد|🕌 نَسْر|🦅 فُسْتَان|👗 مِسْطَرَة|📏 شَمْس|☀️ كَأْس|🏆 فَرَس|🐴 حَارِس|💂 شَاي|🍵 شَوْكَة|🍴 فُرْشَاة|🖌️ فَرَاشَة|🦋 قِرْش|🦈 فِرَاش|🛏️ مِشْط|💇 صَقْر|🦅 صُورَة|🖼️ صَابُون|🧼 صَحْن|🍽️ صُنْدُوق|📦 عُصْفُور|🐦 مِصْبَاح|💡 قَمِيص|👕 رَقْص|💃 ضَوْء|💡 ضِرْس|🦷 أَبْيَض|⚪ مَرِيض|🤒 طِفْل|👶 طَمَاطِم|🍅 طَيْر|🐦 قِطَّة|🐱 مَطَر|🌧️ خَيْط|🧵 شَرِيط|🎀 ظَرْف|✉️ ظَبْي|🦌 عَظْم|🦴 نَظَّارَة|🕶️ مِظَلَّة|☂️ عَيْن|👁️ عَسَل|🍯 عَلَم|🚩 شَمْعَة|🕯️ قَلْعَة|🏰 إِصْبَع|☝️ قِنَاع|🎭 شَارِع|🛣️ غَيْمَة|☁️ غُرَاب|🐦 غَزَال|🦌 غَابَة|🌲 غُرْفَة|🛋️ دِمَاغ|🧠 فِيل|🐘 فَم|👄 كَهْف|🕳️ سَيْف|⚔️ قَلَم|✏️ سُوق|🛒 طَرِيق|🛣️ وَرَق|📄 مِقَصّ|✂️ كُرَة|⚽ كُرْسِيّ|💺 سَمَك|🐟 مَلِك|🤴 مَلِكَة|👸 كَعْك|🥨 لِسَان|👅 لُعْبَة|🎮 لَيْمُون|🍋 لَيْل|🌃 هِلَال|🌙 بُرْتُقَال|🍊 نَمْلَة|🐜 مَاء|💧 مَدْرَسَة|🏫 نَوْم|😴 نَهْر|🏞️ فِنْجَان|☕ مَنْزِل|🏠 بُنْدُق|🌰 هَاتِف|📱 هَدِيَّة|🎁 هَرَم|🔺 شَهْر|📅 سَهْم|🏹 وَجْه|🙂 وَطَن|🏳️ لَوْن|🎨 سَرْو|🌲 يَوْم|📅 يَمَام|🕊️ بُنِّيّ|🤎 قَوِيّ|💪 وَرْدِيّ|🌸 سَمَاء|🌌 هَوَاء|🌬️ دَوَاء|💊 أَثَاث|🛋️ حَدِيث|💬 حِفْظ|🧠 بُخَار|♨️ دُخَان|💨 عَضَلَة|💪 فَضَاء|🚀 نَغَم|🎵 مِبْلَغ|💰 فَارِغ|🥡 تَنْبِيه|⚠️ نَزِيه|😇 لَهْو|🎠 نَحْو|➡️ لَيْث|🦁 بِئْر|🪣 سُؤَال|❓ سَائِق|🚗 مَسْؤُول|🙋 رَأْس|🙂 إِبْرِيق|☕ إِبْرَة|🪡 شَيْء|📦 جُزْء|🧩 بَطِيء|🐌 هُدُوء|🤫 غَيْظ|😠 لَفْظ|🗣️ بَدَأ|🏁 قَرَأ|📖 هَدَأ|😌 مَلْجَأ|🏠".split(' ').map(x=>x.split('|'));
 const lt=w=>[...strip(w)].map(nz);
 const HZ='ءأإؤئ',rawL=w=>{const e=[];for(const c of w){if(/[\u064B-\u065F\u0670\u0640]/.test(c)){if(e.length)e[e.length-1].m+=c}else e.push({c,m:''})}
   return e.map((x,i)=>{const p=i?e[i-1].m:'';/* madd (long vowel) letters are not counted as the consonant */

@@ -53,6 +53,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F5.1 | Letter, word, syllable and sentence audio plays on tap | speech starts on tap when an Arabic voice exists |
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
+| F5.4 | Parents can review every sound (letters, syllables, words, sentences) against an expected Latin reading, mark ✅/❌ and copy the result | review behind the gate; marks saved; voice text cleaned (D31) |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
