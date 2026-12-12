@@ -652,7 +652,7 @@ def main():
             return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
                 and r['m'] == {'تٍ': 0, 'بَ': 1} and r['f'] == {'u': 1}, r
 
-        @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 5 ways to send it; the choice is saved and used everywhere')
+        @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 5 ways to send it; the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');
                localStorage.setItem('harf-pitem',JSON.stringify({'طَبْل':1,'تُفَّاح':2,'ثَلْج':3,'رَمْل':4}));
@@ -661,8 +661,8 @@ def main():
                [...r0.querySelectorAll('button')].find(b=>b.textContent==='❌').click();const n=pv.querySelectorAll('button').length,fits=pv.scrollWidth<=pv.clientWidth+1;
                pv.querySelectorAll('button')[2].click();const g=JSON.parse(localStorage.getItem('harf-pitem')),on=pv.querySelector('.on').textContent;
                localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');PRV.sec='s';document.getElementById('ov').hidden=true;
-               return {d,v,h0,n,fits,saved:g[ttsNorm(t).trim()],on}}""")
-            return r['d'] == ['طَبْلْ', None] and r['v'] == [['طَبْل', None], ['تفّاح', None], ['ثلج', None], ['رَمْلْ', 0.55]] \
+               return {d,v,h0,n,fits,saved:g[ttsNorm(t).trim()],on,sp:spokenText('بَا فَتْحَة بَ'),sn:spokenText('الْبَابُ كَبِيرٌ')}}""")
+            return r['sp'] == 'بَا فَتْحَةْ بَ' and r['sn'] == 'الْبَابُ كَبِيرْ' and r['d'] == ['طَبْلْ', None] and r['v'] == [['طَبْل', None], ['تفّاح', None], ['ثلج', None], ['رَمْلْ', 0.55]] \
                 and r['h0'] and r['n'] == 5 and r['fits'] and r['saved'] == 2 and r['on'] == '3', r
 
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')

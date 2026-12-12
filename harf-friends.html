@@ -361,6 +361,8 @@ function tanw(t){return String(t).split(' ').map(w=>{const m=w.match(/^(.*?)(\u0
 /* waqf(): read the way Arabic is read aloud: stop on the last word (كَبِيرٌ -> كَبِيرْ, كِتَابًا -> كِتَابَا,
    سَعِيدَةٌ -> سَعِيدَةْ). Middle words keep their endings. Used for sentences and story words. */
 function waqf(t){const p=String(t).trim().split(/\s+/),i=p.length-1,m=p[i].match(/^(.*?)([\u061F:،.!]*)$/);let w=m[1];
+ /* a last word that is one letter is the sound being taught (بَا فَتْحَة بَ): keep its vowel */
+ if(w.replace(/[\u064B-\u0652\u0670]/g,'').length<2)return p.join(' ');
  if(/\u064B\u0627$/.test(w))w=w.replace(/\u064B\u0627$/,'\u064E\u0627');
  else if(/[\u064B-\u0651]+$/.test(w)){const sh=/\u0651/.test(w.match(/[\u064B-\u0651]+$/)[0]);w=w.replace(/[\u064B-\u0651]+$/,'')+(sh?'\u0651':'')+'\u0652'}
  p[i]=w+m[2];return p.join(' ')}
@@ -740,7 +742,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
   let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
   const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
-   +(()=>{const G=pitGet(),e=Object.entries(G);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(m[k]===1?'✅ ':m[k]===0?'❌ ':'· ')+k+' → '+(n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
+   +(()=>{const G=pitGet(),e=Object.entries(G),mn={};Object.keys(m).forEach(t=>mn[ttsNorm(t).trim()]=m[t]);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(mn[k]===1?'✅ ':mn[k]===0?'❌ ':'· ')+k+' → '+(n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}
