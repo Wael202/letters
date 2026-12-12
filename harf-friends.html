@@ -408,7 +408,9 @@ function enSp(k){const V={'\u064E':'a','\u0650':'i','\u064F':'u','\u064B':'an','
 const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55],k=>[enSp(k),.8]];
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
-const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}]];
+const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
+ /* Majed compact, words review (239 ✅): */
+ [/\.compact\.ar-001\.Maged/i,{'رَمْل':5,'صَحْن':3,'قِطَّة':4,'دِمَاغ':1,'نَمْلَة':5,'وَجْه':1,'الطَّائِرَة':2}]];
 const pitGet=()=>{const o={};try{const v=typeof vCur==='function'&&VOX.length?vCur():null,id=v?vId(v):'';
   VFIX.forEach(([re,F])=>{if(re.test(id))Object.keys(F).forEach(k=>o[ttsNorm(k).trim()]=F[k])});
   const G=JSON.parse(localStorage.getItem('harf-pitem'))||{};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k])}catch(e){}return o};
