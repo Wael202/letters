@@ -395,8 +395,19 @@ const pfxGet=()=>{try{return JSON.parse(localStorage.getItem('harf-pfix'))||{}}c
 const pfxN=(F,k,c)=>{const n=(k+':'+c) in F?F[k+':'+c]:(F[k]||0);return PFX[k]&&PFX[k].v[n]?n:0};
 function pfxType(w){const m=w.match(/^([\u0621-\u064A])(\u064F\u0648|\u0650\u064A|\u064D|\u064C)$/);if(!m)return null;return [{'\u064F\u0648':'u','\u0650\u064A':'i','\u064D':'K','\u064C':'D'}[m[2]],m[1]]}
 /* per-item fixes (any text marked ❌ in the review): 0 = default; 1 as written (no added stop); 2 without vowel marks but with shadda;
-   3 with no marks at all (the voice's own dictionary); 4 default, slower. Saved on this device in harf-pitem {text: n}. */
-const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55]];
+   3 with no marks at all (the voice's own dictionary); 4 default, slower; 5 English spelling (enSp). Saved on this device in harf-pitem {text: n}. */
+/* enSp(): the owner's idea, English spelling with long vowels doubled, for a voice that misreads the Arabic: زَاي → zaay,
+   أُمّ → umm, جِي → jee, رُو → roo, نَحْلَة → nahlah. Letters English lacks get their nearest sound (LAT). */
+function enSp(k){const V={'\u064E':'a','\u0650':'i','\u064F':'u','\u064B':'an','\u064D':'in','\u064C':'un'};
+ return String(k).trim().split(/\s+/).map(w=>{const e=[];for(const c of w.normalize('NFC')){if(/[\u064B-\u0652\u0670]/.test(c)){if(e.length)e[e.length-1].m+=c}else if(/[\u0621-\u064A]/.test(c))e.push({c,m:''})}
+  let o='';for(let i=0;i<e.length;i++){const{c,m}=e[i],n=e[i+1],v=(m.match(/[\u064B-\u0650]/)||[''])[0],sh=m.includes('\u0651');
+   if('اى'.includes(c)&&!v){o+=i===0?'a':(e[i-1].m.match(/[\u064B]/)?'':'a');continue}
+   if(c==='ل'&&!m&&n&&n.m.includes('\u0651')&&i===1)continue;
+   let k2=c==='ة'?(v?'t':'h'):('أإآءؤئ'.includes(c)?'':(c in LAT?LAT[c]:''));if(sh)k2+=k2;
+   let vw=V[v]||'';if(n&&!/[\u064B-\u0652]/.test(n.m)&&((v==='\u064F'&&n.c==='و')||(v==='\u0650'&&n.c==='ي'))){vw=v==='\u064F'?'oo':'ee';i++}
+   else if(n&&'اى'.includes(n.c)&&!n.m&&v==='\u064E'){vw='aa';i++}
+   if(c==='آ'){vw='aa'}o+=k2+vw}return o}).join(' ')}
+const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55],k=>[enSp(k),.8]];
 const pitGet=()=>{try{const G=JSON.parse(localStorage.getItem('harf-pitem'))||{},o={};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k]);return o}catch(e){return{}}};
 /* returns [text, rate|null] */
 function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PRON[k]),null];
@@ -736,7 +747,7 @@ function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';co
 function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
 function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
  ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
-  +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. عند ❌ تظهر أرقام: كل رقم طريقة أخرى لإرسال النص للصوت؛ جرّبها، واترك الرقم الصحيح مختارًا ثم اضغط ✅. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
+  +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. عند ❌ تظهر أرقام: كل رقم طريقة أخرى لإرسال النص للصوت (الرقم 6 بحروف إنجليزية: زَاي = zaay)؛ جرّبها، واترك الرقم الصحيح مختارًا ثم اضغط ✅. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
   +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
   +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
  const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
