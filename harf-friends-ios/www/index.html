@@ -32,7 +32,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .scard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;background:var(--card);width:100%;text-align:right;color:var(--ink);font:inherit}
 .scard.lock{opacity:.75}
 .rc{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px}
-.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc.bad{border-color:#e5484d;background:#e5484d18}
+.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc .pv{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rc .pv .ib.on{background:var(--c2);color:#fff}.rc.bad{border-color:#e5484d;background:#e5484d18}
 .re{font-size:30px;flex-shrink:0}
 .rwd{flex:1;min-width:0;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(30px,10vw,40px);text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
@@ -382,8 +382,13 @@ const PFX={u:{n:'مدّ بالواو',m:'ُو',v:[c=>[c+'ُو',.4],c=>[c+'ُو',
  D:{n:'تنوين الضم',m:'ٌ',v:[c=>[c+'ُنْ',.8],c=>[c+'ٌ',.8],c=>[c+'ُن',.8],c=>[c+'ُنْ',.6]]}};
 const pfxGet=()=>{try{return JSON.parse(localStorage.getItem('harf-pfix'))||{}}catch(e){return{}}};
 function pfxType(w){const m=w.match(/^([\u0621-\u064A])(\u064F\u0648|\u0650\u064A|\u064D|\u064C)$/);if(!m)return null;return [{'\u064F\u0648':'u','\u0650\u064A':'i','\u064D':'K','\u064C':'D'}[m[2]],m[1]]}
+/* per-item fixes (any text marked ❌ in the review): 0 = default; 1 as written (no added stop); 2 without vowel marks but with shadda;
+   3 with no marks at all (the voice's own dictionary); 4 default, slower. Saved on this device in harf-pitem {text: n}. */
+const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55]];
+const pitGet=()=>{try{const G=JSON.parse(localStorage.getItem('harf-pitem'))||{},o={};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k]);return o}catch(e){return{}}};
 /* returns [text, rate|null] */
 function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PRON[k]),null];
+ if(!(o&&o.noItem)){const n=pitGet()[k];if(n&&IVX[n])return IVX[n](k)}
  const ws=k.split(/\s+/),F=pfxGet();
  if(ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2)&&ws.some(w=>{const x=pfxType(w);return x&&F[x[0]]})){let r=null;
   return [ws.map(w=>{const x=pfxType(w);if(x&&F[x[0]]){const q=PFX[x[0]].v[F[x[0]]](x[1]);r=r||q[1];return q[0]}return pausal(voiceText(w,o))}).join(' '),r]}
@@ -713,16 +718,22 @@ function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';co
 function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
 function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
  ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
-  +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
+  +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. عند ❌ تظهر أرقام: كل رقم طريقة أخرى لإرسال النص للصوت؛ جرّبها، واترك الرقم الصحيح مختارًا ثم اضغط ✅. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
   +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
   +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
  const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  const l=$('prl'),cnt=()=>{const m=prMarks();$('prc').textContent='✅ '+L.filter(t=>m[t]===1).length+' · ❌ '+L.filter(t=>m[t]===0).length+' · '+L.length};
- const set=(t,v,r)=>{const m=prMarks();if(m[t]===v)delete m[t];else m[t]=v;try{localStorage.setItem('harf-pron',JSON.stringify(m))}catch(e){}r.className='rc'+(m[t]===1?' ok':m[t]===0?' bad':'');cnt()};
+ const set=(t,v,r)=>{const m=prMarks();if(m[t]===v)delete m[t];else m[t]=v;try{localStorage.setItem('harf-pron',JSON.stringify(m))}catch(e){}r.className='rc'+(m[t]===1?' ok':m[t]===0?' bad':'');if(r.pvd)r.pvd();cnt()};
  L.forEach(t=>{const r=document.createElement('div');r.className='rc'+(M[t]===1?' ok':M[t]===0?' bad':'');r.dataset.t=t;
   r.innerHTML='<span class="rwd" style="font-size:30px">'+t+'<br><small dir="ltr" style="font:600 14px system-ui;color:var(--soft)">'+translit(t)+'</small></span>';
   const mk=(x,f)=>{const b=document.createElement('button');b.className='ib';b.textContent=x;b.onclick=f;r.appendChild(b)};
-  mk('🔊',()=>speak(t));mk('✅',()=>set(t,1,r));mk('❌',()=>set(t,0,r));l.appendChild(r)});
+  mk('🔊',()=>speak(t));mk('✅',()=>set(t,1,r));mk('❌',()=>set(t,0,r));
+  const pv=document.createElement('div');pv.className='pv';r.appendChild(pv);
+  const pvd=()=>{const k=ttsNorm(t).trim(),n=pitGet()[k]||0,m=prMarks();r.style.flexWrap='wrap';pv.innerHTML='';
+   if(m[t]!==0&&!n){pv.hidden=true;return}pv.hidden=false;pv.insertAdjacentHTML('beforeend','<small>جرّب:</small>');
+   IVX.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);if(i===n)b.classList.add('on');
+    b.onclick=()=>{const G=pitGet();if(i)G[k]=i;else delete G[k];try{localStorage.setItem('harf-pitem',JSON.stringify(G))}catch(e){}speak(t);pvd()};pv.appendChild(b)})};
+  r.pvd=pvd;pvd();l.appendChild(r)});
  $('prall').onclick=()=>{if(PRV.run){PRV.run=false;$('prall').textContent='▶ شغّل الكل';return}PRV.run=true;$('prall').textContent='⏸ إيقاف';
   const m=prMarks(),q=[...l.children].filter(r=>!(r.dataset.t in m));let i=0;
   const next=()=>{if(!PRV.run||i>=q.length||$('ov').hidden){PRV.run=false;const b=$('prall');if(b)b.textContent='▶ شغّل الكل';return}
@@ -730,7 +741,8 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
    speak(r.dataset.t,()=>setTimeout(next,900))};next()};
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
   let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
-  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n');
+  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
+   +(()=>{const G=pitGet(),e=Object.entries(G);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(m[k]===1?'✅ ':m[k]===0?'❌ ':'· ')+k+' → '+(n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}

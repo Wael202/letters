@@ -20,7 +20,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
 - Speech: `speak()`, `tts()` → `spokenText()` (lexicon `PRON`, then `voiceText()`/`tanw()`/`pausal()`, then `ttsNorm()`), `maddSyl()`, `listen()`,
   recordings in IndexedDB (`clips`); parents' pronunciation review `prReview()` with `translit()` (results in localStorage `harf-pron`;
-  per-device syllable fixes `PFX` via `spokenRate()`, chosen in the «🔧 إصلاح» tab, saved in `harf-pfix`);
+  per-device syllable fixes `PFX` via `spokenRate()`, chosen in the «🔧 إصلاح» tab, saved in `harf-pfix`; per-text fixes `IVX` for any item marked ❌, saved in `harf-pitem`);
   built-in teacher recordings in `BUILTIN` (only via `scripts/import_recordings.py`, list in `docs/recording-script.md`).
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
