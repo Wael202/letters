@@ -66,6 +66,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
+| F9.6 | Picture words come first in Level 2 (القراءة), after the letters: 4 beginner stages (short vowels, madd, sukun, shadda), each word with its picture; tap to hear; «اقرأ واختر الصورة» game of 8 words | 3 stars saved per stage (D35) |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |

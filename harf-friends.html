@@ -164,7 +164,10 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .hold{width:100%;height:92px;border-radius:26px;border:0;background:var(--c3);color:#fff;font:inherit;font-weight:800;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none}.hold.dn{background:#ff7a59;transform:scale(.97)}
 .hbar{position:relative;height:26px;border-radius:13px;background:var(--line);overflow:hidden;direction:ltr;margin:10px 0}.hbar .z{position:absolute;top:0;bottom:0;background:rgba(59,182,165,.35)}.hbar .f{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff7a59}.hbar .k{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);opacity:.5}
 .hbar .t{position:absolute;top:4px;font-size:12px;font-weight:700}
-.mstars{font-size:22px;letter-spacing:2px}
+.mstars{font-size:22px;letter-spacing:2px}.pwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}.pw3{grid-template-columns:repeat(3,1fr)}
+.pwc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:6px}
+.pwe{font-size:44px;line-height:1.1}.pww{font-family:Amiri,serif;font-size:26px;line-height:1.5}.pwq{font-family:Amiri,serif;font-size:56px;text-align:center;margin:6px 0}
+.pwc.ok{border-color:var(--c2);background:#3bb6a522}.pwc.no{border-color:#e5484d;background:#e5484d18;opacity:.6}
 .nqd{display:flex;flex-direction:column;gap:4px}.nqdt{font-size:14px;text-align:start;margin:0;line-height:1.5}
 
 #lvs button{font-size:13px;padding:12px 2px}
@@ -192,7 +195,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
 <div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
-<div class="tabs" id="lvs"><button id="lv1" aria-selected="true">1 · الحروف</button><button id="lv2" aria-selected="false">2 · القصص</button><button id="lv3" aria-selected="false">3 · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
+<div class="tabs" id="lvs"><button id="lv1" aria-selected="true">1 · الحروف</button><button id="lv2" aria-selected="false">2 · القراءة</button><button id="lv3" aria-selected="false">3 · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t1" aria-selected="true">✍️ ارسم</button>
 <button role="tab" id="t2" aria-selected="false">🧩 ركّب</button>
@@ -1606,10 +1609,44 @@ function rdReview(el){const L=Object.values(P.help||{}).filter(x=>x.n>0);
    r.appendChild(aBtn('لاحقًا 🔁',()=>{rvi++;rvs=false;rdDraw()}))}
   el.appendChild(r)}
  el.appendChild(aDiv('row')).appendChild(aBtn('‹ القصص',()=>{rv=false;rvs=false;rdDraw()}))}
+/* ---------- PICTURE WORDS (كلمات مصوّرة): the first reading step after the letters, before the stories (owner's request).
+   LEX words with their picture, in 4 beginner stages: short vowels only, madd, sukun, shadda. Look and listen, then
+   «اقرأ واختر الصورة»: read the word and pick its picture from 3. Stars per stage in P.pw. Abstract words are left out. ---------- */
+const PWS=[['A','🌱','كلمات بالحركات','فَتْحَة، كَسْرَة، ضَمَّة'],['M','🌿','كلمات فيها مدّ','ا و ي'],['S','🌳','كلمات فيها سكون','◌ْ'],['D','🌟','كلمات فيها شدّة','◌ّ']];
+const PWX=new Set('لَذِيذ حَدِيث نَزِيه لَفْظ غَيْظ تَنْبِيه نَحْو حِفْظ لَهْو شَيْء جُزْء مَسْؤُول مِبْلَغ هُدُوء سُؤَال بَدَأ قَرَأ هَدَأ وَطَن نَغَم فَارِغ هَوَاء دُنْيَا أَثَاث مَلْجَأ حَرْف رَقْم شَهْر يَوْم لَيْث قَوِيّ'.split(' '));
+const pwCat=w=>/ّ/.test(w)||/^ال/.test(w)?'D':/ْ/.test(w)?'S':/َا|ُو(?![ً-ْ])|ِي(?![ً-ْ])/.test(w)?'M':'A';
+const pwWords=k=>LEX.filter(([w])=>pwCat(w)===k&&!PWX.has(w)).sort((x,y)=>rawL(x[0]).length-rawL(y[0]).length);
+let pw=null;
+const pwStars=k=>{const n=(P.pw||{})[k]||0;return '<span class="mstars" aria-label="'+n+' / 3">'+'⭐'.repeat(n)+'☆'.repeat(3-n)+'</span>'};
+function pwDraw(el){const S=PWS.find(x=>x[0]===pw.k),L=pwWords(pw.k);
+ const top=aDiv('row');top.appendChild(aBtn('‹ رجوع',()=>{pw=null;rdDraw()}));el.appendChild(top);
+ if(pw.m==='list'){
+  el.appendChild(aDiv('say',S[1]+' '+S[2]+' · اضغط الصورة لتسمع الكلمة، واقرأها معه.'));
+  const g=aDiv('pwg');L.forEach(([w,e])=>{const b=document.createElement('button');b.className='pwc';b.innerHTML='<span class="pwe">'+e+'</span><span class="pww">'+w+'</span>';
+   b.onclick=()=>speak(w);g.appendChild(b)});el.appendChild(g);
+  const r=aDiv('row');const q=aBtn('🎯 اقرأ واختر الصورة',()=>{pw.m='quiz';pw.n=0;pw.bad=0;pw.q=null;rdDraw()},'x');r.appendChild(q);el.appendChild(r);return}
+ /* quiz: 8 words; the word is shown without its picture; 3 pictures to choose from (no two alike) */
+ if(!pw.q){const used=pw.used||(pw.used=new Set());let pool=L.filter(x=>!used.has(x[0]));if(!pool.length){used.clear();pool=L}
+  const a=pool[Math.random()*pool.length|0];used.add(a[0]);const em=new Set([a[1]]),ch=[a];
+  for(const x of L.slice().sort(()=>Math.random()-.5)){if(ch.length>=3)break;if(!em.has(x[1])){em.add(x[1]);ch.push(x)}}
+  pw.q={a,ch:ch.sort(()=>Math.random()-.5),miss:false}}
+ const Q=pw.q;el.appendChild(aDiv('say','🎯 اقرأ الكلمة، ثم اختر صورتها · '+(pw.n+1)+' / 8'));
+ const wd=aDiv('pwq');wd.textContent=Q.a[0];el.appendChild(wd);
+ const h=aDiv('row');h.appendChild(aBtn('🔊 ساعدني',()=>{Q.miss=true;speak(Q.a[0])}));el.appendChild(h);
+ const g=aDiv('pwg pw3');Q.ch.forEach(x=>{const b=document.createElement('button');b.className='pwc';b.innerHTML='<span class="pwe">'+x[1]+'</span>';b.setAttribute('aria-label',x[0]);
+  b.onclick=()=>{if(x===Q.a){b.classList.add('ok');speak(Q.a[0]);if(Q.miss)pw.bad++;g.querySelectorAll('button').forEach(y=>y.disabled=true);
+    setTimeout(()=>{pw.n++;pw.q=null;if(pw.n>=8){const st=pw.bad<=1?3:pw.bad<=3?2:1;P.pw=P.pw||{};P.pw[pw.k]=Math.max(P.pw[pw.k]||0,st);reward(8,null);pw.m='list';toast('⭐'.repeat(st)+' أحسنت!')}rdDraw()},1000)}
+   else{b.classList.add('no');b.disabled=true;Q.miss=true}};g.appendChild(b)});
+ el.appendChild(g)}
 function rdDraw(){
  const el=$('rdc');el.innerHTML='';P.reads=P.reads||{};
  if(rv)return rdReview(el);
  if(rs!==null)return rdPage(el);
+ if(pw)return pwDraw(el);
+ el.appendChild(aDiv('say','📖 كلمات مصوّرة: ابدأ بها بعد الحروف. اقرأ الكلمة وانظر إلى صورتها.'));
+ PWS.forEach(([k,e,t,d])=>{const b=document.createElement('button');b.className='scard pws';
+  b.innerHTML='<span style="font-size:34px">'+e+'</span><span style="flex:1"><b style="font-size:20px">'+t+'</b><br><small>'+d+' · '+pwWords(k).length+' كلمة</small></span>'+pwStars(k);
+  b.onclick=()=>{pw={k,m:'list'};rdDraw()};el.appendChild(b)});
  el.appendChild(aDiv('say','قصص قصيرة بحروف الأبجدية. اختر قصة لتبدأ.'));
  {const hn=Object.values(P.help||{}).filter(x=>x.n>0).length;if(hn)el.appendChild(aDiv('row')).appendChild(aBtn('🔁 كلماتي ('+hn+')',()=>{rv=true;rvi=0;rvs=false;rdDraw()},'x'))}
  //

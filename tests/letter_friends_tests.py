@@ -490,6 +490,21 @@ def main():
             n = ev(pg, "STORIES.length"); b2 = ev(pg, "document.querySelectorAll('#rdc button').length")
             return ('PASS' if n >= 19 and b2 >= 5 else 'FAIL', '%d stories, %d buttons' % (n, b2))
 
+        @check('D35', 'F9.6', 'Picture words before the stories: 4 stages with pictures; the list speaks; the quiz shows 3 different pictures; 8 right answers save stars')
+        def _():
+            r = ev(pg, """()=>{level(2);pw=null;P.pw={};rdDraw();const st=[...document.querySelectorAll('#rdc .pws')].length,cnt=PWS.map(x=>pwWords(x[0]).length),allE=PWS.every(x=>pwWords(x[0]).every(w=>w[1]));
+               document.querySelector('#rdc .pws').click();const cards=[...document.querySelectorAll('#rdc .pwc')],h=Math.min(...cards.map(c=>c.getBoundingClientRect().height));
+               [...document.querySelectorAll('#rdc button')].find(b=>b.textContent.includes('اختر الصورة')).click();
+               const q=[...document.querySelectorAll('#rdc .pw3 .pwc')].map(b=>b.textContent),word=document.querySelector('#rdc .pwq').textContent,cat=pwCat(word);
+               return {st,cnt,allE,h,q,diff:new Set(q).size,cat,abs:pwWords('A').concat(pwWords('S')).some(x=>PWX.has(x[0]))}}""")
+            for i in range(8):
+                ev(pg, """()=>{const b=[...document.querySelectorAll('#rdc .pw3 .pwc')].find(b=>b.getAttribute('aria-label')===pw.q.a[0]);b.click()}""")
+                pg.wait_for_timeout(1100)
+            z = ev(pg, "()=>({stars:(P.pw||{}).A,mode:pw&&pw.m})")
+            ev(pg, "()=>{pw=null;rdDraw()}")
+            return r['st'] == 4 and min(r['cnt']) >= 20 and r['allE'] and r['h'] >= 44 and len(r['q']) == 3 and r['diff'] == 3 and r['cat'] == 'A' \
+                and not r['abs'] and z['stars'] == 3 and z['mode'] == 'list', (r, z)
+
         @check('D05', 'F9.2', 'Every story has 40 words or fewer')
         def _():
             bad = ev(pg, """()=>STORIES.filter(s=>{const w=(s.p||s.pages||[]).flat?(s.p||s.pages).flat().join(' ').split(/\\s+/).filter(Boolean).length:0;return w>40}).map(s=>s.t)""")
