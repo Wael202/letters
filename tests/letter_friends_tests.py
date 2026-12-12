@@ -944,6 +944,15 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        @check('G17', 'F11.1', 'The child can change only their own avatar without the parent question (tap the friend or «غيّر صورتي»); editing the name still asks')
+        def _():
+            r = ev(pg, """()=>{pgOk=0;tab(1);document.getElementById('blob').click();const ovc=document.getElementById('ovc'),open=ovc.innerText.includes('اختر صورتك'),gateShown=/=\\s*\\?|كم يساوي/.test(ovc.innerText);
+               [...document.querySelectorAll('#avp button')].find(b=>b.textContent==='🐼').click();const av=PR.list.find(x=>x.id===PR.active).av,friend=document.getElementById('bav').textContent,hat=document.getElementById('hav').textContent;
+               profiles();const btn=[...document.querySelectorAll('#ovc button')].some(b=>b.textContent.includes('غيّر صورتي'));
+               document.querySelector('#prl .ib').click();const asks=!document.getElementById('pname');document.getElementById('ov').hidden=true;
+               return {open,gateShown,av,friend,hat,btn,asks}}""")
+            return r['open'] and not r['gateShown'] and r['av'] == '🐼' and r['friend'] == '🐼' and r['hat'] == '🐼' and r['btn'] and r['asks'], r
+
         @check('G16', 'F11.1', 'Avatar picker offers 6 girls and 6 boys; the chosen avatar is the friend in the Letters and hats screens (hats keep the vowel mouth badge)')
         def _():
             r = ev(pg, """()=>{pgOk=Date.now();profForm(PR.list[0]);const n=document.querySelectorAll('#pav button').length;

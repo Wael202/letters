@@ -664,9 +664,16 @@ function profiles(){
   b.onclick=()=>{if(p.id!==PR.active){PR.active=p.id;savePR();location.reload()}};
   const e=document.createElement('button');e.className='ib';e.textContent='✏️';e.setAttribute('aria-label','تعديل');e.onclick=()=>gate(()=>profForm(p));
   r.appendChild(b);r.appendChild(e);l.appendChild(r)});
+ l.appendChild(aDiv('row')).appendChild(aBtn('🎨 غيّر صورتي',avPick,'x'));
  if(PR.list.length<3){const a=aBtn('＋ إضافة طفل',()=>profForm(null),'x');l.appendChild(aDiv('row')).appendChild(a)}
  else l.appendChild(aDiv('say','الحد الأقصى 3 أطفال على هذا الجهاز'));
  l.appendChild(aDiv('row')).appendChild(aBtn('👨‍👩‍👧 لوحة الأهل',()=>gate(()=>dash()),'alt'))}
+/* the child may change only their own avatar without the parent question (owner, Dec 2026); name, delete and new child stay behind gate() */
+function avPick(){const p=PR.list.find(x=>x.id===PR.active)||PR.list[0],own=(P.own||[]).filter(a=>!AVA.includes(a));
+ ov('<div class="top"><h1>🎨 اختر صورتك<small>Pick your picture</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="avp"></div>');
+ const row=$('avp');[['👧 بنات',AVG],['👦 أولاد',AVB],['🐾 حيوانات وأصدقاء',AVA.concat(own)]].forEach(([h,L])=>{row.appendChild(aDiv('avh',h));const g=aDiv('picker');
+  L.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a===p.av?'sel':'';b.setAttribute('aria-label',h+' '+a);b.style.fontSize='30px';
+   b.onclick=()=>{p.av=a;savePR();paintProfile();chime(1);$('ov').hidden=true;toast(a+' أحسنت الاختيار!')};g.appendChild(b)});row.appendChild(g)})}
 function profForm(p){const own=(P.own||[]).filter(a=>!AVA.includes(a)),AV=AVG.concat(AVB,AVA,own);let av=p?p.av:(PR.list.length%2?AVB:AVG)[PR.list.length%6];
  ov('<div class="top"><h1>'+(p?'تعديل الملف':'طفل جديد')+'</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<input id="pname" maxlength="12" placeholder="الاسم" value="'+(p?esc(p.name):'')+'" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)">'
@@ -1112,7 +1119,7 @@ function dash(sel){
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
-$('cpr').onclick=profiles;
+$('cpr').onclick=profiles;['blob','hblob'].forEach(i=>{const e=$(i);e.style.cursor='pointer';e.setAttribute('role','button');e.setAttribute('aria-label','غيّر صورتي');e.onclick=avPick});
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
 $('mission').onclick=()=>{let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)};
 

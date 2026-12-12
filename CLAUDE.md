@@ -34,7 +34,8 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - No Quranic text in the app, and no lesson that only a teacher can pass on by recitation (تلقٍّ), e.g. الحروف المقطّعة,
   المدّ اللازم, noon sakinah rules (owner's decision).
 - Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
-- Adult-only areas (profile edit, dashboard) stay behind `gate()`.
+- Adult-only areas (profile edit, dashboard) stay behind `gate()`. Exception (owner's decision): the child may change
+  their own avatar with `avPick()`; name, delete and adding a child still need the gate.
 - Never block a child: a missing microphone or voice must skip the step, not stop it.
 
 ## Before publishing (remind the owner every time)

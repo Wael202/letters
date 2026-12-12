@@ -69,7 +69,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
 | F10.4 | Each word can be heard and recorded | tap plays; recording replaces it |
-| F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
+| F11.1 | Up to 3 profiles with a name and an avatar; the child can change their own avatar without the parent question | a fourth profile cannot be added; avatar change needs no gate, name edit does (G17) |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
 | F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
