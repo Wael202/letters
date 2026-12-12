@@ -646,14 +646,14 @@ def main():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pfix');const a=['تُو','تٍ','تُوت'].map(t=>spokenRate(t)[0]);
                localStorage.setItem('harf-pfix',JSON.stringify({u:2,K:1}));const b=['تُو','تٍ','تُوت','بَا بُو بِي'].map(t=>spokenRate(t)[0]);localStorage.removeItem('harf-pfix');
                pgOk=Date.now();PRV.sec='f';prReview();const rows=document.querySelectorAll('#pfl .rc').length;
-               localStorage.setItem('harf-pron',JSON.stringify({'تُو':0,'بُو':0,'تٍ':0,'بَ':1}));document.querySelectorAll('#pfl .rc')[0].querySelectorAll('button')[1].click();
-               const m=JSON.parse(localStorage.getItem('harf-pron')),f=JSON.parse(localStorage.getItem('harf-pfix'));
+               localStorage.setItem('harf-pron',JSON.stringify({'تُو':0,'بُو':0,'تٍ':0,'بَ':1}));localStorage.setItem('harf-pitem',JSON.stringify({'تُو':4,'بُو':4}));document.querySelectorAll('#pfl .rc')[0].querySelectorAll('button')[1].click();
+               const m=JSON.parse(localStorage.getItem('harf-pron')),f=JSON.parse(localStorage.getItem('harf-pfix')),pi=JSON.parse(localStorage.getItem('harf-pitem'));localStorage.removeItem('harf-pitem');
                localStorage.setItem('harf-pfix',JSON.stringify({'u:خ':4,'i:خ':5,'u:ت':0,u:1}));const x=['خُو','خِي','تُو','بُو'].map(t=>spokenRate(t));
                localStorage.setItem('harf-pfix',JSON.stringify({'u:ت':1}));pfxView();[...document.querySelectorAll('#pfl .rc')[0].querySelectorAll('button')].find(b=>b.textContent.includes('كل الحروف')).click();const all=JSON.parse(localStorage.getItem('harf-pfix'));
                localStorage.removeItem('harf-pfix');localStorage.removeItem('harf-pron');
-               PRV.sec='s';document.getElementById('ov').hidden=true;return {a,b,rows,m,f,x,all}}""")
+               PRV.sec='s';document.getElementById('ov').hidden=true;return {a,b,rows,m,f,x,all,pi}}""")
             return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
-                and r['m'] == {'بُو': 0, 'تٍ': 0, 'بَ': 1} and r['f'] == {'u:ت': 1} and r['x'] == [['khoo', 0.8], ['khee', 0.5], ['تُو', None], ['بُو', 0.8]] and r['all'] == {'u': 1}, r
+                and r['m'] == {'بُو': 0, 'تٍ': 0, 'بَ': 1} and r['f'] == {'u:ت': 1} and r['x'] == [['khoo', 0.8], ['khee', 0.5], ['تُو', None], ['بُو', 0.8]] and r['all'] == {'u': 1} and r['pi'] == {'بُو': 4}, r
 
         @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled')
         def _():

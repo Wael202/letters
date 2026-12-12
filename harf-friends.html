@@ -720,8 +720,10 @@ function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';co
  const l=$('pfl'),c=PRV.c;
  Object.entries(PFX).forEach(([k,T])=>{const d=document.createElement('div');d.className='rc';d.style.flexWrap='wrap';
   d.innerHTML='<span class="rwd" style="font-size:30px;flex-basis:100%">'+T.n+': '+c+T.m+' <small dir="ltr" style="font:600 14px system-ui;color:var(--soft)">'+translit(c+T.m)+'</small></span>';
-  const cur=pfxN(F,k,c),save=(G,all)=>{const M=prMarks();Object.keys(M).forEach(t=>{const x=pfxType(ttsNorm(t).trim());if(x&&x[0]===k&&(all||x[1]===c))delete M[t]});
-    try{localStorage.setItem('harf-pfix',JSON.stringify(G));localStorage.setItem('harf-pron',JSON.stringify(M))}catch(e){}};
+  /* a 🔧 choice replaces the old marks and the per-item choices (harf-pitem) of the same syllables, which would otherwise win */
+  const cur=pfxN(F,k,c),hit=(t,all)=>{const x=pfxType(ttsNorm(t).trim());return x&&x[0]===k&&(all||x[1]===c)},save=(G,all)=>{const M=prMarks();Object.keys(M).forEach(t=>{if(hit(t,all))delete M[t]});
+    let I={};try{I=JSON.parse(localStorage.getItem('harf-pitem'))||{}}catch(e){}Object.keys(I).forEach(t=>{if(hit(t,all))delete I[t]});
+    try{localStorage.setItem('harf-pfix',JSON.stringify(G));localStorage.setItem('harf-pron',JSON.stringify(M));localStorage.setItem('harf-pitem',JSON.stringify(I))}catch(e){}};
   T.v.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);b.style.color='var(--ink)';if(cur===i){b.style.background='var(--c2)';b.style.color='#fff'}
    b.onclick=()=>{const G=pfxGet();G[k+':'+c]=i;save(G,false);speak(c+T.m);setTimeout(pfxView,50)};d.appendChild(b)});
   const sent=f=>{const q=f(c);return q[0]+' ×'+q[1]};
