@@ -655,15 +655,17 @@ def main():
             return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
                 and r['m'] == {'بُو': 0, 'تٍ': 0, 'بَ': 1} and r['f'] == {'u:ت': 1} and r['x'] == [['khoo', 0.8], ['khee', 0.5], ['تُو', None], ['بُو', 0.8]] and r['all'] == {'u': 1} and r['pi'] == {'بُو': 4}, r
 
-        @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled')
+        @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled; fixes confirmed for a voice (Majed: سِي → see) apply on every device with it, and a parent choice wins')
         def _():
             r = ev(pg, """()=>{const V=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'},{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.enhanced.ar-001.Maged'},{name:'Samantha',lang:'en-US',voiceURI:'x'}];
                const og=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>V;localStorage.removeItem('harf-voice');sndTest();
                const bs=[...document.querySelectorAll('#vch button')],lab=bs.map(b=>b.textContent);bs[1].click();const saved=localStorage.getItem('harf-voice'),cur=vCur().voiceURI;
                sndTest();const sel=[...document.querySelectorAll('#vch button')].findIndex(b=>b.className==='sel');
-               speechSynthesis.getVoices=og;localStorage.removeItem('harf-voice');loadVox();close_=document.getElementById('ov').hidden=true;return {lab,saved,cur,sel}}""")
+               const sv=VOX;VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.super-compact.ar-001.Maged'}];localStorage.removeItem('harf-pitem');const f1=spokenText('سِي'),f2=spokenText('تِي');
+               localStorage.setItem('harf-pitem',JSON.stringify({'سِي':0}));const f3=spokenText('سِي');localStorage.removeItem('harf-pitem');VOX=[{name:'Other',lang:'ar-SA',voiceURI:'x.ar'}];const f4=spokenText('سِي');VOX=sv;
+               speechSynthesis.getVoices=og;localStorage.removeItem('harf-voice');loadVox();close_=document.getElementById('ov').hidden=true;return {lab,saved,cur,sel,vf:[f1,f2,f3,f4]}}""")
             return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
-                and r['cur'] == r['saved'] and r['sel'] == 1, r
+                and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'], r
 
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():

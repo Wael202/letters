@@ -15,6 +15,9 @@ Short file (only the sounds the iPhone voice gets wrong): 4 sounds, in this orde
 
     بُو بِي بٍ بٌ
 
+List file: any audio file with a text file of the same name next to it (e.g. extra.m4a + extra.txt) is cut into
+the sounds written in the text file, one per line, in that order (docs/recording-script.md, «أصوات إضافية»).
+
 A file with 4 sounds is read as a short file, one with 12 as a full file; any other count is reported and
 skipped, and nothing else is changed for that letter.
 After importing, run python3 scripts/build.py and the tests.
@@ -100,6 +103,19 @@ def main():
     have = json.loads(m.group(1))
     ok, bad = [], []
     for f in sorted(os.listdir(folder)):
+        if f.endswith('.txt'):
+            continue
+        lst = os.path.join(folder, os.path.splitext(f)[0] + '.txt')
+        if os.path.exists(lst):
+            items = [x.strip() for x in open(lst, encoding='utf8') if x.strip()]
+            spans = speech_spans(os.path.join(folder, f))
+            if len(spans) != len(items):
+                bad.append('%s: found %d sounds, the list has %d' % (f, len(spans), len(items)))
+                continue
+            for t, (a, b) in zip(items, spans):
+                have[bkey(t)] = clip(os.path.join(folder, f), a, b)
+            ok.append(os.path.splitext(f)[0])
+            continue
         c = letter_of(f)
         if not c:
             bad.append('%s: name is not a letter or its number' % f)

@@ -406,7 +406,12 @@ function enSp(k){const V={'\u064E':'a','\u0650':'i','\u064F':'u','\u064B':'an','
    else if(n&&'اى'.includes(n.c)&&!n.m&&v==='\u064E'){vw='aa';i++}
    if(c==='آ'){vw='aa'}o+=k2+vw}return o}).join(' ')}
 const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55],k=>[enSp(k),.8]];
-const pitGet=()=>{try{const G=JSON.parse(localStorage.getItem('harf-pitem'))||{},o={};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k]);return o}catch(e){return{}}};
+/* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
+   a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
+const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}]];
+const pitGet=()=>{const o={};try{const v=typeof vCur==='function'&&VOX.length?vCur():null,id=v?vId(v):'';
+  VFIX.forEach(([re,F])=>{if(re.test(id))Object.keys(F).forEach(k=>o[ttsNorm(k).trim()]=F[k])});
+  const G=JSON.parse(localStorage.getItem('harf-pitem'))||{};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k])}catch(e){}return o};
 /* returns [text, rate|null] */
 function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PRON[k]),null];
  if(!(o&&o.noItem)){const n=pitGet()[k];if(n&&IVX[n])return IVX[n](k)}
@@ -759,7 +764,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
   const pvd=()=>{const k=ttsNorm(t).trim(),n=pitGet()[k]||0,m=prMarks();r.style.flexWrap='wrap';pv.innerHTML='';
    if(m[t]!==0&&!n){pv.hidden=true;return}pv.hidden=false;pv.insertAdjacentHTML('beforeend','<small>جرّب:</small>');
    IVX.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);if(i===n)b.classList.add('on');
-    b.onclick=()=>{const G=pitGet();if(i)G[k]=i;else delete G[k];try{localStorage.setItem('harf-pitem',JSON.stringify(G))}catch(e){}speak(t);pvd()};pv.appendChild(b)})};
+    b.onclick=()=>{let G={};try{G=JSON.parse(localStorage.getItem('harf-pitem'))||{}}catch(e){}Object.keys(G).forEach(x=>{if(ttsNorm(x).trim()===k)delete G[x]});G[k]=i;try{localStorage.setItem('harf-pitem',JSON.stringify(G))}catch(e){}speak(t);pvd()};pv.appendChild(b)})};
   r.pvd=pvd;pvd();l.appendChild(r)});
  $('prall').onclick=()=>{if(PRV.run){PRV.run=false;$('prall').textContent='▶ شغّل الكل';return}PRV.run=true;$('prall').textContent='⏸ إيقاف';
   const m=prMarks(),q=[...l.children].filter(r=>!(r.dataset.t in m));let i=0;
