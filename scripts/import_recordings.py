@@ -11,7 +11,12 @@ Each file has the 12 sounds of that letter, in this order, with about one second
 
 The script cuts each file at the silences, checks it found exactly 12 sounds, trims and compresses each
 sound (mono MP3, 32 kbps) and writes them between the BUILTIN-CLIPS markers in harf-friends.html.
-A file where it does not find 12 sounds is reported and skipped; nothing else is changed for that letter.
+Short file (only the sounds the iPhone voice gets wrong): 4 sounds, in this order:
+
+    بُو بِي بٍ بٌ
+
+A file with 4 sounds is read as a short file, one with 12 as a full file; any other count is reported and
+skipped, and nothing else is changed for that letter.
 After importing, run python3 scripts/build.py and the tests.
 """
 import base64, json, os, re, subprocess, sys, tempfile, unicodedata
@@ -31,6 +36,11 @@ def sounds(c):
             c + F + 'ا', c + K + 'ي', c + D + 'و',
             'أ' + F + c + S,
             c + F + 'و' + S, c + F + 'ي' + S]
+
+
+def short_sounds(c):
+    """The 4 sounds of a short file: long u, long i, kasra tanween, damma tanween."""
+    return [c + D + 'و', c + K + 'ي', c + 'ٍ', c + 'ٌ']
 
 
 def bkey(t):
@@ -95,10 +105,11 @@ def main():
             bad.append('%s: name is not a letter or its number' % f)
             continue
         spans = speech_spans(os.path.join(folder, f))
-        if len(spans) != 12:
-            bad.append('%s (%s): found %d sounds, expected 12 - leave about one second between sounds' % (f, c, len(spans)))
+        if len(spans) not in (12, 4):
+            bad.append('%s (%s): found %d sounds, expected 4 (short) or 12 (full) - leave about one second '
+                       'between sounds' % (f, c, len(spans)))
             continue
-        for t, (a, b) in zip(sounds(c), spans):
+        for t, (a, b) in zip(sounds(c) if len(spans) == 12 else short_sounds(c), spans):
             have[bkey(t)] = clip(os.path.join(folder, f), a, b)
         ok.append(c)
     new = '/* BUILTIN-CLIPS-START */const BUILTIN=' + json.dumps(have, ensure_ascii=False, sort_keys=True) + \

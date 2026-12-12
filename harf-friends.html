@@ -698,14 +698,15 @@ let PRV={sec:'s',run:false};
 /* 🔧 fix tab: hear each way of sending a syllable type and pick the one that sounds right (saved on this device) */
 function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';const F=pfxGet();
  ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
-  +'<div class="tabs" id="prt"></div><div class="say">بعض الأصوات تُسقط الكسرة والضمة في المقاطع القصيرة. لكل نوع: اضغط كل رقم لتسمع طريقة أخرى، واختر الرقم الذي يُقرأ صحيحًا. يُحفظ اختيارك ويُستخدم في التطبيق كله. جرّبه مع أكثر من حرف.</div><div id="pfc"></div><div id="pfl"></div>');
+  +'<div class="tabs" id="prt"></div><div class="say">بعض الأصوات تُسقط الكسرة والضمة في المقاطع القصيرة. لكل نوع: اضغط كل رقم لتسمع طريقة أخرى، واختر الرقم الذي يُقرأ صحيحًا. يُحفظ اختيارك ويُستخدم في التطبيق كله، وتُمسح علامات ✅/❌ القديمة لهذا النوع لتراجعه من جديد في «المقاطع». جرّبه مع أكثر من حرف. إن لم يصحّ أيّ رقم، فالحلّ تسجيل صوت المعلّم.</div><div id="pfc"></div><div id="pfl"></div>');
  const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k==='f');b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  $('pfc').appendChild(aPick(hs,hs.indexOf(PRV.c),i=>{PRV.c=hs[i];pfxView()}));
  const l=$('pfl'),c=PRV.c;
  Object.entries(PFX).forEach(([k,T])=>{const d=document.createElement('div');d.className='rc';d.style.flexWrap='wrap';
   d.innerHTML='<span class="rwd" style="font-size:30px;flex-basis:100%">'+T.n+': '+c+T.m+' <small dir="ltr" style="font:600 14px system-ui;color:var(--soft)">'+translit(c+T.m)+'</small></span>';
   T.v.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);b.style.color='var(--ink)';if((F[k]||0)===i){b.style.background='var(--c2)';b.style.color='#fff'}
-   b.onclick=()=>{const G=pfxGet();if(i)G[k]=i;else delete G[k];try{localStorage.setItem('harf-pfix',JSON.stringify(G))}catch(e){}speak(c+T.m);setTimeout(pfxView,50)};d.appendChild(b)});
+   b.onclick=()=>{const G=pfxGet();if(i)G[k]=i;else delete G[k];const M=prMarks();Object.keys(M).forEach(t=>{const x=pfxType(ttsNorm(t).trim());if(x&&x[0]===k)delete M[t]});
+    try{localStorage.setItem('harf-pfix',JSON.stringify(G));localStorage.setItem('harf-pron',JSON.stringify(M))}catch(e){}speak(c+T.m);setTimeout(pfxView,50)};d.appendChild(b)});
   l.appendChild(d)})}
 function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
 function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;

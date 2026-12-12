@@ -641,12 +641,16 @@ def main():
                     and r['tr'] == ['bū', 'ʾab', 'baṭṭah', 'ash-shams', 'hādhihi qiṭṭah', 'al-qiṭṭatu tashrabu l-laban']
                     and r['gated'] and r['rows'] == r['n'][1] and r['saved'] == [0]), r
 
-        @check('D32', 'F5.4', 'Per-device voice fix: a chosen variant changes how long و/ي and kasra/damma tanween syllables are sent; default unchanged; words untouched')
+        @check('D32', 'F5.4', 'Per-device voice fix: a chosen variant changes how long و/ي and kasra/damma tanween syllables are sent; default unchanged; words untouched; old marks of that type are cleared')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pfix');const a=['تُو','تٍ','تُوت'].map(t=>spokenRate(t)[0]);
                localStorage.setItem('harf-pfix',JSON.stringify({u:2,K:1}));const b=['تُو','تٍ','تُوت','بَا بُو بِي'].map(t=>spokenRate(t)[0]);localStorage.removeItem('harf-pfix');
-               pgOk=Date.now();PRV.sec='f';prReview();const rows=document.querySelectorAll('#pfl .rc').length;PRV.sec='s';document.getElementById('ov').hidden=true;return {a,b,rows}}""")
-            return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4, r
+               pgOk=Date.now();PRV.sec='f';prReview();const rows=document.querySelectorAll('#pfl .rc').length;
+               localStorage.setItem('harf-pron',JSON.stringify({'تُو':0,'بُو':0,'تٍ':0,'بَ':1}));document.querySelectorAll('#pfl .rc')[0].querySelectorAll('button')[1].click();
+               const m=JSON.parse(localStorage.getItem('harf-pron')),f=JSON.parse(localStorage.getItem('harf-pfix'));localStorage.removeItem('harf-pfix');localStorage.removeItem('harf-pron');
+               PRV.sec='s';document.getElementById('ov').hidden=true;return {a,b,rows,m,f}}""")
+            return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
+                and r['m'] == {'تٍ': 0, 'بَ': 1} and r['f'] == {'u': 1}, r
 
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
