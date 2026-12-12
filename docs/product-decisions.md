@@ -52,7 +52,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 ## Levels and features
 
 - Level 1 letters, Level 2 reading (القراءة): picture words first, then short stories, Level 3 Noorani Qaida, Games tab.
-- Picture words (owner's request, Dec 2026): the reviewed `LEX` words with their pictures come right after the letters as the beginner reading step, in 4 stages (short vowels only, madd, sukun, shadda), each with a look-and-listen list and an 8-word «اقرأ واختر الصورة» game (3 different pictures, stars per stage in `P.pw`). Nothing is locked. Abstract words (`PWX`, e.g. لَذِيذ، حَدِيث) are left out because a picture cannot show them.
+- Picture words (owner's request, Dec 2026): the reviewed `LEX` words with their pictures come right after the letters as the beginner reading step, in 4 stages (short vowels only, madd, sukun, shadda), each with a look-and-listen list and an 8-word «اقرأ واختر الصورة» game (3 different pictures, stars per stage in `P.pw`). Nothing is locked: the owner chose to keep the stories open too, not gated on finishing the picture words. Abstract words (`PWX`, e.g. لَذِيذ، حَدِيث) are left out because a picture cannot show them.
 - Noorani order: madd first (ا و ي and all together), then tanween, shadda, leen, qalqalah. Each chapter: lesson plus 3 games.
 - Games: Word Blocks (colour-coded letters that pop), Falling Letters (with a freeze, taps work while frozen), Odd One Out (letters with shadda, tanween, other marks and forms to make it harder). Higher levels were made harder on request.
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
