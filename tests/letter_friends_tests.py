@@ -1011,6 +1011,20 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        @check('G18', 'F11.2', 'My name: the name bar shows mastered letters of the child name; build-my-name completes; a certificate when all are mastered; the default name asks the parent')
+        def _():
+            r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert;
+               a.name='طفل 1';paintPicker();const def=$('myname').textContent;nmView();const ask=!!document.querySelector('#nmc .btn.x');
+               a.name='مَرْيَم';done.clear();done.add(LET.findIndex(l=>l.ch==='م'));delete P.nameCert;paintPicker();const bar=$('myname').textContent;
+               nmView();const tiles=[...document.querySelectorAll('#nmc .picker button')].map(b=>b.textContent+(b.className==='done'?'✓':'')).join(' ');
+               nmBuild(nmInfo());for(const c of 'مريم'){[...document.querySelectorAll('#nmc .picker button')].find(x=>!x.disabled&&x.textContent===c).click()}
+               const built=document.querySelector('#nmc .pwq').textContent;
+               ['ر','ي'].forEach(c=>done.add(LET.findIndex(l=>l.ch===c)));nmView();const cert=!!document.querySelector('#nmc .nmcert'),saved=!!P.nameCert;
+               a.name=old;done.clear();od.forEach(x=>done.add(x));if(oc)P.nameCert=oc;else delete P.nameCert;paintPicker();document.getElementById('ov').hidden=true;
+               return {def,ask,bar,tiles,built,cert,saved}}""")
+            return 'اكتب اسمك' in r['def'] and r['ask'] and 'مريم' in r['bar'] and '1 / 3' in r['bar'] and r['tiles'] == 'م✓ ر ي م✓' \
+                and r['built'] == 'مريم' and r['cert'] and r['saved'], r
+
         @check('G17', 'F11.1', 'The child can change only their own avatar without the parent question (tap the friend or «غيّر صورتي»); editing the name still asks')
         def _():
             r = ev(pg, """()=>{pgOk=0;tab(1);document.getElementById('blob').click();const ovc=document.getElementById('ovc'),open=ovc.innerText.includes('اختر صورتك'),gateShown=/=\\s*\\?|كم يساوي/.test(ovc.innerText);

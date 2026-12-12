@@ -167,6 +167,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .mstars{font-size:22px;letter-spacing:2px}.pwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}.pw3{grid-template-columns:repeat(3,1fr)}
 .pwc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:6px}
 .pwe{font-size:44px;line-height:1.1}.pww{font-family:Amiri,serif;font-size:26px;line-height:1.5}.pwq{font-family:Amiri,serif;font-size:56px;text-align:center;margin:6px 0}
+.nmcert{text-align:center;border:4px double #e0b44c;border-radius:20px;padding:14px;margin:10px 0;background:#fff8e1;color:var(--ink);font-size:18px}
 .pwc.ok{border-color:var(--c2);background:#3bb6a522}.pwc.no{border-color:#e5484d;background:#e5484d18;opacity:.6}
 .nqd{display:flex;flex-direction:column;gap:4px}.nqdt{font-size:14px;text-align:start;margin:0;line-height:1.5}
 
@@ -208,6 +209,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 </div>
 
 <section id="trace">
+<button class="scard" id="myname" style="margin:0 0 8px"></button>
 <div class="picker" id="letters"></div>
 <button class="step" id="ordb" style="display:block;margin:0 auto 8px"></button>
 <div class="steps" id="lvl"></div>
@@ -1365,8 +1367,41 @@ function drawGuide(){
 }
 $('clear').onclick=setup;
 $('hear').onclick=()=>speak(LET[cur].name);
+/* ---------- MY NAME (حروف اسمي): the child's own name as the first word they own (research: a child's name is a source of
+   pride and a strong start to literacy; no Arabic app found does this). Shows the name's letters with what is mastered,
+   «ركّب اسمي» builds the name from shuffled tiles, and a certificate when every letter of the name is mastered. ---------- */
+const NMAP={'ا':'أ','إ':'أ','آ':'أ','ٱ':'أ','ى':'ي','ؤ':'ء','ئ':'ء'};
+function nmInfo(){const p=PR.list.find(x=>x.id===PR.active)||PR.list[0],raw=String(p.name||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').trim();
+ if(/^طفل\s*\d*$/.test(raw))return {p,name:'',L:[]};
+ const L=[...raw].filter(c=>/[\u0621-\u064A]/.test(c)).map(c=>{const ch=NMAP[c]||c;return {c,ch,i:LET.findIndex(l=>l.ch===ch)}}).filter(x=>x.i>=0);
+ return {p,name:L.length?raw:'',L}}
+function nmBar(){const b=$('myname');if(!b)return;const N=nmInfo(),u=[...new Set(N.L.map(x=>x.i))],d=u.filter(i=>done.has(i)).length;
+ b.innerHTML='<span style="font-size:30px">🌟</span><span style="flex:1"><b style="font-size:18px">حروف اسمي</b><br><small>'+(N.name?'<span style="font-family:Amiri,serif;font-size:20px">'+esc(N.name)+'</span> · '+d+' / '+u.length+(d===u.length?' 🏅':''):'اكتب اسمك بالعربية مع أهلك')+'</small></span><span style="font-size:22px">›</span>';
+ b.onclick=nmView}
+function nmView(){const N=nmInfo();
+ ov('<div class="top"><h1>🌟 حروف اسمي<small>My name</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="nmc"></div>');
+ const el=$('nmc');
+ if(!N.name){el.appendChild(aDiv('say','اسمك هو أول كلمة لك! اطلب من أهلك كتابة اسمك بالحروف العربية.'));
+  el.appendChild(aDiv('row')).appendChild(aBtn('✏️ للأهل: اكتب الاسم',()=>gate(()=>profForm(N.p)),'x'));return}
+ const u=[...new Set(N.L.map(x=>x.i))],d=u.filter(i=>done.has(i)).length,all=d===u.length;
+ const nm=aDiv('pwq');nm.textContent=N.name;el.appendChild(nm);
+ el.appendChild(aDiv('row')).appendChild(aBtn('🔊 اسمع اسمي',()=>speak(N.name)));
+ el.appendChild(aDiv('say',all?'🏅 أتقنتُ كل حروف اسمي!':'حروف اسمي المتقنة: '+d+' / '+u.length+' · اضغط حرفًا لتتعلّمه'));
+ const g=aDiv('picker');N.L.forEach(x=>{const b=document.createElement('button');b.textContent=x.ch;b.className=done.has(x.i)?'done':(P.prog[x.ch]?'part':'');
+  b.setAttribute('aria-label',LET[x.i].name);b.onclick=()=>{$('ov').hidden=true;cur=x.i;tab(1);mode(1);paintPicker();setup()};g.appendChild(b)});el.appendChild(g);
+ el.appendChild(aDiv('row')).appendChild(aBtn('🧩 ركّب اسمي',()=>nmBuild(N),'x'));
+ if(all){if(!P.nameCert){P.nameCert=today();save();reward(20,null)}
+  const c=aDiv('nmcert');c.innerHTML='<div style="font-size:54px">🏅</div><b>شهادة إتقان</b><div class="pwq" style="font-size:44px">'+esc(N.name)+'</div><div>أتقنتُ كل حروف اسمي</div><small>'+P.nameCert+'</small>';el.appendChild(c)}}
+function nmBuild(N){const el=$('nmc');el.innerHTML='';
+ const want=N.L.map(x=>x.c),extra=LET.filter(l=>!N.L.some(x=>x.ch===l.ch)&&l.ch!=='ء'&&l.ch!=='ة').sort(()=>Math.random()-.5).slice(0,2).map(l=>l.ch);
+ let k=0;const out=aDiv('pwq');out.textContent='…';el.appendChild(aDiv('say','اضغط حروف اسمك بالترتيب، من اليمين'));el.appendChild(out);
+ const g=aDiv('picker');want.concat(extra).map((c,j)=>({c,j})).sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.textContent=NMAP[o.c]||o.c;
+  b.onclick=()=>{if(b.disabled)return;if((NMAP[o.c]||o.c)===(NMAP[want[k]]||want[k])){b.disabled=true;b.className='done';k++;out.textContent=want.slice(0,k).join('');
+    if(k===want.length){speak(N.name);reward(5,null);el.appendChild(aDiv('say','🎉 أحسنت! هذا اسمك: '+N.name));el.appendChild(aDiv('row')).appendChild(aBtn('‹ رجوع',nmView))}}
+   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}};g.appendChild(b)});
+ el.appendChild(g)}
 function paintPicker(){
- const el=$('letters');el.innerHTML='';
+ nmBar();const el=$('letters');el.innerHTML='';
  const nextI=ordIdx().find(k=>!done.has(k));ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+' '+l.hint);
   b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nextI?' next':'');
   b.onclick=()=>{cur=i;paintPicker();setup()};el.appendChild(b)});

@@ -57,6 +57,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Games: Word Blocks (colour-coded letters that pop), Falling Letters (with a freeze, taps work while frozen), Odd One Out (letters with shadda, tanween, other marks and forms to make it harder). Higher levels were made harder on request.
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
 - Up to 3 child profiles per device.
+- «🌟 حروف اسمي» (owner left the choice to Claude, Dec 2026, after a look at similar apps: Lamsa, I Read Arabic, arabee, AlifBee personalise by level, none by the child's name; studies suggest a child's own name drives pride and early literacy). Level 1 shows the name's letters and how many are mastered, a build-my-name game, and a certificate (first person, «أتقنتُ كل حروف اسمي», so no gendered wording) with a 20-point reward once. The default name «طفل 1» counts as no name.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 
 ## Deferred or open (not started)
