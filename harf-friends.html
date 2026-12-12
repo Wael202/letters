@@ -372,10 +372,24 @@ function voiceText(t,o){const x=String(t).trim(),ws=x.split(/\s+/),syl=ws.every(
    NFC, no tatweel or joiners, shadda written before its vowel (some voices drop marks in the other order) */
 const PRON={/* 'text as shown': 'spelling the voice reads correctly' — filled from the parents' pronunciation review */};
 const ttsNorm=t=>String(t).normalize('NFC').replace(/[\u0640\u200C\u200D]/g,'').replace(/([\u064B-\u0650\u0652])\u0651/g,'\u0651$1');
-function spokenText(t,o){const k=ttsNorm(t).trim();return ttsNorm(PRON[k]||pausal(voiceText(k,o)))}
+/* per-device voice fixes, chosen by the parent in «مراجعة النطق ← إصلاح»: some voices (e.g. iPhone Majed) drop kasra/damma
+   on short syllables, so each syllable type can be sent another way. Variant 0 = the default. r = speaking rate. */
+const PFX={u:{n:'مدّ بالواو',m:'ُو',v:[c=>[c+'ُو',.4],c=>[c+'ُو',.8],c=>[c+'و',.6],c=>[c+'ُوْ',.6]]},
+ i:{n:'مدّ بالياء',m:'ِي',v:[c=>[c+'ِي',.4],c=>[c+'ِي',.8],c=>[c+'ي',.6],c=>[c+'ِيْ',.6]]},
+ K:{n:'تنوين الكسر',m:'ٍ',v:[c=>[c+'ِنْ',.8],c=>[c+'ٍ',.8],c=>[c+'ِن',.8],c=>[c+'ِنْ',.6]]},
+ D:{n:'تنوين الضم',m:'ٌ',v:[c=>[c+'ُنْ',.8],c=>[c+'ٌ',.8],c=>[c+'ُن',.8],c=>[c+'ُنْ',.6]]}};
+const pfxGet=()=>{try{return JSON.parse(localStorage.getItem('harf-pfix'))||{}}catch(e){return{}}};
+function pfxType(w){const m=w.match(/^([\u0621-\u064A])(\u064F\u0648|\u0650\u064A|\u064D|\u064C)$/);if(!m)return null;return [{'\u064F\u0648':'u','\u0650\u064A':'i','\u064D':'K','\u064C':'D'}[m[2]],m[1]]}
+/* returns [text, rate|null] */
+function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PRON[k]),null];
+ const ws=k.split(/\s+/),F=pfxGet();
+ if(ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2)&&ws.some(w=>{const x=pfxType(w);return x&&F[x[0]]})){let r=null;
+  return [ws.map(w=>{const x=pfxType(w);if(x&&F[x[0]]){const q=PFX[x[0]].v[F[x[0]]](x[1]);r=r||q[1];return q[0]}return pausal(voiceText(w,o))}).join(' '),r]}
+ return [ttsNorm(pausal(voiceText(k,o))),null]}
+function spokenText(t,o){return spokenRate(t,o)[0]}
 function tts(t,done,o){let fired=false;const fin=()=>{if(fired)return;fired=true;if(done)done()};try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا المتصفح لا يدعم النطق — اضغط 🔊 للفحص');fin();return}
  stopSR();if(!VOX.length)loadVox();
- const u=new SpeechSynthesisUtterance(spokenText(t,o));u.lang='ar-SA';u.rate=maddSyl(t)?.4:.8;let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
+ const sr=spokenRate(t,o),u=new SpeechSynthesisUtterance(sr[0]);u.lang='ar-SA';u.rate=sr[1]||(maddSyl(t)?.4:.8);let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
  const av=VOX.find(x=>/^ar/i.test(x.lang)&&x.name===vn)||VOX.find(x=>/^ar/i.test(x.lang));if(av)u.voice=av;
  else if(VOX.length&&Date.now()-noArT>20000){noArT=Date.now();toast('🔇 لا يوجد صوت عربي — اضغط 🔊 للفحص')}
  if(done){u.onend=fin;u.onerror=fin;setTimeout(fin,600+70*t.length)}
@@ -681,13 +695,25 @@ function prItems(){const hs=HL.map(h=>h[0]),F='\u064E',K='\u0650',D='\u064F',S='
   w:uniq(LEX.map(x=>x[0]).concat(HEXW.map(x=>x[0]))),
   n:uniq(SEN.map(x=>x[0]).concat(LQ.flatMap(L=>L.sp.map(spKey).concat(L.say?[L.say]:[]))))}}
 let PRV={sec:'s',run:false};
+/* 🔧 fix tab: hear each way of sending a syllable type and pick the one that sounds right (saved on this device) */
+function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';const F=pfxGet();
+ ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
+  +'<div class="tabs" id="prt"></div><div class="say">بعض الأصوات تُسقط الكسرة والضمة في المقاطع القصيرة. لكل نوع: اضغط كل رقم لتسمع طريقة أخرى، واختر الرقم الذي يُقرأ صحيحًا. يُحفظ اختيارك ويُستخدم في التطبيق كله. جرّبه مع أكثر من حرف.</div><div id="pfc"></div><div id="pfl"></div>');
+ const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k==='f');b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
+ $('pfc').appendChild(aPick(hs,hs.indexOf(PRV.c),i=>{PRV.c=hs[i];pfxView()}));
+ const l=$('pfl'),c=PRV.c;
+ Object.entries(PFX).forEach(([k,T])=>{const d=document.createElement('div');d.className='rc';d.style.flexWrap='wrap';
+  d.innerHTML='<span class="rwd" style="font-size:30px;flex-basis:100%">'+T.n+': '+c+T.m+' <small dir="ltr" style="font:600 14px system-ui;color:var(--soft)">'+translit(c+T.m)+'</small></span>';
+  T.v.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);b.style.color='var(--ink)';if((F[k]||0)===i){b.style.background='var(--c2)';b.style.color='#fff'}
+   b.onclick=()=>{const G=pfxGet();if(i)G[k]=i;else delete G[k];try{localStorage.setItem('harf-pfix',JSON.stringify(G))}catch(e){}speak(c+T.m);setTimeout(pfxView,50)};d.appendChild(b)});
+  l.appendChild(d)})}
 function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
-function prReview(){PRV.run=false;const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
+function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
  ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
   +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
   +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
- const tb=$('prt');[['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
+ const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  const l=$('prl'),cnt=()=>{const m=prMarks();$('prc').textContent='✅ '+L.filter(t=>m[t]===1).length+' · ❌ '+L.filter(t=>m[t]===0).length+' · '+L.length};
  const set=(t,v,r)=>{const m=prMarks();if(m[t]===v)delete m[t];else m[t]=v;try{localStorage.setItem('harf-pron',JSON.stringify(m))}catch(e){}r.className='rc'+(m[t]===1?' ok':m[t]===0?' bad':'');cnt()};
  L.forEach(t=>{const r=document.createElement('div');r.className='rc'+(M[t]===1?' ok':M[t]===0?' bad':'');r.dataset.t=t;
@@ -701,7 +727,7 @@ function prReview(){PRV.run=false;const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=
    speak(r.dataset.t,()=>setTimeout(next,900))};next()};
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
   let vn='';try{vn=localStorage.getItem('harf-voice')||''}catch(e){}
-  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n');
+  const txt='مراجعة النطق · الصوت: '+(vn||'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n');
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}
