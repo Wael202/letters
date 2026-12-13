@@ -430,7 +430,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-13.15';
+const APPV='2026-12-13.16';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
@@ -441,7 +441,9 @@ const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
   'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':4,'غٌ':1,
   /* sixth review (13 Dec 2026, 392 ✅): owner's own spellings (a doubled ي/و gives a soft long vowel), English spelling, and as written */
   'قٍ':'قٍٍ','نٍ':'nen','غَّ':0,'غَيْ':2,'عُو':"'u",'صُو':5,'صِي':5,'صٌ':5,'صٍ':5,'شِي':'شيي','ظِي':'ظيي','ظُو':'ظوو','عِي':'عيي',
-  'زٌ':1,'زٍ':5,'ذِي':'ذيي','ذٌ':'ذُن','ذٍ':'ذين','دٌ':1,'دٍ':5,'خِي':'خيي','خٌ':1,'خٍ':'خِن','حَّ':5,'ثِي':'ثيي','ثٌ':1,'تٌ':1,'تٍ':4}
+  'زٌ':1,'زٍ':5,'ذِي':'ذيي','ذٌ':'ذُن','ذٍ':'ذين','دٌ':1,'دٍ':5,'خِي':'خيي','خٌ':1,'خٍ':'خِن','حَّ':5,'ثِي':'ثيي','ثٌ':1,'تٌ':1,'تٍ':4,
+  /* eighth review (13 Dec 2026, 632 ✅) */
+  'دَلْو':5,'دُخَان':'دوخان','بُنْدُق':'بوندُق','أُمّ':5}
   /* the same trend tried on ت to ش and on the tanween of ح ص ض ط ظ ع failed by ear (second review, 13 Dec 2026): those syllables
      need the teacher's recordings (short list in docs/recording-script.md) */
   )]];
