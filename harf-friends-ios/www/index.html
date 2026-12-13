@@ -731,17 +731,29 @@ function fixLoopOld(ch,R){
  const lp=ch.slice(0,j+1);let a=0;
  for(let i=0;i<lp.length;i++){const p=lp[i],q=lp[(i+1)%lp.length];a+=p.x*q.y-q.x*p.y}
  return a>0?lp.reverse().concat(ch.slice(j+1)):ch}
+/* legs: a stroke is cut where the hand turns back (top of a stick, end of a tooth), and each leg gets its own number, so the
+   child can follow 1, 2, 3 (owner, Dec 2026: "more arrows with numbers"); the hand does not lift between legs */
+function legs(ch){const n=ch.length,w=3,cut=[0];if(n<2*w+3)return [[0,n-1]];
+ let best=-1,bc=1;for(let i=w;i<n-w;i++){const a=ch[i-w],p=ch[i],b=ch[i+w],ux=p.x-a.x,uy=p.y-a.y,vx=b.x-p.x,vy=b.y-p.y,
+   L=Math.hypot(ux,uy)*Math.hypot(vx,vy)||1,cs=(ux*vx+uy*vy)/L;
+  if(cs<-.3){if(cs<bc){bc=cs;best=i}}else if(best>=0){if(best-cut[cut.length-1]>=w&&n-1-best>=w)cut.push(best);best=-1;bc=1}}
+ if(best>=0&&best-cut[cut.length-1]>=w&&n-1-best>=w)cut.push(best);
+ return cut.map((s,k)=>[s,k+1<cut.length?cut[k+1]:n-1])}
 function drawArr(c,A,S){
- const u=Math.max(S/300,.45),N=['1','2','3','4','5','6'];
+ const u=Math.max(S/300,.45);let num=0;
  c.save();c.fillStyle='#ff7a59';
- A.forEach((ch,k)=>{
-  /* a part gone over twice (up a stick and back) gets its arrows only the first time */
-  const once=new Set(),rep=ch.map(p=>{const r=once.has(p);once.add(p);return r});
-  for(let i=1;ch.length>3&&i<ch.length;i+=(ch.length<20?1:2)){const a=ch[i-1],b=ch[i],z=7*u;if(rep[i])continue;
-   c.save();c.translate((a.x+b.x)/2,(a.y+b.y)/2);c.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+ const badge=(g,t,dx,dy)=>{const r=12*Math.max(u,.6);c.fillStyle='#ff7a59';c.beginPath();c.arc(g.x+dx,g.y+dy,r,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2*Math.max(u,.6);c.stroke();
+  c.fillStyle='#fff';c.font='bold '+Math.round(r*1.2)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(t,g.x+dx,g.y+dy+1);c.fillStyle='#ff7a59'};
+ const B=[];
+ A.forEach(ch=>{
+  /* a part gone over twice (up a stick and back down) gets its arrows beside the first ones, not on top of them */
+  /* both ways keep to their right-hand side: up on one side of a stick, down on the other */
+  const two=ch.map((p,i)=>ch.some((q,j)=>Math.abs(i-j)>3&&Math.hypot(q.x-p.x,q.y-p.y)<5*u));
+  for(let i=1;ch.length>3&&i<ch.length;i+=(ch.length<20?1:2)){const a=ch[i-1],b=ch[i],z=7*u,an=Math.atan2(b.y-a.y,b.x-a.x),o=two[i]?7*u:0;
+   c.save();c.translate((a.x+b.x)/2-Math.sin(an)*o,(a.y+b.y)/2+Math.cos(an)*o);c.rotate(an);
    c.beginPath();c.moveTo(z,0);c.lineTo(-z*.7,-z*.85);c.lineTo(-z*.7,z*.85);c.closePath();c.fill();c.restore()}
-  const g=ch[0],r=12*Math.max(u,.6);c.beginPath();c.arc(g.x,g.y,r,0,7);c.fill();
-  c.fillStyle='#fff';c.font='bold '+Math.round(r*1.2)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(N[k]||k+1,g.x,g.y+1);c.fillStyle='#ff7a59'});
+  legs(ch).forEach(([s])=>{num++;B.push([ch[s],String(num),0,0])})});
+ B.forEach(b=>badge(...b));
  c.restore()}
 function paintArr(){$('arr').textContent=P.arr===false?'➡️ إظهار الأسهم':'➡️ إخفاء الأسهم'}
 $('arr').onclick=()=>{P.arr=P.arr===false;save();paintArr();render();if(RW&&RW.n===0)rowsBuild()};
