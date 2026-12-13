@@ -641,6 +641,14 @@ function chains(G,st,S){
  groups.forEach((g,gi)=>{
   if(gi===0&&fm==='i'&&WP[LET[cur].ch]){WP[LET[cur].ch].forEach(w=>out.push(wpPath(G,g,w,lim)));g.forEach(i=>{vis[i]=true});return}
   let made=0;
+  /* middle and end forms: the previous letter always joins from the right, so stroke 1 starts at the right join and
+     follows the shortest way through the letter (to the left join for a middle form, to the far end for an end form) */
+  if(gi===0&&(fm==='m'||fm==='e')&&g.length>2){const s0=g.reduce((a,i)=>G[i].x>G[a].x?i:a,g[0]),dist={},prev={},q=new Set(g);g.forEach(i=>{dist[i]=Infinity});dist[s0]=0;
+   while(q.size){let u=-1;q.forEach(i=>{if(u<0||dist[i]<dist[u])u=i});if(dist[u]===Infinity)break;q.delete(u);
+    q.forEach(v=>{const d=D(G[u],G[v]);if(d<lim&&dist[u]+d<dist[v]){dist[v]=dist[u]+d;prev[v]=u}})}
+   const reach=g.filter(i=>dist[i]<Infinity),t=fm==='m'?reach.reduce((a,i)=>G[i].x<G[a].x?i:a,reach[0]):reach.reduce((a,i)=>dist[i]>dist[a]?i:a,reach[0]);
+   const path=[];for(let c=t;c!==undefined;c=prev[c])path.unshift(c);
+   if(path.length>1){path.forEach(i=>{vis[i]=true});g.forEach(i=>{if(!vis[i]&&path.some(j=>D(G[i],G[j])<R*1.2))vis[i]=true});out.push(path.map(i=>G[i]));made=1}}
   for(;;){
    const u=g.filter(i=>!vis[i]);if(!u.length)break;
    /* start = top-right of what is left (ha: the very top) */
