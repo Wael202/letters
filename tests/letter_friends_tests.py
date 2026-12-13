@@ -308,7 +308,7 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ)')
+        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right')
         def _():
             r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
                const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
@@ -318,6 +318,9 @@ def main():
                const right=[];for(const c of 'بجعغحهكسصمل')for(const f of ['m','e']){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const gm=_gm[tCh()+S],xs=G.filter(p=>p.y>gm.y-S*.14&&p.y<gm.y+S*.04).map(p=>p.x),mx=Math.max(...xs);right.push(AR[0][0].x>=mx-S*.06?1:c+f)}
                const head=[];for(const [c,f] of [['د','e'],['و','e'],['ل','e'],['م','m']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const top=Math.min(...G.map(p=>p.y)),a=AR[0],ti=a.findIndex(p=>p.y<=top+S*.05),lo=a.reduce((m,p,i)=>p.x<a[m].x?i:m,0);
                 head.push(AR.length===1&&ti>0&&ti<lo?1:c+f)}
+               {cur=LET.findIndex(l=>l.ch==='ب');fm='e';setup();const a=AR[0],x0=Math.min(...a.map(p=>p.x)),x1=Math.max(...a.map(p=>p.x)),y0=a[0].y,
+                up=a.findIndex(p=>p.x>(x0+x1)/2&&p.y<y0-S*.08),lo=a.reduce((m,p,i)=>p.x<a[m].x?i:m,0);if(!(up>0&&up<lo))head.push('بe tooth')}
+               for(const f of ['e','m']){cur=LET.findIndex(l=>l.ch==='ص');fm=f;setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x>a[it-2].x))head.push('ص'+f+' loop')}
                P.prog['ب']=JSON.parse(op);P.forms=JSON.parse(ofs);fm=of;cur=oc;paintPicker();setup();
                return {n,nd,nh,diff:Math.abs(mm-mi)>mi*.1,gm,ex,saved,t:!!t,right:right.filter(x=>x!==1),head:head.filter(x=>x!==1)}}""")
             return r['n'] == 4 and r['nd'] == 2 and r['nh'] == 1 and r['diff'] and r['gm'] > 5 and r['ex'].startswith('مثل') and r['saved'] == 1 and not r['t'] and r['right'] == [] and r['head'] == [], r

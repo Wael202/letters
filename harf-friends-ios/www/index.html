@@ -657,16 +657,22 @@ function chains(G,st,S){
    if(path.length>1){path.forEach(i=>{vis[i]=true});g.forEach(i=>{if(!vis[i]&&path.some(j=>D(G[i],G[j])<R*1.2))vis[i]=true});
     /* the head before the tail (owner): a stick off the way is gone up and back (ـد: up, down, then left), a loop is gone
        round, upper side first (ـو), each where it meets the way, all in stroke 1 */
-    const ins=[];for(;;){const left=g.filter(i=>!vis[i]);if(left.length<4)break;
+    const ins=[];for(;;){const left=g.filter(i=>!vis[i]);if(!left.length)break;
      const comp=[left[0]];vis[left[0]]=true;for(let k=0;k<comp.length;k++)left.forEach(i=>{if(!vis[i]&&D(G[i],G[comp[k]])<lim){vis[i]=true;comp.push(i)}});
-     if(comp.length<4)continue;
      const nearP=i=>path.reduce((a,j)=>D(G[i],G[j])<D(G[i],G[a])?j:a,path[0]),dP=i=>D(G[i],G[nearP(i)]);
+     /* a real tooth or stick reaches well away from the way (the small right tooth of ـب on iPhone); shorter bits are noise */
+     if(Math.max(...comp.map(dP))<R*2.5)continue;
      /* an end of the arc has all its neighbours on one side */
      const ends=comp.filter(i=>{const nb=comp.filter(j=>j!==i&&D(G[i],G[j])<lim);if(nb.length<1)return true;let vx=0,vy=0;
       nb.forEach(j=>{const d=D(G[i],G[j])||1;vx+=(G[j].x-G[i].x)/d;vy+=(G[j].y-G[i].y)/d});return Math.hypot(vx,vy)/nb.length>.6});const E=ends.length?ends:comp;
      const close=E.filter(i=>dP(i)<lim*2),loop=close.length>=2,e=loop?close.reduce((a,i)=>G[i].y<G[a].y?i:a,close[0]):E.reduce((a,i)=>dP(i)<dP(a)?i:a,E[0]);
      const seen=new Set([e]),arc=[e];for(;;){const c=arc[arc.length-1];let b=-1,bd=lim;comp.forEach(i=>{if(!seen.has(i)){const d=D(G[i],G[c]);if(d<bd){bd=d;b=i}}});if(b<0)break;seen.add(b);arc.push(b)}
      /* a loop is drawn anticlockwise (up the right side, leftwards over the top), as in the owner's ـو */
+     /* a loop that sits on the way, its two ends meeting it apart (ـص ـض ـط): go along under it to its left end, then up and
+        over to the right (clockwise, the owner's ـص), and back along the bottom before going on */
+     if(loop){const a0=arc[0],a1=arc[arc.length-1],j0=path.indexOf(nearP(a0)),j1=path.indexOf(nearP(a1));
+      if(D(G[path[j0]],G[path[j1]])>lim*2){const jl=Math.max(j0,j1),jr=Math.min(j0,j1),lr=jl===j0?arc:arc.slice().reverse();
+       ins.push({j:jl,seq:lr.concat(path.slice(jr,jl+1))});continue}}
      let sq=arc;if(loop&&arc.length>6){let A=0;for(let k=0;k<arc.length;k++){const p=G[arc[k]],q=G[arc[(k+1)%arc.length]];A+=p.x*q.y-q.x*p.y}if(A>0)sq=arc.slice().reverse()}
      ins.push({j:path.indexOf(nearP(sq[0])),seq:loop?sq:arc.concat(arc.slice(0,-1).reverse())})}
     ins.sort((a,b)=>b.j-a.j).forEach(({j,seq})=>{path=path.slice(0,j+1).concat(seq,path.slice(j))});
