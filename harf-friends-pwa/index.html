@@ -419,13 +419,15 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-13.7';
+const APPV='2026-12-13.8';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though',
+  /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */
+  'تِي':5,'تُو':5,'ثُو':5,'حُو':5,'خُو':5,'دِي':5,'دُو':5,'رُو':5,'زُو':5,'سِي':5,'سُو':5,'شُو':5,'ضِي':5,'ضُو':5,'طِي':5,'طُو':5,'قِطَّةٌ':0,
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
   'بُو':5,'فُو':5,'قُو':5,'قِي':5,'قٍ':5,'قٌ':1,'كُو':5,'مُو':5,'مِي':5,'نُو':5,'نِي':5,'نٌ':2,'وِي':5,'وٍ':5,'وٌ':1,
-  'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':5,'غٌ':1}
+  'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':4,'غٌ':1}
   /* the same trend tried on ت to ش and on the tanween of ح ص ض ط ظ ع failed by ear (second review, 13 Dec 2026): those syllables
      need the teacher's recordings (short list in docs/recording-script.md) */
   )]];
@@ -729,7 +731,16 @@ function tForm(A){const gm=_gm[tCh()+S];if(!gm||!A.length)return A;const y0=gm.y
  const bowl=[];if(rest.length){let c=rest.reduce((a,p)=>p.x<a.x?p:a,rest[0]);const left=new Set(rest);
   while(c){bowl.push(c);left.delete(c);let b=null,bd=1e9;left.forEach(p=>{const d=Math.hypot(p.x-c.x,p.y-c.y);if(d<bd){bd=d;b=p}});c=b}}
  return [base,bowl,stick].filter(c=>c.length>1).concat(dots)}
+/* ـهـ (owner's video, 13 Dec 2026): from the join to the crossing, the upper loop first, then the lower one, both anticlockwise
+   like every hanging loop, then on to the left */
+function hForm(A){if(!A.length)return A;const big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),pts=[...new Set(big)];if(pts.length<16)return A;
+ const j=pts.reduce((a,p)=>p.x>a.x?p:a,pts[0]),yb=j.y,t=S*.03,up=pts.filter(p=>p.y<yb-t),lo=pts.filter(p=>p.y>yb+t),bar=pts.filter(p=>Math.abs(p.y-yb)<=t);
+ if(up.length<5||lo.length<5)return A;const cen=q=>({x:q.reduce((s,p)=>s+p.x,0)/q.length,y:q.reduce((s,p)=>s+p.y,0)/q.length}),cu=cen(up),cl=cen(lo),c={x:(cu.x+cl.x)/2,y:yb};
+ const ring=(q,o)=>{const a0=Math.atan2(c.y-o.y,c.x-o.x),T=Math.PI*2,f=p=>((a0-Math.atan2(p.y-o.y,p.x-o.x))%T+T)%T;return q.slice().sort((a,b)=>f(a)-f(b))};
+ const seq=bar.filter(p=>p.x>c.x).sort((a,b)=>b.x-a.x).concat(ring(up,cu),ring(lo,cl),bar.filter(p=>p.x<=c.x).sort((a,b)=>b.x-a.x));
+ return A.map(ch=>ch===big?seq:ch)}
 function post(A){
+ if(fm==='m'&&LET[cur].ch==='\u0647')return hForm(A);
  if(fm!=='i')return '\u0637\u0638'.includes(LET[cur].ch)?tForm(A):A;
  if('\u062c\u062d\u062e'.includes(LET[cur].ch)){const k=A.findIndex(c=>c.length>3&&c.length<=8);if(k>0)A=A.filter((c,i)=>i!==k)}
  if(LET[cur].ch!=='\u0623'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);

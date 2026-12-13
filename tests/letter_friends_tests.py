@@ -308,7 +308,7 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
+        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـهـ: the upper loop before the lower; ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
         def _():
             r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
                const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
@@ -323,6 +323,7 @@ def main():
                for(const f of ['e','m']){cur=LET.findIndex(l=>l.ch==='ص');fm=f;setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x>a[it-2].x))head.push('ص'+f+' loop')}
                for(const c of ['ف','ق']){cur=LET.findIndex(l=>l.ch===c);fm='m';setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x<a[it-2].x))head.push(c+'m loop')}
                LET.forEach(l=>fmList(l.ch).filter(f=>f!=='i').forEach(f=>{const w=fmEx(l.ch,f);if(w&&![...rawL(w)].some((c,k)=>isCh(c,l.ch)&&fmOf(w,k)===f))head.push('ex '+l.ch+f+' '+w)}));
+               {cur=LET.findIndex(l=>l.ch==='ه');fm='m';setup();const a=AR[0],iu=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0),il=a.reduce((m,p,i)=>p.y>a[m].y?i:m,0);if(!(iu<il))head.push('ـهـ upper first')}
                for(const [c,f] of [['ط','m'],['ظ','m'],['ط','e']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const [b,w,k]=AR;
                  if(!(AR.length===(c==='ظ'?4:3)&&b[0].x>b[b.length-1].x&&w[0].x<w[w.length-1].x&&Math.min(...w.map(p=>p.y))<w[0].y-S*.1&&k[0].y<k[k.length-1].y-S*.3))head.push(c+f+' order')}
                {cur=LET.findIndex(l=>l.ch==='ل');fm='e';setup();if(legs(AR[0]).length!==2)head.push('legs ل');cur=LET.findIndex(l=>l.ch==='ش');fm='m';setup();if(legs(AR[0]).length<5)head.push('legs ش');cur=LET.findIndex(l=>l.ch==='ب');fm='i';setup();if(legs(AR[0]).length!==1)head.push('legs ب')}
@@ -693,7 +694,7 @@ def main():
             return r['a'] == ['تُو', 'تِنْ', 'تُوتْ'] and r['b'] == ['تو', 'تٍ', 'تُوتْ', 'بَا بو بِي'] and r['rows'] == 4 \
                 and r['m'] == {'بُو': 0, 'تٍ': 0, 'بَ': 1} and r['f'] == {'u:ت': 1} and r['x'] == [['khoo', 0.8], ['khee', 0.5], ['تُو', None], ['بُو', 0.8]] and r['all'] == {'u': 1} and r['pi'] == {'بُو': 4}, r
 
-        @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled; fixes confirmed for a voice (Majed: سِي → see; Majed compact: قِي → qee, قٌ as written; the failed trial on ت to ش is not applied) apply on every device with it, and a parent choice wins')
+        @check('D34', 'F5.4', 'Voices with the same name (Majed and Majed Enhanced on iPhone) are told apart and saved by id; quality is labelled; fixes confirmed for a voice (Majed: سِي → see; Majed compact: قِي → qee, تِي → tee (confirmed), قٌ as written; جُو, never confirmed, stays default) apply on every device with it, and a parent choice wins')
         def _():
             r = ev(pg, """()=>{const V=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'},{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.enhanced.ar-001.Maged'},{name:'Samantha',lang:'en-US',voiceURI:'x'}];
                const og=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>V;localStorage.removeItem('harf-voice');sndTest();
@@ -703,7 +704,7 @@ def main():
                localStorage.setItem('harf-pitem',JSON.stringify({'سِي':0}));const f3=spokenText('سِي');localStorage.removeItem('harf-pitem');VOX=[{name:'Other',lang:'ar-SA',voiceURI:'x.ar'}];const f4=spokenText('سِي');VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const f5=['تِي','قٌ','قٍ','جُو','نٌ'].map(x=>spokenText(x));VOX=sv;
                speechSynthesis.getVoices=og;localStorage.removeItem('harf-voice');loadVox();close_=document.getElementById('ov').hidden=true;return {lab,saved,cur,sel,vf:[f1,f2,f3,f4],f5}}""")
             return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
-                and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'] and r['f5'][0] != 'tee' and r['f5'][1] == 'قٌ' and r['f5'][2] == 'qin' and r['f5'][3] != 'joo' and r['f5'][4] == 'ن', r
+                and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'] and r['f5'][0] == 'tee' and r['f5'][1] == 'قٌ' and r['f5'][2] == 'qin' and r['f5'][3] != 'joo' and r['f5'][4] == 'ن', r
 
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay) and ✏️ the parent\'s own spelling (qobaah); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
