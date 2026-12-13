@@ -420,7 +420,14 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
- [/\.compact\.ar-001\.Maged/i,{'رَمْل':5,'صَحْن':3,'قِطَّة':4,'دِمَاغ':1,'نَمْلَة':5,'وَجْه':1,'الطَّائِرَة':2}]];
+ [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':4,'دِمَاغ':1,'نَمْلَة':5,'وَجْه':1,'الطَّائِرَة':2,
+  /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
+  'بُو':5,'فُو':5,'قُو':5,'قِي':5,'قٍ':5,'قٌ':1,'كُو':5,'مُو':5,'مِي':5,'نُو':5,'نِي':5,'نٌ':2,'وِي':5,'وٍ':5,'وٌ':1,
+  'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':5,'غٌ':1,'شَ':5},
+  /* the same trend for the letters that failed by default (ت to ش), still to be confirmed by ear; ح ص ض ط ظ ع lose their sound
+     in English letters (طُو too, ظِي zee, عِي ee were ❌), so only their tanween is sent as written, and their madd needs recordings */
+  ...[...'تثجخدذرزس'].map(c=>({[c+'\u0650ي']:5,[c+'\u064Fو']:5,[c+'\u064D']:5,[c+'\u064C']:1})),
+  {'شِي':5,'شُو':5},...[...'صضطظعح'].map(c=>({[c+'\u064D']:1,[c+'\u064C']:1})))]];
 const pitGet=()=>{const o={};try{const v=typeof vCur==='function'&&VOX.length?vCur():null,id=v?vId(v):'';
   VFIX.forEach(([re,F])=>{if(re.test(id))Object.keys(F).forEach(k=>o[ttsNorm(k).trim()]=F[k])});
   const G=JSON.parse(localStorage.getItem('harf-pitem'))||{};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k])}catch(e){}return o};
