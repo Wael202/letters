@@ -417,7 +417,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-13.9';
+const APPV='2026-12-13.10';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though',
@@ -685,6 +685,8 @@ function chains(G,st,S){
        /* a tall loop on a neck (ـفـ ـقـ, owner): round it anticlockwise, up the right side and over, then down and on to the left */
        ins.push({j:jr,seq:lr.slice().reverse(),to:jl});continue}}
      let sq=arc;if(loop&&arc.length>6){let A=0;for(let k=0;k<arc.length;k++){const p=G[arc[k]],q=G[arc[(k+1)%arc.length]];A+=p.x*q.y-q.x*p.y}if(A>0)sq=arc.slice().reverse()}
+     /* a closed loop starts where the way meets it (ـو: up the right side from the join, not from its top) */
+     if(loop&&sq.length>6&&D(G[sq[0]],G[sq[sq.length-1]])<lim*1.5){const at=G[nearP(sq[0])];let k=0;sq.forEach((q,i)=>{if(D(G[q],at)<D(G[sq[k]],at))k=i});sq=sq.slice(k).concat(sq.slice(0,k))}
      ins.push({j:path.indexOf(nearP(sq[0])),seq:loop?sq:arc.concat(arc.slice(0,-1).reverse())})}
     ins.sort((a,b)=>b.j-a.j).forEach(({j,seq,to})=>{path=path.slice(0,j+1).concat(seq,path.slice(to===undefined?j:to))});
     out.push(path.map(i=>G[i]));made=1}}
@@ -737,7 +739,16 @@ function hForm(A,S){if(!A.length)return A;const big=A.reduce((a,c)=>c.length>a.l
  const ring=(q,o)=>{const a0=Math.atan2(c.y-o.y,c.x-o.x),T=Math.PI*2,f=p=>((a0-Math.atan2(p.y-o.y,p.x-o.x))%T+T)%T;return q.slice().sort((a,b)=>f(a)-f(b))};
  const seq=bar.filter(p=>p.x>c.x).sort((a,b)=>b.x-a.x).concat(ring(up,cu),ring(lo,cl),bar.filter(p=>p.x<=c.x).sort((a,b)=>b.x-a.x));
  return A.map(ch=>ch===big?seq:ch)}
-function post(A,s){const z=s||S;
+/* a spike (owner, 13 Dec 2026, ـو): the way goes off over ground already drawn and comes straight back; it is cut out */
+function despike(ch,R){if(ch.length<6)return ch;const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);let c=ch.slice(),go=true;
+ while(go){go=false;
+  for(let i=1;i<c.length-2&&!go;i++){const rp=k=>c.slice(0,i).some(q=>D(q,c[k])<R);if(!rp(i+1))continue;
+   let m=i+1;while(m<c.length&&rp(m))m++;
+   for(let e=m-1;e>i+1;e--)if(D(c[e],c[i])<R*1.5&&c.slice(i+1,e).some(q=>D(q,c[i])>R*1.5)){c=c.slice(0,i+1).concat(c.slice(e+1));go=true;break}}}
+ /* nor does the way end by going back over itself (ـع: out to the tip of the tail, then back) */
+ while(c.length>4&&c.slice(0,-2).some(q=>D(q,c[c.length-1])<R*.5))c.pop();
+ return c}
+function post(A,s){const z=s||S;A=A.map(c=>despike(c,z*.04));
  if(fm==='m'&&LET[cur].ch==='\u0647')return hForm(A,z);
  if(fm!=='i')return '\u0637\u0638'.includes(LET[cur].ch)?tForm(A,z):A;
  if('\u062c\u062d\u062e'.includes(LET[cur].ch)){const k=A.findIndex(c=>c.length>3&&c.length<=8);if(k>0)A=A.filter((c,i)=>i!==k)}
@@ -767,15 +778,18 @@ function drawArr(c,A,S){
  c.save();c.fillStyle='#ff7a59';
  const badge=(g,t,dx,dy)=>{const r=12*Math.max(u,.6);c.fillStyle='#ff7a59';c.beginPath();c.arc(g.x+dx,g.y+dy,r,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2*Math.max(u,.6);c.stroke();
   c.fillStyle='#fff';c.font='bold '+Math.round(r*1.2)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(t,g.x+dx,g.y+dy+1);c.fillStyle='#ff7a59'};
- const B=[];
+ const B=[],drawn=[];
  A.forEach(ch=>{
   /* a part gone over twice (up a stick and back down) gets its arrows beside the first ones, not on top of them */
   /* both ways keep to their right-hand side: up on one side of a stick, down on the other */
   const two=ch.map((p,i)=>ch.some((q,j)=>Math.abs(i-j)>3&&Math.hypot(q.x-p.x,q.y-p.y)<5*u));
-  for(let i=1;ch.length>3&&i<ch.length;i+=(ch.length<20?1:2)){const a=ch[i-1],b=ch[i],z=7*u,an=Math.atan2(b.y-a.y,b.x-a.x),o=two[i]?7*u:0;
-   c.save();c.translate((a.x+b.x)/2-Math.sin(an)*o,(a.y+b.y)/2+Math.cos(an)*o);c.rotate(an);
+  for(let i=1;ch.length>3&&i<ch.length;i+=(ch.length<20?1:2)){const a=ch[i-1],b=ch[i],z=7*u,an=Math.atan2(b.y-a.y,b.x-a.x),o=two[i]?7*u:0,
+    mx=(a.x+b.x)/2-Math.sin(an)*o,my=(a.y+b.y)/2+Math.cos(an)*o;
+   /* never two arrows on top of each other (owner) */
+   if(drawn.some(d=>Math.hypot(d[0]-mx,d[1]-my)<z*1.6))continue;drawn.push([mx,my]);
+   c.save();c.translate(mx,my);c.rotate(an);
    c.beginPath();c.moveTo(z,0);c.lineTo(-z*.7,-z*.85);c.lineTo(-z*.7,z*.85);c.closePath();c.fill();c.restore()}
-  legs(ch).forEach(([s])=>{num++;B.push([ch[s],String(num),0,0])})});
+  legs(ch).forEach(([s])=>{const g=ch[s],r=36*Math.max(u,.6);if(B.some(b=>Math.hypot(b[0].x-g.x,b[0].y-g.y)<r))return;num++;B.push([g,String(num),0,0])})});
  B.forEach(b=>badge(...b));
  c.restore()}
 function paintArr(){$('arr').textContent=P.arr===false?'➡️ إظهار الأسهم':'➡️ إخفاء الأسهم'}

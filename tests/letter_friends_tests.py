@@ -282,6 +282,7 @@ def main():
 
         @check('B10', 'F2.2', 'All 12 practice cells can be completed and flag the rows step')
         def _():
+            pg.wait_for_timeout(1300)  # the daily-goal gift box opens 1.1 s after the B08 reward
             close_ov(pg); ev(pg, "P.prog={};setup();mode(2)"); pg.wait_for_timeout(300)
             for i in range(12):
                 ev(pg, "document.querySelectorAll('#rgrid canvas')[%d].scrollIntoView({block:'center'})" % i)
@@ -294,7 +295,9 @@ def main():
                         pg.mouse.move(bx['x'] + pnt[0] * bx['width'] / s, bx['y'] + pnt[1] * bx['height'] / s, steps=2)
                     pg.mouse.up()
             n = ev(pg, "RW.n"); f = ev(pg, "(P.prog['أ']||{}).r")
-            return n == 12 and f == 1, 'cells done %d, flag %s' % (n, f)
+            dbg = '' if n == 12 else ev(pg, """(()=>{const c=document.querySelectorAll('#rgrid canvas')[0].getBoundingClientRect(),e=document.elementFromPoint(c.x+c.width/2,c.y+c.height/2);
+              return [LET[cur].ch,fm,RW.s,RW.AR.map(a=>a.length).join('/'),e&&(e.tagName+'#'+e.id+'.'+e.className),document.getElementById('ov').hidden,document.getElementById('ovc').textContent.slice(0,80)].join(' ')})()""")
+            return n == 12 and f == 1, 'cells done %d, flag %s %s' % (n, f, dbg)
 
         @check('B11', 'F2.3', 'The clear button of a practice cell removes its ink')
         def _():
@@ -308,7 +311,7 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـهـ: the upper loop before the lower; ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
+        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـهـ: the upper loop before the lower; no two arrows on top of each other and no way back over itself (ـو ـع); ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
         def _():
             r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
                const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
@@ -323,6 +326,9 @@ def main():
                for(const f of ['e','m']){cur=LET.findIndex(l=>l.ch==='ص');fm=f;setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x>a[it-2].x))head.push('ص'+f+' loop')}
                for(const c of ['ف','ق']){cur=LET.findIndex(l=>l.ch===c);fm='m';setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x<a[it-2].x))head.push(c+'m loop')}
                LET.forEach(l=>fmList(l.ch).filter(f=>f!=='i').forEach(f=>{const w=fmEx(l.ch,f);if(w&&![...rawL(w)].some((c,k)=>isCh(c,l.ch)&&fmOf(w,k)===f))head.push('ex '+l.ch+f+' '+w)}));
+               for(const [c,f] of [['و','e'],['ع','e'],['ل','e'],['ه','m']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const ctx2=document.createElement('canvas').getContext('2d');const pts=[];const o=ctx2.translate;let k=0;
+                 const tr=ctx2.translate.bind(ctx2);ctx2.translate=(x,y)=>{pts.push([x,y]);tr(x,y)};drawArr(ctx2,AR,S);if(pts.some((p,i)=>pts.slice(0,i).some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<7*Math.max(S/300,.45)*1.6)))head.push(c+f+' overlap')}
+               {cur=LET.findIndex(l=>l.ch==='و');fm='e';setup();const a=AR[0];const rp=a.map((p,i)=>a.slice(0,Math.max(0,i-1)).some(q=>Math.hypot(q.x-p.x,q.y-p.y)<2));if(rp.some((r,i)=>r&&rp[i+1]))head.push('ـو retrace')}
                {cur=LET.findIndex(l=>l.ch==='ه');fm='m';setup();const a=AR[0],iu=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0),il=a.reduce((m,p,i)=>p.y>a[m].y?i:m,0);if(!(iu<il))head.push('ـهـ upper first')}
                for(const [c,f] of [['ط','m'],['ظ','m'],['ط','e']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const [b,w,k]=AR;
                  if(!(AR.length===(c==='ظ'?4:3)&&b[0].x>b[b.length-1].x&&w[0].x<w[w.length-1].x&&Math.min(...w.map(p=>p.y))<w[0].y-S*.1&&k[0].y<k[k.length-1].y-S*.3))head.push(c+f+' order')}
