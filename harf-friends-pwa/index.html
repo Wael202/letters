@@ -32,7 +32,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .scard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;background:var(--card);width:100%;text-align:right;color:var(--ink);font:inherit}
 .scard.lock{opacity:.75}
 .rc{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px}
-.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc .pv{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rc .pv .ib.on{background:var(--c2);color:#fff}.rc.bad{border-color:#e5484d;background:#e5484d18}
+.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc .pv{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rc .pv .ib.on{background:var(--c2);color:#fff}.rc .pvo{display:flex;gap:6px;flex-basis:100%}.rc .pvo input{flex:1;min-width:0;min-height:44px;font:16px system-ui;padding:0 10px;border:2px solid var(--line,#e8dcc0);border-radius:12px}.rc.bad{border-color:#e5484d;background:#e5484d18}
 .re{font-size:30px;flex-shrink:0}
 .rwd{flex:1;min-width:0;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(30px,10vw,40px);text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
@@ -420,7 +420,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
- [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':1,'الطَّائِرَة':2,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,
+ [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':1,'الطَّائِرَة':2,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah',
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
   'بُو':5,'فُو':5,'قُو':5,'قِي':5,'قٍ':5,'قٌ':1,'كُو':5,'مُو':5,'مِي':5,'نُو':5,'نِي':5,'نٌ':2,'وِي':5,'وٍ':5,'وٌ':1,
   'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':5,'غٌ':1}
@@ -432,7 +432,7 @@ const pitGet=()=>{const o={};try{const v=typeof vCur==='function'&&VOX.length?vC
   const G=JSON.parse(localStorage.getItem('harf-pitem'))||{};Object.keys(G).forEach(k=>o[ttsNorm(k).trim()]=G[k])}catch(e){}return o};
 /* returns [text, rate|null] */
 function spokenRate(t,o){const k=ttsNorm(t).trim();if(PRON[k])return [ttsNorm(PRON[k]),null];
- if(!(o&&o.noItem)){const n=pitGet()[k];if(n&&IVX[n])return IVX[n](k)}
+ if(!(o&&o.noItem)){const n=pitGet()[k];if(typeof n==='string'&&n.trim())return [n.trim(),.8];if(n&&IVX[n])return IVX[n](k)}
  const ws=k.split(/\s+/),F=pfxGet();
  if(ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2)&&ws.some(w=>{const x=pfxType(w);return x&&pfxN(F,x[0],x[1])})){let r=null;
   return [ws.map(w=>{const x=pfxType(w),n=x&&pfxN(F,x[0],x[1]);if(n){const q=PFX[x[0]].v[n](x[1]);r=r||q[1];return q[0]}return pausal(voiceText(w,o))}).join(' '),r]}
@@ -846,7 +846,13 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
   const pvd=()=>{const k=ttsNorm(t).trim(),n=pitGet()[k]||0,m=prMarks();r.style.flexWrap='wrap';pv.innerHTML='';
    if(m[t]!==0&&!n){pv.hidden=true;return}pv.hidden=false;pv.insertAdjacentHTML('beforeend','<small>جرّب:</small>');
    IVX.forEach((f,i)=>{const b=document.createElement('button');b.className='ib';b.textContent=String(i+1);if(i===n)b.classList.add('on');
-    b.onclick=()=>{let G={};try{G=JSON.parse(localStorage.getItem('harf-pitem'))||{}}catch(e){}Object.keys(G).forEach(x=>{if(ttsNorm(x).trim()===k)delete G[x]});G[k]=i;try{localStorage.setItem('harf-pitem',JSON.stringify(G))}catch(e){}speak(t);pvd()};pv.appendChild(b)})};
+    b.onclick=()=>{put(i);speak(t);pvd()};pv.appendChild(b)});
+   /* ✏️ the parent's own spelling, e.g. qobaah (owner, Dec 2026): whatever helps this voice say it right */
+   const put=v=>{let G={};try{G=JSON.parse(localStorage.getItem('harf-pitem'))||{}}catch(e){}Object.keys(G).forEach(x=>{if(ttsNorm(x).trim()===k)delete G[x]});G[k]=v;try{localStorage.setItem('harf-pitem',JSON.stringify(G))}catch(e){}};
+   const own=typeof n==='string',eb=document.createElement('button');eb.className='ib'+(own?' on':'');eb.textContent='✏️';eb.title='اكتب النطق بنفسك';pv.appendChild(eb);
+   const box=document.createElement('div');box.className='pvo';box.hidden=!own;box.innerHTML='<input dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="qobaah"><button class="ib">▶</button>';pv.appendChild(box);
+   const inp=box.querySelector('input');inp.value=own?n:'';eb.onclick=()=>{box.hidden=false;inp.focus()};
+   box.querySelector('button').onclick=()=>{const v=inp.value.trim();if(!v)return;put(v);speak(t);pvd()}};
   r.pvd=pvd;pvd();l.appendChild(r)});
  $('prall').onclick=()=>{if(PRV.run){PRV.run=false;$('prall').textContent='▶ شغّل الكل';return}PRV.run=true;$('prall').textContent='⏸ إيقاف';
   const m=prMarks(),q=[...l.children].filter(r=>!(r.dataset.t in m));let i=0;
@@ -856,7 +862,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
   if(!VOX.length)loadVox();const cv=vCur();
   const txt='مراجعة النطق · الصوت: '+(cv?vLabel(cv)+' ['+vId(cv)+']':'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
-   +(()=>{const G=pitGet(),e=Object.entries(G),mn={};Object.keys(m).forEach(t=>mn[ttsNorm(t).trim()]=m[t]);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(mn[k]===1?'✅ ':mn[k]===0?'❌ ':'· ')+k+' → '+(n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
+   +(()=>{const G=pitGet(),e=Object.entries(G),mn={};Object.keys(m).forEach(t=>mn[ttsNorm(t).trim()]=m[t]);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(mn[k]===1?'✅ ':mn[k]===0?'❌ ':'· ')+k+' → '+(typeof n==='string'?'✏️ '+n:n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}

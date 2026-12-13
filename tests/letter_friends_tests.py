@@ -705,7 +705,7 @@ def main():
             return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
                 and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'] and r['f5'][0] != 'tee' and r['f5'][1] == 'قٌ' and r['f5'][2] == 'qin' and r['f5'][3] != 'joo' and r['f5'][4] == 'ن', r
 
-        @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
+        @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay) and ✏️ the parent\'s own spelling (qobaah); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');
                localStorage.setItem('harf-pitem',JSON.stringify({'طَبْل':1,'تُفَّاح':2,'ثَلْج':3,'رَمْل':4}));
@@ -713,10 +713,12 @@ def main():
                pgOk=Date.now();PRV.sec='w';prReview();const r0=document.querySelector('#prl .rc'),t=r0.dataset.t,pv=r0.querySelector('.pv'),h0=pv.hidden;
                [...r0.querySelectorAll('button')].find(b=>b.textContent==='❌').click();const n=pv.querySelectorAll('button').length,fits=pv.scrollWidth<=pv.clientWidth+1;
                pv.querySelectorAll('button')[2].click();const g=JSON.parse(localStorage.getItem('harf-pitem')),on=pv.querySelector('.on').textContent;
+               const eb=[...pv.querySelectorAll('button')].find(b=>b.textContent==='✏️');eb.click();const inp=pv.querySelector('.pvo input');inp.value='qobaah';pv.querySelector('.pvo button').click();
+               const own=spokenRate(t),ownOn=!!r0.querySelector('.pv .ib.on')&&r0.querySelector('.pv .ib.on').textContent==='✏️';
                localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');PRV.sec='s';document.getElementById('ov').hidden=true;
-               return {d,v,h0,n,fits,saved:g[ttsNorm(t).trim()],on,sp:spokenText('بَا فَتْحَة بَ'),en:['زَاي','أُمّ','جِي','رُو','نَحْلَة','الشَّمْسُ'].map(enSp),sn:spokenText('الْبَابُ كَبِيرٌ')}}""")
+               return {own,ownOn,d,v,h0,n,fits,saved:g[ttsNorm(t).trim()],on,sp:spokenText('بَا فَتْحَة بَ'),en:['زَاي','أُمّ','جِي','رُو','نَحْلَة','الشَّمْسُ'].map(enSp),sn:spokenText('الْبَابُ كَبِيرٌ')}}""")
             return r['sp'] == 'بَا فَتْحَةْ بَ' and r['sn'] == 'الْبَابُ كَبِيرْ' and r['d'] == ['طَبْلْ', None] and r['v'] == [['طَبْل', None], ['تفّاح', None], ['ثلج', None], ['رَمْلْ', 0.55]] \
-                and r['h0'] and r['n'] == 6 and r['en'] == ['zaay', 'umm', 'jee', 'roo', 'nahlah', 'ashshamsu'] and r['fits'] and r['saved'] == 2 and r['on'] == '3', r
+                and r['h0'] and r['n'] == 8 and r['own'] == ['qobaah', 0.8] and r['ownOn'] and r['en'] == ['zaay', 'umm', 'jee', 'roo', 'nahlah', 'ashshamsu'] and r['fits'] and r['saved'] == 2 and r['on'] == '3', r
 
         @check('D25', 'F14.6', 'Path lessons show 3 stars: listening, practising and finishing each light one, and they are saved')
         def _():
