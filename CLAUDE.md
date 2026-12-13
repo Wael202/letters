@@ -23,18 +23,24 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
   recordings in IndexedDB (`clips`); parents' pronunciation review `prReview()` with `translit()` (results in localStorage `harf-pron`;
   per-device syllable fixes `PFX` via `spokenRate()`, chosen in the «🔧 إصلاح» tab, saved in `harf-pfix`; per-text fixes `IVX` for any item marked ❌, saved in `harf-pitem`);
   built-in teacher recordings in `BUILTIN` (only via `scripts/import_recordings.py`, list in `docs/recording-script.md`).
+  `speak(t,done,o)` and `tts(t,done|rate,o)` also return a promise that ends with the speech; `sayForm()` gives the marked form, `canon()` maps unmarked
+  text to it, `clipOf()` finds a recording; voice `vCur()` (localStorage `harf-voice`), speed `VS` (`harf-vrate`), sound check `sndTest()`.
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
-- Stories: `STORIES`, `rdDraw()`, help words `P.help`.
+- Stories: `STORIES` (stage 4 has `qs`, three questions), `rdDraw()`, `rdQuiz()`, stars `rStars()` in `P.rst`, help words `P.help`, read-aloud `readAloud()`/`stopRead()`.
+  Scenes: `SYM`, `scene()`, `SC`, backgrounds `BG2`, characters `person()`. Word building marks: `wSay()`, `VW0`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
 - Numbers 1 to 100: `nuW()` (Arabic words), `nuDraw()`, `nuQuiz()`, stars in `P.nu`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
-- Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`.
+- Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out `harf-gate`, code hash `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
+- Review: `wkMiss()` (every mistake source calls it), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
+- Weekly goal and reminder: `wgOf()`, `wgDraw()` (strip `#wgs`), `wgSet()`; reminder `rmGet()`, `rmSync()`, `rmEnable()`, `capLN()`.
+- The live artifact can be edited from inside the page: before each round, pull it and merge it first.
 
 ## Rules
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.
 - Arabic text must carry full vowel marks. Fathatan is written with a final alif except on ة.
   Madd letters (ا after fatha, و after damma, ي after kasra) never count as consonant examples.
-- Do not invent Arabic content without flagging it for teacher review.
+- Do not invent Arabic content without flagging it for teacher review: list every new Arabic string in `docs/teacher-review.md`.
 - No Quranic text in the app, and no lesson that only a teacher can pass on by recitation (تلقٍّ), e.g. الحروف المقطّعة,
   المدّ اللازم, noon sakinah rules (owner's decision).
 - Tap targets at least 44 px; check 360, 390 and 430 px widths; respect reduced motion; no autoplaying sound.
