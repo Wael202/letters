@@ -32,7 +32,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .scard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;background:var(--card);width:100%;text-align:right;color:var(--ink);font:inherit}
 .scard.lock{opacity:.75}
 .rc{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px}
-.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc .pv{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rc .pv .ib.on{background:var(--c2);color:#fff}.rc .pvo{display:flex;gap:6px;flex-basis:100%}.rc .pvo input{flex:1;min-width:0;min-height:44px;font:16px system-ui;padding:0 10px;border:2px solid var(--line,#e8dcc0);border-radius:12px}.rc.bad{border-color:#e5484d;background:#e5484d18}
+.rc.ok{border-color:var(--c2);background:#3bb6a522}.rc .pv{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rc .pv .ib.on{background:var(--c2);color:#fff}.nud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}.nudb{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 13px system-ui;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}.nudb small{font-size:10px}.nudb.on{border-color:var(--c1,#7a5cff);background:#7a5cff18}.nug{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}.nuc{min-height:76px;border-radius:16px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}.nuc b{font:800 30px system-ui;color:var(--ink,#2d2a4a)}.nuc small{font:12px Amiri,serif;line-height:1.3;text-align:center}@media (max-width:400px){.nug{grid-template-columns:repeat(4,minmax(0,1fr))}}.nuc.big{min-height:96px}.nuc.big b{font-size:44px}.nuc.pop{transform:scale(1.08);border-color:#ffbf3c}.nuc.ok{border-color:var(--c2);background:#3bb6a522}@media (prefers-reduced-motion:reduce){.nuc.pop{transform:none}}.rc .pvo{display:flex;gap:6px;flex-basis:100%}.rc .pvo input{flex:1;min-width:0;min-height:44px;font:16px system-ui;padding:0 10px;border:2px solid var(--line,#e8dcc0);border-radius:12px}.rc.bad{border-color:#e5484d;background:#e5484d18}
 .re{font-size:30px;flex-shrink:0}
 .rwd{flex:1;min-width:0;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(30px,10vw,40px);text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
@@ -417,7 +417,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-13.10';
+const APPV='2026-12-13.11';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though',
@@ -606,18 +606,6 @@ function penCol(){if(P.pen==='rain'){hue=(hue+4)%360;return 'hsl('+hue+',85%,60%
 function paintPens(){const el=$('pens');el.innerHTML='';
  PENS.forEach(([v,bg])=>{const b=document.createElement('button');b.className='sw'+(P.pen===v?' on':'');b.style.background=bg;b.setAttribute('aria-label','لون القلم');
   b.onclick=()=>{P.pen=v;save();paintPens()};el.appendChild(b)})}
-/* stroke-direction arrows: follow the letter's centre line from the right-hand start point */
-function chainsOld(G,st,S){
- if(!G.length)return[];
- const R=Math.max(7,S*.04),lim=R*2.6,vis=G.map(()=>false),out=[];let s=st;
- while(s>=0){const ch=[];let c=s;
-  while(c>=0){vis[c]=true;ch.push(G[c]);let b=-1,bd=lim*lim;
-   for(let j=0;j<G.length;j++)if(!vis[j]){const d=(G[j].x-G[c].x)**2+(G[j].y-G[c].y)**2;if(d<bd){bd=d;b=j}}
-   c=b}
-  out.push(ch);s=-1;let bx=-1e9;G.forEach((g,j)=>{if(!vis[j]&&g.x>bx){bx=g.x;s=j}})}
- const fx=out.map(c=>fixLoop(c,R)),m=[];
- fx.forEach(c=>{const p=m[m.length-1];if(p&&Math.hypot(c[0].x-p[p.length-1].x,c[0].y-p[p.length-1].y)<lim*.9)m[m.length-1]=p.concat(c);else m.push(c)});
- return m}
 /* Arabic loops (و ه ف ق ص ض ع ...) are written counter-clockwise: if a closed loop was traced clockwise, reverse it */
 /* per-letter teaching rules: ه starts at the top and goes round to the right first, then back up the left (clockwise on screen); أ = body first (top to bottom), then the hamza */
 /* stroke extraction v2: body first, start at top-right, loops counter-clockwise, stray spurs dropped */
@@ -756,15 +744,6 @@ function post(A,s){const z=s||S;A=A.map(c=>despike(c,z*.04));
  const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
 
 function startFor(G,st){return fm==='i'&&LET[cur].ch==='ه'&&G.length?G.reduce((a,g,i)=>g.y<G[a].y?i:a,0):st}
-function postOld(A){if(LET[cur].ch!=='أ'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);
- const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
-function fixLoopOld(ch,R){
- const lim=R*2.6;let md=0,j=-1;
- for(let i=1;i<ch.length;i++){const d=Math.hypot(ch[i].x-ch[0].x,ch[i].y-ch[0].y);md=Math.max(md,d);if(md>R*4&&d<lim){j=i;break}}
- if(j<4)return ch;
- const lp=ch.slice(0,j+1);let a=0;
- for(let i=0;i<lp.length;i++){const p=lp[i],q=lp[(i+1)%lp.length];a+=p.x*q.y-q.x*p.y}
- return a>0?lp.reverse().concat(ch.slice(j+1)):ch}
 /* legs: a stroke is cut where the hand turns back (top of a stick, end of a tooth), and each leg gets its own number, so the
    child can follow 1, 2, 3 (owner, Dec 2026: "more arrows with numbers"); the hand does not lift between legs */
 function legs(ch){const n=ch.length,w=3,cut=[0];if(n<2*w+3)return [[0,n-1]];
@@ -832,13 +811,14 @@ function prItems(){const hs=HL.map(h=>h[0]),F='\u064E',K='\u0650',D='\u064F',S='
   l:uniq(LET.map(l=>VOC[l.name]||l.name)),
   s:uniq(hs.flatMap(c=>[c+F,c+K,c+D,c+'ًا',c+'ٍ',c+'ٌ',c+'َا',c+'ِي',c+'ُو','أَ'+c+S,c+'َوْ',c+'َيْ',c+'\u0651'+F])),
   w:uniq(LEX.map(x=>x[0]).concat(HEXW.map(x=>x[0]))),
-  n:uniq(SEN.map(x=>x[0]).concat(LQ.flatMap(L=>L.sp.map(spKey).concat(L.say?[L.say]:[]))))}}
+  n:uniq(SEN.map(x=>x[0]).concat(LQ.flatMap(L=>L.sp.map(spKey).concat(L.say?[L.say]:[])))),
+  d:Array.from({length:100},(_,i)=>nuW(i+1))}}
 let PRV={sec:'s',run:false};
 /* 🔧 fix tab: hear each way of sending a syllable type and pick the one that sounds right (saved on this device) */
 function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';const F=pfxGet();
  ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review · '+APPV+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<div class="tabs" id="prt"></div><div class="say">بعض الأصوات تُسقط الكسرة والضمة في المقاطع القصيرة. لكل نوع: اضغط كل رقم لتسمع طريقة أخرى، واختر الرقم الذي يُقرأ صحيحًا. الرقمان 5 و6 للمدّ يرسلان الصوت بحروف إنجليزية (خُو = khoo، خِي = khee). يُحفظ اختيارك لهذا الحرف، أو اضغط «طبّق على كل الحروف»، ويُستخدم في التطبيق كله، وتُمسح علامات ✅/❌ القديمة لهذا النوع لتراجعه من جديد في «المقاطع». جرّبه مع أكثر من حرف. إن لم يصحّ أيّ رقم، فالحلّ تسجيل صوت المعلّم.</div><div id="pfc"></div><div id="pfl"></div>');
- const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k==='f');b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
+ const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي'],['d','الأرقام']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k==='f');b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  $('pfc').appendChild(aPick(hs,hs.indexOf(PRV.c),i=>{PRV.c=hs[i];pfxView()}));
  const l=$('pfl'),c=PRV.c;
  Object.entries(PFX).forEach(([k,T])=>{const d=document.createElement('div');d.className='rc';d.style.flexWrap='wrap';
@@ -860,7 +840,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
   +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. عند ❌ تظهر أرقام: كل رقم طريقة أخرى لإرسال النص للصوت (الرقم 6 بحروف إنجليزية: زَاي = zaay)؛ جرّبها، واترك الرقم الصحيح مختارًا ثم اضغط ✅. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
   +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
   +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
- const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
+ const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي'],['d','الأرقام']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===PRV.sec);b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  const l=$('prl'),cnt=()=>{const m=prMarks();$('prc').textContent='✅ '+L.filter(t=>m[t]===1).length+' · ❌ '+L.filter(t=>m[t]===0).length+' · '+L.length};
  const set=(t,v,r)=>{const m=prMarks();if(m[t]===v)delete m[t];else m[t]=v;try{localStorage.setItem('harf-pron',JSON.stringify(m))}catch(e){}r.className='rc'+(m[t]===1?' ok':m[t]===0?' bad':'');if(r.pvd)r.pvd();cnt()};
  L.forEach(t=>{const r=document.createElement('div');r.className='rc'+(M[t]===1?' ok':M[t]===0?' bad':'');r.dataset.t=t;
@@ -1063,7 +1043,6 @@ function nqLesson(el){const ch=N3.ch,all=ch==='x',hs=HL.map(h=>h[0]);if(!hs.incl
  const r=aDiv('row');r.appendChild(aBtn('✅ فهمت',()=>{if(!P.nq[ch+'l']){P.nq[ch+'l']=1;reward(8);toast('⭐ أحسنت')}else save();N3.v='menu';nqDraw()},'x'));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 const GNR={h:['👂','اسمع واختر'],s:['🧺','فرز'],t:['👆','اعثر على']};const GNX=()=>RULES[N3.ch]?GNR:GN;
 function nqProg(el,need){el.appendChild(aDiv('say',GNX()[N3.g][0]+' '+GNX()[N3.g][1]+' · '+N3.n+' / '+need))}
-function nqBack(el){const r=aDiv('row');r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 function nqOk(need,msg){N3.n++;reward(4);toast('✅ '+(msg||PRAISE[Math.random()*PRAISE.length|0]));
  if(N3.n>=need){const k=N3.ch+N3.g,nw=!P.nq[k];P.nq[k]=1;save();if(nw)reward(15);confetti(80);chime(2);N3.v='done';setTimeout(nqDraw,500)}else{N3.q=null;setTimeout(nqDraw,650)}}
 function nqDone(el){el.appendChild(aDiv('say','🎉 أحسنت! أكملت «'+GNX()[N3.g][1]+'»'));
@@ -1193,7 +1172,46 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات <span style="white-space:nowrap">· المستوى '+P.wb.lv+'</span></span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط <span style="white-space:nowrap">· المستوى '+((P.fl||{}).lv||1)+'</span></span>';fb.onclick=flStart;el.appendChild(fb);
- const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة <span style="white-space:nowrap">· المستوى '+((P.od||{}).lv||1)+'</span></span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
+ const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة <span style="white-space:nowrap">· المستوى '+((P.od||{}).lv||1)+'</span></span>';ob.onclick=odStart;el.appendChild(ob);
+ const nb=document.createElement('button');nb.className='gmbig';nb.id='nubig';nb.style.background='linear-gradient(135deg,#1aa67a,#2f8fe0)';nb.innerHTML='<span>🔢</span><span><b>الأرقام 1 – 100</b>اسمع الأرقام بالعربي واخترها <span style="white-space:nowrap">· '+Object.values(P.nu||{}).reduce((a,b)=>a+b,0)+' / 30 ⭐</span></span>';nb.onclick=nuStart;el.appendChild(nb);el.appendChild(sh)}
+/* ---------- NUMBERS 1-100: digits 1 2 3, Arabic words and voice (counting form, stop at the end); teacher review ---------- */
+const NU1=['','وَاحِدٌ','اِثْنَانِ','ثَلَاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ','سَبْعَةٌ','ثَمَانِيَةٌ','تِسْعَةٌ'],
+ NU13=['','','','ثَلَاثَةَ','أَرْبَعَةَ','خَمْسَةَ','سِتَّةَ','سَبْعَةَ','ثَمَانِيَةَ','تِسْعَةَ'],
+ NU10=['','عَشَرَةٌ','عِشْرُونَ','ثَلَاثُونَ','أَرْبَعُونَ','خَمْسُونَ','سِتُّونَ','سَبْعُونَ','ثَمَانُونَ','تِسْعُونَ'];
+function nuW(n){if(n===100)return 'مِئَةٌ';if(n<10)return NU1[n];if(n===11)return 'أَحَدَ عَشَرَ';if(n===12)return 'اِثْنَا عَشَرَ';
+ if(n>12&&n<20)return NU13[n-10]+' عَشَرَ';const t=n/10|0,u=n%10;return u?NU1[u]+' وَ'+NU10[t]:NU10[t]}
+let NU={d:0,q:null};
+const nuSay=n=>speak(nuW(n),null,{waqf:1});
+function nuStart(){P.nu=P.nu||{};NU={d:0,q:null};nuDraw()}
+function nuDraw(){const el=$('gmc');el.innerHTML='';P.nu=P.nu||{};
+ el.appendChild(aDiv('say','🔢 الأرقام من 1 إلى 100 · المس الرقم لتسمعه'));
+ const dr=aDiv('nud');for(let d=0;d<10;d++){const st=P.nu[d]||0,b=document.createElement('button');b.className='nudb'+(d===NU.d?' on':'');
+  b.innerHTML='<b dir="ltr">'+(d*10+1)+'–'+(d*10+10)+'</b><small>'+(st?'⭐'.repeat(st):'☆')+'</small>';b.onclick=()=>{NU.d=d;NU.q=null;nuDraw()};dr.appendChild(b)}
+ el.appendChild(dr);
+ if(NU.q)return nuQuiz(el);
+ const g=aDiv('nug');for(let n=NU.d*10+1;n<=NU.d*10+10;n++){const b=document.createElement('button');b.className='nuc';
+  b.innerHTML='<b dir="ltr">'+n+'</b><small>'+nuW(n)+'</small>';b.onclick=()=>{nuSay(n);b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),400)};g.appendChild(b)}
+ el.appendChild(g);
+ const r=aDiv('row');
+ r.appendChild(aBtn('🔊 عُدّ معي',()=>{let n=NU.d*10+1;const end=n+9,tick=()=>{if(!$('gmc').querySelector('.nug')||n>end)return;nuSay(n);
+   const c=[...$('gmc').querySelectorAll('.nuc')][n-NU.d*10-1];if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),500)}n++;setTimeout(tick,1500)};tick()}));
+ r.appendChild(aBtn('🎧 اسمع واختر',()=>{NU.q={k:0,ok:0,mist:0,n:0,opt:[]};nuNext();nuDraw()},'x'));
+ r.appendChild(aBtn('↩ رجوع',()=>{NU={d:0,q:null};gmDraw()}));el.appendChild(r)}
+function nuNext(){const q=NU.q,lo=NU.d*10+1,pick=()=>lo+(Math.random()*10|0);let n=pick();while(n===q.n)n=pick();q.n=n;
+ const o=new Set([n]);/* near choices: the swapped digits (12 / 21) */
+ const sw=n>9&&n%10&&n<100?(n%10)*10+(n/10|0):0;if(sw&&sw!==n&&sw<=100)o.add(sw);while(o.size<4)o.add(pick());q.opt=[...o].sort(()=>Math.random()-.5);setTimeout(()=>nuSay(n),250)}
+function nuQuiz(el){const q=NU.q;
+ el.appendChild(aDiv('say','🎧 اسمع الرقم واختره · '+(q.k+1)+' / 8'));
+ const h=aBtn('🔊 أعد',()=>nuSay(q.n),'x');h.style.width='100%';el.appendChild(h);
+ const g=aDiv('nug');g.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+ q.opt.forEach(n=>{const b=document.createElement('button');b.className='nuc big';b.innerHTML='<b dir="ltr">'+n+'</b>';
+  b.onclick=()=>{if(n===q.n){q.ok++;chime(1);b.classList.add('ok');q.k++;
+    if(q.k>=8){const st=q.mist===0?3:q.mist<=2?2:1,d=NU.d,nw=st>(P.nu[d]||0);P.nu[d]=Math.max(P.nu[d]||0,st);save();if(nw)reward(6);else{confetti(40);chime(2)}
+     toast('⭐'.repeat(st)+' أحسنت!');NU.q=null;setTimeout(nuDraw,500);return}
+    setTimeout(()=>{nuNext();nuDraw()},500)}
+   else{q.mist++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);nuSay(q.n)}};g.appendChild(b)});
+ el.appendChild(g);
+ const r=aDiv('row');r.appendChild(aBtn('↩ الأرقام',()=>{NU.q=null;nuDraw()}));el.appendChild(r)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -1491,8 +1509,7 @@ function sleep(){const b=$('blob');b.className='blob sleep';$('say').textContent
  b.style.background=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c','#e85d9a','#4c9be8'][cur%6]}
 /* dotted guide line: thin the glyph to its centre line (Zhang-Suen), then space dots along it */
 let G=[],gh=[],st=0,AR=null;
-/* speed (Dec 2026): only the letter's own pixels are visited (same raster order, so the same result), and the centre
-   line of a shape already built is kept for the session */
+/* speed: visit only the letter's pixels (same order, same result); keep each shape's centre line for the session */
 const _sk={};
 function guideBuild(){
  const key=tCh()+'|'+S+'|'+mask.length,hit=_sk[key];
@@ -1521,11 +1538,6 @@ function mark(a,b){const r=S*.07,dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;
 /* every stroke of the letter, including separate dots, must be touched before it counts */
 function strokesDone(){if(!AR)AR=post(chains(G,startFor(G,st),S));return AR.every(c=>c.filter(p=>gh[G.indexOf(p)]).length>=Math.ceil(c.length*.6))}
 function gHit(){if(!AR)AR=post(chains(G,startFor(G,st),S));const a=AR.flat();return a.length?a.filter(p=>gh[G.indexOf(p)]).length/a.length:1}
-function drawGuide(){
- G.forEach((g,i)=>{ctx.beginPath();ctx.arc(g.x,g.y,gh[i]?4.5:3.5,0,7);ctx.fillStyle=gh[i]?'#3bb6a5':cssVar('--soft');ctx.fill()});
- if(G.length&&!gh[st]&&!ok){const g=G[st];ctx.beginPath();ctx.arc(g.x,g.y,12,0,7);ctx.fillStyle='#ff7a59';ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1',g.x,g.y+1)}
-}
 $('clear').onclick=setup;
 $('hear').onclick=()=>speak(LET[cur].name);
 /* ---------- MY NAME (حروف اسمي): the child's own name as the first word they own (research: a child's name is a source of
@@ -1937,11 +1949,6 @@ function paintWords(){
   b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
 }
 let wi=0,placed=[],cnt=0,wtok=0;
-function paintWordsOld(){
- const el=$('words');el.innerHTML='';
- WORDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
-  b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
-}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const FORMS=['منفصل (alone)','أول الكلمة (start)','وسط الكلمة (middle)','آخر الكلمة (end)'];
 function startWord(){

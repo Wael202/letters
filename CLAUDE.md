@@ -26,6 +26,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES`, `rdDraw()`, help words `P.help`.
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
+- Numbers 1 to 100: `nuW()` (Arabic words), `nuDraw()`, `nuQuiz()`, stars in `P.nu`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
 - Parent dashboard: `gate()` (maths question, 10 minutes), `dash()`, `dataOf()`.
 
@@ -45,4 +46,4 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Whenever the owner talks about publishing or releasing the app (App Store, TestFlight, web), remind them first:
   contact the publisher of «الرياض الندية شرح القاعدة النورانية» (صلاح بن محمد حمد) for permission, as its notice asks
   ("حقوق الطبع مكفولة لكل مسلم بشرط مراسلتنا"). The contact details are at the end of the book file the owner has.
-- Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words, `SEN` sentences, `HEXW` hat words) is still open.
+- Teacher review of all Arabic lesson text (`LQ`, `LEX`, `tnw()` tanween words, `SEN` sentences, `HEXW` hat words, `nuW()` numbers) is still open.

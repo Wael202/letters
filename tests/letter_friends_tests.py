@@ -1058,6 +1058,21 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        @check('G19', 'F11.3', 'Numbers 1 to 100: digits as written (1 2 3) with the Arabic word and voice; 10 decades; the listening quiz completes and saves stars; the words are in the pronunciation review')
+        def _():
+            w = ev(pg, "[1,2,11,12,13,20,21,22,99,100].map(nuW)")
+            ev(pg, "document.getElementById('ov').hidden=true;P.nu={};gmDraw()")
+            btn = ev(pg, "!!document.getElementById('nubig')")
+            ev(pg, "nuStart();NU.d=1;nuDraw()")
+            cells = ev(pg, "[...document.querySelectorAll('#gmc .nuc b')].map(b=>b.textContent)")
+            ev(pg, "[...document.querySelectorAll('#gmc button')].find(b=>b.textContent.includes('اسمع واختر')).click()")
+            for _i in range(8):
+                ev(pg, "[...document.querySelectorAll('#gmc .nuc')].find(b=>+b.textContent===NU.q.n).click()"); pg.wait_for_timeout(650)
+            star = ev(pg, "P.nu[1]")
+            rev = ev(pg, "prItems().d.length")
+            return w == ['وَاحِدٌ', 'اِثْنَانِ', 'أَحَدَ عَشَرَ', 'اِثْنَا عَشَرَ', 'ثَلَاثَةَ عَشَرَ', 'عِشْرُونَ', 'وَاحِدٌ وَعِشْرُونَ', 'اِثْنَانِ وَعِشْرُونَ', 'تِسْعَةٌ وَتِسْعُونَ', 'مِئَةٌ'] \
+                and btn and cells == [str(n) for n in range(11, 21)] and star == 3 and rev == 100, [w[:3], btn, cells[:3], star, rev]
+
         @check('G18', 'F11.2', 'My name: the name bar shows mastered letters of the child name; build-my-name completes; a certificate when all are mastered; the default name asks the parent')
         def _():
             r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert;
