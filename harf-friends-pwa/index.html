@@ -418,9 +418,11 @@ function enSp(k){const V={'\u064E':'a','\u0650':'i','\u064F':'u','\u064B':'an','
 const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),null],k=>[k.replace(/[\u064B-\u0652\u0670]/g,''),null],k=>[spokenRate(k,{noItem:1})[0],.55],k=>[enSp(k),.8]];
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
+/* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
+const APPV='2026-12-13.7';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
- [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun',
+ [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though',
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
   'بُو':5,'فُو':5,'قُو':5,'قِي':5,'قٍ':5,'قٌ':1,'كُو':5,'مُو':5,'مِي':5,'نُو':5,'نِي':5,'نٌ':2,'وِي':5,'وٍ':5,'وٌ':1,
   'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':5,'غٌ':1}
@@ -811,7 +813,7 @@ function prItems(){const hs=HL.map(h=>h[0]),F='\u064E',K='\u0650',D='\u064F',S='
 let PRV={sec:'s',run:false};
 /* 🔧 fix tab: hear each way of sending a syllable type and pick the one that sounds right (saved on this device) */
 function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';const F=pfxGet();
- ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
+ ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review · '+APPV+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<div class="tabs" id="prt"></div><div class="say">بعض الأصوات تُسقط الكسرة والضمة في المقاطع القصيرة. لكل نوع: اضغط كل رقم لتسمع طريقة أخرى، واختر الرقم الذي يُقرأ صحيحًا. الرقمان 5 و6 للمدّ يرسلان الصوت بحروف إنجليزية (خُو = khoo، خِي = khee). يُحفظ اختيارك لهذا الحرف، أو اضغط «طبّق على كل الحروف»، ويُستخدم في التطبيق كله، وتُمسح علامات ✅/❌ القديمة لهذا النوع لتراجعه من جديد في «المقاطع». جرّبه مع أكثر من حرف. إن لم يصحّ أيّ رقم، فالحلّ تسجيل صوت المعلّم.</div><div id="pfc"></div><div id="pfl"></div>');
  const tb=$('prt');[['f','🔧 إصلاح'],['l','الحروف'],['s','المقاطع'],['w','الكلمات'],['n','الجمل والتهجّي']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k==='f');b.onclick=()=>{PRV.sec=k;prReview()};tb.appendChild(b)});
  $('pfc').appendChild(aPick(hs,hs.indexOf(PRV.c),i=>{PRV.c=hs[i];pfxView()}));
@@ -831,7 +833,7 @@ function pfxView(){const hs=HL.map(h=>h[0]);if(!hs.includes(PRV.c))PRV.c='ت';co
   l.appendChild(d)})}
 function prMarks(){try{return JSON.parse(localStorage.getItem('harf-pron'))||{}}catch(e){return{}}}
 function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMarks(),I=prItems(),L=I[PRV.sec],ok=L.filter(t=>M[t]===1).length,bad=L.filter(t=>M[t]===0).length;
- ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
+ ov('<div class="top"><h1>مراجعة النطق<small>Pronunciation review · '+APPV+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<div class="say">استمع لكل نص، وقارن بالنطق المكتوب بالحروف اللاتينية، ثم اضغط ✅ أو ❌. عند ❌ تظهر أرقام: كل رقم طريقة أخرى لإرسال النص للصوت (الرقم 6 بحروف إنجليزية: زَاي = zaay)؛ جرّبها، واترك الرقم الصحيح مختارًا ثم اضغط ✅. بعدها اضغط «انسخ النتائج» وأرسلها لنصلح النطق الخاطئ.</div>'
   +'<div class="tabs" id="prt"></div><div class="say" id="prc">✅ '+ok+' · ❌ '+bad+' · '+L.length+'</div>'
   +'<div class="row"><button class="btn" id="prall">▶ شغّل الكل</button><button class="btn alt" id="prcp">📋 انسخ النتائج</button></div><div id="prl"></div>');
@@ -861,7 +863,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
    speak(r.dataset.t,()=>setTimeout(next,900))};next()};
  $('prcp').onclick=()=>{const m=prMarks(),all=Object.values(prItems()).flat(),bad=all.filter(t=>m[t]===0),okn=all.filter(t=>m[t]===1).length;
   if(!VOX.length)loadVox();const cv=vCur();
-  const txt='مراجعة النطق · الصوت: '+(cv?vLabel(cv)+' ['+vId(cv)+']':'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
+  const txt='مراجعة النطق · '+APPV+' · الصوت: '+(cv?vLabel(cv)+' ['+vId(cv)+']':'الافتراضي')+' · ✅ '+okn+' · ❌ '+bad.length+' · إصلاح: '+(JSON.stringify(pfxGet()))+'\n'+bad.map(t=>'❌ '+t+' | '+translit(t)+' | أُرسل: '+spokenText(t)).join('\n')
    +(()=>{const G=pitGet(),e=Object.entries(G),mn={};Object.keys(m).forEach(t=>mn[ttsNorm(t).trim()]=m[t]);return e.length?'\nاختيارات لكل نص:\n'+e.map(([k,n])=>(mn[k]===1?'✅ ':mn[k]===0?'❌ ':'· ')+k+' → '+(typeof n==='string'?'✏️ '+n:n+1)+' | أُرسل: '+spokenText(k)).join('\n'):''})();
   const show=()=>{const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='width:100%;height:160px;font:14px system-ui;direction:rtl;border-radius:12px;padding:8px';l.prepend(a);a.select();toast('حدّد النص وانسخه')};
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}

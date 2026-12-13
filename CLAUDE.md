@@ -6,6 +6,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 ## Source of truth
 - Edit only `harf-friends.html`. Never edit `harf-friends-pwa/index.html` or `harf-friends-ios/www/index.html` by hand:
   run `python3 scripts/build.py` after every change (it also bumps the service-worker cache, which installed apps need).
+- Bump `APPV` (shown in the pronunciation review) before publishing, so the owner can see which copy the phone shows.
 - After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
   Add or update a check in the same group when you add or change a feature.
 
