@@ -619,14 +619,29 @@ def main():
             ev(pg, "sw='l'")
             return r['a'] == 'ذَيْلْ' and r['b'] == 'ذِيلْ' and r['c'] == 'بِي' and r['d'] == 'بَا' and r['e'] == 'مرحبا بكم' and r['k'] and r['q'] > 200 and r['qs'], r
 
-        @check('D19', 'F14.6', 'Noorani Qaida path: 14 lessons in 5 stages, no Quranic text or teacher-only lessons, each opens and its practice links work; finishing a lesson saves')
+        @check('D36', 'F14.6', 'Noorani lesson quiz (الوقف): a wrong answer shakes, the right ones go on, and finishing gives the practice star')
+        def _():
+            ev(pg, "level3();P.nqls={};N3.v='nl';N3.li=16;nqDraw()")
+            box = "[...document.querySelectorAll('#nqc .say')].find(d=>d.querySelector('.row'))"
+            ev(pg, box + ".querySelectorAll('.row button')[1].click()")
+            wrong = ev(pg, box + ".querySelector('.row button.shake')!==null")
+            for k in range(5):
+                c = ev(pg, "LQ[16].qz[%d][2]" % k)
+                ev(pg, box + ".querySelectorAll('.row button')[%d].click()" % c)
+                pg.wait_for_timeout(750)
+            done = ev(pg, "[...document.querySelectorAll('#nqc .say')].some(d=>d.textContent.includes('أجبت 5 من 5'))")
+            star = ev(pg, "!!(P.nqls[16]&&P.nqls[16].p)")
+            return wrong and done and star, [wrong, done, star]
+
+        @check('D19', 'F14.6', 'Noorani Qaida path: 17 lessons in 6 stages (moon lam, hamzat al-wasl and stopping with a short quiz each), no Quranic text or teacher-only lessons, each opens and its practice links work; finishing a lesson saves')
         def _():
             r = ev(pg, """()=>{const all=LQS.flatMap(x=>x[2]).sort((a,b)=>a-b),bad=[];
                LQ.forEach((L,i)=>{try{level3();N3.v='nl';N3.li=i;nqDraw();if(!document.querySelector('#nqc .word'))bad.push(i);L.go.forEach(g=>{level3();g[1]()})}catch(e){bad.push(i+':'+e.message)}});
                level3();N3.v='nl';N3.li=0;P.nql={};nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
+               const qz=LQ.slice(14).map(L=>L.qz.length);
                const txt=JSON.stringify(LQ),quran=/قرآن|القرآن|مقطّعة|معلّم|تلقّي|الإقلاب|الإخفاء/.test(txt)||LQ.some(L=>L.teach);
-               return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran}}""")
-            return r['n'] == 14 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'], r
+               return {n:LQ.length,cover:all.join(',')===LQ.map((x,i)=>i).join(','),bad,saved:!!P.nql[0],next:N3.li,quran,qz}}""")
+            return r['n'] == 17 and r['cover'] and not r['bad'] and r['saved'] and r['next'] == 1 and not r['quran'] and r['qz'] == [6, 3, 5], r
 
         @check('D26', 'F14.6', 'Each Noorani topic menu explains every activity (lesson and 3 games) in a line above its button')
         def _():
@@ -730,7 +745,7 @@ def main():
                level3();N3.li=2;N3.v='nl';nqDraw();[...document.querySelectorAll('#nqc button')].find(b=>b.textContent.includes('فهمت الدرس')).click();
                N3.v='path';nqDraw();const row=[...document.querySelectorAll('#nqc .mstars')][2].textContent,saved=JSON.parse(localStorage.getItem(KEY)).nqls;
                return {n:z.length,empty:z.every(x=>x==='☆☆☆'),s0,s1,row,saved:!!(saved&&saved[2]&&saved[2].h&&saved[2].p)}}""")
-            return r['n'] == 14 and r['empty'] and r['s0'] == '☆☆☆' and r['s1'] == '⭐☆☆' and r['row'] == '⭐⭐⭐' and r['saved'], r
+            return r['n'] == 17 and r['empty'] and r['s0'] == '☆☆☆' and r['s1'] == '⭐☆☆' and r['row'] == '⭐⭐⭐' and r['saved'], r
 
         @check('D21', 'F14.6', 'Noorani spelling lines: a word ending in ة spells it as «تَاء مَرْبُوطَة», never «تَا»')
         def _():

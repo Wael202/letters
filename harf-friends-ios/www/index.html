@@ -419,7 +419,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-13.8';
+const APPV='2026-12-13.9';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though',
@@ -721,7 +721,7 @@ function fixLoop(ch,R){
  return a>0?lp.reverse().concat(ch.slice(j+1)):ch}
 /* ط ظ joined (owner's drawing of ـطـ, 13 Dec 2026): 1 along the line from the join to the left, 2 the bowl from its left end
    up and over to the right, 3 the stick from the top down (the pen is lifted), then the dot */
-function tForm(A){const gm=_gm[tCh()+S];if(!gm||!A.length)return A;const y0=gm.y,big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),
+function tForm(A,S){const gm=_gm[tCh()+S];if(!gm||!A.length)return A;const y0=gm.y,big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),
   dots=A.filter(c=>c!==big&&c.length<12),pts=[...new Set(A.filter(c=>!dots.includes(c)).flat())];if(pts.length<12)return A;
  const top=Math.min(...pts.map(p=>p.y)),hi=pts.filter(p=>p.y<y0-(y0-top)*.55).map(p=>p.x).sort((a,b)=>a-b);if(!hi.length)return A;
  const sx=hi[hi.length>>1],w=S*.035,stick=pts.filter(p=>Math.abs(p.x-sx)<w&&p.y<y0-S*.045).sort((a,b)=>a.y-b.y),
@@ -733,15 +733,15 @@ function tForm(A){const gm=_gm[tCh()+S];if(!gm||!A.length)return A;const y0=gm.y
  return [base,bowl,stick].filter(c=>c.length>1).concat(dots)}
 /* ـهـ (owner's video, 13 Dec 2026): from the join to the crossing, the upper loop first, then the lower one, both anticlockwise
    like every hanging loop, then on to the left */
-function hForm(A){if(!A.length)return A;const big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),pts=[...new Set(big)];if(pts.length<16)return A;
+function hForm(A,S){if(!A.length)return A;const big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),pts=[...new Set(big)];if(pts.length<16)return A;
  const j=pts.reduce((a,p)=>p.x>a.x?p:a,pts[0]),yb=j.y,t=S*.03,up=pts.filter(p=>p.y<yb-t),lo=pts.filter(p=>p.y>yb+t),bar=pts.filter(p=>Math.abs(p.y-yb)<=t);
  if(up.length<5||lo.length<5)return A;const cen=q=>({x:q.reduce((s,p)=>s+p.x,0)/q.length,y:q.reduce((s,p)=>s+p.y,0)/q.length}),cu=cen(up),cl=cen(lo),c={x:(cu.x+cl.x)/2,y:yb};
  const ring=(q,o)=>{const a0=Math.atan2(c.y-o.y,c.x-o.x),T=Math.PI*2,f=p=>((a0-Math.atan2(p.y-o.y,p.x-o.x))%T+T)%T;return q.slice().sort((a,b)=>f(a)-f(b))};
  const seq=bar.filter(p=>p.x>c.x).sort((a,b)=>b.x-a.x).concat(ring(up,cu),ring(lo,cl),bar.filter(p=>p.x<=c.x).sort((a,b)=>b.x-a.x));
  return A.map(ch=>ch===big?seq:ch)}
-function post(A){
- if(fm==='m'&&LET[cur].ch==='\u0647')return hForm(A);
- if(fm!=='i')return '\u0637\u0638'.includes(LET[cur].ch)?tForm(A):A;
+function post(A,s){const z=s||S;
+ if(fm==='m'&&LET[cur].ch==='\u0647')return hForm(A,z);
+ if(fm!=='i')return '\u0637\u0638'.includes(LET[cur].ch)?tForm(A,z):A;
  if('\u062c\u062d\u062e'.includes(LET[cur].ch)){const k=A.findIndex(c=>c.length>3&&c.length<=8);if(k>0)A=A.filter((c,i)=>i!==k)}
  if(LET[cur].ch!=='\u0623'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);
  const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
@@ -939,7 +939,7 @@ function nqDraw(){P.nq=P.nq||{};const el=$('nqc');el.innerHTML='';
    All text needs teacher review before release. ---------- */
 const goR=k=>()=>{N3.ch=k;N3.v='menu';nqDraw()};
 const goT=(n,f)=>()=>{level(1);tab(n);if(f)f()};
-const LQS=[['1','الحروف',[0,1]],['2','الحركات والتنوين',[2,3,4]],['3','المدّ واللين',[5,6,7]],['4','السكون',[8,9]],['5','الشدّة',[10,11,12,13]]];
+const LQS=[['1','الحروف',[0,1]],['2','الحركات والتنوين',[2,3,4]],['3','المدّ واللين',[5,6,7]],['4','السكون',[8,9]],['5','الشدّة',[10,11,12,13]],['6','اللام القمرية والوصل والوقف',[14,15,16]]];
 const LQ=[
  {t:'الحروف المفردة',k:'نتعلّم كل حرف باسمه وصوته، ونفرّق بين الحروف الخفيفة والحروف الثقيلة.',sp:['أَلِفْ','بَا','تَا','ثَا'],tip:'يقرأ الطفل الحرف باسمه (هجاءً) لا بصوته. الحروف الثقيلة (خ ص ض غ ط ق ظ) تُفخَّم، ويتعلّمها الطفل بالسماع والتكرار.',go:[['✍️ ارسم الحروف',goT(1)]]},
  {t:'الحروف المركّبة',k:'الحروف تتّصل ببعضها فيتغيّر شكلها، ونقرؤها حرفًا حرفًا.',sp:['لا = لَامْ أَلِفْ','بلب = بَا لَامْ بَا'],tip:'يتهجّى الطفل كل حرف باسمه. المهم أن يعرف الحرف في أوّل الكلمة ووسطها وآخرها.',go:[['🚀 أشكال الحروف',goT(4,()=>{am='f';aQ=null;advDraw()})]]},
@@ -954,7 +954,21 @@ const LQ=[
  {t:'الشدّة',k:'الحرف المشدّد حرفان: الأوّل ساكن والثاني متحرّك.',sp:['أَبَّ: هَمْزَة فَتْحَة بَا سُكُون أَبْ، بَا فَتْحَة: أَبَّ','إِبِّ','أُبُّ'],say:'أَبَّ',tip:'في التهجّي لا قلقلة في الحرف المشدّد.',go:[['📘 درس الشدّة',goR('sd')]]},
  {t:'الشدّة في كلمات، واللام الشمسية',k:'نقرأ كلمات فيها شدّة. اللام قبل الحرف الشمسي لا تُقرأ، ويُشدّد الحرف بعدها.',sp:['الشَّمْسُ: نَقْرَأُ أَشْ شَمْسُ','قِطَّةٌ: قَاف كَسْرَة طَاء سُكُون قِطْ، طَاء فَتْحَة: قِطَّ، تَاء مَرْبُوطَة ضَمَّتَيْن: قِطَّةٌ'],say:'الشَّمْسُ',tip:'الشدّة تُتهجّى حرفين: ساكنًا ثم متحرّكًا.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
  {t:'تدريب على الشدّة',k:'نتدرّب على قراءة كلمات أطول فيها شدّة وسكون ومدّ.',sp:['دَرَّاجَة','سَيَّارَة','نَظَّارَة'],say:'دَرَّاجَة',tip:'نقرأ ببطء، ونتهجّى الحرف المشدّد حرفين.',go:[['📘 الشدّة: تمارين',goR('sd')]]},
- {t:'تدريب: قراءة متّصلة',k:'نجمع كل ما تعلّمنا: الحركات، والتنوين، والمدّ، والسكون، والشدّة.',sp:['الْقِطَّةُ تَشْرَبُ اللَّبَنَ'],say:'الْقِطَّةُ تَشْرَبُ اللَّبَنَ',tip:'نقرأ ببطء ثم نسرّع قليلًا.',go:[['🧩 رتّب الجمل',goT(4,()=>{am='s';aS=null;advDraw()})]]}];
+ {t:'تدريب: قراءة متّصلة',k:'نجمع كل ما تعلّمنا: الحركات، والتنوين، والمدّ، والسكون، والشدّة.',sp:['الْقِطَّةُ تَشْرَبُ اللَّبَنَ'],say:'الْقِطَّةُ تَشْرَبُ اللَّبَنَ',tip:'نقرأ ببطء ثم نسرّع قليلًا.',go:[['🧩 رتّب الجمل',goT(4,()=>{am='s';aS=null;advDraw()})]]},
+ /* stage 6 (13 Dec 2026, from the usual editions' later lessons; teacher review): moon lam, hamzat al-wasl, stopping. qz: [question, options, right] */
+ {t:'اللام القمرية',k:'اللام قبل الحرف القمري نقرؤها ساكنة، ولا يُشدَّد الحرف بعدها. الحروف القمرية تجمعها: «ابغِ حجّك وخَف عقيمه»، وباقي الحروف شمسية.',
+  sp:['الْقَمَرُ: هَمْزَة فَتْحَة لَام سُكُون أَلْ، قَاف فَتْحَة قَ: أَلْقَ، مِيم فَتْحَة مَ، رَا ضَمَّة رُ: الْقَمَرُ','الْبَيْتُ: أَلْ بَيْتُ','الشَّمْسُ: لَامٌ شَمْسِيَّةٌ، نَقْرَأُ أَشْ شَمْسُ'],say:'الْقَمَرُ',
+  tip:'نقارن: في «الْقَمَرُ» نسمع اللام، وفي «الشَّمْسُ» لا نسمعها ونشدّد الشين.',go:[],
+  qz:[['الْقَمَرُ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],0],['النَّحْلَةُ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],1],['الْبَيْتُ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],0],
+   ['الدُّبُّ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],1],['الْوَرْدَةُ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],0],['الطَّائِرُ',['نَقْرَأُ اللَّام','لَا نَقْرَأُ اللَّام'],1]]},
+ {t:'همزة الوصل',k:'بعض الكلمات تبدأ بألف نقرؤها همزة إذا بدأنا بالكلمة، ولا نقرؤها إذا وصلنا الكلمة بما قبلها. مثل: «الْ» و«اِبْنٌ» و«اِسْمٌ».',
+  sp:['اِبْنٌ: نَبْدَأُ بِهَا فَنَقُولُ إِبْنٌ','فِي الْبَيْتِ: نَصِلُ فَنَقُولُ فِلْبَيْتِ','وَاسْمِي: نَصِلُ فَنَقُولُ وَسْمِي'],say:'فِي الْبَيْتِ',
+  tip:'همزة الوصل تُكتب ألفًا بلا همزة فوقها. نقرؤها عند البدء فقط.',go:[],
+  qz:[['فِي الْبَيْتِ',['فِلْبَيْتِ','فِي أَلْبَيْتِ'],0],['اِبْنٌ (فِي أَوَّلِ الْكَلَامِ)',['إِبْنٌ','بْنٌ'],0],['وَاسْمِي',['وَسْمِي','وَإِسْمِي'],0]]},
+ {t:'الوقف',k:'إذا وقفنا على آخر الكلمة سكّنّاها. الفتحتان تصيران ألفًا، والتاء المربوطة تصير هاءً ساكنة.',
+  sp:['بَابْ: بَابٌ نَقِفُ عَلَيْهَا بِالسُّكُونِ','كِتَابَا: كِتَابًا نَقِفُ عَلَيْهَا بِأَلِفٍ','قِطَّهْ: قِطَّةٌ نَقِفُ عَلَيْهَا بِالْهَاءِ'],say:'بَابْ',
+  tip:'في آخر الجملة نقف بالسكون، ولا نقرأ التنوين.',go:[],
+  qz:[['كِتَابٌ',['كِتَابْ','كِتَابَا'],0],['قَلَمًا',['قَلَمَا','قَلَمْ'],0],['قِطَّةٌ',['قِطَّهْ','قِطَّتْ'],0],['شَمْسٌ',['شَمْسْ','شَمْسُنْ'],0],['نَمْلَةٌ',['نَمْلَهْ','نَمْلَتْ'],0]]}];
 /* the text a spelling card speaks (and its recording key): the part before ':' */
 const spKey=x=>x.split(':')[0].replace(/ = .*/,'').trim();
 /* path lesson stars: listened (a spelling line or «استمع»), practised (a practice button), finished («فهمت الدرس») */
@@ -978,6 +992,10 @@ function nqNl(el){const i=N3.li,L=LQ[i];P.nql=P.nql||{};
   L.sp.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b class="mw" style="font-size:24px">'+x+'</b>';b.onclick=()=>{lqUp('h');speak(spKey(x))};g.appendChild(b)});el.appendChild(g)}
  if(L.say){const r0=aDiv('row');r0.appendChild(aBtn('🔊 استمع',()=>{lqUp('h');speak(L.say)}));el.appendChild(r0)}
  const tp=aDiv('say','👨‍👩‍👧 للأهل: '+L.tip);tp.style.textAlign='start';tp.style.fontSize='14px';el.appendChild(tp);
+ if(L.qz){el.appendChild(aDiv('avh','تدرّب'));const box=aDiv('say');el.appendChild(box);let q=0,ok=0;
+  const qd=()=>{box.innerHTML='';if(q>=L.qz.length){box.textContent='⭐ أحسنت! أجبت '+ok+' من '+L.qz.length;lqUp('p');return}
+   const [w,o,c]=L.qz[q],h=document.createElement('button');h.className='mcard';h.innerHTML='<b class="mw" style="font-size:28px">'+w+'</b> 🔊';h.onclick=()=>speak(w.replace(/ \(.*\)/,''));box.appendChild(h);
+   const r=aDiv('row');o.forEach((x,k)=>{const b=aBtn(x,()=>{if(k===c){ok++;chime(1);speak(o[c].replace(/^(لَا )?نَقْرَأُ اللَّام$/,w));q++;setTimeout(qd,600)}else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}},'x');b.style.fontFamily='Amiri,serif';b.style.fontSize='22px';r.appendChild(b)});box.appendChild(r)};qd()}
  L.go.forEach(([t,f])=>{const b=aBtn(t,()=>{lqMark(i,'p');f()},'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)});
  const r=aDiv('row');
  r.appendChild(aBtn(P.nql[i]?'✅ أنهيت الدرس':'✅ فهمت الدرس',()=>{if(!P.nql[i]){P.nql[i]=1;reward(8);toast('⭐ أحسنت')}else save();N3.v=i+1<LQ.length?'nl':'path';if(i+1<LQ.length)N3.li=i+1;nqDraw()},'alt'));
@@ -1416,11 +1434,11 @@ function setup(){
  const r=pad.getBoundingClientRect();S=Math.round(r.width)||300;const d=window.devicePixelRatio||1;
  pad.width=pad.height=S*d;ctx.setTransform(d,0,0,d,0,0);
  ink=document.createElement('canvas');ink.width=ink.height=S;ictx=ink.getContext('2d');
- const m=document.createElement('canvas');m.width=m.height=S;const mc=m.getContext('2d');
+ const m=document.createElement('canvas');m.width=m.height=S;const mc=m.getContext('2d',{willReadFrequently:true});
  glyph(mc,tCh(),S);
  mask=mc.getImageData(0,0,S,S).data;
- {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,tCh(),S);ac.lineWidth=S*.09+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');allow=ac.getImageData(0,0,S,S).data}
- {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,tCh(),S);ac.lineWidth=S*.2+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');lim=ac.getImageData(0,0,S,S).data}
+ {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d',{willReadFrequently:true});glyph(ac,tCh(),S);ac.lineWidth=S*.09+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');allow=ac.getImageData(0,0,S,S).data}
+ {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d',{willReadFrequently:true});glyph(ac,tCh(),S);ac.lineWidth=S*.2+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');lim=ac.getImageData(0,0,S,S).data}
  ok=false;$('bar').style.width='0';guideBuild();rowsBuild();
  sleep();render();
 }
@@ -1461,22 +1479,29 @@ function sleep(){const b=$('blob');b.className='blob sleep';$('say').textContent
  b.style.background=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c','#e85d9a','#4c9be8'][cur%6]}
 /* dotted guide line: thin the glyph to its centre line (Zhang-Suen), then space dots along it */
 let G=[],gh=[],st=0,AR=null;
+/* speed (Dec 2026): only the letter's own pixels are visited (same raster order, so the same result), and the centre
+   line of a shape already built is kept for the session */
+const _sk={};
 function guideBuild(){
- const im=new Uint8Array(S*S);for(let i=0;i<S*S;i++)im[i]=mask[i*4+3]>100?1:0;
+ const key=tCh()+'|'+S+'|'+mask.length,hit=_sk[key];
+ if(hit){G=hit.map(p=>({x:p.x,y:p.y}));gh=G.map(()=>false);st=0;AR=null;G.forEach((g,i)=>{if(g.x>G[st].x||(g.x===G[st].x&&g.y<G[st].y))st=i});return}
+ const im=new Uint8Array(S*S);let pts=[];for(let i=0;i<S*S;i++)if(mask[i*4+3]>100){im[i]=1;const x=i%S,y=(i/S)|0;if(x>0&&y>0&&x<S-1&&y<S-1)pts.push(i)}
  let ch=true,it=0;
  while(ch&&it++<40){ch=false;
   for(let pass=0;pass<2;pass++){const del=[];
-   for(let y=1;y<S-1;y++)for(let x=1;x<S-1;x++){const i=y*S+x;if(!im[i])continue;
+   for(const i of pts){if(!im[i])continue;
     const p2=im[i-S],p3=im[i-S+1],p4=im[i+1],p5=im[i+S+1],p6=im[i+S],p7=im[i+S-1],p8=im[i-1],p9=im[i-S-1];
     const B=p2+p3+p4+p5+p6+p7+p8+p9;if(B<2||B>6)continue;
     const A=(!p2&&p3)+(!p3&&p4)+(!p4&&p5)+(!p5&&p6)+(!p6&&p7)+(!p7&&p8)+(!p8&&p9)+(!p9&&p2);if(A!==1)continue;
     if(pass?(p2*p4*p8||p2*p6*p8):(p2*p4*p6||p4*p6*p8))continue;
     del.push(i)}
-   if(del.length){ch=true;del.forEach(i=>im[i]=0)}}}
+   if(del.length){ch=true;del.forEach(i=>im[i]=0)}}
+  pts=pts.filter(i=>im[i])}
  G=[];const R=11;
  for(let y=1;y<S-1;y++)for(let x=1;x<S-1;x++)if(im[y*S+x]&&!G.some(g=>(g.x-x)**2+(g.y-y)**2<R*R))G.push({x,y});
  gh=G.map(()=>false);st=0;AR=null;
  G.forEach((g,i)=>{if(g.x>G[st].x||(g.x===G[st].x&&g.y<G[st].y))st=i});
+ if(!document.fonts||document.fonts.status==='loaded')_sk[key]=G.map(p=>({x:p.x,y:p.y}))
 }
 function mark(a,b){const r=S*.07,dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;
  G.forEach((g,i)=>{let t=((g.x-a.x)*dx+(g.y-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));
@@ -1562,7 +1587,7 @@ function rowsBuild(){
  const A=document.createElement('canvas');A.width=A.height=s;const ac=A.getContext('2d');glyph(ac,tCh(),s);ac.lineWidth=s*.1+4;ac.lineJoin='round';glyph(ac,tCh(),s,'stroke');const al=ac.getImageData(0,0,s,s).data;
  g.innerHTML='';g.style.gridTemplateColumns='repeat('+cols+',1fr)';
  const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,tCh(),s);a2.lineWidth=s*.36+10;a2.lineJoin='round';glyph(a2,tCh(),s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
- RW={s,mk,al,lm,G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s)),n:0};
+ RW={s,mk,al,lm,G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s),s),n:0};
  for(let i=0;i<12;i++)mkCell(i);
  rcount();
 }
