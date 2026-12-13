@@ -308,17 +308,19 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join')
+        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ)')
         def _():
             r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
                const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
                fm='i';setup();const gi=G.length,mi=mask.filter((v,i)=>i%4===3&&v>100).length;
                [...document.querySelectorAll('#fms .fmb')][2].click();const gm=G.length,mm=mask.filter((v,i)=>i%4===3&&v>100).length,ex=$('fmx').textContent;
                const t0=(P.prog['ب']||{}).t;delete (P.prog['ب']||{}).t;wake();const saved=(P.forms['ب']||{}).m,t=(P.prog['ب']||{}).t;
-               const right=[];for(const c of 'بجعهكسصمل')for(const f of ['m','e']){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const xs=G.map(p=>p.x),mx=Math.max(...xs);right.push(AR[0][0].x>=mx-S*.06?1:c+f)}
+               const right=[];for(const c of 'بجعغحهكسصمل')for(const f of ['m','e']){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const gm=_gm[tCh()+S],xs=G.filter(p=>p.y>gm.y-S*.14&&p.y<gm.y+S*.04).map(p=>p.x),mx=Math.max(...xs);right.push(AR[0][0].x>=mx-S*.06?1:c+f)}
+               const head=[];for(const [c,f] of [['د','e'],['و','e'],['ل','e'],['م','m']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const top=Math.min(...G.map(p=>p.y)),a=AR[0],ti=a.findIndex(p=>p.y<=top+S*.05),lo=a.reduce((m,p,i)=>p.x<a[m].x?i:m,0);
+                head.push(AR.length===1&&ti>0&&ti<lo?1:c+f)}
                P.prog['ب']=JSON.parse(op);P.forms=JSON.parse(ofs);fm=of;cur=oc;paintPicker();setup();
-               return {n,nd,nh,diff:Math.abs(mm-mi)>mi*.1,gm,ex,saved,t:!!t,right:right.filter(x=>x!==1)}}""")
-            return r['n'] == 4 and r['nd'] == 2 and r['nh'] == 1 and r['diff'] and r['gm'] > 5 and r['ex'].startswith('مثل') and r['saved'] == 1 and not r['t'] and r['right'] == [], r
+               return {n,nd,nh,diff:Math.abs(mm-mi)>mi*.1,gm,ex,saved,t:!!t,right:right.filter(x=>x!==1),head:head.filter(x=>x!==1)}}""")
+            return r['n'] == 4 and r['nd'] == 2 and r['nh'] == 1 and r['diff'] and r['gm'] > 5 and r['ex'].startswith('مثل') and r['saved'] == 1 and not r['t'] and r['right'] == [] and r['head'] == [], r
 
         @check('B16', 'F1.3', 'The arrow for ha starts at the top and goes round the right side first, then back up the left')
         def _():
