@@ -42,6 +42,7 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F1.3 | Tracing is accepted only when the letter is covered, the child stayed inside, and every dot or stroke was touched | covering the glyph without touching dots does not complete it |
 | F1.4 | A line drawn well outside the letter clears the drawing, shakes the pad and shows a message | pen centre outside the tolerance area resets ink |
 | F1.5 | The pen colour can be changed | colour choice persists and applies to new strokes |
+| F1.6 | Trace and write each letter alone, at the start, middle and end of a word («منفصل · أوّل · وسط · آخر» under the letters, with an example word); non-joining letters (ا د ذ ر ز و ة) alone and end only, ء alone; optional practice saved per form, not a mastery step | B17 |
 | F1.6 | Completing the trace wakes the mascot and awards XP | step t flagged once; XP rises |
 | F2.1 | Twelve bigger cells, 3 per row: guide with arrows, guide, faded guide, blank | 12 cells in 3 columns; rows 1 to 3 show guides |
 | F2.2 | Each cell is accepted on coverage, direction and staying inside | 12 accepted cells flag step r |

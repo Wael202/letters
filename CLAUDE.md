@@ -15,7 +15,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
   Keep them in step when you add or change a feature.
 
 ## Code map (search for these comment banners in harf-friends.html)
-- Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; rows: `rowsBuild()`, `mkCell()`.
+- Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; letter forms `fm`, `tCh()`, `fmBar()` (ZWJ joined forms, saved in `P.forms`); rows: `rowsBuild()`, `mkCell()`.
 - Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
 - Speech: `speak()`, `tts()` → `spokenText()` (lexicon `PRON`, then `voiceText()`/`tanw()`/`pausal()`, then `ttsNorm()`), `maddSyl()`, `listen()`,

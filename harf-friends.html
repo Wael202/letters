@@ -167,6 +167,8 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .mstars{font-size:22px;letter-spacing:2px}.pwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}.pw3{grid-template-columns:repeat(3,1fr)}
 .pwc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;padding:6px}
 .pwe{font-size:44px;line-height:1.1}.pww{font-family:Amiri,serif;font-size:26px;line-height:1.5}.pwq{font-family:Amiri,serif;font-size:56px;text-align:center;margin:6px 0}
+.fms{display:flex;gap:6px;justify-content:center;margin:0 0 8px;flex-wrap:wrap}.fmb{min-width:64px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;padding:2px 8px}
+.fmb.sel{border-color:var(--c3,#7b5cff);background:#7b5cff22}.fmg{font-family:Amiri,serif;font-size:26px;line-height:1.3}.fmb small{font-size:12px}.fmw{font-family:Amiri,serif;font-size:24px;border:0;background:none;color:var(--ink);min-height:44px;text-decoration:underline dotted}
 .nmcert{text-align:center;border:4px double #e0b44c;border-radius:20px;padding:14px;margin:10px 0;background:#fff8e1;color:var(--ink);font-size:18px}
 .pwc.ok{border-color:var(--c2);background:#3bb6a522}.pwc.no{border-color:#e5484d;background:#e5484d18;opacity:.6}
 .nqd{display:flex;flex-direction:column;gap:4px}.nqdt{font-size:14px;text-align:start;margin:0;line-height:1.5}
@@ -209,6 +211,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <section id="trace">
 <button class="scard" id="myname" style="margin:0 0 8px"></button>
 <div class="picker" id="letters"></div>
+<div class="fms" id="fms" role="group" aria-label="شكل الحرف"></div><div class="say" id="fmx" hidden></div>
 <button class="step" id="ordb" style="display:block;margin:0 auto 8px"></button>
 <div class="steps" id="lvl"></div>
 <div class="pens" id="pens"></div>
@@ -636,7 +639,7 @@ function chains(G,st,S){
  const groups=Object.values(gr).sort((a,b)=>b.length-a.length);
  const out=[];
  groups.forEach((g,gi)=>{
-  if(gi===0&&WP[LET[cur].ch]){WP[LET[cur].ch].forEach(w=>out.push(wpPath(G,g,w,lim)));g.forEach(i=>{vis[i]=true});return}
+  if(gi===0&&fm==='i'&&WP[LET[cur].ch]){WP[LET[cur].ch].forEach(w=>out.push(wpPath(G,g,w,lim)));g.forEach(i=>{vis[i]=true});return}
   let made=0;
   for(;;){
    const u=g.filter(i=>!vis[i]);if(!u.length)break;
@@ -668,11 +671,12 @@ function fixLoop(ch,R){
  for(let i=0;i<lp.length;i++){const p=lp[i],q=lp[(i+1)%lp.length];a+=p.x*q.y-q.x*p.y}
  return a>0?lp.reverse().concat(ch.slice(j+1)):ch}
 function post(A){
+ if(fm!=='i')return A;
  if('\u062c\u062d\u062e'.includes(LET[cur].ch)){const k=A.findIndex(c=>c.length>3&&c.length<=8);if(k>0)A=A.filter((c,i)=>i!==k)}
  if(LET[cur].ch!=='\u0623'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);
  const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
 
-function startFor(G,st){return LET[cur].ch==='ه'&&G.length?G.reduce((a,g,i)=>g.y<G[a].y?i:a,0):st}
+function startFor(G,st){return fm==='i'&&LET[cur].ch==='ه'&&G.length?G.reduce((a,g,i)=>g.y<G[a].y?i:a,0):st}
 function postOld(A){if(LET[cur].ch!=='أ'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);
  const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
 function fixLoopOld(ch,R){
@@ -1273,12 +1277,13 @@ $('lv1').onclick=()=>level(1);$('lv2').onclick=()=>level(2);$('lv3').onclick=()=
 const _gm={};
 function glyph(c,ch,S,mode){
  const k=ch+S;let g=_gm[k];
- if(!g){c.save();c.font=FONT(S*.72);c.textAlign='left';c.textBaseline='alphabetic';
+ /* canvases off the page default to left-to-right, where the browser ignores the joiner of a letter form: always draw rtl */
+ if(!g){c.save();c.direction='rtl';c.font=FONT(S*.72);c.textAlign='left';c.textBaseline='alphabetic';
   const m=c.measureText(ch),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
   let f=S*.72;if(w>0&&h>0)f*=Math.max(.6,Math.min(2.6,S*.76/Math.max(w,h)));
   c.font=FONT(f);const n=c.measureText(ch),w2=n.actualBoundingBoxLeft+n.actualBoundingBoxRight;
   g=_gm[k]={f,x:S/2-w2/2+n.actualBoundingBoxLeft,y:S/2+(n.actualBoundingBoxAscent-n.actualBoundingBoxDescent)/2};c.restore()}
- c.save();c.font=FONT(g.f);c.textAlign='left';c.textBaseline='alphabetic';
+ c.save();c.direction='rtl';c.font=FONT(g.f);c.textAlign='left';c.textBaseline='alphabetic';
  if(mode==='stroke')c.strokeText(ch,g.x,g.y);else c.fillText(ch,g.x,g.y);c.restore()}
 
 /* ---------- TRACE ---------- */
@@ -1286,21 +1291,42 @@ const pad=$('pad'),ctx=pad.getContext('2d');
 let S=300,cur=0,ink,ictx,mask=null,allow=null,lim=null,drawing=false,last=null,ok=false;
 const FONT=s=>s+'px Amiri,"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif';
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+/* ---------- LETTER FORMS (owner's request): trace and write each letter at the start, middle and end of a word, as well as
+   on its own. The font draws the form when an invisible joiner (ZWJ) stands beside the letter, so the guide, dots and
+   stroke order come from the same engine. Letters that never join the next letter (ا د ذ ر ز و ة) have only the alone and
+   end forms; ء only alone. A form is optional practice (saved in P.forms), not a step for mastering the letter. ---------- */
+let fm='i';const ZJ='\u200D',FMN={i:'وحده',b:'في أوّل الكلمة',m:'في وسط الكلمة',e:'في آخر الكلمة'},FMT={i:'منفصل',b:'أوّل',m:'وسط',e:'آخر'};
+const fmList=ch=>ch==='ء'?['i']:('أادذرزوة'.includes(ch)?['i','e']:['i','b','m','e']);
+const fmCh=(ch,f)=>f==='b'?ch+ZJ:f==='m'?ZJ+ch+ZJ:f==='e'?ZJ+ch:ch;
+const fmShow=(ch,f)=>f==='b'?ch+'ـ':f==='m'?'ـ'+ch+'ـ':f==='e'?'ـ'+ch:ch;
+function tCh(){const ch=LET[cur].ch;if(!fmList(ch).includes(fm))fm='i';return fmCh(ch,fm)}
+/* an example word with the letter in that place (from the same word lists as the letter's words) */
+function fmEx(ch,f){try{const W=rw(ch),o=(f==='b'?W.i:f==='m'?W.m:f==='e'?W.f:[])[0];return o?o.w:''}catch(e){return ''}}
+function fmBar(){const el=$('fms');if(!el)return;const ch=LET[cur].ch,L=fmList(ch);tCh();el.innerHTML='';el.hidden=L.length<2;
+ const F=(P.forms||{})[ch]||{};
+ L.forEach(f=>{const b=document.createElement('button');b.className='fmb'+(f===fm?' sel':'');b.setAttribute('aria-pressed',f===fm);
+  b.innerHTML='<span class="fmg">'+fmShow(ch,f)+'</span><small>'+FMT[f]+(F[f]?' ✅':'')+'</small>';
+  b.onclick=()=>{fm=f;fmBar();setup();const e=fmEx(ch,f);if(f!=='i'&&e)toast('مثل: '+e)};el.appendChild(b)});
+ const ex=$('fmx');if(ex){const e=fm==='i'?'':fmEx(ch,fm);ex.hidden=!e;ex.innerHTML=e?'مثل: <button class="fmw" id="fmwb">'+e+'</button>':'';if(e)$('fmwb').onclick=()=>speak(e)}}
+function fmDone(rows){const ch=LET[cur].ch;P.forms=P.forms||{};const F=P.forms[ch]=P.forms[ch]||{},nw=!F[fm];F[fm]=1;save();
+ if(!rows){const b=$('blob');b.classList.remove('sleep');b.classList.add('awake');$('say').textContent='أحسنت! هذا '+LET[cur].name+' '+FMN[fm]+' 🎉'}
+ speak(LET[cur].name);if(nw)reward(3,null);fmBar()}
 function setup(){
+ fmBar();
  const r=pad.getBoundingClientRect();S=Math.round(r.width)||300;const d=window.devicePixelRatio||1;
  pad.width=pad.height=S*d;ctx.setTransform(d,0,0,d,0,0);
  ink=document.createElement('canvas');ink.width=ink.height=S;ictx=ink.getContext('2d');
  const m=document.createElement('canvas');m.width=m.height=S;const mc=m.getContext('2d');
- glyph(mc,LET[cur].ch,S);
+ glyph(mc,tCh(),S);
  mask=mc.getImageData(0,0,S,S).data;
- {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,LET[cur].ch,S);ac.lineWidth=S*.09+6;ac.lineJoin='round';glyph(ac,LET[cur].ch,S,'stroke');allow=ac.getImageData(0,0,S,S).data}
- {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,LET[cur].ch,S);ac.lineWidth=S*.2+6;ac.lineJoin='round';glyph(ac,LET[cur].ch,S,'stroke');lim=ac.getImageData(0,0,S,S).data}
+ {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,tCh(),S);ac.lineWidth=S*.09+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');allow=ac.getImageData(0,0,S,S).data}
+ {const A=document.createElement('canvas');A.width=A.height=S;const ac=A.getContext('2d');glyph(ac,tCh(),S);ac.lineWidth=S*.2+6;ac.lineJoin='round';glyph(ac,tCh(),S,'stroke');lim=ac.getImageData(0,0,S,S).data}
  ok=false;$('bar').style.width='0';guideBuild();rowsBuild();
  sleep();render();
 }
 function render(){
  ctx.clearRect(0,0,S,S);
- ctx.fillStyle=cssVar('--ghost');glyph(ctx,LET[cur].ch,S);
+ ctx.fillStyle=cssVar('--ghost');glyph(ctx,tCh(),S);
  ctx.drawImage(ink,0,0,S,S);
  if(P.arr!==false&&!ok){if(!AR)AR=post(chains(G,startFor(G,st),S));drawArr(ctx,AR,S)}
 }
@@ -1327,11 +1353,11 @@ function check(){
  else if(cov>.15)$('say').textContent='قريب! غطِّ الحرف كله';
 }
 function wake(){
- ok=true;flag('t');
+ ok=true;if(fm!=='i'){fmDone();return}flag('t');
  const b=$('blob');b.classList.remove('sleep');b.classList.add('awake');
  $('say').textContent='أنا '+LET[cur].name+'! 🎉';speak(LET[cur].name);
 }
-function sleep(){const b=$('blob');b.className='blob sleep';$('say').textContent='ارسم الحرف بإصبعك لتوقظ صديقك';
+function sleep(){const b=$('blob');b.className='blob sleep';$('say').textContent=fm==='i'?'ارسم الحرف بإصبعك لتوقظ صديقك':'ارسم شكل الحرف '+FMN[fm]+' بإصبعك';
  b.style.background=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c','#e85d9a','#4c9be8'][cur%6]}
 /* dotted guide line: thin the glyph to its centre line (Zhang-Suen), then space dots along it */
 let G=[],gh=[],st=0,AR=null;
@@ -1431,11 +1457,11 @@ function rowsBuild(){
  const g=$('rgrid'),w=g.clientWidth;if(!w)return;
  const cols=3,s=Math.floor((w-8*(cols-1))/cols);
  const m=document.createElement('canvas');m.width=m.height=s;const mc=m.getContext('2d');
- glyph(mc,LET[cur].ch,s);
+ glyph(mc,tCh(),s);
  const mk=mc.getImageData(0,0,s,s).data,sk=skel(mk,s);
- const A=document.createElement('canvas');A.width=A.height=s;const ac=A.getContext('2d');glyph(ac,LET[cur].ch,s);ac.lineWidth=s*.1+4;ac.lineJoin='round';glyph(ac,LET[cur].ch,s,'stroke');const al=ac.getImageData(0,0,s,s).data;
+ const A=document.createElement('canvas');A.width=A.height=s;const ac=A.getContext('2d');glyph(ac,tCh(),s);ac.lineWidth=s*.1+4;ac.lineJoin='round';glyph(ac,tCh(),s,'stroke');const al=ac.getImageData(0,0,s,s).data;
  g.innerHTML='';g.style.gridTemplateColumns='repeat('+cols+',1fr)';
- const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,LET[cur].ch,s);a2.lineWidth=s*.36+10;a2.lineJoin='round';glyph(a2,LET[cur].ch,s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
+ const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,tCh(),s);a2.lineWidth=s*.36+10;a2.lineJoin='round';glyph(a2,tCh(),s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
  RW={s,mk,al,lm,G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s)),n:0};
  for(let i=0;i<12;i++)mkCell(i);
  rcount();
@@ -1451,7 +1477,7 @@ function mkCell(i){
  const ik=document.createElement('canvas');ik.width=ik.height=s;const ic=ik.getContext('2d');
  let gh=G.map(()=>false),dn=false,dr=false,last=null,snap=null,gsnap=null;
  const draw=()=>{x.clearRect(0,0,s,s);
-  if(row<3){x.fillStyle=cssVar('--ghost');x.globalAlpha=row===2?.45:1;glyph(x,LET[cur].ch,s);x.globalAlpha=1}
+  if(row<3){x.fillStyle=cssVar('--ghost');x.globalAlpha=row===2?.45:1;glyph(x,tCh(),s);x.globalAlpha=1}
   x.drawImage(ik,0,0,s,s);if(row===0&&!dn&&P.arr!==false)drawArr(x,RW.AR,s);
   if(false){G.forEach((g,k)=>{x.beginPath();x.arc(g.x,g.y,gh[k]?2.8:2.2,0,7);x.fillStyle=gh[k]?'#3bb6a5':cssVar('--soft');x.fill()});
    if(G.length&&!gh[st]){x.beginPath();x.arc(G[st].x,G[st].y,7,0,7);x.fillStyle='#ff7a59';x.fill();x.fillStyle='#fff';x.font='bold 9px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('1',G[st].x,G[st].y+.5)}}
@@ -1471,7 +1497,7 @@ function mkCell(i){
   const cov=ig?h/ig:0,out=ia?io/ia:0,gr=RW.AR.flat().filter(p=>gh[G.indexOf(p)]).length/(RW.AR.flat().length||1);
   const sd=RW.AR.every(c=>c.filter(p=>gh[G.indexOf(p)]).length>=Math.ceil(c.length*.5));
   if(cov>=.4&&out<.5&&(row===3||gr>=.5)&&sd){dn=true;wrap.classList.add('ok');RW.n++;draw();rcount();
-   if(RW.n===12){speak(LET[cur].name);flag('r')}}};
+   if(RW.n===12){speak(LET[cur].name);if(fm==='i')flag('r');else fmDone(1)}}};
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  xb.onclick=()=>{if(dn)return;ic.clearRect(0,0,s,s);gh=G.map(()=>false);draw()};
  draw();

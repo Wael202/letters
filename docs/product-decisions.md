@@ -49,6 +49,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Trace colour can be changed; arrows can be hidden.
 - Practice rows made easier (owner found them too hard): 3 bigger cells per row in 4 rows (full guide with arrows, full guide, faded guide, no guide); a wider allowed band; every touch point is used so quick strokes are not cut short; going far outside undoes only that stroke, not the whole cell; lower coverage thresholds.
 
+- Letter forms (owner's request, Dec 2026): tracing and the practice rows also teach each letter at the start, middle and end of a word, besides alone. The font draws the form with an invisible joiner (ZWJ), so the guide, dots and stroke order come from the same engine; every canvas draws right to left, because off-page canvases ignore the joiner otherwise. Hand-set stroke routes (ع غ ه) apply only to the letter alone; the forms use the automatic order, which a teacher should still check (e.g. the middle ج). Forms are optional practice with a small reward (`P.forms`), not a mastery step, so no child is held back.
+
 ## Levels and features
 
 - Level 1 letters, Level 2 reading (القراءة): picture words first, then short stories, Level 3 Noorani Qaida, Games tab.

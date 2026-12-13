@@ -308,6 +308,17 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
+        @check('B17', 'F1.6', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step')
+        def _():
+            r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
+               const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
+               fm='i';setup();const gi=G.length,mi=mask.filter((v,i)=>i%4===3&&v>100).length;
+               [...document.querySelectorAll('#fms .fmb')][2].click();const gm=G.length,mm=mask.filter((v,i)=>i%4===3&&v>100).length,ex=$('fmx').textContent;
+               const t0=(P.prog['ب']||{}).t;delete (P.prog['ب']||{}).t;wake();const saved=(P.forms['ب']||{}).m,t=(P.prog['ب']||{}).t;
+               P.prog['ب']=JSON.parse(op);P.forms=JSON.parse(ofs);fm=of;cur=oc;paintPicker();setup();
+               return {n,nd,nh,diff:Math.abs(mm-mi)>mi*.1,gm,ex,saved,t:!!t}}""")
+            return r['n'] == 4 and r['nd'] == 2 and r['nh'] == 1 and r['diff'] and r['gm'] > 5 and r['ex'].startswith('مثل') and r['saved'] == 1 and not r['t'], r
+
         @check('B16', 'F1.3', 'The arrow for ha starts at the top and goes round the right side first, then back up the left')
         def _():
             r = ev(pg, """()=>{cur=LET.findIndex(l=>l.ch==='\u0647');setup();AR=post(chains(G,startFor(G,st),S));const c=AR[0],xs=G.map(p=>p.x),ys=G.map(p=>p.y);
