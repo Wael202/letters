@@ -763,7 +763,7 @@ def main():
                localStorage.removeItem('harf-pron');document.querySelector('#prl .rc').querySelectorAll('button')[2].click();const saved=JSON.parse(localStorage.getItem('harf-pron')||'{}');
                localStorage.removeItem('harf-pron');document.getElementById('ov').hidden=true;
                return {sp:[...sp].map(c=>c.charCodeAt(0).toString(16)),n:[I.l.length,I.s.length,I.w.length,I.n.length],tr,gated,rows,saved:Object.values(saved)}}""")
-            return (r['sp'] == ['628', '651', '64e'] and r['n'][0] >= 28 and r['n'][1] >= 27 * 13 and r['n'][2] >= 250
+            return (r['sp'] == ['628', '651', '64e'] and r['n'][0] >= 28 and r['n'][1] >= 27 * 13 and r['n'][2] >= 240
                     and r['tr'] == ['bū', 'ʾab', 'baṭṭah', 'ash-shams', 'hādhihi qiṭṭah', 'al-qiṭṭatu tashrabu l-laban']
                     and r['gated'] and r['rows'] == r['n'][1] and r['saved'] == [0]), r
 

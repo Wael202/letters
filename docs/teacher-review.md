@@ -34,6 +34,16 @@ Phone notification (iOS app only):
 
 - [ ] تدريب نسخ (was صفوف / صفوف التدريب)
 
+## Replacement words (13 Dec 2026)
+
+Words the device voice could not read were removed; these replace them so every letter keeps six examples.
+
+- [ ] بِطِّيخ 🍉 (خ at the end)
+- [ ] عُشْب 🌿 (ش in the middle)
+- [ ] نَفْط 🛢️ (ط at the end)
+- [ ] فَخَّار 🏺 (shadda on خ, hats screen; replaces فَخّ)
+- [ ] ثوم 🧄 in word building (replaces ثلج)
+
 ## Earlier content still waiting for review
 
 - [ ] The word list `LEX` (about 240 words) and the six words per letter
