@@ -671,11 +671,14 @@ function chains(G,st,S){
      /* a loop that sits on the way, its two ends meeting it apart (ـص ـض ـط): go along under it to its left end, then up and
         over to the right (clockwise, the owner's ـص), and back along the bottom before going on */
      if(loop){const a0=arc[0],a1=arc[arc.length-1],j0=path.indexOf(nearP(a0)),j1=path.indexOf(nearP(a1));
-      if(D(G[path[j0]],G[path[j1]])>lim*2){const jl=Math.max(j0,j1),jr=Math.min(j0,j1),lr=jl===j0?arc:arc.slice().reverse();
-       ins.push({j:jl,seq:lr.concat(path.slice(jr,jl+1))});continue}}
+      if(D(G[path[j0]],G[path[j1]])>lim*2){const jl=Math.max(j0,j1),jr=Math.min(j0,j1),lr=jl===j0?arc:arc.slice().reverse(),
+        xs=arc.map(i=>G[i].x),ys=arc.map(i=>G[i].y);
+       if(Math.max(...xs)-Math.min(...xs)>1.4*(Math.max(...ys)-Math.min(...ys))){ins.push({j:jl,seq:lr.concat(path.slice(jr,jl+1))});continue}
+       /* a tall loop on a neck (ـفـ ـقـ, owner): round it anticlockwise, up the right side and over, then down and on to the left */
+       ins.push({j:jr,seq:lr.slice().reverse(),to:jl});continue}}
      let sq=arc;if(loop&&arc.length>6){let A=0;for(let k=0;k<arc.length;k++){const p=G[arc[k]],q=G[arc[(k+1)%arc.length]];A+=p.x*q.y-q.x*p.y}if(A>0)sq=arc.slice().reverse()}
      ins.push({j:path.indexOf(nearP(sq[0])),seq:loop?sq:arc.concat(arc.slice(0,-1).reverse())})}
-    ins.sort((a,b)=>b.j-a.j).forEach(({j,seq})=>{path=path.slice(0,j+1).concat(seq,path.slice(j))});
+    ins.sort((a,b)=>b.j-a.j).forEach(({j,seq,to})=>{path=path.slice(0,j+1).concat(seq,path.slice(to===undefined?j:to))});
     out.push(path.map(i=>G[i]));made=1}}
   for(;;){
    const u=g.filter(i=>!vis[i]);if(!u.length)break;
