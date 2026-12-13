@@ -9,6 +9,8 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Bump `APPV` (shown in the pronunciation review) before publishing, so the owner can see which copy the phone shows.
 - After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
   Add or update a check in the same group when you add or change a feature.
+- After changing any Arabic content, run `python3 scripts/review_pack.py` to rebuild the teacher review pack
+  (`docs/teacher-review.html` and `.pdf`), and record what changed since the last review in `docs/product-decisions.md`.
 
 ## Plans and decisions
 - Read `docs/product-decisions.md` before changing content or behaviour: it records the owner's decisions.
@@ -25,6 +27,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
   built-in teacher recordings in `BUILTIN` (only via `scripts/import_recordings.py`, list in `docs/recording-script.md`).
   `speak(t,done,o)` and `tts(t,done|rate,o)` also return a promise that ends with the speech; `sayForm()` gives the marked form, `canon()` maps unmarked
   text to it, `clipOf()` finds a recording; voice `vCur()` (localStorage `harf-voice`), speed `VS` (`harf-vrate`), sound check `sndTest()`.
+  Listening: `listen()`, `heardOk()`, `nameTargets()`, iOS plugin `capSR()`, parent confirm `parentOk()`.
 - Word reading: `LEX` lexicon (`word|emoji`, space separated), `rwFor()`, `isCh()`, `rawL()` (madd letters become `*`).
 - Stories: `STORIES` (stage 4 has `qs`, three questions), `rdDraw()`, `rdQuiz()`, stars `rStars()` in `P.rst`, help words `P.help`, read-aloud `readAloud()`/`stopRead()`.
   Scenes: `SYM`, `scene()`, `SC`, backgrounds `BG2`, characters `person()`. Word building marks: `wSay()`, `VW0`.
@@ -32,7 +35,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Numbers 1 to 100: `nuW()` (Arabic words), `nuDraw()`, `nuQuiz()`, stars in `P.nu`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
 - Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out `harf-gate`, code hash `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
-- Review: `wkMiss()` (every mistake source calls it), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
+- Review: `wkMiss()` (every mistake source calls it; data `P.wk` mistakes, `P.md` mastery dates), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
 - Weekly goal and reminder: `wgOf()`, `wgDraw()` (strip `#wgs`), `wgSet()`; reminder `rmGet()`, `rmSync()`, `rmEnable()`, `capLN()`.
 - The live artifact can be edited from inside the page: before each round, pull it and merge it first.
 

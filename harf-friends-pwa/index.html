@@ -2414,7 +2414,7 @@ function place(ch,btn){
  speak(LET.find(l=>l.ch===ch)?.name||ch);
  if(placed.length===w.length){
   const W=WORDS[wi],tk=wTok;/* the word that was finished, even if the child has moved on */
-  setTimeout(()=>{if(tk!==wTok)return;$('pic').className='pic pop';$('form').textContent='🎉 '+(VOC[W.w]||wSay(W.w))+' · '+W.en;speak(VOC[W.w]||wSay(W.w));flag('w',W.l)},500);
+  setTimeout(()=>{if(tk!==wTok)return;$('pic').className='pic pop';$('word').textContent=VOC[W.w]||wSay(W.w);$('form').textContent='🎉 '+(VOC[W.w]||wSay(W.w))+' · '+W.en;speak(VOC[W.w]||wSay(W.w));flag('w',W.l)},500);
  }
 }
 $('reset').onclick=startWord;

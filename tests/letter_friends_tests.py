@@ -63,6 +63,68 @@ def check(tid, req, name):
     return deco
 
 
+# Deep game audit: builds thousands of rounds of every game at every level and lists what is wrong, by category.
+# od-* Odd One Out, wb/fl Word Blocks and Falling Letters, dc daily challenge, rv review, say/clip speech, madd/rule Level 3.
+GAME_AUDIT = r"""()=>{
+const out={};const bad=(k,x)=>{(out[k]=out[k]||[]).push(x)};
+const MK=/[ً-ْ]/;const HAS=w=>MK.test(w);
+// --- validity of one displayed cell: letter (+ZWJ) + marks (+ alif after fathatan)
+const cellOk=t=>{const s=t.replace(/‍/g,'');const m=s.match(/^([ء-ي])([ً-ْ]*)(ا?)$/);if(!m)return 'shape';
+  const [,c,mk,al]=m;if(!mk)return al?'alif':'';if(c==='ا')return 'alif+mark';if(/ّ/.test(mk)&&!/[ً-ِ]/.test(mk))return 'bare shadda';
+  if(c==='ة'&&/[ّْ]/.test(mk))return 'ta marbuta+'+mk;if(mk.includes('ً')&&c!=='ة'&&c!=='ء'&&!al)return 'fathatan no alif';if(al&&!mk.includes('ً'))return 'stray alif';return ''};
+// ---- Odd One Out
+const realRand=Math.random;
+for(let lv=1;lv<=16;lv++)for(let k=0;k<400;k++){const q=odMake(lv),c=q.cells,o=q.odd,A=c[(o+1)%c.length];
+ if(c.filter(x=>x===c[o]).length!==1)bad('od-not-unique',[lv,q.type,c[o],A]);
+ if(q.type!=='X'&&c.some((x,i)=>i!==o&&x!==A))bad('od-mixed',[lv,q.type]);if(q.type==='X'){const base=x=>x.replace(/[\u064B-\u0652]/g,'').replace(/ا$/,'');if(c.some((x,i)=>i!==o&&base(x)!==base(A))||base(c[o])===base(A))bad('od-x',[lv,c[o],A])}
+ for(const x of [A,c[o]]){const e=cellOk(x);if(e)bad('od-cell',[lv,q.type,x,e])}
+ if(q.type!=='M'&&q.type!=='A'){const nmL=nz(q.nm),od=c[o].replace(/[‍ً-ْ]/g,'').replace(/ا$/,'');if(nmL!==nz(od))bad('od-name',[lv,q.type,q.nm,c[o]])}}
+// ---- speech forms
+const said=[];const t0=window.tts;window.tts=(t)=>{said.push(t);return Promise.resolve()};
+LET.forEach(l=>{said.length=0;speak(l.name);if(!HAS(said[0]||''))bad('say-name',l.name)});
+WORDS.forEach(w=>{said.length=0;speak(w.w);if(!HAS(said[0]||''))bad('say-word',w.w)});
+// ---- Word Blocks and Falling Letters
+for(let lv=1;lv<=16;lv++)for(let k=0;k<60;k++){const W=wbMake(lv),tiles=W.cols.flat().map(t=>t.c);
+ W.words.forEach(x=>{if(!HAS(x.w))bad('wb-unmarked',x.w);if(!x.e)bad('wb-nopic',x.w);const pool=tiles.slice();for(const ch of x.L){const i=pool.indexOf(ch);if(i<0){bad('wb-missing-tile',[lv,x.w,ch]);break}pool.splice(i,1)}});
+ const f=W.words.map(x=>x.L[0]);if(new Set(f).size!==f.length)bad('wb-same-first',f);
+ flWords(lv).forEach(x=>{if(!HAS(x.w))bad('fl-unmarked',x.w);if(!x.e)bad('fl-nopic',x.w)})}
+// ---- Daily challenge
+for(let d=0;d<400;d++){const day='2027-'+String(1+d%12).padStart(2,'0')+'-'+String(1+d%28).padStart(2,'0')+'-'+d;const D=dcMake(day);
+ D.forEach(q=>{if(q.t==='pic'){if(q.opts.filter(o=>o===q.ans).length!==1)bad('dc-pic',q);const em=q.opts.map(o=>(LEX.find(x=>x[0]===o)||[])[1]);if(em.filter(e=>e===q.e).length!==1)bad('dc-pic-emoji',[q.w,q.opts,em]);if(!HAS(q.w))bad('dc-unmarked',q.w)}
+  else if(q.t==='first'){const a=nz(lt(q.w)[0]);if(q.ans!==a)bad('dc-first-ans',[q.w,q.ans]);if(new Set(q.opts).size!==q.opts.length||!q.opts.includes(q.ans))bad('dc-first-opts',[q.w,q.opts]);
+   if(q.opts.some(o=>!LET.some(l=>l.ch===o)))bad('dc-first-notletter',[q.w,q.opts])}
+  else if(q.t==='odd'){const c=q.cells||q.q&&q.q.cells;if(c){const o=q.odd!==undefined?q.odd:q.q.odd;for(const x of c){const e=cellOk(x);if(e){bad('dc-odd-cell',[x,e]);break}}}}})}
+// ---- Review
+P.wk={'ب':{m:3,t:''},'ج':{m:2,t:''},'ص':{m:1,t:''}};P.help={};LEX.slice(0,40).forEach(([w])=>P.help[strip(w)]={w:strip(w),n:2});
+for(let k=0;k<200;k++){rvMake().forEach(q=>{if(new Set(q.opts).size!==q.opts.length||q.opts.filter(o=>o===q.ans).length!==1)bad('rv-opts',q);
+ if(q.t==='pic'){const em=q.opts.map(o=>(LEX.find(x=>x[0]===o)||[])[1]);if(em.filter(e=>e===q.e).length!==1)bad('rv-emoji',[q.w,q.opts]);if(!HAS(q.w))bad('rv-unmarked',q.w)}})}
+// ---- Level 3
+const mp=mpool();['ا','و','ي'].forEach(ch=>mp[ch].forEach(o=>{if(!Object.values(maddIdx(o.w)).includes(ch))bad('madd-pool',[ch,o.w])}));
+mp.none.forEach(o=>{if(Object.keys(maddIdx(o.w)).length)bad('madd-none',o.w)});
+Object.keys(RULES).forEach(k=>{const R=RULES[k],p=rpool(k);p.pos.forEach(o=>{if(!R.idx(o.w).length)bad('rule-pos',[k,o.w]);const v=R.vr(o.w);if(v===o.w)bad('rule-vr-same',[k,o.w]);if(R.idx(v).length&&k!=='sd'&&k!=='tn')bad('rule-vr-still',[k,o.w,v])});
+ p.neg.forEach(o=>{if(R.idx(o.w).length)bad('rule-neg',[k,o.w])});
+ R.cmp('ب').forEach(c=>{[c[0],c[1]].forEach(x=>{said.length=0;speak(x);if(said[0]&&/^[ء-ي][ّْ]$/.test(said[0]))bad('say-lone',[k,x,said[0]])})})});
+// recordings: a look-alike must not play the word's recording
+clips.set('قلم',{url:'x'});clips.set('بيت',{url:'y'});clips.set('هَذِهِ قِطَّةْ',{url:'z'});
+const cl=[!!clipOf('قَلَم'),!clipOf('قَلَمٌ'),!clipOf('قَلَمُ'),!!clipOf('بَيْت'),!clipOf('بَيَت'),!!clipOf('هَذِهِ قِطَّةٌ'),!!clipOf('قلم')];
+if(cl.some(x=>!x))bad('clip',cl);clips.delete('قلم');clips.delete('بيت');clips.delete('هَذِهِ قِطَّةْ');
+window.tts=t0;return out}"""
+AUDIT = {}
+
+
+def audit(b):
+    if 'r' not in AUDIT:
+        pa = new_page(b)
+        AUDIT['r'] = ev(pa, GAME_AUDIT)
+        pa.context.close()
+    return AUDIT['r']
+
+
+def audit_keys(b, *prefixes):
+    r = audit(b)
+    return {k: v[:3] for k, v in r.items() if k.startswith(prefixes)}
+
+
 def new_page(b, w=390, h=900, store=None, reduced=False):
     ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=False,
                         reduced_motion='reduce' if reduced else 'no-preference')
@@ -1213,6 +1275,375 @@ def main():
         def _():
             p2 = new_page(b)
             return ev(p2, "document.getElementById('ov').hidden") and len(p2.__errs) == 0, '; '.join(p2.__errs)[:150]
+
+        # ------------------------------------------------------------------ M: checks from the stories and daily-challenge branch (ids renumbered)
+        pg = new_page(b)
+        # that branch's speech stub ends each utterance after 30 ms
+        ev(pg, "(()=>{const ss=window.speechSynthesis,sp=ss.speak.bind(ss);ss.speak=u=>{sp(u);window.__lastU=u;setTimeout(()=>{u.onend&&u.onend()},30)}})()")
+
+        @check('M01', 'N6', 'Every visible button has a readable name; pop-ups are dialogs; Escape presses the close button')
+        def _():
+            pr = new_page(b)
+            scan = """()=>{const bad=[];document.querySelectorAll('button').forEach(b=>{if(b.offsetParent===null)return;
+                const t=(b.getAttribute('aria-label')||b.textContent||'').replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D\\s·\\d\\/✓✕●■▶☐✅⏹↩›‹+＋\\-]/gu,'');
+                if(!t.length)bad.push((b.id||b.className)+':'+b.textContent.slice(0,6))});return bad}"""
+            bad = []
+            ev(pr, "document.getElementById('ov').hidden=true")
+            for js in ["tab(1)", "tab(2)", "tab(3)", "tab(4)", "tab(5)", "tab(6)", "level(2)", "level(3)", "level(4)",
+                       "document.getElementById('aud').click()", "document.getElementById('sheet').hidden=true;pgOk=Date.now();dash()", "sndTest(true)"]:
+                ev(pr, js); pr.wait_for_timeout(120)
+                bad += ev(pr, scan)
+            ev(pr, "document.getElementById('ov').hidden=true")
+            hud = ev(pr, "document.getElementById('cx').getAttribute('aria-label')")
+            role = ev(pr, "[document.getElementById('ov').getAttribute('role'),document.getElementById('ov').getAttribute('aria-modal'),document.getElementById('toast').getAttribute('aria-live')]")
+            ev(pr, "level(4);P.coins=0;shop()"); pr.wait_for_timeout(100)
+            inside = ev(pr, "document.getElementById('ov').contains(document.activeElement)")
+            pr.keyboard.press('Escape'); pr.wait_for_timeout(100)
+            closed = ev(pr, "document.getElementById('ov').hidden")
+            return not bad and 'العملات' in (hud or '') and role == ['dialog', 'true', 'polite'] and inside and closed, [bad[:8], hud, role, inside, closed]
+
+        @check('M02', 'F5.3', 'Pronunciation: common ways to say a letter name are accepted, near misses are not')
+        def _():
+            r = ev(pg, """()=>{const T=ch=>nameTargets(LET.find(l=>l.ch===ch));
+              return [heardOk(['با'],T('ب')),heardOk(['باء'],T('ب')),heardOk(['حرف الباء'],T('ب')),heardOk(['قاف.'],T('ق')),heardOk(['زين'],T('ز')),heardOk(['الف'],T('أ')),
+                      heardOk(['باب'],T('ب')),heardOk(['تاء'],T('ب')),heardOk(['كاف'],T('ق')),heardOk([''],T('ب'))]}""")
+            return r == [True] * 6 + [False] * 4, r
+
+        @check('M03', 'F5.5', 'Pronunciation: a miss shows and plays the right name and is not counted as a mistake; after 3 misses a parent can confirm, only after the parent question')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;tab(1);P.prog={};P.wk={};P.nomic=false;pgOk=0;cur=0;Object.keys(MISS).forEach(k=>delete MISS[k]);window.__heard='كلمة خاطئة'")
+            ch = ev(pg, "LET[0].ch")
+            pg.click('#mic'); pg.wait_for_timeout(250)
+            fix = ev(pg, "document.getElementById('say').innerText.includes('اسمع: «'+LET[0].name+'»')")
+            for _i in range(2):
+                pg.click('#mic'); pg.wait_for_timeout(250)
+            nomiss = ev(pg, "!Object.keys(P.wk||{}).length")
+            btn = ev(pg, "!!document.querySelector('#say .pok')")
+            pg.click('#say .pok'); pg.wait_for_timeout(150)
+            asked = ev(pg, "document.getElementById('ovc').innerText.includes('حاصل')") and ev(pg, "!(P.prog[LET[0].ch]||{}).s")
+            m = ev(pg, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
+            pg.fill('#gin', str(m)); pg.click('#gok'); pg.wait_for_timeout(150)
+            ok = ev(pg, "(P.prog[LET[0].ch]||{}).s") == 1 and ev(pg, "document.getElementById('ov').hidden")
+            ev(pg, "window.__heard=''")
+            return fix and nomiss and btn and asked and ok, [ch, fix, nomiss, btn, asked, ok]
+
+        @check('M04', 'F5.6', 'Pronunciation: a recogniser that never answers is stopped after 8 seconds with a message')
+        def _():
+            ev(pg, "window.__SRsave=window.SpeechRecognition;window.SpeechRecognition=class{start(){}abort(){}stop(){}};P.prog={};Object.keys(MISS).forEach(k=>delete MISS[k])")
+            pg.click('#mic'); pg.wait_for_timeout(8600)
+            t = ev(pg, "document.getElementById('say').textContent")
+            ev(pg, "window.SpeechRecognition=window.__SRsave;1")
+            return 'لم أسمع' in t, t
+
+        @check('M05', 'F5.7', 'iOS app: the native speech plugin is used when present, and a refused permission skips the step')
+        def _():
+            ev(pg, """window.__cap={};window.Capacitor={isNativePlatform:()=>true,Plugins:{SpeechRecognition:{available:async()=>({available:true}),
+               checkPermissions:async()=>({speechRecognition:window.__capPerm}),requestPermissions:async()=>({speechRecognition:window.__capPerm}),
+               addListener:async(n,cb)=>{window.__capCb=cb;return{remove(){window.__capCb=null}}},start:async(o)=>{window.__cap=o;setTimeout(()=>window.__capCb&&window.__capCb({matches:['شيء']}),40);setTimeout(()=>window.__capCb&&window.__capCb({matches:['شيء',LET[0].name]}),90)},stop:async()=>{window.__capStop=1}}}};window.__capPerm='granted';
+               window.__srCalls=0;P.prog={};P.nomic=false;Object.keys(MISS).forEach(k=>delete MISS[k])""")
+            pg.click('#mic'); pg.wait_for_timeout(300)
+            ok = ev(pg, "[(P.prog[LET[0].ch]||{}).s,window.__cap.language,window.__cap.partialResults,window.__srCalls,window.__capStop]")
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};window.__capStop=0;LET[0].__n=LET[0].name;LET[0].name='zz'"); pg.click('#mic'); pg.wait_for_timeout(5400)
+            wrong = [ev(pg, "!(P.prog[LET[0].ch]||{}).s"), 'سمعتُ' in ev(pg, "document.getElementById('say').textContent"), ev(pg, "window.__capStop")]
+            ev(pg, "LET[0].name=LET[0].__n;1")
+            ev(pg, "document.getElementById('ov').hidden=true;window.__capPerm='denied';P.prog={};P.nomic=false"); pg.click('#mic'); pg.wait_for_timeout(300)
+            skip = ev(pg, "[P.nomic,stepOk({},'s')]")
+            ev(pg, "delete window.Capacitor;P.nomic=false")
+            return ok == [1, 'ar-SA', True, 0, 1] and wrong == [True, True, 1] and skip == [True, True], [ok, wrong, skip]
+
+        @check('M06', 'F6.1', 'A recording made before marks were added still plays and still shows as recorded; speech reports when it ends')
+        def _():
+            r = ev(pg, """async()=>{clips.set('بيت',{url:'data:audio/wav;base64,'});clips.set('هذه قطة',{url:'data:audio/wav;base64,'});
+               const a=!!clipOf('بَيْت'),c=!!clipOf('قَلَم'),sen=!!clipOf(SEN[0][0]);
+               sw='n';lastSw='';document.getElementById('sheet').hidden=false;sheetDraw();
+               const shown=document.querySelectorAll('#slist .rrow')[0].querySelectorAll('.ib').length===3;document.getElementById('sheet').hidden=true;sw='l';
+               clips.delete('بيت');clips.delete('هذه قطة');const t0=Date.now();await speak('قَلَم');return [a,c,sen,shown,Date.now()-t0<1500]}""")
+            return r == [True, False, True, True, True], r
+
+        @check('M07', 'F9.9', 'Story read-aloud: reads the whole line in one go, lights each word as the voice says it; a tap stops it')
+        def _():
+            # this voice sends a word-boundary event at the start of every word, 40 ms apart
+            ev(pg, """document.getElementById('ov').hidden=true;window.__ss0=speechSynthesis.speak;
+              speechSynthesis.speak=function(u){window.__spoken.push(u.text);window.__lastU=u;u.onstart&&u.onstart();let i=0,t=0;
+               u.text.split(' ').forEach((w,k)=>{const c=i;setTimeout(()=>{u.onboundary&&u.onboundary({name:'word',charIndex:c})},40*k);i+=w.length+1;t=40*k});
+               setTimeout(()=>{u.onend&&u.onend()},t+80)};
+              level(2);rs=0;rp=0;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0""")
+            words = ev(pg, "STORIES[0].p[0].split(' ')")
+            seen = []
+            pg.locator('#rd .btn', has_text='اقرأ لي').click()
+            for _i in range(60):
+                lit = ev(pg, "[...document.querySelectorAll('#rd .sline .wd')].findIndex(x=>x.classList.contains('now'))")
+                if lit >= 0 and (not seen or seen[-1] != lit): seen.append(lit)
+                if ev(pg, "RA===null"): break
+                pg.wait_for_timeout(10)
+            spoken = ev(pg, "window.__spoken.slice()")
+            # a second read is stopped by tapping a word
+            pg.locator('#rd .btn', has_text='اقرأ لي').click(); pg.wait_for_timeout(20)
+            pg.locator('#rd .sline .wd').first.click(); pg.wait_for_timeout(500)
+            stopped = ev(pg, "RA===null&&!document.querySelector('#rd .wd.now')")
+            ev(pg, "speechSynthesis.speak=window.__ss0;0")
+            # the line goes to the voice in one go, in the stop form (waqf) this branch reads stories with
+            said = ev(pg, "(w=>spokenText(w,{waqf:1}))", ' '.join(words))
+            return spoken == [said] and seen == list(range(len(words))) and stopped, [spoken, seen, stopped]
+
+        @check('M08', 'F3.1', 'Word building: the finished word is shown and spoken with full vowel marks')
+        def _():
+            ev(pg, "level(1);tab(2);wi=WORDS.findIndex(w=>w.w==='بيت');startWord();window.__spoken.length=0")
+            for ch in ['ب', 'ي', 'ت']:
+                ev(pg, "(ch=>[...document.querySelectorAll('#tiles .tile')].find(b=>b.textContent===ch&&!b.disabled).click())", ch)
+                pg.wait_for_timeout(80)
+            pg.wait_for_timeout(700)
+            r = [ev(pg, "document.getElementById('word').textContent"), ev(pg, "window.__spoken[window.__spoken.length-1]")]
+            return r[0] == 'بَيْت' and r[1] in ('بَيْت', 'بَيْتْ'), r  # the voice gets the stop form بَيْتْ
+
+        @check('M09', 'F10.1', 'Every word-building word and every sentence carries vowel marks')
+        def _():
+            bad = ev(pg, """()=>{const mk=/[\\u064B-\\u0652]/;const b=[];WORDS.forEach(w=>{const v=wSay(w.w);if(strip(v)!==w.w||!mk.test(v))b.push(w.w)});
+               SEN.forEach(x=>x[0].split(' ').forEach(w=>{if(!mk.test(w))b.push(w)}));return b}""")
+            return len(bad) == 0, bad[:10]
+
+        @check('M10', 'F9.7', 'Stage 4: at least 6 stories of 8 pages, a drawn scene for every page, 3 questions each with 3 different options and a valid answer, every word and question fully marked')
+        def _():
+            r = ev(pg, """()=>{const mk=/[\\u064B-\\u0652]/,ar=/[\\u0621-\\u064A]/,b=[],S4=STORIES.filter(s=>s.s===4);
+               S4.forEach(s=>{if(s.p.length!==8)b.push(s.t+': pages');if(!s.sc||s.sc.length!==s.p.length)b.push(s.t+': scenes');
+                (s.sc||[]).forEach((sp,i)=>{try{const h=scene(sp);if(!h.startsWith('<svg')||h.includes('undefined'))b.push(s.t+': scene '+i)}catch(e){b.push(s.t+': scene '+i+' '+e)}});
+                if(!s.qs||s.qs.length!==3)b.push(s.t+': questions');
+                (s.qs||[]).forEach(q=>{if(new Set(q[1]).size!==3||!(q[2]>=0&&q[2]<3))b.push(s.t+': '+q[0]);[q[0]].concat(q[1].filter(o=>ar.test(o))).join(' ').split(' ').forEach(w=>{if(ar.test(w)&&!mk.test(w))b.push(w)})});
+                s.p.join(' ').split(' ').forEach(w=>{if(ar.test(w)&&!mk.test(w))b.push(w)})});
+               return [S4.length,b]}""")
+            return r[0] >= 6 and not r[1], r
+
+        @check('M11', 'F9.8', 'Stage 4 quiz: a wrong answer keeps the question; three right answers finish; stars follow mistakes and help; a stage 1 story still ends after one question with 3 stars; cards show the scene and stars')
+        def _():
+            close_ov(pg)
+            r = ev(pg, """()=>{window.__tts0=window.__tts0||tts;window.tts=()=>Promise.resolve();level(2);P.reads={};P.rst={};const i=STORIES.findIndex(s=>s.s===4);
+               rs=i;rp=7;rt=new Set(STORIES[i].p[7].split(' ').map((_,k)=>k));rh=new Set();rshow=false;rq=0;rmis=0;rhelp=0;rdDraw();
+               const pick=right=>{const q=STORIES[i].qs[rq],bs=[...document.querySelectorAll('#rdc .qtxt button, #rdc .row button')].filter(b=>q[1].includes(b.textContent));
+                 bs.find(b=>(b.textContent===q[1][q[2]])===right).click()};
+               pick(false);const kept=rq===0&&rs===i&&rmis===1;pick(true);const q2=rq===1;pick(true);pick(true);
+               const done=rs===null&&P.reads[i]===1&&P.rst[i]===2;
+               const j=STORIES.findIndex(s=>s.s===1);rs=j;rp=STORIES[j].p.length-1;rt=new Set(STORIES[j].p[rp].split(' ').map((_,k)=>k));rq=0;rmis=0;rhelp=0;rdDraw();
+               const q=STORIES[j].q,b=[...document.querySelectorAll('#rdc .row button')].find(x=>x.textContent===q[1][q[2]]);b.click();
+               const one=rs===null&&P.rst[j]===3;rdDraw();
+               const card=[...document.querySelectorAll('#rdc .scard')].find(c=>c.textContent.includes(STORIES[i].t));
+               return [kept,q2,done,one,!!(card&&card.querySelector('.sth svg')),!!(card&&card.textContent.includes('⭐⭐☆'))]}""")
+            close_ov(pg); ev(pg, "window.tts=window.__tts0;0")
+            return r == [True] * 6, r
+
+        @check('M12', 'F9.9', 'Story read-aloud with a voice that sends no word events: one utterance, words lit in order by timing; speed setting is faster')
+        def _():
+            # this voice sends no boundary events and speaks about 11 letters a second at the fast speed
+            ev(pg, """window.__ss0=speechSynthesis.speak;speechSynthesis.speak=function(u){window.__spoken.push(u.text);u.onstart&&u.onstart();
+              setTimeout(()=>{u.onend&&u.onend()},u.text.split(' ').reduce((a,w)=>a+unmk(w).length+1,0)/11*1000+300)};
+              level(2);VS.rate=1.1;rs=STORIES.findIndex(x=>x.s===4);rp=1;rt=new Set();rh=new Set();rshow=false;rdDraw();window.__spoken.length=0""")
+            words = ev(pg, "STORIES[rs].p[1].split(' ')")
+            seen = []
+            pg.locator('#rd .btn', has_text='اقرأ لي').click()
+            for _i in range(400):
+                lit = ev(pg, "[...document.querySelectorAll('#rd .sline .wd')].findIndex(x=>x.classList.contains('now'))")
+                if lit >= 0 and (not seen or seen[-1] != lit): seen.append(lit)
+                if ev(pg, "RA===null"): break
+                pg.wait_for_timeout(25)
+            spoken = ev(pg, "window.__spoken.slice()")
+            ev(pg, "speechSynthesis.speak=window.__ss0;VS.rate=.9")
+            rates = ev(pg, "VRATES.map(x=>x[1])")
+            said = ev(pg, "(w=>spokenText(w,{waqf:1}))", ' '.join(words))
+            ok = spoken == [said] and seen == sorted(seen) and seen[0] == 0 and len(seen) >= len(words) - 2 and rates == [0.6, 0.9, 1.1]
+            return ok, [len(words), seen, rates]
+
+        @check('M13', 'F13.5', 'Backup file: holds every child; a broken, foreign or markup-carrying file is refused; a name with a quote restores')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.xp=77;save()")
+            r = ev(pg, """()=>{const b=bkData();const ok=b.app==='harf-friends'&&b.profiles.list.length===PR.list.length&&PR.list.every(p=>b.data[p.id])&&b.data[PR.active].xp===77;
+              const bad=[bkCheck('nope'),bkCheck('{}'),bkCheck(JSON.stringify({app:'other',profiles:{list:[]},data:{}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'../x',name:'a'}]},data:{}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:[1]}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a',av:'<img src=x onerror=alert(1)>'}]},data:{p1:{}}})),
+                bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:'a'}]},data:{p1:{xp:'<b>1</b>'}}}))].every(x=>x===null);
+              const q=bkCheck(JSON.stringify({app:'harf-friends',profiles:{list:[{id:'p1',name:"Du'a <b>",av:'🦁'}],active:'p1'},data:{p1:{xp:3}}}));
+              return [ok,bad,!!bkCheck(JSON.stringify(b)),q&&q.profiles.list[0].name,q&&q.data.p1.xp]}""")
+            return r == [True, True, True, "Du'a b", 3], r
+
+        @check('M14', 'F13.5', 'Restore replaces progress after the parent confirms, and survives a reload')
+        def _():
+            ev(pg, "pgOk=Date.now();dash('p1')")
+            has = ev(pg, "!!document.getElementById('dbk')&&!!document.getElementById('drs')")
+            txt = ev(pg, "JSON.stringify(bkData())")
+            ev(pg, "P.xp=1;save()")
+            ev(pg, "bkAsk(%s)" % json.dumps(txt)); pg.wait_for_timeout(150)
+            ask = ev(pg, "document.getElementById('ovc').innerText.includes('سيحلّ')") and ev(pg, "P.xp") == 1
+            pg.click('#bkgo'); pg.wait_for_timeout(800)
+            return has and ask and ev(pg, "P.xp") == 77 and ev(pg, "PR.list.length") >= 1, [has, ask, ev(pg, "P.xp")]
+
+        @check('M15', 'F13.6', 'Parent gate: 3 wrong answers lock it for one minute (never longer, also the second time), a reload does not clear the lock, and Arabic-Indic digits are accepted')
+        def _():
+            pr = new_page(b)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
+            for _i in range(3):
+                pr.fill('#gin', '1'); pr.click('#gok'); pr.wait_for_timeout(80)
+            locked = ev(pr, "!!document.getElementById('glock')&&!document.getElementById('gin')")
+            pr.reload(); pr.wait_for_timeout(400)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=0;gate(()=>{window.__in=1})")
+            still = ev(pr, "!!document.getElementById('glock')&&!window.__in")
+            t1 = ev(pr, "gGet().u-Date.now()")
+            ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{})})()")
+            for _i in range(3):
+                pr.fill('#gin', '1'); pr.click('#gok'); pr.wait_for_timeout(80)
+            t2 = ev(pr, "gGet().u-Date.now()")
+            minute = 0 < t1 <= 60000 and 0 < t2 <= 60000
+            ev(pr, "(()=>{const g=gGet();g.u=Date.now()-1;gSet(g);pgOk=0;gate(()=>{window.__in=1})})()")
+            m = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d) × (\\d)/);return +t[1]*+t[2]})()")
+            pr.fill('#gin', str(m).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))); pr.click('#gok'); pr.wait_for_timeout(80)
+            opened = ev(pr, "[window.__in,gGet().f,gGet().k]")
+            return locked and still and minute and opened == [1, 0, 0], [locked, still, t1, t2, opened]
+
+        @check('M16', 'F13.6', 'Parent code: once set it replaces the question; a forgotten code gets a harder question; the code is not in the backup')
+        def _():
+            pr = new_page(b)
+            ev(pr, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
+            pr.click('#dpin'); pr.wait_for_timeout(80)
+            pr.fill('#pn1', '٤٨٢٦'); pr.fill('#pn2', '٤٨٢٦'); pr.click('#pnok'); pr.wait_for_timeout(120)
+            back = ev(pr, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})")
+            asks = ev(pr, "document.getElementById('ovc').innerText.includes('رمز الأهل')&&!/\\d × \\d/.test(document.getElementById('ovc').innerText)")
+            pr.fill('#gin', '1111'); pr.click('#gok'); pr.wait_for_timeout(60)
+            wrong = ev(pr, "!window.__in&&document.getElementById('gmsg').textContent.includes('غير صحيح')")
+            pr.fill('#gin', '4826'); pr.click('#gok'); pr.wait_for_timeout(60)
+            right = ev(pr, "window.__in") == 1
+            ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})"); pr.click('#gfg'); pr.wait_for_timeout(60)
+            hard = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return t&&+t[1]>=12&&+t[2]>=12?+t[1]*+t[2]:0})()")
+            pr.fill('#gin', str(hard)); pr.click('#gok'); pr.wait_for_timeout(60)
+            forgot = hard > 0 and ev(pr, "window.__in") == 1
+            nobk = 'harf-pin' not in ev(pr, "JSON.stringify(bkData())") and ev(pr, "pinGet()") not in (None, '4826')
+            ev(pr, "pinForm(()=>{})"); pr.click('#pndel'); pr.wait_for_timeout(60)
+            removed = ev(pr, "pinGet()") is None
+            return all([back, asks, wrong, right, forgot, nobk, removed]), [back, asks, wrong, right, forgot, nobk, removed]
+
+        @check('M17', 'F14.2', 'Content review: doubled-ya words (كُرْسِيّ) are not madd; no picture shows a wrong or unsuitable object; story questions fixed; full case endings; simpler example words')
+        def _():
+            r = ev(pg, """()=>{const L=LEX.map(x=>x[0]),E=LEX.map(x=>x[1]).join(''),M=mpool()['ي'].map(o=>o.w);
+               const D=['كُرْسِيّ','بُنِّيّ','قَوِيّ','وَرْدِيّ'],noMadd=D.every(w=>L.includes(w)&&!M.includes(w));
+               const pics=!/[🍾🍈]/u.test(E)&&LEX.find(x=>x[0]==='شُبَّاك')[1]==='🪟';
+               const words=WORDS.every(w=>wSay(w.w)!==w.w||VW0[w.w])&&!WORDS.some(w=>w.w==='طاسة'||w.w==='تين');
+               const qs=STORIES.map(s=>s.q[0]);const q=!qs.some(t=>/^مَا [أر]/.test(t)||/^إِلَى مَنْ/.test(t));
+               const lines=SEN.map(x=>x[0]).concat(...STORIES.map(s=>s.p)),full=!lines.some(t=>/[^ت]ْ$/.test(t.trim()));/* a past verb's feminine تْ (هَرَبَتْ) is not a pause */
+               const easy=!['غَيْظ','مِبْلَغ','نَزِيه','رَقْص','بَدَأ'].some(w=>L.includes(w))&&!/[🍓💇🌑]/u.test(E+WORDS.map(w=>w.e).join(''));
+               return [noMadd,pics,words,q,full,easy]}""")
+            return r == [True] * 6, r
+
+        @check('M18', 'F15.9', 'Daily challenge: the same 6 rounds all day, new rounds the next day, every round valid on 400 days')
+        def _():
+            r = ev(pg, """()=>{const a=dcMake('2026-12-07'),b=dcMake('2026-12-07'),c=dcMake('2026-12-08'),bad=[];
+              const same=JSON.stringify(a)===JSON.stringify(b),diff=JSON.stringify(a)!==JSON.stringify(c);
+              for(let n=0;n<400;n++){const d=new Date(Date.UTC(2026,0,1)+n*864e5).toISOString().slice(0,10);const qs=dcMake(d);if(qs.length!==DCN)bad.push(d+':n');
+               qs.forEach((q,i)=>{if(q.t==='odd'){if(q.odd<0||q.odd>=q.cells.length)bad.push(d+i+':odd')}
+                else{if(!q.opts.includes(q.ans)||new Set(q.opts).size!==q.opts.length||q.opts.length!==(q.t==='pic'?3:4))bad.push(d+i+':opts');
+                 if(q.t==='first'&&lt(q.w)[0]!==q.ans)bad.push(d+i+':first');if(q.t==='pic'&&q.w!==q.ans)bad.push(d+i+':pic')}})}
+              return [same,diff,bad]}""")
+            return r[0] and r[1] and not r[2], r
+
+        def solve_dc():
+            for _i in range(DCN_):
+                ev(pg, """()=>{const q=DC.qs[DC.i];if(q.t==='odd')document.querySelectorAll('#gmc .odc')[q.odd].click();
+                  else [...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===q.ans).click()}""")
+                pg.wait_for_timeout(1000)
+
+        DCN_ = 6
+
+        @check('M19', 'F15.9', 'Daily challenge: a wrong answer keeps the round and costs nothing; the prize is given once a day')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.dc={d:'',n:0};P.coins=5;P.stk=[];level(4)")
+            pg.click('#gdc'); pg.wait_for_timeout(150)
+            ev(pg, """()=>{const q=DC.qs[0];if(q.t==='odd')document.querySelectorAll('#gmc .odc')[(q.odd+1)%q.cells.length].click();
+               else [...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent!==q.ans).click()}""")
+            wrong = ev(pg, "[DC.i,DC.mist,P.coins]") == [0, 1, 5]
+            solve_dc()
+            first = ev(pg, "[P.dc.n,P.dc.d===today(),P.coins>=35,P.stk.length]")
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            card = ev(pg, "document.getElementById('gdc').textContent.includes('أكملته')")
+            c0 = ev(pg, "P.coins"); pg.click('#gdc'); pg.wait_for_timeout(150); solve_dc()
+            again = ev(pg, "[P.dc.n,P.coins,P.stk.length]")
+            return wrong and first == [1, True, True, 1] and card and again == [1, c0, 1], [wrong, first, card, again]
+
+        @check('M20', 'F7.3', 'Review data: mistakes are recorded per letter and ranked first; mastery dates are kept; old saves work')
+        def _():
+            r = ev(pg, """()=>{document.getElementById('ov').hidden=true;delete P.wk;delete P.md;P.help={};
+               const old=Array.isArray(rvLetters());
+               level(1);tab(2);wi=WORDS.findIndex(w=>w.w==='بيت');startWord();
+               [...document.querySelectorAll('#tiles .tile')].find(b=>b.textContent!=='ب').click();
+               const m1=(P.wk['ب']||{}).m,has=rvLetters().includes('ب');
+               P.wk={'ت':{m:1,t:''},'ب':{m:2,t:''}};const L=rvLetters(),order=L.indexOf('ب')<L.indexOf('ت');
+               ['t','r','w','s','h'].forEach(k=>flag(k,'ث'));
+               return [old,m1,has,order,(P.md||{})['ث']===today()]}""")
+            dok = ev(pg, "dataOf('nobody').wk===undefined&&(()=>{try{pgOk=Date.now();dash();return true}catch(e){return false}})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return r == [True, 1, True, True, True] and dok, [r, dok]
+
+        @check('M21', 'F7.3', 'Review session: card shows when needed; a wrong answer keeps the round; right answers lower mistakes; help words count down; mastery is untouched; the prize is paid once a day')
+        def _():
+            ev(pg, """document.getElementById('ov').hidden=true;P.wk={'ب':{m:3,t:''},'ج':{m:1,t:''}};P.md={};LET.forEach(l=>{P.md[l.ch]=today()});P.help={};
+                      const w=LEX.find(([v,e])=>e&&strip(v)==='بيت');P.help['بيت']={w:w[0],n:1};P.coins=0;level(4)""")
+            snap = ev(pg, "JSON.stringify([P.prog,P.letters])")
+            card = ev(pg, "!!document.getElementById('grv')")
+            pg.click('#grv'); pg.wait_for_timeout(100)
+            n = ev(pg, "RV.qs.length")
+            first = ev(pg, "RV.qs[0].ans")
+            ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent!==RV.qs[0].ans).click()")
+            kept = ev(pg, "[RV.i,RV.mist]") == [0, 1]
+            for _i in range(n):
+                ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===RV.qs[RV.i].ans).click()"); pg.wait_for_timeout(1000)
+            after = ev(pg, "[P.wk['ب'].m,P.wk['ب'].t===today(),P.wk['ج'].m,P.help['بيت'].n,P.coins]")
+            # each right answer lowers a letter by 1; the deliberate wrong answer raised the first round's letter by 1
+            want = [2 + (first == 'ب'), True, 0 + (first == 'ج'), 0, 8]
+            same = ev(pg, "JSON.stringify([P.prog,P.letters])") == snap
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk={'ب':{m:1,t:''}};P.help={};window.__c0=[P.coins,P.xp];rvStart()")
+            ev(pg, "[...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent===RV.qs[RV.i].ans).click()"); pg.wait_for_timeout(1000)
+            pg.click('#ovx'); pg.wait_for_timeout(150)
+            once = ev(pg, "P.coins===window.__c0[0]&&P.xp===window.__c0[1]")
+            ev(pg, "P.wk={};P.help={};P.md={};const t=today();LET.forEach(l=>{P.md[l.ch]=t});gmDraw()")
+            gone = ev(pg, "!document.getElementById('grv')")
+            return card and n == 3 and kept and after == want and gone and same and once, [card, n, kept, after, want, gone, same, once]
+
+        @check('M22', 'F15.4', 'Odd One Out, 6,400 boards over 16 levels: one odd cell, only real letter-and-mark pairs (no mark on alif, no bare shadda, fathatan with its alif), the spoken name is the odd letter')
+        def _():
+            bad = audit_keys(b, 'od-')
+            return not bad, bad
+
+        @check('M23', 'F15.9', 'Word Blocks, Falling Letters, daily challenge (400 days) and review: marked words with pictures, every needed tile present, one right option, real letters only, no picture shared with the answer')
+        def _():
+            bad = audit_keys(b, 'wb-', 'fl-', 'dc-', 'rv-')
+            return not bad, bad
+
+        @check('M24', 'F5.8', 'Speech: letter names and words are read with their marks; a lone sukun or shadda is read after a hamza; a look-alike never plays the recording of the real word')
+        def _():
+            bad = audit_keys(b, 'say-', 'clip')
+            return not bad, bad
+
+        @check('M25', 'F14.3', 'Level 3 word pools: every madd word has that madd, every rule word has the rule, look-alikes differ and lose the rule')
+        def _():
+            bad = audit_keys(b, 'madd-', 'rule-')
+            return not bad, bad
+
+        @check('M26', 'F1.4', 'A small wobble beside the letter does not reset it (all 30 letters)')
+        def _():
+            # follow each letter's own guide path (its longest arrow chain) 6 px to one side, as a slightly shaky child would
+            pg.wait_for_timeout(450)  # let any shake from B05 finish: it moves the pad sideways for 0.4 s
+            ev(pg, "level(1);tab(1);1")  # the earlier checks of this section leave another screen open
+            ev(pg, "window.__otf=window.__otf||offTrack;offTrack=function(){window.__ot++;return window.__otf.apply(this,arguments)};1")
+            bad = []
+            for L in range(30):
+                ev(pg, "(L=>{document.getElementById('ov').hidden=true;cur=L;fm='i';setup();document.getElementById('pad').scrollIntoView({block:'center'});window.__ot=0})", L)
+                ch = ev(pg, "(()=>{if(!AR)AR=post(chains(G,startFor(G,st),S));return AR.map(c=>c.map(p=>[p.x,p.y])).sort((a,b)=>b.length-a.length)[0]})()")
+                if not ch: bad.append('%s (no guide: %s)' % (L, ev(pg, "[LET[cur].ch,fm,tCh(),S,G.length,AR&&AR.length]"))); continue
+                bx = pg.locator('#pad').bounding_box(); k = bx['width'] / ev(pg, "S")
+                pg.mouse.move(bx['x'] + (ch[0][0] + 6) * k, bx['y'] + (ch[0][1] + 6) * k); pg.mouse.down()
+                for p in ch[1:]:
+                    pg.mouse.move(bx['x'] + (p[0] + 6) * k, bx['y'] + (p[1] + 6) * k, steps=2)
+                if ev(pg, "[window.__ot,drawing]") != [0, True]: bad.append(ev(pg, "LET[cur].ch"))
+                pg.mouse.up()
+            ev(pg, "offTrack=window.__otf;cur=0;fm='i';setup();1")
+            return len(bad) == 0, 'reset on: %s' % bad
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
