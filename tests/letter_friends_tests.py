@@ -308,7 +308,7 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number')
+        @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
         def _():
             r = ev(pg, """()=>{const oc=cur,of=fm,op=JSON.stringify(P.prog['ب']||{}),ofs=JSON.stringify(P.forms||{});cur=LET.findIndex(l=>l.ch==='ب');fm='i';paintPicker();setup();
                const n=[...document.querySelectorAll('#fms .fmb')].length,nd=fmList('د').length,nh=fmList('ء').length;
@@ -323,6 +323,8 @@ def main():
                for(const f of ['e','m']){cur=LET.findIndex(l=>l.ch==='ص');fm=f;setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x>a[it-2].x))head.push('ص'+f+' loop')}
                for(const c of ['ف','ق']){cur=LET.findIndex(l=>l.ch===c);fm='m';setup();const a=AR[0],it=a.reduce((m,p,i)=>p.y<a[m].y?i:m,0);if(!(it>2&&it<a.length-3&&a[it+2].x<a[it-2].x))head.push(c+'m loop')}
                LET.forEach(l=>fmList(l.ch).filter(f=>f!=='i').forEach(f=>{const w=fmEx(l.ch,f);if(w&&![...rawL(w)].some((c,k)=>isCh(c,l.ch)&&fmOf(w,k)===f))head.push('ex '+l.ch+f+' '+w)}));
+               for(const [c,f] of [['ط','m'],['ظ','m'],['ط','e']]){cur=LET.findIndex(l=>l.ch===c);fm=f;setup();const [b,w,k]=AR;
+                 if(!(AR.length===(c==='ظ'?4:3)&&b[0].x>b[b.length-1].x&&w[0].x<w[w.length-1].x&&Math.min(...w.map(p=>p.y))<w[0].y-S*.1&&k[0].y<k[k.length-1].y-S*.3))head.push(c+f+' order')}
                {cur=LET.findIndex(l=>l.ch==='ل');fm='e';setup();if(legs(AR[0]).length!==2)head.push('legs ل');cur=LET.findIndex(l=>l.ch==='ش');fm='m';setup();if(legs(AR[0]).length<5)head.push('legs ش');cur=LET.findIndex(l=>l.ch==='ب');fm='i';setup();if(legs(AR[0]).length!==1)head.push('legs ب')}
                if(fmEx('ق','m')==='رَقْم'||fmEx('ح','e')!=='مِلْح'||fmEx('ل','m')==='')head.push('ex shape')
                P.prog['ب']=JSON.parse(op);P.forms=JSON.parse(ofs);fm=of;cur=oc;paintPicker();setup();

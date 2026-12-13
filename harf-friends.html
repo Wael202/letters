@@ -713,8 +713,20 @@ function fixLoop(ch,R){
  const lp=ch.slice(0,j+1);let a=0;
  for(let i=0;i<lp.length;i++){const p=lp[i],q=lp[(i+1)%lp.length];a+=p.x*q.y-q.x*p.y}
  return a>0?lp.reverse().concat(ch.slice(j+1)):ch}
+/* ط ظ joined (owner's drawing of ـطـ, 13 Dec 2026): 1 along the line from the join to the left, 2 the bowl from its left end
+   up and over to the right, 3 the stick from the top down (the pen is lifted), then the dot */
+function tForm(A){const gm=_gm[tCh()+S];if(!gm||!A.length)return A;const y0=gm.y,big=A.reduce((a,c)=>c.length>a.length?c:a,A[0]),
+  dots=A.filter(c=>c!==big&&c.length<12),pts=[...new Set(A.filter(c=>!dots.includes(c)).flat())];if(pts.length<12)return A;
+ const top=Math.min(...pts.map(p=>p.y)),hi=pts.filter(p=>p.y<y0-(y0-top)*.55).map(p=>p.x).sort((a,b)=>a-b);if(!hi.length)return A;
+ const sx=hi[hi.length>>1],w=S*.035,stick=pts.filter(p=>Math.abs(p.x-sx)<w&&p.y<y0-S*.045).sort((a,b)=>a.y-b.y),
+  /* the writing line: the height of the join (the right end; the left end for the first form) */
+  yb=(fm==='b'?pts.reduce((a,p)=>p.x<a.x?p:a,pts[0]):pts.reduce((a,p)=>p.x>a.x?p:a,pts[0])).y,
+  base=pts.filter(p=>!stick.includes(p)&&Math.abs(p.y-yb)<S*.04).sort((a,b)=>b.x-a.x),rest=pts.filter(p=>!stick.includes(p)&&!base.includes(p));
+ const bowl=[];if(rest.length){let c=rest.reduce((a,p)=>p.x<a.x?p:a,rest[0]);const left=new Set(rest);
+  while(c){bowl.push(c);left.delete(c);let b=null,bd=1e9;left.forEach(p=>{const d=Math.hypot(p.x-c.x,p.y-c.y);if(d<bd){bd=d;b=p}});c=b}}
+ return [base,bowl,stick].filter(c=>c.length>1).concat(dots)}
 function post(A){
- if(fm!=='i')return A;
+ if(fm!=='i')return '\u0637\u0638'.includes(LET[cur].ch)?tForm(A):A;
  if('\u062c\u062d\u062e'.includes(LET[cur].ch)){const k=A.findIndex(c=>c.length>3&&c.length<=8);if(k>0)A=A.filter((c,i)=>i!==k)}
  if(LET[cur].ch!=='\u0623'||A.length<2)return A;A=A.slice().sort((a,b)=>b.length-a.length);
  const m=A[0];if(m.length>1&&m[0].y>m[m.length-1].y)A[0]=m.slice().reverse();return A}
@@ -1118,7 +1130,7 @@ function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
 const WBC=['#e8505b','#ff8a3d','#2fa84f','#2f8fe0','#8a5cf0','#d94fa0','#1aa6a6','#b07d00'],wcol=c=>WBC[c.charCodeAt(0)%8];
 const WBL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية';
 const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل','او'];
-const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL])};
+const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL].filter(z=>z!==c))};
 const SHOPAV=[['🐲',60],['🤖',60],['🧚',80],['🦖',80],['🐙',100],['👑',150],['🚀',150],['🦸',200]];
 let WB=null,wbT=0;
 function addCoins(n){P.coins=(P.coins||0)+n;save();hud()}
