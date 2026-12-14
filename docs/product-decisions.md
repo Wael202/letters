@@ -204,4 +204,4 @@ The owner ran a full crawl (all screens, phone and desktop, light and dark): no 
 - Noorani lessons (madd, shadda, leen) only offer letters that have at least one example word, so no letter ends in «لا توجد كلمات». 41 new words fill most gaps (65 empty letter slots → 23, now hidden):
   دَائِرَة عَاصِفَة عَجُوز خُوذَة شُورْبَة طُوب مَحْظُوظ عُود غُورِيلَا حُقُول كُوب نُور زُهُور طَاوُوس مَفَاتِيح حِيتَان زِينَة نَشِيد نَظِيف عِيد صَغِير كِيس تِنِّين طَوِيل سِتَّة نَجَّار بَحَّار جَدّ مُؤَذِّن رُزّ خَسّ شَقَّة فَنَّان غَوَّاص تَيْس حَوْض دَوْلَاب رَوْضَة فَوْق قَوْس كَوْكَب.
   Left out: words the voice misread before (تُفَّاح، ذَيْل، فَخّ), and the weak picks (loanwords such as كَامِيرَا، سِيرْك، يُويُو، جِيب; regional or rare words such as صِيصَان، خِيزُرَان، رُضَّع، صَهِيل؛ hard to picture: جُذُور، نُزُول، بَثّ، هَيْكَل; وُضُوء; مُضِيفَة, whose picture is unclear).
-
+- Re-test (version 2026-12-14.6): 8 of 9 fixes confirmed. The new ✕ on Sound check shared its id with the OK button, so OK stopped closing the panel; OK now has its own id (fixed in 2026-12-14.7).

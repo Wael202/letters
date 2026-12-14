@@ -438,7 +438,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-14.6';
+const APPV='2026-12-14.7';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
  [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5,
@@ -899,8 +899,8 @@ function sndTest(){
  +'<div class="say">هل سمعت نغمة قصيرة ثم كلمة؟ إن لم تسمع شيئًا فجرّب الخطوات التالية:</div>'
  +'<div class="say">'+(ss?'✅ النطق متاح في هذا المتصفح':'❌ هذا المتصفح لا يدعم النطق')+'<br>'+(!vs.length?'❔ لم تُحمّل قائمة الأصوات بعد، جرّب مرة ثانية':(ar.length?'✅ يوجد صوت عربي: '+ar[0].name:'❌ لا يوجد صوت عربي مثبّت على الجهاز'))+'</div>'
  +'<div class="say" style="text-align:right;line-height:1.9">1. ارفع صوت الوسائط وأطفئ وضع الصامت (مفتاح الرنين على الآيفون).<br>2. آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم نزّل صوتًا.<br>3. أندرويد: الإعدادات ← اللغة ← تحويل النص إلى كلام ← ثبّت العربية.<br>4. افتح الصفحة مباشرة في Safari أو Chrome، فبعض التطبيقات المضمّنة تمنع الصوت.<br>5. أو سجّل صوتك من زر 🎙️ — التسجيلات تعمل حتى بدون صوت عربي.</div>'
- +(ar.length?'<div class="say">اختر الصوت العربي الأوضح، ثم قارن: هل تسمع الفرق بين كل زوج؟</div><div class="picker" id="vch"></div><div class="picker" id="vcmp"></div><div class="say">إن لم تسمع الفرق فالصوت المثبّت لا يقرأ الحركات بدقة: سجّل النطق الصحيح من 🎙️ (تبويب «النورانية» و«المقاطع») وسيُستخدم تسجيلك دائمًا.</div>':'')+(ss?'<div class="dh">سرعة النطق</div><div class="row" id="vrate"></div>':'')+'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
- const r=$('ovr');if(r)r.onclick=sndTest;
+ +(ar.length?'<div class="say">اختر الصوت العربي الأوضح، ثم قارن: هل تسمع الفرق بين كل زوج؟</div><div class="picker" id="vch"></div><div class="picker" id="vcmp"></div><div class="say">إن لم تسمع الفرق فالصوت المثبّت لا يقرأ الحركات بدقة: سجّل النطق الصحيح من 🎙️ (تبويب «النورانية» و«المقاطع») وسيُستخدم تسجيلك دائمًا.</div>':'')+(ss?'<div class="dh">سرعة النطق</div><div class="row" id="vrate"></div>':'')+'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovok">حسنًا</button></div>');
+ $('ovok').onclick=()=>{$('ov').hidden=true};const r=$('ovr');if(r)r.onclick=sndTest;
  const vr=$('vrate');if(vr)VRATES.forEach(([n,x])=>{const on=Math.abs((VS.rate||.9)-x)<.01,b=aBtn(n,()=>{VS.rate=x;saveVS();vr.querySelectorAll('button').forEach(y=>{y.className='btn alt';y.setAttribute('aria-pressed',false)});b.className='btn x';b.setAttribute('aria-pressed',true);tts(VSAMPLE)},on?'x':'alt');b.setAttribute('aria-pressed',on);vr.appendChild(b)});
  {const pb=aBtn('📝 مراجعة النطق (للأهل والمعلّم)',()=>gate(prReview),'alt');pb.style.width='100%';$('ovc').appendChild(aDiv('row')).appendChild(pb)}
  const vc=$('vch');if(vc){const cur=vCur();vc.insertAdjacentHTML('beforebegin','<div class="say" id="vcn">الأصوات العربية التي يراها التطبيق: '+ar.length+' (⭐ محسّن، ⭐⭐ ممتاز)</div>');

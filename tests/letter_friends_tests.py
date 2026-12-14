@@ -1783,12 +1783,14 @@ def main():
                const n1=PR.list.length,ph=document.getElementById('pname')&&document.getElementById('pname').placeholder;pgOk=0;document.getElementById('ov').hidden=true;return [n0,n1,ph]}""")
             return r[0] == r[1] and 'الاسم' in (r[2] or ''), r
 
-        @check('P05', 'F5.1', 'Sound check has ✕ at the top and voice buttons use the plain interface font')
+        @check('P05', 'F5.1', 'Sound check has ✕ at the top and a working OK at the bottom (no repeated ids), and voice buttons use the plain interface font')
         def _():
             r = ev(pp, """()=>{const og=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>[{name:'Mariam',lang:'ar-001',voiceURI:'m'},{name:'Majed',lang:'ar-001',voiceURI:'j'}];
                sndTest();const x=document.querySelector('#ovc .top #ovx'),vb=document.querySelector('#vch button'),ff=vb?getComputedStyle(vb).fontFamily:'';
-               if(x)x.click();speechSynthesis.getVoices=og;loadVox();return [!!x,document.getElementById('ov').hidden,/Amiri|serif/.test(ff)&&!/sans-serif/.test(ff)]}""")
-            return r == [True, True, False], r
+               if(x)x.click();const h1=document.getElementById('ov').hidden;sndTest();const re=document.getElementById('ovr');let reOk=false;if(re){re.onclick&&re.click();reOk=!document.getElementById('ov').hidden&&!!document.getElementById('ovok')}const ok=document.getElementById('ovok');if(ok)ok.click();
+               const ids=[...document.querySelectorAll('#ovc [id]')].map(e=>e.id);speechSynthesis.getVoices=og;loadVox();
+               return [!!x,h1,/Amiri|serif/.test(ff)&&!/sans-serif/.test(ff),!!ok&&document.getElementById('ov').hidden,ids.length===new Set(ids).size,reOk]}""")
+            return r == [True, True, False, True, True, True], r
 
         @check('P06', 'F1.5', 'Each pen colour has its own name for screen readers')
         def _():
