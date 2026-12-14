@@ -205,7 +205,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 174 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 175 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -231,7 +231,7 @@ Every requirement in section 2 maps to at least one automated check, 174 in tota
 | R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
 | M From the stories and daily-challenge branch | M01 to M26 | N6, F1.4, F3.1, F5.3 to F5.8, F6.1, F7.3, F9.7 to F9.9, F10.1, F13.5, F13.6, F14.2, F14.3, F15.4, F15.9 | button names and dialogs, letter-name forms, parent confirm, listening time limit, iOS plugin, old recordings, read-aloud, stage 4 structure and stars, backup and restore, gate lock-out and parent code, daily challenge, adaptive review, game audit, wobble on all letters |
 | L Language | L01 to L07 | F20 | first-run picker, existing families keep Arabic, both and English layouts at three widths, English spoken questions and 🔊 buttons, setting behind the gate |
-| H Layout and theme | H01 to H02 | F17 | widths, dark theme |
+| H Layout and theme | H01 to H03 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
 **End-to-end journeys**

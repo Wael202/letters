@@ -1749,6 +1749,12 @@ def main():
             bl = pl.evaluate("getComputedStyle(document.body).backgroundColor")
             return bg != bl, '%s vs %s' % (bg, bl)
 
+        @check('H03', 'F17.1', 'The friends counter reads 12/30 left to right as one piece (not «/ 12 … 30»)')
+        def _():
+            r = ev(pg, """()=>{const od=new Set(done);done.clear();for(let i=0;i<12;i++)done.add(i);hud();const sp=document.querySelector('#cp span');
+               const out=[document.getElementById('cp').innerText.trim(),sp&&sp.dir,sp&&sp.getClientRects().length];done.clear();od.forEach(x=>done.add(x));hud();return out}""")
+            return r == ['🐾 12/30', 'ltr', 1], r
+
         # ------------------------------------------------------------------ I: end to end journeys
         pg = new_page(b)
 
