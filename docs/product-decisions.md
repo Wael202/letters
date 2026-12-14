@@ -186,3 +186,6 @@ The owner wants the app usable by children in the US and Canada and by parents w
 - Parents change it in the dashboard (🌐 Language), behind the parent gate.
 - The English wording was written by Claude and is listed for the owner's review in `docs/teacher-review.md`.
 
+## Numbers: «عُدّ معي» no longer cuts long numbers (14 Dec 2026)
+The owner found that 99 (تِسْعَةٌ وَتِسْعُونَ) was not said to the end. Counting moved on every 1.5 seconds, so the next number cut off long ones. Each number now waits until the voice has finished, then a short pause; opening another group of ten stops the counting.
+

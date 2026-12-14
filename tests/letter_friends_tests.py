@@ -1140,6 +1140,17 @@ def main():
             return w == ['وَاحِدٌ', 'اِثْنَانِ', 'أَحَدَ عَشَرَ', 'اِثْنَا عَشَرَ', 'ثَلَاثَةَ عَشَرَ', 'عِشْرُونَ', 'وَاحِدٌ وَعِشْرُونَ', 'اِثْنَانِ وَعِشْرُونَ', 'تِسْعَةٌ وَتِسْعُونَ', 'مِئَةٌ'] \
                 and btn and cells == [str(n) for n in range(11, 21)] and star == 3 and rev == 100, [w[:3], btn, cells[:3], star, rev]
 
+        @check('G20', 'F11.3', 'Count with me waits until each number is fully said (a long one such as 99 is not cut off by the next)')
+        def _():
+            ev(pg, """()=>{document.getElementById('ov').hidden=true;window.__sp0=speechSynthesis.speak;window.__spoken=[];
+               speechSynthesis.speak=u=>{window.__spoken.push(u.text);speechSynthesis.speaking=true;setTimeout(()=>{speechSynthesis.speaking=false;u.onend&&u.onend()},2600)};
+               nuStart();NU.d=9;nuDraw();[...document.querySelectorAll('#gmc button')].find(b=>b.textContent.includes('عُدّ معي')).click()}""")
+            pg.wait_for_timeout(2400); a1 = ev(pg, "window.__spoken.length")
+            pg.wait_for_timeout(1300); a2 = ev(pg, "window.__spoken.length")
+            ev(pg, "nuDraw()"); pg.wait_for_timeout(3500); a3 = ev(pg, "window.__spoken.length")
+            ev(pg, "speechSynthesis.speak=window.__sp0;speechSynthesis.speaking=false;gmDraw()")
+            return a1 == 1 and a2 == 2 and a3 <= 3, (a1, a2, a3)
+
         @check('G18', 'F11.2', 'My name: the name bar shows mastered letters of the child name; build-my-name completes; a certificate when all are mastered; the default name asks the parent')
         def _():
             r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert;

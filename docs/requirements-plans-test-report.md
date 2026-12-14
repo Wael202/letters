@@ -205,7 +205,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 173 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 174 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 

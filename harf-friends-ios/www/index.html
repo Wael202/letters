@@ -436,7 +436,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-14.1';
+const APPV='2026-12-14.2';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
@@ -1295,9 +1295,11 @@ const NU1=['','وَاحِدٌ','اِثْنَانِ','ثَلَاثَةٌ','أَر
 function nuW(n){if(n===100)return 'مِئَةٌ';if(n<10)return NU1[n];if(n===11)return 'أَحَدَ عَشَرَ';if(n===12)return 'اِثْنَا عَشَرَ';
  if(n>12&&n<20)return NU13[n-10]+' عَشَرَ';const t=n/10|0,u=n%10;return u?NU1[u]+' وَ'+NU10[t]:NU10[t]}
 let NU={d:0,q:null};
-const nuSay=n=>speak(nuW(n),null,{waqf:1});
+const nuSay=n=>speak(nuW(n),null,{waqf:1});let nuRun=0;
+/* resolves once the device voice has stopped speaking (or after max ms), so a following number never cuts this one off */
+const nuQuiet=max=>new Promise(r=>{const t0=Date.now(),k=()=>{let sp=false;try{sp=speechSynthesis.speaking}catch(e){}if(!sp||Date.now()-t0>max)r();else setTimeout(k,120)};k()});
 function nuStart(){P.nu=P.nu||{};NU={d:0,q:null};nuDraw()}
-function nuDraw(){const el=$('gmc');el.innerHTML='';P.nu=P.nu||{};
+function nuDraw(){nuRun++;const el=$('gmc');el.innerHTML='';P.nu=P.nu||{};
  el.appendChild(aDiv('say','🔢 الأرقام من 1 إلى 100 · المس الرقم لتسمعه'));
  const dr=aDiv('nud');for(let d=0;d<10;d++){const st=P.nu[d]||0,b=document.createElement('button');b.className='nudb'+(d===NU.d?' on':'');
   b.innerHTML='<b dir="ltr">'+(d*10+1)+'–'+(d*10+10)+'</b><small>'+(st?'⭐'.repeat(st):'☆')+'</small>';b.onclick=()=>{NU.d=d;NU.q=null;nuDraw()};dr.appendChild(b)}
@@ -1307,8 +1309,10 @@ function nuDraw(){const el=$('gmc');el.innerHTML='';P.nu=P.nu||{};
   b.innerHTML='<b dir="ltr">'+n+'</b><small>'+nuW(n)+'</small>';b.onclick=()=>{nuSay(n);b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),400)};g.appendChild(b)}
  el.appendChild(g);
  const r=aDiv('row');
- r.appendChild(aBtn('🔊 عُدّ معي',()=>{let n=NU.d*10+1;const end=n+9,tick=()=>{if(!$('gmc').querySelector('.nug')||n>end)return;nuSay(n);
-   const c=[...$('gmc').querySelectorAll('.nuc')][n-NU.d*10-1];if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),500)}n++;setTimeout(tick,1500)};tick()}));
+ r.appendChild(aBtn('🔊 عُدّ معي',()=>{let n=NU.d*10+1;const end=n+9,run=++nuRun,tick=()=>{if(run!==nuRun||!$('gmc').querySelector('.nug')||n>end)return;const p=nuSay(n);
+   const c=[...$('gmc').querySelectorAll('.nuc')][n-NU.d*10-1];if(c){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),500)}n++;
+   /* the next number waits until this one is fully said (long ones such as 99 were cut off by a fixed 1.5 s step) */
+   Promise.resolve(p).then(()=>nuQuiet(4000)).then(()=>setTimeout(tick,600))};tick()}));
  r.appendChild(aBtn('🎧 اسمع واختر',()=>{NU.q={k:0,ok:0,mist:0,n:0,opt:[]};nuNext();nuDraw()},'x'));
  r.appendChild(aBtn('↩ رجوع',()=>{NU={d:0,q:null};gmDraw()}));el.appendChild(r)}
 function nuNext(){const q=NU.q,lo=NU.d*10+1,pick=()=>lo+(Math.random()*10|0);let n=pick();while(n===q.n)n=pick();q.n=n;
