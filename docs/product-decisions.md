@@ -189,3 +189,6 @@ The owner wants the app usable by children in the US and Canada and by parents w
 ## Numbers: «عُدّ معي» no longer cuts long numbers (14 Dec 2026)
 The owner found that 99 (تِسْعَةٌ وَتِسْعُونَ) was not said to the end. Counting moved on every 1.5 seconds, so the next number cut off long ones. Each number now waits until the voice has finished, then a short pause; opening another group of ten stops the counting.
 
+## Mariam Enhanced voice on the Mac (14 Dec 2026)
+The owner turned on Mariam (Enhanced) for Arabic on the Mac and started a review there. Confirmed by ear and saved for that voice only (Majed is untouched): زَاي → zaay (choice 6), تَاءٌ مَرْبُوطَة → choice 1. وَاو is still wrong with Mariam (tried ✏️ waow) and stays open.
+

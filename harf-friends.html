@@ -434,8 +434,10 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-14.3';
+const APPV='2026-12-14.4';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
+ /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
+ [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
   /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */

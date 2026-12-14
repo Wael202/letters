@@ -794,6 +794,14 @@ def main():
             return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
                 and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'] and r['f5'][0] == 'tee' and r['f5'][1] == 'قٌ' and r['f5'][2] == 'قٍٍ' and r['f5'][3] != 'joo' and r['f5'][4] == 'ن', r
 
+        @check('D37', 'F5.4', 'Fixes confirmed for Mariam Enhanced (Mac): زَاي → zaay, تَاءٌ مَرْبُوطَة ends in sukoon; Majed is unaffected')
+        def _():
+            r = ev(pg, """()=>{const sv=VOX;localStorage.removeItem('harf-pitem');
+               VOX=[{name:'Mariam (Enhanced)',lang:'ar-001',voiceURI:'Mariam (Enhanced)'}];const a=['زَاي','تَاءٌ مَرْبُوطَة'].map(x=>spokenText(x));
+               VOX=[{name:'Mariam',lang:'ar-001',voiceURI:'com.apple.voice.enhanced.ar-001.Mariam'}];const b=spokenText('زَاي');
+               VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const c=spokenText('زَاي');VOX=sv;return {a,b,c}}""")
+            return r['a'] == ['zaay', 'تَاءٌ مَرْبُوطَةْ'] and r['b'] == 'zaay' and r['c'] != 'zaay', r
+
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay) and ✏️ the parent\'s own spelling (qobaah); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');
