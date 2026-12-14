@@ -191,4 +191,5 @@ The owner found that 99 (تِسْعَةٌ وَتِسْعُونَ) was not said t
 
 ## Mariam Enhanced voice on the Mac (14 Dec 2026)
 The owner turned on Mariam (Enhanced) for Arabic on the Mac and started a review there. Confirmed by ear and saved for that voice only (Majed is untouched): زَاي → zaay (choice 6), تَاءٌ مَرْبُوطَة → choice 1. وَاو is still wrong with Mariam (tried ✏️ waow) and stays open.
-
+- Second Mariam review (22 ✅): saved بٌ boon, بَا 2, ثٌ 6, جٌ jon, جُو jo, دٍ den, دٌ don, رُو ro, زٌ 6, شَ 6, صٍ 6, صٌ 6, عٌ 6, عٍ 5, قٌ 6, لًا 6, لٌ lun, نٌ 6, هُ 6. Still wrong with Mariam: وَاو, حٍ, حٌ.
+- Third Mariam review (28 ✅): words صَغَّرَ 5, فَخَّار 5, صَقْر 2, فُسْتَان 2, بَطَّة 5, بَاب 2. Still wrong: وَاو, حٍ, حٌ, حَارِس.

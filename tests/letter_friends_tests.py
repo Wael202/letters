@@ -22,7 +22,9 @@ URL = 'file://' + os.path.abspath(HTML)
 
 STUB = r"""
 (()=>{
- try{if(!(window.name||'').includes('lfresh')&&!localStorage.getItem('harf-lang'))localStorage.setItem('harf-lang','ar')}catch(e){}
+ /* tests default to Arabic only: an unset harf-lang reads as 'ar' (nothing is written, so storage is never touched
+    before the page loads; writing here before every reload could hand the page a stale copy of what was just saved) */
+ {const g0=Storage.prototype.getItem,LD='ar';Storage.prototype.getItem=function(k){const v=g0.call(this,k);return v===null&&k==='harf-lang'&&LD?LD:v}}
  window.__spoken=[];window.__heard='';window.__srCalls=0;
  const ss={speaking:false,pending:false,speak(u){window.__spoken.push(u.text)},cancel(){},resume(){},getVoices(){return [{lang:'ar-SA',name:'fake'}]},addEventListener(){}};
  try{Object.defineProperty(window,'speechSynthesis',{value:ss,configurable:true})}catch(e){}
@@ -129,7 +131,7 @@ def audit_keys(b, *prefixes):
 def new_page(b, w=390, h=900, store=None, reduced=False, lang='ar'):
     ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=False,
                         reduced_motion='reduce' if reduced else 'no-preference')
-    ctx.add_init_script(STUB.replace("'harf-lang','ar'", "'harf-lang','%s'" % lang))
+    ctx.add_init_script(STUB.replace("LD='ar'", "LD='%s'" % lang))
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -794,13 +796,13 @@ def main():
             return len(r['lab']) == 2 and r['lab'][0] != r['lab'][1] and '⭐' in r['lab'][1] and r['saved'].endswith('enhanced.ar-001.Maged') \
                 and r['cur'] == r['saved'] and r['sel'] == 1 and r['vf'] == ['see', 'تِي', 'سِي', 'سِي'] and r['f5'][0] == 'tee' and r['f5'][1] == 'قٌ' and r['f5'][2] == 'قٍٍ' and r['f5'][3] != 'joo' and r['f5'][4] == 'ن', r
 
-        @check('D37', 'F5.4', 'Fixes confirmed for Mariam Enhanced (Mac): زَاي → zaay, تَاءٌ مَرْبُوطَة ends in sukoon; Majed is unaffected')
+        @check('D37', 'F5.4', 'Fixes confirmed for Mariam Enhanced (Mac): زَاي → zaay, تَاءٌ مَرْبُوطَة ends in sukoon, بٌ → boon, عٍ → عِنْ, هُ → hu, لًا → lan, نٌ → nun; Majed is unaffected')
         def _():
             r = ev(pg, """()=>{const sv=VOX;localStorage.removeItem('harf-pitem');
-               VOX=[{name:'Mariam (Enhanced)',lang:'ar-001',voiceURI:'Mariam (Enhanced)'}];const a=['زَاي','تَاءٌ مَرْبُوطَة'].map(x=>spokenText(x));
+               VOX=[{name:'Mariam (Enhanced)',lang:'ar-001',voiceURI:'Mariam (Enhanced)'}];const a=['زَاي','تَاءٌ مَرْبُوطَة','بٌ','عٍ','هُ','لًا','نٌ'].map(x=>spokenText(x));
                VOX=[{name:'Mariam',lang:'ar-001',voiceURI:'com.apple.voice.enhanced.ar-001.Mariam'}];const b=spokenText('زَاي');
                VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const c=spokenText('زَاي');VOX=sv;return {a,b,c}}""")
-            return r['a'] == ['zaay', 'تَاءٌ مَرْبُوطَةْ'] and r['b'] == 'zaay' and r['c'] != 'zaay', r
+            return r['a'] == ['zaay', 'تَاءٌ مَرْبُوطَةْ', 'boon', 'عِنْ', 'hu', 'lan', 'nun'] and r['b'] == 'zaay' and r['c'] != 'zaay', r
 
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay) and ✏️ the parent\'s own spelling (qobaah); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
@@ -1673,7 +1675,7 @@ def main():
 
         @check('L01', 'F20.1', 'A new install asks for the language first; Both is preselected')
         def _():
-            ctx = b.new_context(viewport={'width': 390, 'height': 900}); ctx.add_init_script("window.name='lfresh'"); ctx.add_init_script(STUB)
+            ctx = b.new_context(viewport={'width': 390, 'height': 900}); ctx.add_init_script(STUB.replace("LD='ar'", "LD=''"))
             pf = ctx.new_page(); pf.goto(URL); pf.wait_for_timeout(700)
             r = pf.evaluate("[LANG,!document.getElementById('ov').hidden,document.querySelectorAll('#lpk button').length,document.documentElement.dataset.lang]")
             pf.click('#lpk button:nth-child(3)'); pf.wait_for_timeout(700)
@@ -1764,6 +1766,9 @@ def main():
             return r == ['🐾 12/30', 'ltr', 1], r
 
         # ------------------------------------------------------------------ I: end to end journeys
+        # earlier pages are closed first: their stored data shares the browser's storage space and could make saves fail
+        for c in list(b.contexts):
+            c.close()
         pg = new_page(b)
 
         @check('I01', 'E2E', 'Journey 1: new child masters a letter through the real UI controls')
@@ -1836,13 +1841,15 @@ def main():
         @check('I04', 'E2E', 'Journey 4: switching profile keeps data apart and returns with the right data')
         def _():
             pg.wait_for_timeout(2500); close_ov(pg)
+            me = ev(pg, "PR.active")
             ev(pg, "PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();save()")
             xp1 = ev(pg, "P.xp")
-            ev(pg, "PR.active='p2';savePR()"); pg.reload(); pg.wait_for_timeout(500)
+            ev(pg, "PR.active='p2';savePR()"); pg.reload(); pg.wait_for_timeout(1200)
             xp2 = ev(pg, "P.xp")
-            ev(pg, "PR.active='p1';savePR()"); pg.reload(); pg.wait_for_timeout(500)
+            ev(pg, "(id)=>{PR.active=id;savePR()}", me); pg.reload(); pg.wait_for_timeout(1200)
             xp3 = ev(pg, "P.xp")
-            return xp2 == 0 and xp3 == xp1, 'p1 %d p2 %d back %d' % (xp1, xp2, xp3)
+            st = ev(pg, "(id)=>[PR.active,(JSON.parse(localStorage.getItem('harf-v1:'+id)||'{}').xp),Object.keys(localStorage).length]", me)
+            return xp2 == 0 and xp3 == xp1, 'p1 %d p2 %d back %d (%s %s)' % (xp1, xp2, xp3, me, st)
 
         @check('I05', 'E2E', 'Journey 5: no script errors across the whole run')
         def _():
