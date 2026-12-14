@@ -19,7 +19,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 
 ## Code map (search for these comment banners in harf-friends.html)
 - Tracing: `setup()`, `stroke()`, `check()`, `score()`, `chains()`, `post()`, `WP` waypoints, `offTrack()`; letter forms `fm`, `tCh()`, `fmBar()` (ZWJ joined forms, saved in `P.forms`); rows: `rowsBuild()`, `mkCell()`.
-- Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins)`, `chest()`, `streak()`, `hud()`.
+- Level rules: `REQ()`, `stepOk()`, `lvDone()`, `flag()`; rewards: `reward(xp,pal,noCoins,key)` (a repeated key on the same day: no mission step or coin; `P.dk`), `chest()`, `streak()`, `hud()`.
 - Data per child: `P` (saved to localStorage key `harf-v1:<profileId>`); profiles: `PR` (`harf-profiles`), max 3.
 - Speech: `speak()`, `tts()` → `spokenText()` (lexicon `PRON`, then `voiceText()`/`tanw()`/`pausal()`, then `ttsNorm()`), `maddSyl()`, `listen()`,
   recordings in IndexedDB (`clips`); parents' pronunciation review `prReview()` with `translit()` (results in localStorage `harf-pron`;
@@ -34,7 +34,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Level 3 Noorani: madd `MCH`, `maddIdx()`, `nq*` functions; other rules in `RULES` (tn, sd, ln, ql) with `idx`, `vr`, `cmp`.
 - Numbers 1 to 100: `nuW()` (Arabic words), `nuDraw()`, `nuQuiz()`, stars in `P.nu`.
 - Games hub (`gmDraw()`): Word Blocks `wb*`, Falling Letters `fl*`, Odd One Out `od*`, coins `addCoins()`, shop `shop()`.
-- Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out `harf-gate`, code hash `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
+- Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes, ended when the dashboard closes; «forgot» asks two questions; lock-out `harf-gate`, code hash `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
 - Review: `wkMiss()` (every mistake source calls it; data `P.wk` mistakes, `P.md` mastery dates), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
 - Weekly goal and reminder: `wgOf()`, `wgDraw()` (strip `#wgs`), `wgSet()`; reminder `rmGet()`, `rmSync()`, `rmEnable()`, `capLN()`.
 - Language: `LANG` (localStorage `harf-lang`: ar, both, en), English table `EN` with patterns `ENP`, `enOf()`, DOM translator `i18Start()`/`i18Text()` (skips `I18SKIP`, `data-noi18n`),

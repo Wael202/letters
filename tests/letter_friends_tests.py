@@ -731,13 +731,13 @@ def main():
                return {n:m.length,lines:m.filter(e=>getComputedStyle(e).textDecorationLine!=='none').length,col:m.length?getComputedStyle(m[0]).color:''}}""")
             return r['n'] > 0 and r['lines'] == 0 and r['col'] != 'rgb(0, 0, 0)', r
 
-        @check('D28', 'F14.2', 'Madd lesson examples match the chosen letter: under ت only words where ت carries the madd, with only that madd highlighted')
+        @check('D28', 'F14.2', 'Madd lesson examples match the chosen letter: under ت only words where ت carries the madd, with only that madd highlighted (letters with no word are not offered)')
         def _():
-            r = ev(pg, """()=>{const bad=[];let shown=0,empty=0;for(const ch of ['ا','و','ي','x'])for(const [c] of HL){level3();N3.ch=ch;N3.c=c;N3.v='lesson';nqDraw();
+            r = ev(pg, """()=>{const bad=[];let shown=0,empty=0,hid=0;for(const ch of ['ا','و','ي','x'])for(const [c] of HL){level3();N3.ch=ch;N3.c=c;N3.v='lesson';nqDraw();if(N3.c!==c){hid++;continue}
                const cards=[...document.querySelectorAll('#nqc b.mw')];if(!cards.length){empty++;if(!document.querySelector('#nqc').textContent.includes('لا توجد كلمات'))bad.push(ch+c+':no note');continue}
                cards.forEach(b=>{shown++;const sp=[...b.children],md=sp.filter(e=>e.classList.contains('md'));
                  if(!md.length||md.some(e=>{const p=e.previousElementSibling;return !p||p.textContent[0]!==c}))bad.push(ch+c+':'+b.textContent)})}
-               return {bad:bad.slice(0,8),shown,empty}}""")
+               return {bad:bad.slice(0,8),shown,empty,hid}}""")
             return not r['bad'] and r['shown'] > 50, r
 
         @check('D29', 'F8.3', 'Sentence game: at least 30 vowelled sentences; the other correct order (verb first) is also accepted')
@@ -1535,7 +1535,10 @@ def main():
             ev(pr, "pgOk=0;window.__in=0;gate(()=>{window.__in=1})"); pr.click('#gfg'); pr.wait_for_timeout(60)
             hard = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return t&&+t[1]>=12&&+t[2]>=12?+t[1]*+t[2]:0})()")
             pr.fill('#gin', str(hard)); pr.click('#gok'); pr.wait_for_timeout(60)
-            forgot = hard > 0 and ev(pr, "window.__in") == 1
+            one = ev(pr, "window.__in")  # the forgot path asks a second question
+            hard2 = ev(pr, "(()=>{const t=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return t&&+t[1]>=12&&+t[2]>=12?+t[1]*+t[2]:0})()")
+            pr.fill('#gin', str(hard2)); pr.click('#gok'); pr.wait_for_timeout(60)
+            forgot = hard > 0 and hard2 > 0 and one == 0 and ev(pr, "window.__in") == 1
             nobk = 'harf-pin' not in ev(pr, "JSON.stringify(bkData())") and ev(pr, "pinGet()") not in (None, '4826')
             ev(pr, "pinForm(()=>{})"); pr.click('#pndel'); pr.wait_for_timeout(60)
             removed = ev(pr, "pinGet()") is None
@@ -1574,7 +1577,7 @@ def main():
 
         @check('M19', 'F15.9', 'Daily challenge: a wrong answer keeps the round and costs nothing; the prize is given once a day')
         def _():
-            ev(pg, "document.getElementById('ov').hidden=true;P.dc={d:'',n:0};P.coins=5;P.stk=[];level(4)")
+            ev(pg, "document.getElementById('ov').hidden=true;P.dc={d:'',n:0};P.coins=5;P.stk=[];P.days[today()]=GOAL+5;level(4)")  # mission already done: no chest sticker
             pg.click('#gdc'); pg.wait_for_timeout(150)
             ev(pg, """()=>{const q=DC.qs[0];if(q.t==='odd')document.querySelectorAll('#gmc .odc')[(q.odd+1)%q.cells.length].click();
                else [...document.querySelectorAll('#gmc .dcb')].find(b=>b.textContent!==q.ans).click()}""")
@@ -1745,6 +1748,66 @@ def main():
             gate_src = 'dash(' in html_text and "id=\"dlang\"" in html_text
             pl.context.close()
             return (not pre) and n == 3 and r == ['ar', 'ar', 0] and gate_src, (pre, n, r)
+
+        # ------------------------------------------------------------------ P: fixes from the owner's test report (14 Dec 2026)
+        pp = new_page(b)
+        CUR['page'], CUR['errs'] = pp, pp.__errs
+
+        @check('P01', 'F12.1', 'The same step of the same letter again on one day gives stars but no mission step and no coin; a different letter counts')
+        def _():
+            r = ev(pp, """()=>{close_=document.getElementById('ov').hidden=true;const k=today();P.days[k]=0;P.dk=null;P.coins=0;const x0=P.xp;
+               flag('t','ب');const a=[P.days[k],P.coins];flag('t','ب');flag('t','ب');const b2=[P.days[k],P.coins,P.xp>x0+10];flag('t','ت');const c=[P.days[k]];
+               document.getElementById('ov').hidden=true;return {a,b2,c}}""")
+            return r['a'][0] == 1 and r['b2'][0] == 1 and r['b2'][1] == r['a'][1] and r['b2'][2] and r['c'][0] == 2, r
+
+        @check('P02', 'F13.1', 'Closing the parent dashboard locks it again (no 10-minute window after leaving)')
+        def _():
+            ev(pp, "pgOk=Date.now();dash(PR.active)")
+            ev(pp, "document.getElementById('ovx').click()")
+            r = ev(pp, "[pgOk,document.getElementById('ov').hidden]")
+            ev(pp, "gate(()=>{window.__in=1})")
+            asked = ev(pp, "!window.__in&&!!document.getElementById('gin')")
+            close_ov(pp)
+            return r == [0, True] and asked, (r, asked)
+
+        @check('P03', 'F13.6', '«Forgot the code?» needs two right answers in a row')
+        def _():
+            r = ev(pp, """()=>{pgOk=0;window.__in=0;localStorage.removeItem('harf-gate');gate(()=>{window.__in=1},true);
+               const ans=()=>{const m=document.querySelector('#ovc .say').textContent.match(/(\\d+) × (\\d+)/);document.getElementById('gin').value=String(m[1]*m[2]);document.getElementById('gok').click()};
+               ans();const after1=window.__in;ans();const after2=window.__in;pgOk=0;document.getElementById('ov').hidden=true;return [after1,after2]}""")
+            return r == [0, 1], r
+
+        @check('P04', 'F11.1', 'Adding a child needs a name (an empty name is refused with a prompt)')
+        def _():
+            r = ev(pp, """()=>{pgOk=Date.now();const n0=PR.list.length;profForm(null);document.getElementById('pname').value='  ';document.getElementById('psv').click();
+               const n1=PR.list.length,ph=document.getElementById('pname')&&document.getElementById('pname').placeholder;pgOk=0;document.getElementById('ov').hidden=true;return [n0,n1,ph]}""")
+            return r[0] == r[1] and 'الاسم' in (r[2] or ''), r
+
+        @check('P05', 'F5.1', 'Sound check has ✕ at the top and voice buttons use the plain interface font')
+        def _():
+            r = ev(pp, """()=>{const og=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>[{name:'Mariam',lang:'ar-001',voiceURI:'m'},{name:'Majed',lang:'ar-001',voiceURI:'j'}];
+               sndTest();const x=document.querySelector('#ovc .top #ovx'),vb=document.querySelector('#vch button'),ff=vb?getComputedStyle(vb).fontFamily:'';
+               if(x)x.click();speechSynthesis.getVoices=og;loadVox();return [!!x,document.getElementById('ov').hidden,/Amiri|serif/.test(ff)&&!/sans-serif/.test(ff)]}""")
+            return r == [True, True, False], r
+
+        @check('P06', 'F1.5', 'Each pen colour has its own name for screen readers')
+        def _():
+            r = ev(pp, "(()=>{tab(1);level(1);return [...document.querySelectorAll('.sw')].map(b=>b.getAttribute('aria-label'))})()")
+            return len(r) >= 6 and len(set(r)) == len(r) and all(x.startswith('لون القلم: ') for x in r), r
+
+        @check('P07', 'N8', 'While a panel is open, messages show at the bottom, not over its title')
+        def _():
+            r = ev(pp, """()=>{pgOk=Date.now();dash(PR.active);toast('اختبار');const t=document.getElementById('toast').getBoundingClientRect();
+               pgOk=0;document.getElementById('ov').hidden=true;return [Math.round(t.top),innerHeight]}""")
+            return r[0] > r[1] / 2, r
+
+        @check('P08', 'F14.2', 'Noorani lessons offer only letters that have example words: every letter in every lesson picker shows words')
+        def _():
+            r = ev(pp, """()=>{const bad=[],cnt={};level(3);
+               const run=(ch,f)=>{N3.ch=ch;N3.g='l';N3.c=null;const el=document.createElement('div');f(el);const pk=[...el.querySelectorAll('.picker button, .pick button')].map(b=>b.textContent);cnt[ch]=pk.length;
+                 for(const c of pk){N3.c=c;const e2=document.createElement('div');f(e2);if(/لا توجد كلمات/.test(e2.textContent))bad.push(ch+':'+c)}};
+               for(const [ch] of MCH)if(ch!=='x')run(ch,nqLesson);for(const k of Object.keys(RULES))run(k,rLesson);return {bad,cnt}}""")
+            return r['bad'] == [] and all(v >= 5 for v in r['cnt'].values()), r
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')

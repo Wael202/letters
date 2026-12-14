@@ -193,3 +193,15 @@ The owner found that 99 (تِسْعَةٌ وَتِسْعُونَ) was not said t
 The owner turned on Mariam (Enhanced) for Arabic on the Mac and started a review there. Confirmed by ear and saved for that voice only (Majed is untouched): زَاي → zaay (choice 6), تَاءٌ مَرْبُوطَة → choice 1. وَاو is still wrong with Mariam (tried ✏️ waow) and stays open.
 - Second Mariam review (22 ✅): saved بٌ boon, بَا 2, ثٌ 6, جٌ jon, جُو jo, دٍ den, دٌ don, رُو ro, زٌ 6, شَ 6, صٍ 6, صٌ 6, عٌ 6, عٍ 5, قٌ 6, لًا 6, لٌ lun, نٌ 6, هُ 6. Still wrong with Mariam: وَاو, حٍ, حٌ.
 - Third Mariam review (28 ✅): words صَغَّرَ 5, فَخَّار 5, صَقْر 2, فُسْتَان 2, بَطَّة 5, بَاب 2. Still wrong: وَاو, حٍ, حٌ, حَارِس.
+
+## Owner's full test report (14 Dec 2026, version 2026-12-14.4)
+The owner ran a full crawl (all screens, phone and desktop, light and dark): no script errors. Of its 9 findings the owner chose to apply all the small fixes and, for the Noorani word gaps, only the strong proposed words.
+- Daily mission: the same step of the same letter repeated on one day still gives stars, but no mission step and no coin (`reward(xp,pal,nc,key)`, keys in `P.dk`). Other activities are unchanged.
+- The parent area locks again as soon as the dashboard is closed (the 10-minute window no longer outlives it).
+- «نسيت الرمز؟» now needs two multiplications in a row; 3 wrong answers still lock for 1 minute.
+- A new or edited child must have a name.
+- Sound check has ✕ at the top; voice buttons use the plain interface font; each pen colour is named for screen readers; messages appear at the bottom while a panel is open.
+- Noorani lessons (madd, shadda, leen) only offer letters that have at least one example word, so no letter ends in «لا توجد كلمات». 41 new words fill most gaps (65 empty letter slots → 23, now hidden):
+  دَائِرَة عَاصِفَة عَجُوز خُوذَة شُورْبَة طُوب مَحْظُوظ عُود غُورِيلَا حُقُول كُوب نُور زُهُور طَاوُوس مَفَاتِيح حِيتَان زِينَة نَشِيد نَظِيف عِيد صَغِير كِيس تِنِّين طَوِيل سِتَّة نَجَّار بَحَّار جَدّ مُؤَذِّن رُزّ خَسّ شَقَّة فَنَّان غَوَّاص تَيْس حَوْض دَوْلَاب رَوْضَة فَوْق قَوْس كَوْكَب.
+  Left out: words the voice misread before (تُفَّاح، ذَيْل، فَخّ), and the weak picks (loanwords such as كَامِيرَا، سِيرْك، يُويُو، جِيب; regional or rare words such as صِيصَان، خِيزُرَان، رُضَّع، صَهِيل؛ hard to picture: جُذُور، نُزُول، بَثّ، هَيْكَل; وُضُوء; مُضِيفَة, whose picture is unclear).
+

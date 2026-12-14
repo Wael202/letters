@@ -88,7 +88,7 @@ There are 93 requirements, each with an acceptance criterion that a test can che
 | F11.3 | «🔢 الأرقام 1 – 100» in the games hub: numbers in the digits the child sees (1 2 3) with the Arabic word under each and the Arabic voice (counting form, stop at the end); 10 decades, «عُدّ معي» counts a decade aloud, «اسمع واختر» 8-question listening quiz with near choices (24 / 42), stars per decade; the 100 words are in the pronunciation review («الأرقام») | G19 |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
-| F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
+| F12.1 | The daily mission counts activities to 5; the same step of the same letter counts once a day | bar fills; reaching 5 opens the daily chest; repeats give stars only |
 | F12.2 | The streak survives one rest day | two missed days reset it |
 | F12.3 | Stickers collect in an album | each chest adds one sticker |
 | F13.1 | The dashboard opens only after a correct multiplication answer | wrong answer stays locked; success lasts 10 minutes |
@@ -205,7 +205,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 176 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 184 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -231,6 +231,7 @@ Every requirement in section 2 maps to at least one automated check, 176 in tota
 | R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
 | M From the stories and daily-challenge branch | M01 to M26 | N6, F1.4, F3.1, F5.3 to F5.8, F6.1, F7.3, F9.7 to F9.9, F10.1, F13.5, F13.6, F14.2, F14.3, F15.4, F15.9 | button names and dialogs, letter-name forms, parent confirm, listening time limit, iOS plugin, old recordings, read-aloud, stage 4 structure and stars, backup and restore, gate lock-out and parent code, daily challenge, adaptive review, game audit, wobble on all letters |
 | L Language | L01 to L07 | F20 | first-run picker, existing families keep Arabic, both and English layouts at three widths, English spoken questions and 🔊 buttons, setting behind the gate |
+| P Fixes from the owner's test report | P01 to P08 | F12.1, F13.1, F13.6, F11.1, F5.1, F1.5, N8, F14.2 | mission counts a repeated step once, dashboard re-locks on close, two questions when the code is forgotten, a name is required, ✕ on sound check, pen colour names, messages below open panels, no Noorani letter without words |
 | H Layout and theme | H01 to H03 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 

@@ -44,6 +44,17 @@ Words the device voice could not read were removed; these replace them so every 
 - [ ] فَخَّار 🏺 (shadda on خ, hats screen; replaces فَخّ)
 - [ ] ثوم 🧄 in word building (replaces ثلج)
 
+## Noorani example words (14 Dec 2026)
+
+New words in `LEX` so more letters have examples in the madd, shadda and leen lessons. Please check the vowel marks, and that each word suits young children.
+
+- [ ] Madd with alif: دَائِرَة ⭕، عَاصِفَة 🌪️
+- [ ] Madd with waw: عَجُوز 👵، خُوذَة ⛑️، شُورْبَة 🥣، طُوب 🧱، مَحْظُوظ 🍀، عُود 🪵، غُورِيلَا 🦍، حُقُول 🌾، كُوب 🥤، نُور ✨، زُهُور 💐، طَاوُوس 🦚
+- [ ] Madd with ya: مَفَاتِيح 🔑، حِيتَان 🐋، زِينَة 🎊، نَشِيد 🎶، نَظِيف 🧼، عِيد 🎉، صَغِير 👶، كِيس 🛍️، تِنِّين 🐉، طَوِيل 🦒
+- [ ] Shadda: سِتَّة 6️⃣، نَجَّار 🪚، بَحَّار ⚓، جَدّ 👴، مُؤَذِّن 🕌، رُزّ 🍚، خَسّ 🥬، شَقَّة 🏢، فَنَّان 🎨، غَوَّاص 🤿
+- [ ] Leen: تَيْس 🐐، حَوْض 🐠، دَوْلَاب 🗄️، رَوْضَة 🏫، فَوْق ⬆️، قَوْس 🏹، كَوْكَب 🪐
+- [ ] The parent prompt «اكتب الاسم أولًا» and the pen colour names تلقائي، برتقالي، أخضر، وردي، أزرق، قوس قزح
+
 ## English interface text (14 Dec 2026)
 
 No new Arabic was added. The English translations of the interface (the `EN` table in `harf-friends.html`, about 550 labels and instructions, and the three spoken questions in `SPQ`) were written by Claude. Please check that they say the same as the Arabic, especially the lesson instructions and the Noorani rule names.
