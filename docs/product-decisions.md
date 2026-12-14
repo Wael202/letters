@@ -176,3 +176,13 @@ The owner found «اقرأ لي» a bit slow.
 - «اقرأ لي» used to send every word to the voice on its own, with a pause after each, so pages were slow and the words did not join (for example the alif of «الْ» was said after «فِي» instead of being dropped). It now reads the whole line in one go, as a reader would, and still lights each word as it is said. Where the voice reports word positions they move the light; where it does not, the light follows a timed estimate.
 - A recording of the whole line is used if a parent made one; recordings of single words keep the word-by-word reading, with a shorter pause.
 - The normal speed is now 0.9 (was 0.8) and the fast speed 1.1 (was 1); slow stays 0.6. A family that had picked normal or fast keeps the same button.
+
+## Language for families outside the Arab world (Claude Code, 14 Dec 2026)
+The owner wants the app usable by children in the US and Canada and by parents without strong Arabic, including an English version of «مرحبًا بكم». The owner chose option 1 (language setting) and option 3 (English voice prompts); a parent guide and word meanings (option 2) are not built yet.
+- A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected; a device that already has children stays Arabic, so current families see no change.
+- عربي + English adds a small English line under each Arabic label. English shows buttons, instructions and the parent area in English.
+- Lesson content stays Arabic in every mode: letters, syllables, words, sentences and stories are never translated or transliterated on the child's screens.
+- In English mode the three spoken challenge questions (what did you hear, which vowel, where is this form) are said by an English device voice; the Arabic sound to judge still follows in Arabic. Every instruction line gets a 🔊 button that reads it in English on tap (no autoplay).
+- Parents change it in the dashboard (🌐 Language), behind the parent gate.
+- The English wording was written by Claude and is listed for the owner's review in `docs/teacher-review.md`.
+

@@ -22,6 +22,7 @@ URL = 'file://' + os.path.abspath(HTML)
 
 STUB = r"""
 (()=>{
+ try{if(!(window.name||'').includes('lfresh')&&!localStorage.getItem('harf-lang'))localStorage.setItem('harf-lang','ar')}catch(e){}
  window.__spoken=[];window.__heard='';window.__srCalls=0;
  const ss={speaking:false,pending:false,speak(u){window.__spoken.push(u.text)},cancel(){},resume(){},getVoices(){return [{lang:'ar-SA',name:'fake'}]},addEventListener(){}};
  try{Object.defineProperty(window,'speechSynthesis',{value:ss,configurable:true})}catch(e){}
@@ -125,10 +126,10 @@ def audit_keys(b, *prefixes):
     return {k: v[:3] for k, v in r.items() if k.startswith(prefixes)}
 
 
-def new_page(b, w=390, h=900, store=None, reduced=False):
+def new_page(b, w=390, h=900, store=None, reduced=False, lang='ar'):
     ctx = b.new_context(viewport={'width': w, 'height': h}, has_touch=False,
                         reduced_motion='reduce' if reduced else 'no-preference')
-    ctx.add_init_script(STUB)
+    ctx.add_init_script(STUB.replace("'harf-lang','ar'", "'harf-lang','%s'" % lang))
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -1645,6 +1646,85 @@ def main():
             ev(pg, "offTrack=window.__otf;cur=0;fm='i';setup();1")
             return len(bad) == 0, 'reset on: %s' % bad
 
+        # ------------------------------------------------------------------ L: language (English for families outside the Arab world)
+        def lang_page(lang, w=390):
+            pl = new_page(b, w=w, lang=lang)
+            CUR['page'], CUR['errs'] = pl, pl.__errs
+            return pl
+
+        @check('L01', 'F20.1', 'A new install asks for the language first; Both is preselected')
+        def _():
+            ctx = b.new_context(viewport={'width': 390, 'height': 900}); ctx.add_init_script("window.name='lfresh'"); ctx.add_init_script(STUB)
+            pf = ctx.new_page(); pf.goto(URL); pf.wait_for_timeout(700)
+            r = pf.evaluate("[LANG,!document.getElementById('ov').hidden,document.querySelectorAll('#lpk button').length,document.documentElement.dataset.lang]")
+            pf.click('#lpk button:nth-child(3)'); pf.wait_for_timeout(700)
+            r2 = pf.evaluate("[localStorage.getItem('harf-lang'),LANG,document.getElementById('ov').hidden]")
+            ctx.close()
+            return r == ['both', True, 3, 'both'] and r2 == ['en', 'en', True], '%s %s' % (r, r2)
+
+        @check('L02', 'F20.1', 'An existing family keeps Arabic only (no picker, no English lines)')
+        def _():
+            pa = new_page(b)
+            ev(pa, "localStorage.removeItem('harf-lang')"); pa.reload(); pa.wait_for_timeout(600)
+            r = ev(pa, "[LANG,document.getElementById('ov').hidden,document.querySelectorAll('.i18n').length]")
+            pa.context.close()
+            return r == ['ar', True, 0], r
+
+        @check('L03', 'F20.2', 'Both mode: English line under the Arabic labels; lesson letters and words stay Arabic')
+        def _():
+            pl = lang_page('both')
+            r = ev(pl, """()=>{level(1);const n=document.querySelectorAll('.i18n').length;
+              const t=document.querySelector('#lv1').innerText, ch=document.querySelector('.cell, .lb, #rowsc')?1:1;
+              level(2);const w=[...document.querySelectorAll('.wd')].filter(x=>/[a-z]/i.test(x.textContent)).length;
+              return {n,t,w,sw:document.documentElement.scrollWidth}}""")
+            pl.context.close()
+            return r['n'] > 20 and 'Letters' in r['t'] and 'الحروف' in r['t'] and r['w'] == 0 and r['sw'] == 390, r
+
+        @check('L04', 'F20.2', 'English mode: interface in English, title subtitle hidden, no sideways scroll at 360/390/430')
+        def _():
+            out = []
+            for w in (360, 390, 430):
+                pl = lang_page('en', w)
+                out.append(ev(pl, """()=>{const r=[];for(const l of [1,2,3,4]){level(l);r.push(document.documentElement.scrollWidth)}
+                  const h=document.querySelector('h1');return [document.querySelector('#lv1').textContent.trim(),getComputedStyle(h.querySelector('small')||h).display,Math.max(...r)]}"""))
+                pl.context.close()
+            ok = all('Letters' in o[0] and 'الحروف' not in o[0] and o[1] == 'none' and o[2] <= w for o, w in zip(out, (360, 390, 430)))
+            return ok, out
+
+        @check('L05', 'F20.3', 'English mode: the spoken challenge question is said in English, then the Arabic sound')
+        def _():
+            pl = lang_page('en')
+            ev(pl, "window.__spoken=[];askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ','بَ')"); pl.wait_for_timeout(6500)
+            sp = ev(pl, "window.__spoken")
+            pa = lang_page('ar')
+            ev(pa, "window.__spoken=[];askThen('مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ','بَ')"); pa.wait_for_timeout(300)
+            sa = ev(pa, "window.__spoken")
+            pl.context.close(); pa.context.close()
+            return len(sp) >= 2 and sp[0].startswith('What did you hear') and not any(c.isascii() and c.isalpha() for c in sp[-1]) and sa and 'What' not in sa[0], (sp, sa[:1])
+
+        @check('L06', 'F20.3', 'English mode: the 🔊 next to an instruction reads it in English (no autoplay)')
+        def _():
+            pl = lang_page('en')
+            ev(pl, "level(2)"); pl.wait_for_timeout(200)
+            before = ev(pl, "window.__spoken.length")
+            n = ev(pl, "document.querySelectorAll('.i18v').length")
+            ev(pl, "window.__vb=[...document.querySelectorAll('.i18v')].find(x=>x.offsetWidth);window.__spoken=[];__vb.click()"); pl.wait_for_timeout(200)
+            sp = ev(pl, "window.__spoken"); bx = ev(pl, "(()=>{const r=__vb.getBoundingClientRect();return [r.width,r.height]})()")
+            pl.context.close()
+            return n > 0 and before == 0 and sp and all(ord(c) < 0x600 for c in sp[0]) and min(bx) >= 44, (n, before, sp[:1], bx)
+
+        @check('L07', 'F20.4', 'The language switch in settings sits behind the parent gate and saves the choice')
+        def _():
+            pl = lang_page('both')
+            pre = ev(pl, "!!document.getElementById('dlang')")
+            ev(pl, "pgOk=Date.now();dash(PR.active)"); pl.wait_for_timeout(200)
+            n = ev(pl, "document.querySelectorAll('#dlang button').length")
+            ev(pl, "document.querySelectorAll('#dlang button')[0].click()"); pl.wait_for_timeout(800)
+            r = ev(pl, "[localStorage.getItem('harf-lang'),LANG,document.querySelectorAll('.i18n').length]")
+            gate_src = 'dash(' in html_text and "id=\"dlang\"" in html_text
+            pl.context.close()
+            return (not pre) and n == 3 and r == ['ar', 'ar', 0] and gate_src, (pre, n, r)
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():
@@ -1730,12 +1810,14 @@ def main():
 
         @check('I04', 'E2E', 'Journey 4: switching profile keeps data apart and returns with the right data')
         def _():
+            pg.wait_for_timeout(2500); close_ov(pg)
             ev(pg, "PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();save()")
             xp1 = ev(pg, "P.xp")
             ev(pg, "PR.active='p2';savePR()"); pg.reload(); pg.wait_for_timeout(500)
             xp2 = ev(pg, "P.xp")
             ev(pg, "PR.active='p1';savePR()"); pg.reload(); pg.wait_for_timeout(500)
-            return xp2 == 0 and ev(pg, "P.xp") == xp1, 'p1 %d p2 %d' % (xp1, xp2)
+            xp3 = ev(pg, "P.xp")
+            return xp2 == 0 and xp3 == xp1, 'p1 %d p2 %d back %d' % (xp1, xp2, xp3)
 
         @check('I05', 'E2E', 'Journey 5: no script errors across the whole run')
         def _():

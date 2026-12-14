@@ -37,6 +37,8 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Parent dashboard: `gate()` (maths question or parent code `pinForm()`, 10 minutes; lock-out `harf-gate`, code hash `harf-pin`), `dash()`, `dataOf()`, backup and restore `bk*`.
 - Review: `wkMiss()` (every mistake source calls it; data `P.wk` mistakes, `P.md` mastery dates), `rvLetters()`, `rvStart()`; daily challenge `dc*`.
 - Weekly goal and reminder: `wgOf()`, `wgDraw()` (strip `#wgs`), `wgSet()`; reminder `rmGet()`, `rmSync()`, `rmEnable()`, `capLN()`.
+- Language: `LANG` (localStorage `harf-lang`: ar, both, en), English table `EN` with patterns `ENP`, `enOf()`, DOM translator `i18Start()`/`i18Text()` (skips `I18SKIP`, `data-noi18n`),
+  English voice `enTts()` and spoken questions `SPQ` (hooked at the top of `speak()`), first-run picker `langPick()`, switch `langSet()` (dashboard 🌐). Lesson content is never translated.
 - The live artifact can be edited from inside the page: before each round, pull it and merge it first.
 
 ## Rules

@@ -30,6 +30,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
 | F18 | Adaptive review fed by mistakes everywhere (phase 2) | games tab, 🔁 | mistakes per letter |
 | F19 | Weekly goal and daily reminder (phase 2) | strip under the daily mission; dashboard | target, prize week, reminder time |
+| F20 | Language: Arabic, Arabic + English, or English interface, with English spoken instructions in English mode; lessons stay Arabic | first-run picker; dashboard 🌐 | `harf-lang` per device |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
@@ -121,6 +122,10 @@ There are 93 requirements, each with an acceptance criterion that a test can che
 | F19.3 | Reaching the goal pays 15 coins once per week | second time in the same week pays nothing |
 | F19.4 | The parent sets the target, 1 to 7 days, per child | dashboard − and + buttons, also for a child who is not active |
 | F19.5 | Inside the iOS app the parent can switch on one daily reminder at a chosen time | asks permission; schedules id 7001 daily; off cancels it; web shows an explanation and makes no call |
+| F20.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); a device that already has children keeps Arabic | picker on first run only; choice saved in `harf-lang` |
+| F20.2 | Arabic + English shows a small English line under each Arabic label; English shows the interface in English. Lesson letters, words and stories stay Arabic | English labels, Arabic lesson text untouched, no sideways scroll at 360, 390 and 430 px |
+| F20.3 | English mode: the spoken challenge questions are said in English (the Arabic sound to judge follows), and a 🔊 next to each instruction reads it in English on tap | English question then Arabic sound; no autoplay |
+| F20.4 | Parents change the language in the dashboard, behind the parent gate | three buttons in the dashboard only; the page reloads in the chosen language |
 
 ## 3. Non-functional requirements
 
@@ -200,7 +205,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 166 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 173 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -225,6 +230,7 @@ Every requirement in section 2 maps to at least one automated check, 166 in tota
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
 | M From the stories and daily-challenge branch | M01 to M26 | N6, F1.4, F3.1, F5.3 to F5.8, F6.1, F7.3, F9.7 to F9.9, F10.1, F13.5, F13.6, F14.2, F14.3, F15.4, F15.9 | button names and dialogs, letter-name forms, parent confirm, listening time limit, iOS plugin, old recordings, read-aloud, stage 4 structure and stars, backup and restore, gate lock-out and parent code, daily challenge, adaptive review, game audit, wobble on all letters |
+| L Language | L01 to L07 | F20 | first-run picker, existing families keep Arabic, both and English layouts at three widths, English spoken questions and 🔊 buttons, setting behind the gate |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 

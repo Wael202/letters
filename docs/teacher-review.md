@@ -44,6 +44,13 @@ Words the device voice could not read were removed; these replace them so every 
 - [ ] فَخَّار 🏺 (shadda on خ, hats screen; replaces فَخّ)
 - [ ] ثوم 🧄 in word building (replaces ثلج)
 
+## English interface text (14 Dec 2026)
+
+No new Arabic was added. The English translations of the interface (the `EN` table in `harf-friends.html`, about 550 labels and instructions, and the three spoken questions in `SPQ`) were written by Claude. Please check that they say the same as the Arabic, especially the lesson instructions and the Noorani rule names.
+
+- [ ] Interface labels and instructions (`EN`)
+- [ ] Spoken questions in English mode (`SPQ`)
+
 ## Earlier content still waiting for review
 
 - [ ] The word list `LEX` (about 240 words) and the six words per letter
