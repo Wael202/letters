@@ -202,7 +202,7 @@ The owner ran a full crawl (all screens, phone and desktop, light and dark): no 
 - A new or edited child must have a name.
 - Sound check has ✕ at the top; voice buttons use the plain interface font; each pen colour is named for screen readers; messages appear at the bottom while a panel is open.
 - Noorani lessons (madd, shadda, leen) only offer letters that have at least one example word, so no letter ends in «لا توجد كلمات». 41 new words fill most gaps (65 empty letter slots → 23, now hidden):
-  دَائِرَة عَاصِفَة عَجُوز خُوذَة شُورْبَة طُوب مَحْظُوظ عُود غُورِيلَا حُقُول كُوب نُور زُهُور طَاوُوس مَفَاتِيح حِيتَان زِينَة نَشِيد نَظِيف عِيد صَغِير كِيس تِنِّين طَوِيل سِتَّة نَجَّار بَحَّار جَدّ مُؤَذِّن رُزّ خَسّ شَقَّة فَنَّان غَوَّاص تَيْس حَوْض دَوْلَاب رَوْضَة فَوْق قَوْس كَوْكَب.
+  دَائِرَة عَاصِفَة عَجُوز خُوذَة شُورْبَة طُوب مَحْظُوظ عُود غُورِيلَا حُقُول كُوب نُور زُهُور طَاوُوس مَفَاتِيح حِيتَان زِينَة نَشِيد نَظِيف عِيد صَغِير كِيس تِنِّين طَوِيل سِتَّة نَجَّار بَحَّار جَدّ مُؤَذِّن أَرُزّ خَسّ شَقَّة فَنَّان غَوَّاص تَيْس حَوْض دَوْلَاب رَوْضَة فَوْق قَوْس كَوْكَب.
   Left out: words the voice misread before (تُفَّاح، ذَيْل، فَخّ), and the weak picks (loanwords such as كَامِيرَا، سِيرْك، يُويُو، جِيب; regional or rare words such as صِيصَان، خِيزُرَان، رُضَّع، صَهِيل؛ hard to picture: جُذُور، نُزُول، بَثّ، هَيْكَل; وُضُوء; مُضِيفَة, whose picture is unclear).
 - Re-test (version 2026-12-14.6): 8 of 9 fixes confirmed. The new ✕ on Sound check shared its id with the OK button, so OK stopped closing the panel; OK now has its own id (fixed in 2026-12-14.7).
 
@@ -219,3 +219,6 @@ The owner found the look basic next to other apps. Three directions were drawn o
 - Colours: purple #6C4CF5, yellow #FFD23F, pink #E8378A, teal #2EC4A6 on a pale lilac background; a matching dark palette.
 - Raised, rounded buttons and tabs (a darker bottom edge that presses down; no movement with reduced motion), pill chips, a yellow progress bar.
 - Next: an illustrator brief for the 30 letter-friend characters in this style.
+
+## 15 Dec 2026: رُزّ → أَرُزّ (version 2026-12-15.3)
+The owner corrected the shadda word «رُزّ» 🍚 to «أَرُزّ». It still carries shadda on ز.
