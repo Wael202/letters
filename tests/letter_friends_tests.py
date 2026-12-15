@@ -1864,6 +1864,16 @@ def main():
                const out=[document.getElementById('cp').innerText.trim(),sp&&sp.dir,sp&&sp.getClientRects().length];done.clear();od.forEach(x=>done.add(x));hud();return out}""")
             return r == ['🐾 12/30', 'ltr', 1], r
 
+        @check('H04', 'F17.3', 'Visual style «مرِح وجريء»: the Cairo font is embedded (data URI, no network), buttons are raised, theme colours apply, and lesson letters keep the Naskh font')
+        def _():
+            r = ev(pg, """()=>{const css=[...document.styleSheets].flatMap(s=>[...s.cssRules]).filter(x=>x.type===5&&/Cairo/.test(x.cssText));
+               const b=document.querySelector('.btn'),bt=document.querySelector('#letters button');
+               return {faces:css.length,data:css.every(x=>/url\\("?data:font\/woff2/.test(x.cssText)),ok:document.fonts.check('800 16px Cairo'),
+                 body:getComputedStyle(document.body).fontFamily.split(',')[0],sh:b?getComputedStyle(b).boxShadow:'',c3:getComputedStyle(document.documentElement).getPropertyValue('--c3').trim(),
+                 letter:bt?getComputedStyle(bt).fontFamily:''}}""")
+            return (r['faces'] == 2 and r['data'] and r['ok'] and r['body'] == 'Cairo' and 'rgb' in r['sh']
+                    and r['c3'] == '#6c4cf5' and 'Cairo' not in r['letter'].split(',')[0]), r
+
         # ------------------------------------------------------------------ I: end to end journeys
         # earlier pages are closed first: their stored data shares the browser's storage space and could make saves fail
         for c in list(b.contexts):

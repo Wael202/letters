@@ -73,3 +73,6 @@ No new Arabic was added. The English translations of the interface (the `EN` tab
 - [ ] The word list `LEX` (about 240 words) and the six words per letter
 - [ ] The 25 stories, including the 6 eight-page stories of 45 to 52 words
 - [ ] Noorani rules and word pools: madd, tanween, shadda, leen, qalqalah
+
+## Letter-friend characters (proposed, 15 Dec 2026)
+The 30 names in the table in `docs/illustrator-brief.md` (أَرْنَب، بَطَّة، تُفَّاحَة، ثَعْلَب، جَمَل، حِصَان، خَرُوف، دُبّ، ذُرَة، رُمَّان، زَرَافَة، سَمَكَة، شَمْس، صَقْر، ضِفْدَع، طَاوُوس، ظَرْف، عُصْفُور، غَزَال، فِيل، قِطَّة، كَلْب، لَيْمُون، مَوْز، نَحْلَة، هُدْهُد، وَرْدَة، يَمَامَة). Not in the app yet; check before drawing.

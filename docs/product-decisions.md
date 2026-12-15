@@ -212,3 +212,10 @@ The owner asked to check and update the plan and move on. Roadmap statuses are n
 - Larger text: «🔠 حجم النص» in the dashboard (per device): كبير enlarges the whole page by 15%. Checked at 360, 390 and 430 px; tracing still works.
 - Drafts for the owner: `docs/privacy-policy.md` and `docs/kids-category-checklist.md` (need contact details and a public URL before submission).
 
+
+## 15 Dec 2026: visual style «مرِح وجريء» (version 2026-12-15.2)
+The owner found the look basic next to other apps. Three directions were drawn on a design board; the owner chose direction 3, «مرِح وجريء».
+- Font: Cairo (weights 600 to 900, SIL Open Font License 1.1, which allows embedding in apps), embedded in the file as two woff2 subsets (Arabic, Latin; about 85 KB as text). No network use. Lesson letters, words and stories keep the Naskh font (Amiri / Noto Naskh / Geeza Pro), because vowel marks read better there.
+- Colours: purple #6C4CF5, yellow #FFD23F, pink #E8378A, teal #2EC4A6 on a pale lilac background; a matching dark palette.
+- Raised, rounded buttons and tabs (a darker bottom edge that presses down; no movement with reduced motion), pill chips, a yellow progress bar.
+- Next: an illustrator brief for the 30 letter-friend characters in this style.

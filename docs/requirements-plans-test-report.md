@@ -116,6 +116,7 @@ There are 93 requirements, each with an acceptance criterion that a test can che
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
+| F17.3 | Visual style «مرِح وجريء»: Cairo font embedded in the file (no network), purple/yellow/pink/teal palette, raised rounded buttons; lesson letters and words keep the Naskh font | H04 |
 | F18.1 | Mistakes feed the review: off-track tracing (pad and rows), wrong harakat pick, wrong tile in Word Blocks, missed needed letter in Falling Letters, wrong cell in Odd One Out (not on marks-only boards), plus word tiles and challenge | each source raises the letter's mistake count |
 | F19.1 | The weekly goal counts days played since Monday | days before Monday do not count |
 | F19.2 | A strip under the daily mission shows the week and reminds the child | 7 day cells, today outlined; no overlay at start |
@@ -217,7 +218,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 186 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 187 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 

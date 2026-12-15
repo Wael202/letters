@@ -44,6 +44,7 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 
 ## Rules
 - Keep everything in one file and offline; no external scripts, fonts, analytics or links out.
+- Style «مرِح وجريء» (owner's choice): Cairo is embedded as base64 `@font-face` (SIL OFL) for the interface; lesson Arabic keeps Amiri / Noto Naskh. Theme tokens and button styles are in the block at the end of `<style>`.
 - Arabic text must carry full vowel marks. Fathatan is written with a final alif except on ة.
   Madd letters (ا after fatha, و after damma, ي after kasra) never count as consonant examples.
 - Do not invent Arabic content without flagging it for teacher review: list every new Arabic string in `docs/teacher-review.md`.
