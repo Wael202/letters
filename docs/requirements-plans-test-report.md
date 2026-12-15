@@ -50,6 +50,7 @@ There are 93 requirements, each with an acceptance criterion that a test can che
 | F2.1 | Twelve bigger cells, 3 per row: guide with arrows, guide, faded guide, blank | 12 cells in 3 columns; rows 1 to 3 show guides |
 | F2.2 | Each cell is accepted on coverage, direction and staying inside | 12 accepted cells flag step r |
 | F2.3 | A cell can be cleared with its own button | ink and progress for that cell reset |
+| F2.4 | A cell waits for the whole letter (every part: hamza, dots, the end of each stroke), on the same path and arrows as the big pad; a touch on the letter under the ✕ corner draws; scrolling keeps the writing | B18 |
 | F3.1 | The child builds a word from letter tiles | correct order completes the word and flags step w |
 | F4.1 | Fatha, damma and kasra can be applied to a letter and heard | three marks shown, each speaks the syllable |
 | F4.2 | Sukoon and shadda are shown with examples | both marks reachable; shadda doubles the example |
@@ -218,7 +219,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 187 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 188 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 

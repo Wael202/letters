@@ -377,8 +377,11 @@ def main():
             pg.mouse.move(bx['x'] + pt[0] * bx['width'] / s, bx['y'] + pt[1] * bx['height'] / s + 2); pg.mouse.down()
             pg.mouse.move(bx['x'] + pt[0] * bx['width'] / s, bx['y'] + pt[1] * bx['height'] / s + 12, steps=3); pg.mouse.up()
             had = ev(pg, "document.querySelectorAll('#rgrid canvas')[0].getContext('2d').getImageData(0,0,40,40).data.length>0")
-            pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
-            return had
+            xb = pg.locator('#rgrid .x').first.bounding_box()  # the ✕ takes no touches itself: a touch in its corner, off the letter, clears
+            pg.mouse.click(xb['x'] + xb['width'] / 2, xb['y'] + xb['height'] / 2); pg.wait_for_timeout(100)
+            left = ev(pg, "(()=>{const c=document.querySelectorAll('#rgrid canvas')[0],d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>0)n++;return n})()")
+            ev(pg, "rowsBuild()"); empty = ev(pg, "(()=>{const c=document.querySelectorAll('#rgrid canvas')[0],d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>0)n++;return n})()")
+            return had and left == empty, {'ink_after_clear': left, 'empty_cell': empty}
 
         @check('B17', 'F1.7', 'Letter forms: trace each letter alone, at the start, middle and end; non-joining letters alone and end only; the guide follows the joined shape; a form is saved but is not a mastery step; in middle and end forms stroke 1 starts at the right join on the writing line (not a tail further right, ـع) and goes up the stick or round the loop before the tail (ـد ـو ـل ـمـ ـب); the loop of ـص on the line goes over the top to the right, the loop of ـفـ ـقـ to the left; each example shows the letter in that very shape (رَقْم is not ـقـ); each leg of a stroke (up a stick, back down) has its own number; ـهـ: the upper loop before the lower; no two arrows on top of each other and no way back over itself (ـو ـع); ـطـ: 1 the line, 2 the bowl from the left over to the right, 3 the stick from the top')
         def _():
@@ -406,6 +409,36 @@ def main():
                P.prog['ب']=JSON.parse(op);P.forms=JSON.parse(ofs);fm=of;cur=oc;paintPicker();setup();
                return {n,nd,nh,diff:Math.abs(mm-mi)>mi*.1,gm,ex,saved,t:!!t,right:right.filter(x=>x!==1),head:head.filter(x=>x!==1)}}""")
             return r['n'] == 4 and r['nd'] == 2 and r['nh'] == 1 and r['diff'] and r['gm'] > 5 and r['ex'].startswith('مثل') and r['saved'] == 1 and not r['t'] and r['right'] == [] and r['head'] == [], r
+
+        @check('B18', 'F2.4', 'Practice rows wait for the whole letter: أ without its hamza, or a stroke stopped early, is not accepted; the full letter is, in every form, fast or slow; a touch on a letter part under the ✕ corner draws (dots of ة) instead of clearing; scrolling (a height-only resize) keeps the writing')
+        def _():
+            def trace(cell, chs, s, step=1):
+                ev(pg, "document.querySelectorAll('#rgrid canvas')[%d].scrollIntoView({block:'center'})" % cell)
+                bx = pg.locator('#rgrid canvas').nth(cell).bounding_box()
+                for ch in chs:
+                    pg.mouse.move(bx['x'] + ch[0][0] * bx['width'] / s, bx['y'] + ch[0][1] * bx['height'] / s); pg.mouse.down()
+                    for q in ch[1:][::step] + [ch[-1]]:
+                        pg.mouse.move(bx['x'] + q[0] * bx['width'] / s, bx['y'] + q[1] * bx['height'] / s, steps=2)
+                    pg.mouse.up()
+                return ev(pg, "document.querySelectorAll('#rgrid .cell')[%d].classList.contains('ok')" % cell)
+            out = {}
+            for L, F in (('أ', 'i'), ('ة', 'i'), ('ب', 'm'), ('ط', 'i'), ('ي', 'e')):
+                close_ov(pg); ev(pg, "([c,f])=>{cur=LET.findIndex(l=>l.ch===c);fm=f;setup();rowsBuild();mode(2)}", [L, F]); pg.wait_for_timeout(200)
+                i = ev(pg, "({s:RW.s,SUB:RW.SUB.map(c=>c.map(q=>[q.x,q.y]))})"); s = i['s']; sub = i['SUB']
+                main = max(sub, key=len)
+                out[L + F] = {'full': trace(3, sub, s), 'fast': trace(6, sub, s, 2), 'main_only': trace(9, [main], s) if len(sub) > 1 else False,
+                              'stopped': trace(4, [c[:max(1, int(len(c) * .5))] for c in sub], s)}
+            ev(pg, "fm='i';cur=0;setup()")
+            # resize with the same width (the phone's bars hiding while scrolling) keeps the ink of a cell
+            close_ov(pg); ev(pg, "rowsBuild();mode(2)"); pg.wait_for_timeout(200)
+            i = ev(pg, "({s:RW.s,SUB:RW.SUB.map(c=>c.map(q=>[q.x,q.y]))})")
+            trace(0, [i['SUB'][-1]], i['s'])
+            ink = "(()=>{const c=document.querySelectorAll('#rgrid canvas')[0],d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>0)n++;return n})()"
+            before = ev(pg, ink); vp = pg.viewport_size
+            pg.set_viewport_size({'width': vp['width'], 'height': vp['height'] - 60}); pg.wait_for_timeout(200)
+            after = ev(pg, ink); pg.set_viewport_size(vp); pg.wait_for_timeout(200)
+            ok = all(v['full'] and v['fast'] and not v['main_only'] and not v['stopped'] for v in out.values())
+            return ok and after == before, {'forms': out, 'ink_before_resize': before, 'after': after}
 
         @check('B16', 'F1.3', 'The arrow for ha starts at the top and goes round the right side first, then back up the left')
         def _():

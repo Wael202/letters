@@ -222,3 +222,10 @@ The owner found the look basic next to other apps. Three directions were drawn o
 
 ## 15 Dec 2026: رُزّ → أَرُزّ (version 2026-12-15.3)
 The owner corrected the shadda word «رُزّ» 🍚 to «أَرُزّ». It still carries shadda on ز.
+
+## 15 Dec 2026: practice rows wait for the whole letter (version 2026-12-15.4)
+The owner found a practice cell of أ turning green after only the stem, before the letter was fully traced.
+- Cause: each cell built its own path from the small picture, and in a small cell the hamza merged into the stem, so the stem alone passed.
+- Now the cells use the same path and arrows as the big pad (scaled), and a cell is accepted only when 90% of the path, every part (the hamza, each dot) and the end of every stroke are traced.
+- Also fixed: the ✕ clear button's touch area covered the top of some letters (the dots of ة, the top of ط), so touching there wiped the cell. Now a touch on the letter always draws; the ✕ corner clears only off the letter.
+- Also fixed: on a phone, scrolling (the browser bars showing or hiding) redrew the page and wiped the rows. Only a change of width redraws now.
