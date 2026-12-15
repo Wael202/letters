@@ -229,3 +229,6 @@ The owner found a practice cell of أ turning green after only the stem, before 
 - Now the cells use the same path and arrows as the big pad (scaled), and a cell is accepted only when 90% of the path, every part (the hamza, each dot) and the end of every stroke are traced.
 - Also fixed: the ✕ clear button's touch area covered the top of some letters (the dots of ة, the top of ط), so touching there wiped the cell. Now a touch on the letter always draws; the ✕ corner clears only off the letter.
 - Also fixed: on a phone, scrolling (the browser bars showing or hiding) redrew the page and wiped the rows. Only a change of width redraws now.
+
+## 15 Dec 2026: stickers card (version 2026-12-15.5)
+The owner could not tell what the sticker at the bottom of «أصدقائي» was, or reach it. Stickers now sit in a card at the top: «🎁 ملصقاتي» with a count (e.g. 3/30), the newest sticker shown big, a line on how to win one, and a button for each sticker that shows it big when tapped. The friends grid follows with its own line.

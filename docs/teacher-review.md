@@ -76,3 +76,9 @@ No new Arabic was added. The English translations of the interface (the `EN` tab
 
 ## Letter-friend characters (proposed, 15 Dec 2026)
 The 30 names in the table in `docs/illustrator-brief.md` (أَرْنَب، بَطَّة، تُفَّاحَة، ثَعْلَب، جَمَل، حِصَان، خَرُوف، دُبّ، ذُرَة، رُمَّان، زَرَافَة، سَمَكَة، شَمْس، صَقْر، ضِفْدَع، طَاوُوس، ظَرْف، عُصْفُور، غَزَال، فِيل، قِطَّة، كَلْب، لَيْمُون، مَوْز، نَحْلَة، هُدْهُد، وَرْدَة، يَمَامَة). Not in the app yet; check before drawing.
+
+## Interface text added 15 Dec 2026 (stickers card)
+- 🎁 ملصقاتي
+- اضغط على ملصق لتراه كبيرًا.
+- أكمل مهمة اليوم لتفتح صندوقًا فيه ملصق جديد.
+- 🐾 أصدقاء الحروف: أتقن حرفًا ليستيقظ صديقه
