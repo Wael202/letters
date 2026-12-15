@@ -1811,6 +1811,40 @@ def main():
                for(const [ch] of MCH)if(ch!=='x')run(ch,nqLesson);for(const k of Object.keys(RULES))run(k,rLesson);return {bad,cnt}}""")
             return r['bad'] == [] and all(v >= 5 for v in r['cnt'].values()), r
 
+        @check('P09', 'N4', 'Parents can turn listening off per child (dashboard, behind the gate): no recogniser starts, the speaking step is skipped, never blocked; turning it on asks again')
+        def _():
+            r = ev(pp, """()=>{pgOk=Date.now();dash(PR.active);const txt=document.getElementById('ovc').innerText,has=/Apple أو Google/.test(txt);
+               document.getElementById('dmic').click();const off=[P.nol,P.nomic,document.getElementById('dmic').textContent.includes('متوقف')];
+               document.getElementById('ov').hidden=true;window.__srCalls=0;const out=document.createElement('div');listen(['بَاء'],out,()=>{});
+               const skip=[window.__srCalls,/تخطّينا/.test(out.textContent)];
+               pgOk=Date.now();dash(PR.active);document.getElementById('dmic').click();const on=[P.nol,P.nomic];pgOk=0;document.getElementById('ov').hidden=true;
+               return {has,off,skip,on}}""")
+            return r['has'] and r['off'] == [True, True, True] and r['skip'] == [0, True] and r['on'] == [False, False], r
+
+        @check('P10', 'N14', 'Large text (dashboard, per device) zooms the page 15%: no sideways scroll at 360/390/430, and tracing still works with a real pointer')
+        def _():
+            out = []
+            for w in (360, 390, 430):
+                pz = new_page(b, w=w)
+                ev(pz, "localStorage.setItem('harf-fs','l')"); pz.reload(); pz.wait_for_timeout(700)
+                r = ev(pz, "(()=>{document.getElementById('ov').hidden=true;const sw=[];for(const l of [1,2,3,4]){level(l);sw.push(document.documentElement.scrollWidth)}level(1);return [FSL,getComputedStyle(document.body).zoom,Math.max(...sw)]})()")
+                tr = None
+                if w == 390:
+                    pz.locator('#letters button').nth(0).click(); pz.wait_for_timeout(200)
+                    ev(pz, "document.getElementById('pad').scrollIntoView()")
+                    chains = ev(pz, "(()=>{if(!AR)AR=post(chains(G,startFor(G,st),S));return AR.map(c=>c.map(p=>[p.x,p.y]))})()")
+                    bx = pz.locator('#pad').bounding_box(); S = ev(pz, "S")
+                    for ch in chains:
+                        pz.mouse.move(bx['x'] + ch[0][0] * bx['width'] / S, bx['y'] + ch[0][1] * bx['height'] / S); pz.mouse.down()
+                        for q in ch[1:]:
+                            pz.mouse.move(bx['x'] + q[0] * bx['width'] / S, bx['y'] + q[1] * bx['height'] / S, steps=2)
+                        pz.mouse.up()
+                    pz.wait_for_timeout(300); tr = ev(pz, "ok")
+                out.append((w, r, tr))
+                pz.context.close()
+            CUR['page'], CUR['errs'] = pp, pp.__errs
+            return all(o[1][0] is True and str(o[1][1]) in ('1.15',) and o[1][2] <= o[0] for o in out) and out[1][2] is True, out
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():

@@ -136,7 +136,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N1 | Performance | The page is ready in under 2 seconds and a tap responds in under 100 ms | headless load time; tap to DOM change |
 | N2 | Size | One file under 600 KB (raised from 250 KB, owner, 13 Dec 2026) | file size |
 | N3 | Offline | After one visit every screen works without a network | service worker cache list; no external requests |
-| N4 | Privacy | No account, no analytics, no data leaves the device | network log shows no outgoing requests |
+| N4 | Privacy | No account, no analytics; the app sends nothing off the device. Only pronunciation practice uses the device's speech service (disclosed; parents can turn it off per child) | network log shows no outgoing requests; listening switch test (P09) |
 | N5 | Child safety | No ads, links out or chat; adult areas behind a question | search for external links; gate test |
 | N6 | Accessibility | Tap targets at least 44 px; buttons have text or a label; contrast follows the theme | measured sizes; label check |
 | N7 | Layout | Works at 360 to 430 px wide, portrait, without horizontal scroll | width test at 360, 390, 430 |
@@ -145,6 +145,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N10 | Content quality | All Arabic words, vowel marks and rules are reviewed by an Arabic teacher | review sign-off, not testable by script |
 | N11 | Motion | Confetti and animations respect the reduced-motion setting | setting check |
 | N12 | Audio | Sounds never autoplay without a tap | speech starts only after a user action |
+| N14 | Larger text | A per-device large text option enlarges the whole interface by 15% without sideways scroll, and tracing still works | P10 at 360, 390, 430 px |
 | N13 | Numbers | Numbers are shown in English digits (1 2 3), never Arabic-Indic (١ ٢ ٣) | page text and stroke numbers use 0-9 (A17) |
 
 ## 4. Improvement roadmap
@@ -160,24 +161,35 @@ The roadmap runs in four phases over about 12 weeks, and each phase ends at a ga
 
 Phase 1 makes the current app trustworthy, phase 2 improves learning and the habit loop, phase 3 covers children's safety and privacy, and phase 4 prepares the launch.
 
-| ID | Improvement | Area | Value | Effort | Phase |
-| --- | --- | --- | --- | --- | --- |
-| I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 |
-| I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
-| I3 | Native speech recognition inside the iOS app (wired, F5.7; checked against the plugin and Capacitor source, not yet run on a real iPhone) | Learning | High | Medium | 1 |
-| I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
-| I5 | Adaptive review that brings back weak letters and words (built in the live page; fed by all mistake sources in phase 2 round 1) | Learning | High | Medium | 2 |
-| I6 | Daily challenge: one set puzzle a day with a bigger prize (built in the live page) | Habit | High | Low | 2 |
-| I7 | Weekly goal and local reminders (built in phase 2 round 1; iOS reminder untested on a device) | Habit | High | Medium | 2 |
-| I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
-| I9 | More Noorani lessons (no Quranic text, nothing that needs a teacher's recitation) | Learning | Medium | High | 2 |
-| I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
-| I11 | Parent gate with a PIN option and a short lock-out (built, F13.6) | Safety | Medium | Low | 3 |
-| I12 | Progress backup and restore through a file (built, F13.5; voice clips not included) | Safety | Medium | Low | 3 |
-| I13 | Accessibility: VoiceOver labels, larger text, reduced motion (partly built: labels, dialogs, live toasts, Escape; larger text not yet) | Safety | Medium | Medium | 3 |
-| I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
-| I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
-| I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
+Status as of 15 Dec 2026 (version 2026-12-15.1):
+
+| ID | Improvement | Area | Value | Effort | Phase | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 | Partly: the owner tests on iPhone and Mac through the app link (voice reviews for Majed and Mariam done); microphone and recording need the downloaded file or the iOS app |
+| I2 | Arabic teacher reviews the words, stories and rules | Learning | High | Medium | 1 | Open: pack ready in `docs/teacher-review.pdf` (262 words, 27 stories) |
+| I3 | Native speech recognition inside the iOS app (F5.7) | Learning | High | Medium | 1 | Built; not yet run on a real iPhone |
+| I4 | Split the single file into modules | Engineering | Medium | Medium | 1 | Deferred: file about 380 KB of 600 KB; the 184-check suite runs on every change |
+| I5 | Adaptive review fed by all mistakes | Learning | High | Medium | 2 | Done |
+| I6 | Daily challenge | Habit | High | Low | 2 | Done |
+| I7 | Weekly goal and local reminders | Habit | High | Medium | 2 | Done (iOS reminder untested on a device) |
+| I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 | Open: needs a reference book or teacher |
+| I9 | More Noorani lessons (no Quranic text, nothing needing recitation) | Learning | Medium | High | 2 | Done: 17 lessons in 6 stages; 24 letter slots hidden until words are approved |
+| I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 | Drafted: `docs/privacy-policy.md`, `docs/kids-category-checklist.md`; in-app privacy note and per-child listening switch built |
+| I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 | Done; re-locks on close, two questions when the code is forgotten |
+| I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 | Done (the download does not work inside the Claude app viewer, only in the web app or iOS app) |
+| I13 | Accessibility: labels, larger text, reduced motion | Safety | Medium | Medium | 3 | Done in code (🔠 large text, pen names, labels); VoiceOver pass on a real device open |
+| I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 | Open |
+| I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 | Open |
+| I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 | Open (would change the privacy policy) |
+| I17 | Language: Arabic + English interface and English voice prompts for families abroad | Reach | High | Medium | 2 | Done (F20) |
+| I18 | Parent guide and English word meanings (option 2 of the language plan) | Reach | Medium | Medium | 3 | Open: waiting for the owner |
+
+**Next round (proposed):**
+1. Owner: teacher review (I2), publisher permission, and one session on a real iPhone with the downloaded file or a TestFlight build (I1, I3, VoiceOver for I13).
+2. Words for the 24 hidden Noorani letters once a teacher approves them.
+3. Voice review of the 41 new words (Majed and Mariam).
+4. Parent guide and English word meanings (I18), if the owner wants it.
+5. Store listing and pilot (I14, I15) after gate 1.
 
 ## 5. Implementation plans per feature
 
@@ -205,7 +217,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 184 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 186 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -231,7 +243,7 @@ Every requirement in section 2 maps to at least one automated check, 184 in tota
 | R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
 | M From the stories and daily-challenge branch | M01 to M26 | N6, F1.4, F3.1, F5.3 to F5.8, F6.1, F7.3, F9.7 to F9.9, F10.1, F13.5, F13.6, F14.2, F14.3, F15.4, F15.9 | button names and dialogs, letter-name forms, parent confirm, listening time limit, iOS plugin, old recordings, read-aloud, stage 4 structure and stars, backup and restore, gate lock-out and parent code, daily challenge, adaptive review, game audit, wobble on all letters |
 | L Language | L01 to L07 | F20 | first-run picker, existing families keep Arabic, both and English layouts at three widths, English spoken questions and 🔊 buttons, setting behind the gate |
-| P Fixes from the owner's test report | P01 to P08 | F12.1, F13.1, F13.6, F11.1, F5.1, F1.5, N8, F14.2 | mission counts a repeated step once, dashboard re-locks on close, two questions when the code is forgotten, a name is required, ✕ on sound check, pen colour names, messages below open panels, no Noorani letter without words |
+| P Fixes from the owner's test report, privacy and larger text | P01 to P10 | F12.1, F13.1, F13.6, F11.1, F5.1, F1.5, N8, F14.2, N4, N14 | mission counts a repeated step once, dashboard re-locks on close, two questions when the code is forgotten, a name is required, ✕ on sound check, pen colour names, messages below open panels, no Noorani letter without words |
 | H Layout and theme | H01 to H03 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -351,4 +363,6 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 - [ ] Send the word lists, stories and Noorani rules to an Arabic teacher: the pack is ready in `docs/teacher-review.pdf` (made by `scripts/review_pack.py`)
 - [ ] Re-run `tests/letter_friends_tests.py` after every change
 - [x] Move the project to Claude Code as a repository, with the test suite
-- [ ] Start phase 2 of the roadmap after gate 1
+- [x] Phase 2 features built (review, daily challenge, weekly goal, Noorani path, language)
+- [x] Phase 3 code: parent gate and code, backup, privacy note and listening switch, larger text
+- [ ] Phase 3 paperwork: finish `docs/privacy-policy.md` (contact details, public URL) and `docs/kids-category-checklist.md`

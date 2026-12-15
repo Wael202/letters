@@ -44,6 +44,12 @@ Words the device voice could not read were removed; these replace them so every 
 - [ ] فَخَّار 🏺 (shadda on خ, hats screen; replaces فَخّ)
 - [ ] ثوم 🧄 in word building (replaces ثلج)
 
+## Parent area text (15 Dec 2026)
+
+- [ ] «🎤 الميكروفون والخصوصية» and its note: «كل التقدّم والتسجيلات محفوظة على هذا الجهاز فقط: لا حساب ولا إعلانات ولا تتبّع. في تمرين النطق يُرسَل صوت الطفل إلى خدمة التعرّف على الكلام في الجهاز (Apple أو Google) لتحويله إلى نص، ولا يحفظه التطبيق. إذا أوقفت الاستماع تُتخطّى خطوة النطق.»
+- [ ] Buttons «🎤 الاستماع مفعّل لهذا الطفل» / «🔇 الاستماع متوقف لهذا الطفل», and the message «الاستماع متوقف من لوحة الأهل، تخطّينا هذه الخطوة»
+- [ ] «🔠 حجم النص»: «عادي» / «كبير»
+
 ## Noorani example words (14 Dec 2026)
 
 New words in `LEX` so more letters have examples in the madd, shadda and leen lessons. Please check the vowel marks, and that each word suits young children.

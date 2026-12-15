@@ -205,3 +205,10 @@ The owner ran a full crawl (all screens, phone and desktop, light and dark): no 
   دَائِرَة عَاصِفَة عَجُوز خُوذَة شُورْبَة طُوب مَحْظُوظ عُود غُورِيلَا حُقُول كُوب نُور زُهُور طَاوُوس مَفَاتِيح حِيتَان زِينَة نَشِيد نَظِيف عِيد صَغِير كِيس تِنِّين طَوِيل سِتَّة نَجَّار بَحَّار جَدّ مُؤَذِّن رُزّ خَسّ شَقَّة فَنَّان غَوَّاص تَيْس حَوْض دَوْلَاب رَوْضَة فَوْق قَوْس كَوْكَب.
   Left out: words the voice misread before (تُفَّاح، ذَيْل، فَخّ), and the weak picks (loanwords such as كَامِيرَا، سِيرْك، يُويُو، جِيب; regional or rare words such as صِيصَان، خِيزُرَان، رُضَّع، صَهِيل؛ hard to picture: جُذُور، نُزُول، بَثّ، هَيْكَل; وُضُوء; مُضِيفَة, whose picture is unclear).
 - Re-test (version 2026-12-14.6): 8 of 9 fixes confirmed. The new ✕ on Sound check shared its id with the OK button, so OK stopped closing the panel; OK now has its own id (fixed in 2026-12-14.7).
+
+## Plan update and phase 3 work (15 Dec 2026)
+The owner asked to check and update the plan and move on. Roadmap statuses are now in `docs/requirements-plans-test-report.md` §4.
+- Privacy: the dashboard has «🎤 الميكروفون والخصوصية»: a short note (everything stays on the device; pronunciation practice sends the child's voice to the device's speech service, Apple or Google, which the app does not keep) and a per-child switch to turn listening off. With listening off the speaking step is skipped, as with no microphone.
+- Larger text: «🔠 حجم النص» in the dashboard (per device): كبير enlarges the whole page by 15%. Checked at 360, 390 and 430 px; tracing still works.
+- Drafts for the owner: `docs/privacy-policy.md` and `docs/kids-category-checklist.md` (need contact details and a public URL before submission).
+
