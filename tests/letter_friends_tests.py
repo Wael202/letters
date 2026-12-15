@@ -1907,14 +1907,15 @@ def main():
             return (r['faces'] == 2 and r['data'] and r['ok'] and r['body'] == 'Cairo' and 'rgb' in r['sh']
                     and r['c3'] == '#6c4cf5' and 'Cairo' not in r['letter'].split(',')[0]), r
 
-        @check('H05', 'F17.4', 'Stickers are a clear card at the top of «أصدقائي» (count, how to win one, big view); tapping a sticker shows it big; with none yet the card explains how to win one')
+        @check('H05', 'F17.4', 'Stickers are a clear card at the top of «أصدقائي» (count, how to win one, big view); tapping a sticker shows it big; with none yet the card explains how to win one; no unicorn or rainbow stickers or avatars (saved ones become 🧸 ⚽)')
         def _():
             r = ev(pg, """()=>{const o=P.stk.slice();P.stk=['🦄','🚀'];pals();const c=document.getElementById('stk'),pl=document.querySelector('#ovc .pals');
                const first=c&&pl&&(c.compareDocumentPosition(pl)&Node.DOCUMENT_POSITION_FOLLOWING)>0,cnt=c.querySelector('.stkh span').textContent;
                const bs=[...c.querySelectorAll('.stkb')];bs[1].click();const big=document.getElementById('stkv').textContent,pr=bs[1].getAttribute('aria-pressed'),h=Math.round(bs[0].getBoundingClientRect().height);
                P.stk=[];pals();const none=document.getElementById('stk').innerText;P.stk=o;document.getElementById('ov').hidden=true;
-               return {first,cnt,big,pr,h,none:/مهمة اليوم/.test(none)}}""")
-            return r['first'] and r['cnt'] == '2/30' and r['big'] == '🚀' and r['pr'] == 'true' and r['h'] >= 44 and r['none'], r
+               const bad=STICK.concat(AVA).filter(x=>/🦄|🌈/.test(x)),o2=P.stk.slice();localStorage.setItem(KEY,JSON.stringify(Object.assign({},P,{stk:['🦄','🌈','🚀']})));loadP();const mig=P.stk.join('');P.stk=o2;save();
+               return {first,cnt,big,pr,h,none:/مهمة اليوم/.test(none),bad,mig}}""")
+            return r['first'] and r['cnt'] == '2/30' and r['big'] == '🚀' and r['pr'] == 'true' and r['h'] >= 44 and r['none'] and r['bad'] == [] and r['mig'] == '🧸⚽🚀', r
 
         # ------------------------------------------------------------------ I: end to end journeys
         # earlier pages are closed first: their stored data shares the browser's storage space and could make saves fail

@@ -469,7 +469,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-15.5';
+const APPV='2026-12-15.6';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
  [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5,
@@ -677,6 +677,7 @@ function langPick(){ov('<div class="top"><h1>🌐 اللغة<small>Language</sma
 const PKEY='harf-profiles';
 let PR={list:[],active:null};
 try{PR=JSON.parse(localStorage.getItem(PKEY))||PR}catch(e){}
+try{PR.list.forEach(p=>{if(p.av==='🦄')p.av='🐻'})}catch(e){}
 function savePR(){try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}}
 /* numbers are shown in English digits (owner, Dec 2026); older saved names with Arabic-Indic digits are converted */
 if(PR.list)PR.list.forEach(x=>{if(x.name)x.name=String(x.name).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632)});
@@ -686,9 +687,12 @@ if(!PR.list.some(x=>x.id===PR.active))PR.active=PR.list[0].id;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='harf-v1:'+PR.active,GOAL=5,COL=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c','#e85d9a','#4c9be8'];
 const PRAISE=['أحسنت!','رائع!','ممتاز!','برافو!','يا سلام!'];
-const STICK=['🦄','🚀','🌈','🍭','🎈','🐳','🦋','🌟','🎨','🏰','🐼','🍓','🎸','🐙','🦖','🛸','🍉','🐬','🎠','🦊','🐢','🌻','🎡','🐝','🧸','🍦','🐧','🦜','🎪','🦁'];
+/* no unicorns or rainbows (owner, 15 Dec 2026); old ones are swapped in saved data by NOUNI */
+const STICK=['🧸','🚀','⚽','🍭','🎈','🐳','🦋','🌟','🎨','🏰','🐼','🍓','🎸','🐙','🦖','🛸','🍉','🐬','🎠','🦊','🐢','🌻','🎡','🐝','🐞','🍦','🐧','🦜','🎪','🦁'];
 let P={pen:'auto',prog:{},nomic:false,xp:0,days:{},letters:[],stk:[],chests:0},AC=null,tt=0;
+const NOUNI={'🦄':'🧸','🌈':'⚽'};
 function loadP(){try{const s=localStorage.getItem(KEY);if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
+ if(Array.isArray(P.stk))P.stk=P.stk.map(x=>NOUNI[x]||x);
  LET.forEach((l,i)=>{if(P.letters.includes(l.ch))done.add(i)});hud()}
 function save(){P.letters=[...done].map(i=>LET[i].ch);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -1036,7 +1040,7 @@ function prReview(){PRV.run=false;if(PRV.sec==='f')return pfxView();const M=prMa
   try{navigator.clipboard.writeText(txt).then(()=>toast('📋 نُسخت النتائج: ❌ '+bad.length),show)}catch(e){show()}}}
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name;['bav','hav'].forEach(i=>{const v=$(i);if(v)v.textContent=a.av})}
 /* avatars: 6 girls, 6 boys (the child's friend in the Letters screen), then animals and shop friends */
-const AVG=['👧','👧🏻','👧🏽','👧🏾','👸','🦸‍♀️'],AVB=['👦','👦🏻','👦🏽','👦🏾','🤴','🦸‍♂️'],AVA=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'];
+const AVG=['👧','👧🏻','👧🏽','👧🏾','👸','🦸‍♀️'],AVB=['👦','👦🏻','👦🏽','👦🏾','🤴','🦸‍♂️'],AVA=['🦁','🐼','🦊','🐰','🐯','🐸','🐻','🐵'];
 function profiles(){
  ov('<div class="top"><h1>من يلعب الآن؟<small>Who is playing?</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="prl"></div>');
  const l=$('prl');

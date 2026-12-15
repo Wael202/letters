@@ -232,3 +232,6 @@ The owner found a practice cell of أ turning green after only the stem, before 
 
 ## 15 Dec 2026: stickers card (version 2026-12-15.5)
 The owner could not tell what the sticker at the bottom of «أصدقائي» was, or reach it. Stickers now sit in a card at the top: «🎁 ملصقاتي» with a count (e.g. 3/30), the newest sticker shown big, a line on how to win one, and a button for each sticker that shows it big when tapped. The friends grid follows with its own line.
+
+## 15 Dec 2026: no unicorns or rainbows (version 2026-12-15.6)
+The owner does not want unicorn or rainbow pictures. Stickers: 🦄 → 🧸 (now the first sticker), 🌈 → ⚽ (the later 🧸 became 🐞). Avatar 🦄 → 🐻. Stickers and avatars already saved on a device are swapped when the app opens.
