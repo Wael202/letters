@@ -469,18 +469,18 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-16.2';
+const APPV='2026-12-16.3';
 /* once (16 Dec 2026): the owner's saved way 3 for مَوْز did not fix «mooz»; drop it so the built-in fix below applies */
 try{if(!localStorage.getItem('harf-mig-mawz')){const I=JSON.parse(localStorage.getItem('harf-pitem')||'{}');
  for(const k of Object.keys(I))if(k.replace(/[\u064B-\u0652]/g,'')==='موز')delete I[k];localStorage.setItem('harf-pitem',JSON.stringify(I));localStorage.setItem('harf-mig-mawz','1')}}catch(e){}
-const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'مَاوْز'}],
+const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'mawz'}],
  /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
  [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5,
   'بٌ':'boon','بَا':1,'ثٌ':5,'جٌ':'jon','جُو':'jo','دٍ':'den','دٌ':'don','رُو':'ro','زٌ':5,'شَ':5,'صٍ':5,'صٌ':5,'عٌ':5,'عٍ':4,'قٌ':5,'لًا':5,'لٌ':'lun','نٌ':5,'هُ':5,
   'صَغَّرَ':4,'فَخَّار':4,'صَقْر':1,'فُسْتَان':1,'بَطَّة':4,'بَاب':1}],
  /* Majed compact, words review (239 ✅): */
- /* مَوْز: the iPhone voice said «mooz» (owner, 16 Dec 2026); a long a before the w keeps «maw» */
- [/\.compact\.ar-001\.Maged/i,Object.assign({'مَوْز':'مَاوْز','رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
+ /* مَوْز: the iPhone voice said «mooz» (owner, 16 Dec 2026); «مَاوْز» made the a too long; Latin «mawz» (like «qobaah», «laam» that work on this voice) */
+ [/\.compact\.ar-001\.Maged/i,Object.assign({'مَوْز':'mawz','رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
   /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */
   'تِي':5,'تُو':5,'ثُو':5,'حُو':5,'خُو':5,'دِي':5,'دُو':5,'رُو':5,'زُو':5,'سِي':5,'سُو':5,'شُو':5,'ضِي':5,'ضُو':5,'طِي':5,'طُو':5,'قِطَّةٌ':0,
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
