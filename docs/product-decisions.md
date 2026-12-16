@@ -235,3 +235,6 @@ The owner could not tell what the sticker at the bottom of «أصدقائي» wa
 
 ## 15 Dec 2026: no unicorns or rainbows (version 2026-12-15.6)
 The owner does not want unicorn or rainbow pictures. Stickers: 🦄 → 🧸 (now the first sticker), 🌈 → ⚽ (the later 🧸 became 🐞). Avatar 🦄 → 🐻. Stickers and avatars already saved on a device are swapped when the app opens.
+
+## 16 Dec 2026: مَوْز with Mariam (version 2026-12-16.1)
+The owner's review marked مَوْز ❌ with Mariam (Enhanced) and chose way 3 (sent without vowel marks). Saved in VFIX for Mariam.

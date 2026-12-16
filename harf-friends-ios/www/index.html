@@ -469,12 +469,12 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-15.6';
+const APPV='2026-12-16.1';
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5}],
  /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
  [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5,
   'بٌ':'boon','بَا':1,'ثٌ':5,'جٌ':'jon','جُو':'jo','دٍ':'den','دٌ':'don','رُو':'ro','زٌ':5,'شَ':5,'صٍ':5,'صٌ':5,'عٌ':5,'عٍ':4,'قٌ':5,'لًا':5,'لٌ':'lun','نٌ':5,'هُ':5,
-  'صَغَّرَ':4,'فَخَّار':4,'صَقْر':1,'فُسْتَان':1,'بَطَّة':4,'بَاب':1}],
+  'صَغَّرَ':4,'فَخَّار':4,'صَقْر':1,'فُسْتَان':1,'بَطَّة':4,'بَاب':1,'مَوْز':2}],
  /* Majed compact, words review (239 ✅): */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
   /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */
