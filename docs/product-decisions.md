@@ -236,5 +236,5 @@ The owner could not tell what the sticker at the bottom of «أصدقائي» wa
 ## 15 Dec 2026: no unicorns or rainbows (version 2026-12-15.6)
 The owner does not want unicorn or rainbow pictures. Stickers: 🦄 → 🧸 (now the first sticker), 🌈 → ⚽ (the later 🧸 became 🐞). Avatar 🦄 → 🐻. Stickers and avatars already saved on a device are swapped when the app opens.
 
-## 16 Dec 2026: مَوْز with Mariam (version 2026-12-16.1)
-The owner's review marked مَوْز ❌ with Mariam (Enhanced) and chose way 3 (sent without vowel marks). Saved in VFIX for Mariam.
+## 16 Dec 2026: مَوْز on the iPhone voice (version 2026-12-16.2)
+The owner's review marked مَوْز ❌: the iPhone voice (Majed) says «mooz», and way 3 did not fix it. Version 16.1 had wrongly saved way 3 for Mariam; that is undone. Now Majed (compact and super-compact) is sent مَاوْز (a long a before the w), to give «mawz». Needs the owner's listening check.
