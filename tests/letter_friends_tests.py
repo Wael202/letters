@@ -875,10 +875,18 @@ def main():
             sl = [x[1] for x in r]
             return sl[:3] == [0.4, 0.4, 0.4] and sl[3:] == [0.8, 0.8, 0.8], r
 
-        @check('D23', 'F14.3', 'Syllables say tanween as نون (بٍ -> بِنْ), whole words go as written (بَيْتٍ); sentences and story words stop on the last word (الْبَابُ كَبِيرْ); screen text unchanged')
+        @check('D38', 'F14.3', 'Every tanween in the app is said, not dropped: each single word or syllable with tanween (the Noorani tanween lesson, its comparisons, the word lists, 600+ items) goes to the voice ending in نْ (حِفْظٌ -> حِفْظُنْ); a voice fix the parent confirmed still wins')
+        def _():
+            r = ev(pg, """()=>{const sv=VOX;VOX=[];const TN=/[\u064B-\u064D]/,src=new Set(),add=w=>{w=String(w).trim();if(w&&!/\\s/.test(w)&&TN.test(w))src.add(w)};
+               LEX.forEach(([w])=>add(w));tnw().forEach(([w])=>add(w));RULES.tn.pos().forEach(([w])=>add(w));for(const l of LET)RULES.tn.cmp(l.ch).forEach(x=>{add(x[0]);add(x[1])});
+               const bad=[...src].filter(w=>!/\u0646\u0652$/.test(spokenText(w).normalize('NFC')));const h=spokenText('حِفْظٌ');
+               VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const kept=spokenText('نٍ');VOX=sv;return {n:src.size,bad:bad.slice(0,20),h,kept}}""")
+            return r['n'] > 500 and r['bad'] == [] and r['h'] == 'حِفْظُنْ' and r['kept'] == 'nen', r
+
+        @check('D23', 'F14.3', 'Syllables and single words say tanween as نون (بٍ -> بِنْ, بَيْتٍ -> بَيْتِنْ, owner 17 Dec 2026); sentences and story words stop on the last word (الْبَابُ كَبِيرْ); screen text unchanged')
         def _():
             r = ev(pg, """()=>{window.__spoken.length=0;['بٍ','بًا','بٌ','بَيْتٍ','قِطَّةً','قَوِيٌّ','الْبَابُ كَبِيرٌ','نَمِر'].forEach(w=>tts(w));tts('كَبِيرٌ',null,{waqf:1});tts('جَمِيلًا',null,{waqf:1});tts('بًا بٍ بٌ');tts('ثُومًا');return window.__spoken.map(x=>x.normalize('NFC'))}""")
-            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتٍ', 'قِطَّةً', 'قَوِيٌّ', 'الْبَابُ كَبِيرْ', 'نَمِرْ', 'كَبِيرْ', 'جَمِيلَا', 'بَنْ بِنْ بُنْ', 'ثُومًا']
+            want = ['بِنْ', 'بَنْ', 'بُنْ', 'بَيْتِنْ', 'قِطَّتَنْ', 'قَوِيُّنْ', 'الْبَابُ كَبِيرْ', 'نَمِرْ', 'كَبِيرْ', 'جَمِيلَا', 'بَنْ بِنْ بُنْ', 'ثُومَنْ']
             want = [unicodedata.normalize('NFC', w) for w in want]
             return r == want, r
 
