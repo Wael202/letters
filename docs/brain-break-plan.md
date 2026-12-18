@@ -53,7 +53,6 @@ has no fail state and adapts its difficulty. Shapes always differ in both colour
 | B6 | **نَفَس الفقاعة** Bubble breath | Calm down | A bubble grows for 4 seconds (breathe in) and shrinks for 4 (breathe out), 5 times | None; with reduced motion the bubble changes colour instead of size |
 
 First release was **B1, B2, B3**; B4 to B6 followed the same day.
-B4 to B6 in a second step.
 
 **Which game appears.** One game per break, rotating through the set so the child meets each skill. The child can
 tap «لعبة أخرى» once to swap. Difficulty is kept per game and moves up after two good rounds and down after one hard round.
