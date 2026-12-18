@@ -822,8 +822,8 @@ def main():
             pq = new_page(b, 360)
             ev(pq, "P.days[today()]=5;P.bb=null;bbInit()")
             bad = []
-            for k in ('m', 's', 'p'):
-                ev(pq, "P.bb.n=0;P.bb.lv.m=3;bbOpen('%s')" % k); pq.wait_for_timeout(100)
+            for k in ('m', 's', 'p', 'w', 'z', 'b'):
+                ev(pq, "P.bb.n=0;P.bb.lv.m=3;P.bb.lv.z=3;bbOpen('%s')" % k); pq.wait_for_timeout(100)
                 if ev(pq, "document.documentElement.scrollWidth-innerWidth") > 1: bad.append(k + ':scroll')
                 bad += ev(pq, """()=>[...document.querySelectorAll('#ovc button')].filter(x=>x.offsetParent&&(x.getBoundingClientRect().height<44||x.getBoundingClientRect().width<44)).map(x=>(x.className||x.id)+':'+Math.round(x.getBoundingClientRect().width))""")
             ev(pq, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash();document.getElementById('dbb').click()")
@@ -833,6 +833,54 @@ def main():
             errs = list(pq.__errs); pq.context.close()
             CUR['page'], CUR['errs'] = pg, pg.__errs
             return len(bad) == 0 and off and hidden and len(errs) == 0, [bad[:4], off, hidden, errs[:2]]
+
+        @check('G23', 'F18.11', 'Wait then tap: only the right fish score; level 3 flips the rule; misses and wrong taps never end the round')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let k=0;k<20;k++){const fs=goMake(lv),t=fs.filter(f=>f.t).length;
+               if(fs.length!==[10,12,12][lv-1])bad.push(lv+':n');if(t<fs.length*.3||t>fs.length*.5)bad.push(lv+':ratio'+t);
+               if(lv<3&&fs.some(f=>f.r!=='g'))bad.push(lv+':rule');if(lv===3&&(fs[0].r!=='g'||fs[11].r!=='n'))bad.push('3:flip')}
+               const a={t:true,r:'g'},b={t:false,r:'g'},c={t:true,r:'n'},d={t:false,r:'n'};if(!(goHit(a)&&!goHit(b)&&!goHit(c)&&goHit(d)))bad.push('hit');return bad}""")
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;P.days[today()]=5;P.coins=0;bbOpen('w');BB.go.ms=150")
+            wrong = False
+            for _i in range(60):
+                st = ev(pg, """(()=>{if(!BB.open)return 'end';const f=BB.go.fs[BB.go.i];if(f&&!f.done&&!goHit(f)&&!window.__w){window.__w=1;document.getElementById('bbfi').click();return 'w'}
+                   if(f&&goHit(f)&&!f.done)document.getElementById('bbfi').click();return BB.go.i})()""")
+                if st == 'end': break
+                if st == 'w': wrong = ev(pg, "BB.mist") == 1 and ev(pg, "BB.open")
+                pg.wait_for_timeout(120)
+            return len(r) == 0 and wrong and ev(pg, "[P.bb.n,P.coins]") == [1, 2], [r[:3], wrong, ev(pg, "[P.bb.n,P.coins]")]
+
+        @check('G24', 'F18.12', 'Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let k=0;k<20;k++){const q=zMake(lv);if(q.pc.length!==[3,5,4][lv-1])bad.push(lv+':n');
+               if(new Set(q.pc.map(x=>x.s)).size!==q.pc.length)bad.push(lv+':dup');if(q.pc.map(x=>x.s).sort().join()!==q.sh.map(x=>x.s).sort().join())bad.push(lv+':set');
+               if(lv<3&&q.sh.some(x=>x.rot))bad.push(lv+':rot');if(lv===3&&q.sh.some(x=>!x.rot))bad.push('3:norot')}return bad}""")
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;bbInit();P.days[today()]=5;P.coins=0;bbOpen('z')"); pg.wait_for_timeout(100)
+            ev(pg, "(()=>{const q=BB.z.q;zSel(0);zDrop(q.sh.findIndex(s=>s.s!==q.pc[0].s))})()")
+            wrong = ev(pg, "BB.mist") == 1 and ev(pg, "BB.z.got") == 0
+            ti = ev(pg, "BB.z.q.sh.findIndex(s=>s.s===BB.z.q.pc[0].s)")
+            a = pg.locator('.bbpc[data-i="0"]').bounding_box(); t = pg.locator('.bbsh[data-i="%d"]' % ti).bounding_box()
+            pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2); pg.mouse.down()
+            pg.mouse.move(t['x'] + t['width'] / 2, t['y'] + t['height'] / 2, steps=8); pg.mouse.up()
+            drag = ev(pg, "BB.z.got") == 1
+            for _b in range(2):
+                ev(pg, "(()=>{const q=BB.z.q;q.pc.forEach((p,i)=>{if(p.done)return;p.el.click();zSel(i);q.sh.find(s=>s.s===p.s&&!s.done).el.click()})})()")
+                pg.wait_for_timeout(900)
+            return len(r) == 0 and wrong and drag and ev(pg, "[P.bb.n,P.coins]") == [1, 2], [r[:3], wrong, drag, ev(pg, "[P.bb.n,P.coins]")]
+
+        @check('G25', 'F18.13', 'Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;bbInit();P.days[today()]=5;P.coins=0;bbOpen('b');BB.br.ms=120")
+            pg.wait_for_timeout(400)
+            waits = ev(pg, "BB.br.i===0&&!document.getElementById('bbub').classList.contains('in')")
+            ev(pg, "document.getElementById('brgo').click()"); pg.wait_for_timeout(1800)
+            done_ = ev(pg, "[P.bb.n,P.coins,P.bb.lv.b]") == [1, 2, 1]
+            pr = new_page(b, 360, reduced=True)
+            ev(pr, "P.days[today()]=5;P.bb=null;bbInit();bbOpen('b');BB.br.ms=2000;document.getElementById('brgo').click()"); pr.wait_for_timeout(200)
+            tr = ev(pr, "getComputedStyle(document.getElementById('bbub')).transform")
+            errs = list(pr.__errs); pr.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return waits and done_ and tr == 'none' and not errs, [waits, done_, tr, errs[:2]]
 
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')

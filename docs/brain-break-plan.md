@@ -1,7 +1,8 @@
 # Plan: "Next step or break" and Brain Break games (proposal)
 
-Status: first release built on 18 Dec 2026 with the owner's chosen defaults (section 9): B1 to B3, 2 coins, 2 a day,
-no mid-session offer, no spoken names. B4 to B6 and the open options are not built.
+Status: built on 18 Dec 2026 with the owner's chosen defaults (section 9): all six games B1 to B6, 2 coins, 2 a day,
+no mid-session offer, no spoken names. B4 fish show one at a time (no moving across the screen), and B5 accepts a drag or tap-then-tap.
+Tests G16 to G25.
 Proposed IDs: feature F18, roadmap item I17 (phase 2, "Teach and retain").
 
 ## 1. The idea in one paragraph
@@ -37,7 +38,7 @@ Rules:
 - Optional (owner to decide): a **mid-session break** offer after 15 minutes of continuous learning, even before the goal,
   with the same three buttons. Young children focus for short spans; a planned pause is better than quitting.
 
-## 4. Brain-break games (proposed set)
+## 4. Brain-break games (all six built)
 
 All games use shapes, colours and pictures, not letters, so the mind really changes task. Each round is about 2 minutes,
 has no fail state and adapts its difficulty. Shapes always differ in both colour and form, so colour-blind children can play.
@@ -51,7 +52,7 @@ has no fail state and adapts its difficulty. Shapes always differ in both colour
 | B5 | **ظلّ الشكل** Shadow match | Spatial reasoning | Drag a shape to its shadow; later rotated shadows | 3 shapes, 5 shapes, rotated shadows |
 | B6 | **نَفَس الفقاعة** Bubble breath | Calm down | A bubble grows for 4 seconds (breathe in) and shrinks for 4 (breathe out), 5 times | None; with reduced motion the bubble changes colour instead of size |
 
-Suggested first release: **B1, B2, B3** (they cover memory, flexibility and reasoning and reuse simple tap code).
+First release was **B1, B2, B3**; B4 to B6 followed the same day.
 B4 to B6 in a second step.
 
 **Which game appears.** One game per break, rotating through the set so the child meets each skill. The child can

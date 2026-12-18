@@ -34,9 +34,9 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Up to 3 child profiles per device.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 - After the daily goal the child chooses: keep learning, brain break («استراحة ذكية») or rest. The owner chose the suggested defaults (18 Dec 2026):
-  first games shape memory, switch the rule and what comes next; 2 coins per finished break; at most 2 breaks a day;
+  all six games are built (shape memory, switch the rule, what comes next, wait then tap, shadow match, bubble breath); 2 coins per finished break; at most 2 breaks a day;
   no 15-minute mid-session offer for now; no spoken colour or shape names yet. Plan: `docs/brain-break-plan.md`.
-- New Arabic labels for this feature (أُكْمِلُ التَّعَلُّمَ، اِسْتِرَاحَةٌ ذَكِيَّةٌ، أَرْتَاحُ، نَرَاكَ غَدًا and the game names) need teacher review.
+- New Arabic labels for this feature (أُكْمِلُ التَّعَلُّمَ، اِسْتِرَاحَةٌ ذَكِيَّةٌ، أَرْتَاحُ، نَرَاكَ غَدًا، خُذْ نَفَسًا، أَخْرِجِ الهَوَاءَ and the game names) need teacher review.
 
 ## Deferred or open (not started)
 

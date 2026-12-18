@@ -143,6 +143,17 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .bbcard{position:relative;width:140px;height:140px;margin:10px auto;border-radius:22px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.bbcue{position:absolute;top:4px;inset-inline-start:6px;font-size:24px}
 .bbdots{display:flex;gap:4px;justify-content:center;margin:6px 0}.bbdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bbdots i.on{background:#3bb6a5}
 .bbboxes,.bbopts{display:flex;gap:12px;justify-content:center;margin-top:10px}.bbbox,.bbo{min-width:96px;min-height:96px;border-radius:20px;border:3px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:6px}.bbo{border-style:solid}
+.bbsample{text-align:center;opacity:.9}
+.bbpond{position:relative;height:200px;border-radius:22px;background:linear-gradient(#bfe8f5,#7ccbe6);overflow:hidden;margin-top:6px}
+.bbfish{position:absolute;border:0;background:none;padding:4px;min-width:96px;min-height:72px;animation:swim 1.6s ease-in-out infinite alternate;transition:opacity .25s}
+.bbfish.got{opacity:0;transform:scale(1.3)}.bbfish.gone{opacity:0}@keyframes swim{to{translate:-14px 4px}}
+.bbzs,.bbzp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.bbsh,.bbpc{width:76px;height:76px;border-radius:18px;border:3px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
+.bbsh svg{opacity:.45}.bbsh.got svg{opacity:1}.bbsh.got{border-style:solid;border-color:#3bb6a5}.bbpc{border-style:solid;position:relative}.bbpc.sel{box-shadow:0 0 0 4px #7b5cff}
+.bbbw{height:230px;display:flex;align-items:center;justify-content:center}
+.bbub{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fd8ff 45%,#7b5cff);transition:transform 4s ease-in-out,background 1s;box-shadow:0 0 30px #7b5cff55}
+.bbub.in{transform:scale(1.8)}
+@media (prefers-reduced-motion:reduce){.bbub.in{transform:none;background:radial-gradient(circle at 35% 30%,#fff,#bff5dd 45%,#3bb6a5)}}
 .bbrow{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:12px 0}.bbq{font-size:32px;font-weight:800;width:36px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -807,18 +818,18 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
   bb.innerHTML='<span>'+(can?'🧩':goalMet()?'🌙':'🔒')+'</span><span><b>استراحة ذكية</b>'+(can?'لعبة قصيرة تريح العقل · '+(BBMAX-bbToday())+' متبقية اليوم':goalMet()?'غدًا استراحة جديدة':'أكمل مهمة اليوم لتفتحها')+'</span>';
   bb.onclick=()=>can?bbOpen():toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');el.appendChild(bb)}}
 /* ---------- NEXT STEP & BRAIN BREAK: after the daily goal the child chooses learn, brain break or rest ---------- */
-/* brain breaks: B1 shape memory bbMem(), B2 switch the rule bbSw(), B3 what comes next bbPat(); max BBMAX a day, BBPRIZE coins each */
-const BBMAX=2,BBPRIZE=2,BBG=['m','s','p'],BBN={m:'ذاكرة الأشكال',s:'بدّل القاعدة',p:'ما التالي؟'},BBK={m:'ذاكرة',s:'مرونة',p:'تفكير'};
+/* brain breaks: B1 shape memory bbMem(), B2 switch the rule bbSw(), B3 what comes next bbPat(), B4 wait then tap bbGo(), B5 shadow match bbZ(), B6 bubble breath bbBr(); max BBMAX a day, BBPRIZE coins each */
+const BBMAX=2,BBPRIZE=2,BBG=['m','s','p','w','z','b'],BBN={m:'ذاكرة الأشكال',s:'بدّل القاعدة',p:'ما التالي؟',w:'انتظر ثم المس',z:'ظلّ الشكل',b:'نفس الفقاعة'},BBK={m:'ذاكرة',s:'مرونة',p:'تفكير',w:'انتباه',z:'أشكال',b:'هدوء'};
 const SHN=['c','q','t','s','h','d'],SHC=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c'];
 function shp(s,c,z){z=z||56;const st=' fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"';
  const star=()=>{let p=[];for(let i=0;i<10;i++){const r=i%2?19:44,a=Math.PI*i/5-Math.PI/2;p.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
  const b={c:'<circle cx="50" cy="50" r="40"'+st+'/>',q:'<rect x="12" y="12" width="76" height="76" rx="8"'+st+'/>',t:'<polygon points="50,8 93,88 7,88"'+st+'/>',
-  s:'<polygon points="'+star()+'"'+st+'/>',h:'<path d="M50 88C20 66 5 46 14 28C24 9 45 13 50 30C55 13 76 9 86 28C95 46 80 66 50 88Z"'+st+'/>',d:'<polygon points="50,5 95,50 50,95 5,50"'+st+'/>'}[s];
+  s:'<polygon points="'+star()+'"'+st+'/>',h:'<path d="M50 88C20 66 5 46 14 28C24 9 45 13 50 30C55 13 76 9 86 28C95 46 80 66 50 88Z"'+st+'/>',d:'<polygon points="50,5 95,50 50,95 5,50"'+st+'/>',l:'<polygon points="15,8 45,8 45,60 88,60 88,92 15,92"'+st+'/>',m:'<path d="M70 8A42 42 0 1 0 70 92A52 52 0 0 1 70 8Z"'+st+'/>'}[s];
  return '<svg viewBox="0 0 100 100" width="'+z+'" height="'+z+'" aria-hidden="true">'+b+'</svg>'}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function bbInit(){const d={d:'',n:0,on:true,i:0,lv:{m:1,s:1,p:1},g:{m:0,s:0,p:0},h:{}};
  if(!P.bb||typeof P.bb!=='object')P.bb=d;for(const k in d)if(P.bb[k]==null||typeof P.bb[k]!==typeof d[k])P.bb[k]=d[k];
- ['m','s','p'].forEach(k=>{if(!(P.bb.lv[k]>=1&&P.bb.lv[k]<=3))P.bb.lv[k]=1;if(!(P.bb.g[k]>=0))P.bb.g[k]=0});return P.bb}
+ ['m','s','p','w','z','b'].forEach(k=>{if(!(P.bb.lv[k]>=1&&P.bb.lv[k]<=3))P.bb.lv[k]=1;if(!(P.bb.g[k]>=0))P.bb.g[k]=0});return P.bb}
 const goalMet=()=>(P.days[today()]||0)>=GOAL;
 const bbToday=()=>{const b=bbInit();return b.d===today()?b.n:0};
 const bbCan=()=>bbInit().on&&goalMet()&&bbToday()<BBMAX;
@@ -841,14 +852,16 @@ function rest(){const s=streak();
 let BB=null;
 function bbOpen(k){const b=bbInit();if(!bbCan())return toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');
  k=k||BBG[b.i%BBG.length];BB={k,sw:0,open:true,mist:0};bbFrame()}
-function bbFrame(){const k=BB.k,lv=bbInit().lv[k];
- ov('<div class="top"><h1>🧩 '+BBN[k]+'<small>استراحة ذكية · المستوى '+lv+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div><div id="bbg"></div>'
+function bbFrame(){const k=BB.k,lv=bbInit().lv[k];BB.tok=(BB.tok||0)+1;
+ ov('<div class="top"><h1>🧩 '+BBN[k]+'<small>استراحة ذكية'+(k==='b'?'':' · المستوى '+lv)+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div><div id="bbg"></div>'
  +(BB.sw?'':'<div class="row"><button class="btn alt" id="bbsw">🔄 لعبة أخرى</button></div>'));
- const x=$('ovx');x.onclick=()=>{BB.open=false;$('ov').hidden=true};
+ const x=$('ovx');x.onclick=()=>{BB.open=false;BB.tok++;$('ov').hidden=true};
  const s=$('bbsw');if(s)s.onclick=()=>{BB.sw=1;BB.k=BBG[(BBG.indexOf(BB.k)+1)%BBG.length];BB.mist=0;bbFrame()};
- ({m:bbMem,s:bbSw,p:bbPat})[k](lv)}
+ ({m:bbMem,s:bbSw,p:bbPat,w:bbGo,z:bbZ,b:bbBr})[k](lv)}
+/* run fn later only if the same game screen is still open */
+function bbLater(fn,ms){const tk=BB.tok;setTimeout(()=>{if(BB&&BB.open&&BB.tok===tk)fn()},ms)}
 function bbAdapt(k,good){const b=bbInit();if(good){if(++b.g[k]>=2){b.lv[k]=Math.min(3,b.lv[k]+1);b.g[k]=0}}else{b.lv[k]=Math.max(1,b.lv[k]-1);b.g[k]=0}}
-function bbEnd(good){const b=bbInit(),k=BB.k,t=today();bbAdapt(k,good);
+function bbEnd(good){const b=bbInit(),k=BB.k,t=today();if(k!=='b')bbAdapt(k,good);BB.tok++;
  if(b.d!==t){b.d=t;b.n=0}b.n++;b.i=BBG.indexOf(k)+1;b.h[t]=(b.h[t]||0)+1;
  Object.keys(b.h).forEach(d=>{if(Date.now()-new Date(d).getTime()>30*864e5)delete b.h[d]});
  BB.open=false;addCoins(BBPRIZE);confetti(40);chime(2);toast('+'+BBPRIZE+' 🪙 '+PRAISE[Math.random()*PRAISE.length|0]);nextStep(true)}
@@ -864,7 +877,7 @@ function bbFlip(i){const M=BB.mem,el=document.querySelector('.bbc[data-i="'+i+'"
  if(!M||M.lock||!el||el.classList.contains('up'))return;const c=M.cards[i];el.classList.add('up');el.innerHTML=shp(c.s,c.c,52);M.open.push(i);
  if(M.open.length<2)return;const[a,b]=M.open;M.open=[];
  if(M.cards[a].s===M.cards[b].s){chime(1);[a,b].forEach(j=>document.querySelector('.bbc[data-i="'+j+'"]').classList.add('got'));
-  if(++M.got===M.np)setTimeout(()=>bbEnd(BB.mist<=M.np*1.5),700)}
+  if(++M.got===M.np)bbLater(()=>bbEnd(BB.mist<=M.np*1.5),700)}
  else{BB.mist++;M.lock=true;setTimeout(()=>{[a,b].forEach(j=>{const e=document.querySelector('.bbc[data-i="'+j+'"]');if(e){e.classList.remove('up');e.innerHTML='?'}});M.lock=false},800)}}
 /* ----- B2 switch the rule: sort by colour, then by shape (purple and yellow differ in lightness for colour-blind children) ----- */
 const SWT=[{s:'s',c:'#7b5cff'},{s:'h',c:'#ffbf3c'}];
@@ -897,7 +910,59 @@ function patDraw(){const T=BB.pat,q=T.q=patMake(T.lv),g=$('bbg');
 function patPick(o,el){const T=BB.pat,u=T.q.opts[o];
  if(u.s!==T.q.ans.s||u.c!==T.q.ans.c){BB.mist++;wob(el);return}
  chime(1);$('bbrw').lastChild.outerHTML='<span>'+shp(u.s,u.c,36)+'</span>';
- setTimeout(()=>{if(!BB.open)return;if(++T.r>=T.n)bbEnd(BB.mist<=2);else patDraw()},600)}
+ bbLater(()=>{if(++T.r>=T.n)bbEnd(BB.mist<=2);else patDraw()},600)}
+/* ----- B4 wait, then tap: tap only the striped green fish; at level 3 the rule flips to "every fish except it" ----- */
+function fish(c,st,z){z=z||88;return '<svg viewBox="0 0 120 80" width="'+z+'" height="'+(z*2/3|0)+'" aria-hidden="true"><polygon points="98,40 118,18 118,62" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"/><ellipse cx="55" cy="40" rx="46" ry="28" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"/>'
+ +(st?'<path d="M44 15v50M60 13v54M76 17v46" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'')+'<circle cx="26" cy="34" r="6" fill="#fff"/><circle cx="25" cy="34" r="3" fill="#222"/></svg>'}
+const GOC=['#7b5cff','#ffbf3c'];
+function goMake(lv){const n=[10,12,12][lv-1],out=[];
+ for(let h=0;h<2;h++){const m=n/2,t=Math.floor(m*.5),a=shuf(Array.from({length:m},(x,i)=>i<t));a.forEach(x=>out.push({t:x,c:x?'#3bb6a5':GOC[Math.random()*2|0],r:lv>2&&h?'n':'g'}))}return out}
+const goHit=f=>f.r==='g'?f.t:!f.t;
+function bbGo(lv){BB.go={fs:goMake(lv),i:-1,ms:[1900,1500,1500][lv-1],miss:0,tm:0};goNext()}
+function goNext(){const G=BB.go,g=$('bbg');if(!g)return;clearTimeout(G.tm);G.i++;
+ if(G.i>=G.fs.length)return bbEnd(BB.mist+G.miss<=3);
+ const f=G.fs[G.i],prev=G.i?G.fs[G.i-1].r:f.r,rl=f.r==='g'?'المس السمكة الخضراء المخطّطة فقط':'المس كل سمكة إلا الخضراء المخطّطة';
+ g.innerHTML='<div class="bbrule'+(f.r==='g'?'':' sh')+'" id="bbrl">'+(f.r==='g'?'👆 ':'✋ ')+rl+'</div><div class="bbsample">'+fish('#3bb6a5',1,60)+'</div>'
+  +'<div class="bbpond" id="bbpd"><button class="bbfish" id="bbfi" style="inset-inline-start:'+(5+Math.random()*55|0)+'%;top:'+(10+Math.random()*90|0)+'px" aria-label="سمكة">'+fish(f.c,f.t)+'</button></div>'
+  +'<div class="bbdots">'+G.fs.map((x,i)=>'<i class="'+(i<G.i?'on':'')+'"></i>').join('')+'</div>';
+ if(f.r!==prev){toast('✋ الآن المس كل سمكة إلا الخضراء!');wob($('bbrl'))}
+ $('bbfi').onclick=goTap;const tk=BB.tok;
+ G.tm=setTimeout(()=>{if(!BB||BB.tok!==tk||!BB.open)return;if(goHit(f)&&!f.done)G.miss++;$('bbfi').classList.add('gone');G.tm=setTimeout(()=>{if(BB.tok===tk&&BB.open)goNext()},250)},G.ms)}
+function goTap(){const G=BB.go,f=G.fs[G.i],el=$('bbfi');if(!f||f.done)return;
+ if(goHit(f)){f.done=1;chime(1);el.classList.add('got');clearTimeout(G.tm);const tk=BB.tok;G.tm=setTimeout(()=>{if(BB.tok===tk&&BB.open)goNext()},350)}
+ else{f.done=1;BB.mist++;wob(el)}}
+/* ----- B5 shadow match: drag (or tap, then tap) each shape onto its shadow; level 3 shadows are turned ----- */
+function zMake(lv){const n=[3,5,4][lv-1],ss=shuf((lv>2?['t','h','l','m','s']:SHN).slice()).slice(0,n);
+ return{pc:ss.map((s,i)=>({s,c:SHC[i%4]})),sh:shuf(ss.map(s=>({s,rot:lv>2?[90,180,270][Math.random()*3|0]:0})))}}
+function bbZ(lv){BB.z={lv,b:0,nb:2};zDraw()}
+function zDraw(){const Z=BB.z,q=Z.q=zMake(Z.lv),g=$('bbg');Z.sel=null;Z.got=0;
+ const rs=(r,h)=>'<span style="display:inline-flex;transform:rotate('+r+'deg)">'+h+'</span>';
+ g.innerHTML='<div class="say" style="text-align:center">اسحب كل شكل إلى ظلّه'+(Z.lv>2?'، الظلّ مقلوب قليلًا 🔄':'')+' ('+(Z.b+1)+' / '+Z.nb+')</div>'
+  +'<div class="bbzs">'+q.sh.map((x,i)=>'<button class="bbsh" data-i="'+i+'" aria-label="ظل '+(i+1)+'">'+rs(x.rot,shp(x.s,'#3a3a4a',56))+'</button>').join('')+'</div>'
+  +'<div class="bbzp">'+q.pc.map((x,i)=>'<button class="bbpc" data-i="'+i+'" aria-label="شكل '+(i+1)+'">'+shp(x.s,x.c,56)+'</button>').join('')+'</div>';
+ q.sh.forEach((x,i)=>{x.el=g.querySelector('.bbsh[data-i="'+i+'"]');x.el.onclick=()=>zDrop(i)});
+ q.pc.forEach((x,i)=>{const el=x.el=g.querySelector('.bbpc[data-i="'+i+'"]');let o=null;
+  el.onpointerdown=e=>{if(x.done)return;zSel(i);o={x:e.clientX,y:e.clientY,m:0};try{el.setPointerCapture(e.pointerId)}catch(_){}};
+  el.onpointermove=e=>{if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;if(Math.hypot(dx,dy)>10)o.m=1;if(o.m){el.style.transform='translate('+dx+'px,'+dy+'px)';el.style.zIndex=5}};
+  el.onpointerup=e=>{if(!o)return;const m=o.m;o=null;el.style.transform='';el.style.zIndex='';if(!m)return;
+   el.style.visibility='hidden';const t=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';const s=t&&t.closest&&t.closest('.bbsh');if(s)zDrop(+s.dataset.i)};
+  el.onpointercancel=()=>{o=null;el.style.transform=''}})}
+function zSel(i){const Z=BB.z;Z.sel=i;Z.q.pc.forEach((x,j)=>x.el.classList.toggle('sel',j===i))}
+function zDrop(i){const Z=BB.z,q=Z.q,sh=q.sh[i];if(Z.sel==null||sh.done)return;const pc=q.pc[Z.sel];
+ if(pc.s!==sh.s){BB.mist++;wob(pc.el);return}
+ sh.done=pc.done=1;chime(1);sh.el.classList.add('got');sh.el.innerHTML='<span style="display:inline-flex;transform:rotate('+sh.rot+'deg)">'+shp(pc.s,pc.c,56)+'</span>';
+ pc.el.classList.remove('sel');pc.el.style.visibility='hidden';Z.sel=null;
+ if(++Z.got===q.pc.length){bbLater(()=>{if(++Z.b>=Z.nb)bbEnd(BB.mist<=2);else zDraw()},700)}}
+/* ----- B6 bubble breath: breathe in while the bubble grows, out while it shrinks; reduced motion changes colour only ----- */
+function bbBr(){BB.br={i:0,n:5,ms:4000};const g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">تنفّس مع الفقاعة، خمس مرات 🫧</div><div class="bbbw"><div class="bbub" id="bbub"></div></div>'
+  +'<div class="bbrule" id="brl" style="min-height:48px">جاهز؟</div><div class="bbdots">'+'<i></i>'.repeat(5)+'</div><div class="row"><button class="btn" id="brgo">▶ ابدأ</button></div>';
+ $('brgo').onclick=()=>{$('brgo').parentNode.remove();brStep(true)}}
+function brStep(inh){const R=BB.br,b=$('bbub'),l=$('brl');if(!b)return;
+ if(inh&&R.i>=R.n)return bbEnd(true);
+ b.style.transitionDuration=R.ms+'ms';b.classList.toggle('in',inh);l.textContent=inh?'🌬️ خُذْ نَفَسًا…':'😮‍💨 أَخْرِجِ الهَوَاءَ…';
+ if(!inh){R.i++;document.querySelectorAll('.bbdots i').forEach((d,j)=>d.classList.toggle('on',j<R.i))}
+ bbLater(()=>brStep(!inh),R.ms)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -1069,7 +1134,7 @@ function dash(sel){
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
  h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+'</div>';
  const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
- h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
+ h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
