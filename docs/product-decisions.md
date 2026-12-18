@@ -239,3 +239,6 @@ The owner does not want unicorn or rainbow pictures. Stickers: 🦄 → 🧸 (no
 ## 16 Dec 2026: مَوْز on the iPhone voice (version 2026-12-16.2)
 The owner's review marked مَوْز ❌: the iPhone voice (Majed) says «mooz», and way 3 did not fix it. Version 16.1 had wrongly saved way 3 for Mariam; that is undone. Now Majed (compact and super-compact) is sent مَاوْز (a long a before the w), to give «mawz». Needs the owner's listening check.
 - 16 Dec 2026 (version 2026-12-16.3): مَاوْز made the a too long (owner). Now sent as Latin «mawz», like other Latin spellings that work on Majed (qobaah, laam).
+
+## 17 Dec 2026: tanween change undone (version 2026-12-17.2)
+The owner tried version 17.1 (every tanween word spelled with نْ for the voice): "now they are almost all wrong". Undone: syllables say tanween as نْ, whole words go to the voice as written, as before. The original problem (a word in the Noorani tanween lesson read with a stop on sukoon) is to be fixed word by word, for the voice that shows it, once the owner names the words and voice.

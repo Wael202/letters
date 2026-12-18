@@ -469,7 +469,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-16.3';
+const APPV='2026-12-17.2';
 /* once (16 Dec 2026): the owner's saved way 3 for مَوْز did not fix «mooz»; drop it so the built-in fix below applies */
 try{if(!localStorage.getItem('harf-mig-mawz')){const I=JSON.parse(localStorage.getItem('harf-pitem')||'{}');
  for(const k of Object.keys(I))if(k.replace(/[\u064B-\u0652]/g,'')==='موز')delete I[k];localStorage.setItem('harf-pitem',JSON.stringify(I));localStorage.setItem('harf-mig-mawz','1')}}catch(e){}
