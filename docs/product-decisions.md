@@ -251,3 +251,6 @@ The report found 0 script errors and 2 small issues; both are fixed, plus one mo
 - With large text the child's name chip was cut («طف…»): it now takes its own row in the header.
 - «أصدقائي»: the streak and the rest-day note are two lines, so the English is complete («🔥 3-day streak · ⭐ 60» / «One rest day is allowed…») and the full stop no longer jumps to the start.
 - With large text the empty message bubble peeked over the app title: an idle bubble is now hidden.
+
+## 18 Dec 2026: 8 English texts that never showed (version 2026-12-18.3)
+Test report v2026-12-18.2 (0 errors) found 8 English entries that could never match: their Arabic keys kept a leading emoji or a final full stop, which the lookup removes first (dashboard text size and microphone headings, the privacy note, the listening switch, the friends line, the sticker hints). Keys fixed; test L08 now fails if any key cannot match.

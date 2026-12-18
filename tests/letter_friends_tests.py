@@ -1788,6 +1788,13 @@ def main():
             pl.context.close()
             return (not pre) and n == 3 and r == ['ar', 'ar', 0] and gate_src, (pre, n, r)
 
+        @check('L08', 'F20.1', 'Every English entry can be found: no key keeps an emoji at its start or a full stop at its end (the lookup removes those first), so no text stays Arabic in English modes; the dashboard, microphone and sticker texts translate')
+        def _():
+            r = ev(pg, """()=>{const bad=Object.keys(EN).filter(k=>{const m=k.match(/^([^ء-ي]*)([\\s\\S]*?)([^ء-يً-ْ]*)$/);return m&&m[2]!==k&&!(m[2] in EN)});
+               const t=['🔠 حجم النص','🎤 الميكروفون والخصوصية','🔇 الاستماع متوقف لهذا الطفل','🎤 الاستماع مفعّل لهذا الطفل','🐾 أصدقاء الحروف: أتقن حرفًا ليستيقظ صديقه','أكمل مهمة اليوم لتفتح صندوقًا فيه ملصق جديد.'].map(enOf);
+               return {bad,t}}""")
+            return r['bad'] == [] and all(x and not any('\u0621' <= c <= '\u064a' for c in x) for x in r['t']), r
+
         # ------------------------------------------------------------------ P: fixes from the owner's test report (14 Dec 2026)
         pp = new_page(b)
         CUR['page'], CUR['errs'] = pp, pp.__errs
