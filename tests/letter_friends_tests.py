@@ -1884,6 +1884,20 @@ def main():
             CUR['page'], CUR['errs'] = pp, pp.__errs
             return all(o[1][0] is True and str(o[1][1]) in ('1.15',) and o[1][2] <= o[0] for o in out) and out[1][2] is True, out
 
+        @check('P11', 'N14', 'Test report 18 Dec 2026: with large text the child\'s name in the header is not cut off and the idle message bubble does not show over the title; «أصدقائي» shows the streak and the rest-day note as two lines that translate fully')
+        def _():
+            pz = new_page(b, w=390)
+            ev(pz, "localStorage.setItem('harf-fs','l');localStorage.setItem('harf-lang','both')"); pz.reload(); pz.wait_for_timeout(900)
+            r = ev(pz, """(()=>{document.getElementById('ov').hidden=true;const c=document.getElementById('cpr'),t=document.getElementById('toast');
+               const name=c.scrollWidth<=c.clientWidth+1,idle=getComputedStyle(t).visibility;toast('مرحبا');const on=getComputedStyle(t).visibility;pals();
+               const s=[...document.querySelectorAll('#ovc .say')].slice(0,2).map(e=>e.textContent);return {name,idle,on,s}})()""")
+            pz.wait_for_timeout(400)
+            en = ev(pz, "[...document.querySelectorAll('#ovc .say')].slice(0,2).map(e=>e.innerText)")
+            pz.context.close(); CUR['page'], CUR['errs'] = pp, pp.__errs
+            ok = r['name'] and r['idle'] == 'hidden' and r['on'] == 'visible' and len(r['s']) == 2 and 'سلسلة' in r['s'][0] and 'راحة' in r['s'][1] \
+                and 'day streak' in en[0] and 'One rest day' in en[1] and not en[1].strip().startswith('.')
+            return ok, {'r': r, 'en': en}
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():

@@ -245,3 +245,9 @@ The owner tried version 17.1 (every tanween word spelled with نْ for the voice
 
 ## 18 Dec 2026: Majed review fixes (version 2026-12-18.1)
 Owner's review on the iPhone (Majed compact, ❌ 7). كُوب، شُورْبَة، غُورِيلَا، دُخَان، قُبَّعَة now use way 6 (English spelling: koob, shoorbah, ghooreelaa, dukhaan, qubbaah), as the long-و syllables that work on this voice. The old spellings qobaah and دوخان were now heard as wrong. مَوْز and خَوْخ (لين) have no working spelling yet: added to the recording list for the teacher.
+
+## 18 Dec 2026: test report v2026-12-18.1 fixes (version 2026-12-18.2)
+The report found 0 script errors and 2 small issues; both are fixed, plus one more found while checking:
+- With large text the child's name chip was cut («طف…»): it now takes its own row in the header.
+- «أصدقائي»: the streak and the rest-day note are two lines, so the English is complete («🔥 3-day streak · ⭐ 60» / «One rest day is allowed…») and the full stop no longer jumps to the start.
+- With large text the empty message bubble peeked over the app title: an idle bubble is now hidden.
