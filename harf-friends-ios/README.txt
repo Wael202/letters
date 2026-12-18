@@ -39,13 +39,25 @@ UPDATING AFTER CHANGES
      npx cap sync ios
    Increase the Build number in Xcode, Archive and upload again.
 
+DAILY REMINDER (local notifications)
+- package.json includes @capacitor/local-notifications (v6); `npm install` and `npx cap sync ios` add it.
+- The parent switches it on in the parent dashboard (behind the parent gate) and picks a time.
+  iOS asks the parent for permission the first time. Nothing is scheduled until then.
+- Untested on a device so far: check that the reminder arrives at the chosen time and that switching it
+  off removes it (Settings > Notifications shows the app once permission is asked).
+
 KNOWN LIMITS OF THE WRAPPED APP
 - Arabic speech OUTPUT (the voice that reads words) works.
 - Recording your own voice works once the microphone key above is set.
-- The "pronunciation check" uses the browser SpeechRecognition API, which iOS
-  does not provide inside a WebView. The app then skips that step (it never
-  blocks a child). A native speech plugin (@capacitor-community/speech-recognition)
-  can be added later to bring it back.
+- The "pronunciation check" uses the native plugin
+  @capacitor-community/speech-recognition (listed in package.json, installed by
+  "npm install" and linked by "npx cap sync ios"). The page finds it through
+  window.Capacitor and listens in Arabic (ar-SA). Both Info.plist keys from step 4
+  are required, or iOS closes the app when the microphone starts.
+  If the plugin is missing, recognition is unavailable or permission is refused,
+  the app skips that step (it never blocks a child).
+- The plugin calls were checked against the plugin's iOS code and the Capacitor 6
+  bridge, but not yet tried on a real iPhone: run the manual checklist in the test report.
 - Progress is saved on the device only.
 - App Store review (not TestFlight) may question apps that are only a wrapped
   website. Adding native features (notifications, speech plugin) helps.

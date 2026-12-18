@@ -1,25 +1,25 @@
 # Letter Friends - Requirements, Plans and Test Report
 
-As of 7 Dec 2026. Exported from the shared doc "Letter Friends - Requirements, Plans and Test Report".
+As of 10 Dec 2026 (phase 2 round 1 added). Exported from the shared doc "Letter Friends - Requirements, Plans and Test Report".
 
 Contents: 1 Scope · 2 Functional requirements · 3 Non-functional requirements · 4 Roadmap · 5 Implementation plans ·
 6 Test strategy · 7 Test results · 8 Defects and fixes · 9 Risks and next steps
 
 ## 1. Scope and feature inventory
 
-Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 17 features in four areas: letters, reading, rewards and games, and adult tools.
+Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 19 features in four areas: letters, reading, rewards and games, and adult tools.
 
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
 | F1 | Letter tracing for 30 letters with direction arrows | Level 1, ارسم | steps done per letter |
-| F2 | 12 practice rows per letter | Level 1, ارسم, صفوف التدريب | steps done per letter |
+| F2 | 12 practice rows per letter | Level 1, ارسم, تدريب نسخ | steps done per letter |
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
 | F6 | Recording the child's or parent's voice | recording sheet | clips in IndexedDB |
 | F7 | Letter level rules: every step required | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
-| F9 | Level 2 illustrated stories, 40 words or fewer | Level 2 | stories read, help words |
+| F9 | Level 2 illustrated stories: short ones 40 words or fewer, 8-page ones 60 or fewer | Level 2 | stories read, help words |
 | F10 | Six words per letter: 2 start, 2 middle, 2 end | Level 1, اقرأ | none |
 | F11 | Up to 3 child profiles per device | profile chip | one record per child |
 | F12 | XP, streak, daily mission, chest, stickers | top bar | XP, days, stickers |
@@ -28,12 +28,15 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F15 | Games: Word Blocks, Falling Letters, Odd One Out, coins, shop | games tab | coins, levels, owned friends |
 | F16 | Offline install (PWA) and iOS wrapper | home screen, TestFlight | cache version |
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
+| F18 | Adaptive review fed by mistakes everywhere (phase 2) | games tab, 🔁 | mistakes per letter |
+| F19 | Weekly goal and daily reminder (phase 2) | strip under the daily mission; dashboard | target, prize week, reminder time |
+| F20 | Language: Arabic, Arabic + English, or English interface, with English spoken instructions in English mode; lessons stay Arabic | first-run picker; dashboard 🌐 | `harf-lang` per device |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
 ## 2. Functional requirements
 
-There are 59 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 93 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -42,60 +45,90 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F1.3 | Tracing is accepted only when the letter is covered, the child stayed inside, and every dot or stroke was touched | covering the glyph without touching dots does not complete it |
 | F1.4 | A line drawn well outside the letter clears the drawing, shakes the pad and shows a message | pen centre outside the tolerance area resets ink |
 | F1.5 | The pen colour can be changed | colour choice persists and applies to new strokes |
+| F1.7 | Trace and write each letter alone, at the start, middle and end of a word («منفصل · أوّل · وسط · آخر» under the letters, with an example word); non-joining letters (ا د ذ ر ز و ة) alone and end only, ء alone; optional practice saved per form, not a mastery step | B17 |
 | F1.6 | Completing the trace wakes the mascot and awards XP | step t flagged once; XP rises |
-| F2.1 | Twelve cells in three rows: faint letter, lighter letter, blank | 12 cells; rows 1 and 2 show guides |
+| F2.1 | Twelve bigger cells, 3 per row: guide with arrows, guide, faded guide, blank | 12 cells in 3 columns; rows 1 to 3 show guides |
 | F2.2 | Each cell is accepted on coverage, direction and staying inside | 12 accepted cells flag step r |
 | F2.3 | A cell can be cleared with its own button | ink and progress for that cell reset |
+| F2.4 | A cell waits for the whole letter (every part: hamza, dots, the end of each stroke), on the same path and arrows as the big pad; a touch on the letter under the ✕ corner draws; scrolling keeps the writing | B18 |
 | F3.1 | The child builds a word from letter tiles | correct order completes the word and flags step w |
 | F4.1 | Fatha, damma and kasra can be applied to a letter and heard | three marks shown, each speaks the syllable |
 | F4.2 | Sukoon and shadda are shown with examples | both marks reachable; shadda doubles the example |
 | F4.3 | A challenge mode asks the child to pick the heard mark | correct pick awards XP; wrong pick replays the sound |
 | F5.1 | Letter, word, syllable and sentence audio plays on tap | speech starts on tap when an Arabic voice exists |
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
-| F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
+| F5.3 | Pronunciation check compares what was said with the target after normalising marks, and accepts common ways to say a letter name («باء» or «با», «زاي» or «زين») | match flags step s; no microphone marks it done; a near miss such as «باب» for ب is refused |
+| F5.4 | Parents can review every sound (letters, syllables, words, sentences) against an expected Latin reading, mark ✅/❌ and copy the result | review behind the gate; marks saved; voice text cleaned (D31) |
+| F5.5 | A missed try shows and plays the right name and is not counted as a mistake; after 3 missed tries an adult who heard the child can confirm the answer, behind the parent question | the miss message names the right answer; no letter mistake is recorded; the step is flagged only after the right answer to the parent question |
+| F5.6 | Listening stops after 8 seconds if the recogniser never answers | a message is shown and the child can try again |
+| F5.7 | Inside the iOS app, the native speech plugin checks pronunciation | the plugin listens in ar-SA; refused permission skips the step (tested with a stand-in; real iPhone pending) |
+| F5.8 | The best Arabic voice on the device is used, and the family can choose another voice and a slower or faster speed in the sound check | choice is kept on the device and used for all speech |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
+| F7.3 | Review brings back letters the child got wrong and letters mastered long ago, plus help words, without a microphone | mistakes are recorded per letter and ranked first; a right answer lowers them; mastery is never removed |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
-| F8.3 | Sentence builder orders shuffled words | correct order completes |
-| F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
-| F9.2 | Each story has 40 words or fewer | word count check passes |
+| F8.3 | Sentence builder orders shuffled words (35 vowelled sentences) | correct order completes; a verbal sentence also completes verb first (D29) |
+| F9.1 | Level 2 lists stories with titles and pictures | 25 stories listed; each page has a picture |
+| F9.2 | Short stories have 40 words or fewer; 8-page stories 60 or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
+| F9.6 | Picture words come first in Level 2 (القراءة), after the letters: 4 beginner stages (short vowels, madd, sukun, shadda), each word with its picture; tap to hear; «اقرأ واختر الصورة» game of 8 words | 3 stars saved per stage (D35) |
+| F9.7 | Stage 4: six longer stories, 8 pages each, a drawn scene per page, three questions with written answers | D16 passes |
+| F9.8 | Stars 1 to 3 per story from mistakes and help taps; best kept and shown on the card | D17 passes |
+| F9.9 | «Read to me» reads the whole line in one go (joined speech) and lights each word as it is said | one utterance; words lit in order with and without voice word events; a tap on a word stops the reading |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
 | F10.4 | Each word can be heard and recorded | tap plays; recording replaces it |
-| F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
+| F11.1 | Up to 3 profiles with a name and an avatar; the child can change their own avatar without the parent question | a fourth profile cannot be added; avatar change needs no gate, name edit does (G17) |
+| F11.2 | «🌟 حروف اسمي» in Level 1: the child's name with its mastered letters (tap a letter to learn it), «ركّب اسمي» builds the name from shuffled tiles, and a certificate when every letter of the name is mastered; with no Arabic name the parent is asked to write it (behind the gate) | G18 |
+| F11.3 | «🔢 الأرقام 1 – 100» in the games hub: numbers in the digits the child sees (1 2 3) with the Arabic word under each and the Arabic voice (counting form, stop at the end); 10 decades, «عُدّ معي» counts a decade aloud, «اسمع واختر» 8-question listening quiz with near choices (24 / 42), stars per decade; the 100 words are in the pronunciation review («الأرقام») | G19 |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
-| F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
+| F12.1 | The daily mission counts activities to 5; the same step of the same letter counts once a day | bar fills; reaching 5 opens the daily chest; repeats give stars only |
 | F12.2 | The streak survives one rest day | two missed days reset it |
 | F12.3 | Stickers collect in an album | each chest adds one sticker |
 | F13.1 | The dashboard opens only after a correct multiplication answer | wrong answer stays locked; success lasts 10 minutes |
 | F13.2 | It shows letters mastered, streak, XP, stories, game levels and coins per child | numbers equal stored data |
 | F13.3 | A 14-day chart and a letter grid show activity and status | bars match stored day counts |
 | F13.4 | The report can be shared as text | share sheet or clipboard receives the summary |
+| F13.5 | Progress of all children can be saved to a file and restored, from the dashboard only | a broken, foreign or markup-carrying file is refused; a child name with a quote restores; restore asks first and replaces progress |
+| F13.6 | The parent gate locks after 3 wrong answers (1 minute each time), and a parent can set a 4-digit code that replaces the question | a reload does not clear the lock; a forgotten code gets a two-digit multiplication; the code is not in the backup |
 | F14.1 | Madd lessons for ا و ي and all three together | 4 chapters, each with lesson and 3 games |
 | F14.2 | Madd detection follows vowel marks | ا after fatha, و after damma, ي after kasra, bare |
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
+| F14.6 | Noorani Qaida path: 17 lessons from Sheikh Haqqani's book in 6 stages (stage 6, Dec 2026: moon lam, hamzat al-wasl, stopping, each with a short quiz; teacher review) (no Quranic text, no teacher-only lessons), each with a simple rule, a spelling (تهجّي) example, a teacher note and links to the matching practice; each lesson shows 3 stars (listened, practised, finished) | 14 lessons open; links work; progress saved in `P.nql` and stars in `P.nqls` (D19, D25); topic menus explain each activity (D26) |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
-| F15.4 | Odd One Out: one different cell among 9 to 25 | tapping it scores; wrong taps cost no coins |
+| F15.4 | Odd One Out: one different cell among 9 to 25, showing only real letter-and-mark pairs | tapping it scores; wrong taps cost no coins; no mark on alif, no bare shadda, fathatan with its alif; the spoken name is the odd letter |
 | F15.5 | Hints and shuffle cost coins and are refused when coins are short | balance below price shows a message and spends nothing |
 | F15.6 | Levels end with 1 to 3 stars and a bonus; every third level gives a chest | star count follows mistakes |
 | F15.7 | The shop sells avatars and a mystery sticker box | purchase deducts coins and equips the avatar |
 | F15.8 | A daily coin bonus can be taken once per day | second tap same day not offered |
+| F15.9 | Daily challenge: 6 set rounds a day (picture to word, first letter, odd one out), bigger prize once a day | same rounds all day; prize of 30 coins and a sticker only on the first finish |
 | F16.1 | The installed app works offline after the first load | cache lists all files |
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
+| F17.4 | Stickers: a card at the top of «أصدقائي» with the count, how to win one and a big view; tap a sticker to see it big | H05 |
+| F17.3 | Visual style «مرِح وجريء»: Cairo font embedded in the file (no network), purple/yellow/pink/teal palette, raised rounded buttons; lesson letters and words keep the Naskh font | H04 |
+| F18.1 | Mistakes feed the review: off-track tracing (pad and rows), wrong harakat pick, wrong tile in Word Blocks, missed needed letter in Falling Letters, wrong cell in Odd One Out (not on marks-only boards), plus word tiles and challenge | each source raises the letter's mistake count |
+| F19.1 | The weekly goal counts days played since Monday | days before Monday do not count |
+| F19.2 | A strip under the daily mission shows the week and reminds the child | 7 day cells, today outlined; no overlay at start |
+| F19.3 | Reaching the goal pays 15 coins once per week | second time in the same week pays nothing |
+| F19.4 | The parent sets the target, 1 to 7 days, per child | dashboard − and + buttons, also for a child who is not active |
+| F19.5 | Inside the iOS app the parent can switch on one daily reminder at a chosen time | asks permission; schedules id 7001 daily; off cancels it; web shows an explanation and makes no call |
+| F20.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); a device that already has children keeps Arabic | picker on first run only; choice saved in `harf-lang` |
+| F20.2 | Arabic + English shows a small English line under each Arabic label; English shows the interface in English. Lesson letters, words and stories stay Arabic | English labels, Arabic lesson text untouched, no sideways scroll at 360, 390 and 430 px |
+| F20.3 | English mode: the spoken challenge questions are said in English (the Arabic sound to judge follows), and a 🔊 next to each instruction reads it in English on tap | English question then Arabic sound; no autoplay |
+| F20.4 | Parents change the language in the dashboard, behind the parent gate | three buttons in the dashboard only; the page reloads in the chosen language |
 
 ## 3. Non-functional requirements
 
@@ -104,9 +137,9 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | ID | Area | Requirement | How it is measured |
 | --- | --- | --- | --- |
 | N1 | Performance | The page is ready in under 2 seconds and a tap responds in under 100 ms | headless load time; tap to DOM change |
-| N2 | Size | One file under 250 KB | file size |
+| N2 | Size | One file under 600 KB (raised from 250 KB, owner, 13 Dec 2026) | file size |
 | N3 | Offline | After one visit every screen works without a network | service worker cache list; no external requests |
-| N4 | Privacy | No account, no analytics, no data leaves the device | network log shows no outgoing requests |
+| N4 | Privacy | No account, no analytics; the app sends nothing off the device. Only pronunciation practice uses the device's speech service (disclosed; parents can turn it off per child) | network log shows no outgoing requests; listening switch test (P09) |
 | N5 | Child safety | No ads, links out or chat; adult areas behind a question | search for external links; gate test |
 | N6 | Accessibility | Tap targets at least 44 px; buttons have text or a label; contrast follows the theme | measured sizes; label check |
 | N7 | Layout | Works at 360 to 430 px wide, portrait, without horizontal scroll | width test at 360, 390, 430 |
@@ -115,6 +148,8 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N10 | Content quality | All Arabic words, vowel marks and rules are reviewed by an Arabic teacher | review sign-off, not testable by script |
 | N11 | Motion | Confetti and animations respect the reduced-motion setting | setting check |
 | N12 | Audio | Sounds never autoplay without a tap | speech starts only after a user action |
+| N14 | Larger text | A per-device large text option enlarges the whole interface by 15% without sideways scroll, and tracing still works | P10 at 360, 390, 430 px |
+| N13 | Numbers | Numbers are shown in English digits (1 2 3), never Arabic-Indic (١ ٢ ٣) | page text and stroke numbers use 0-9 (A17) |
 
 ## 4. Improvement roadmap
 
@@ -129,24 +164,35 @@ The roadmap runs in four phases over about 12 weeks, and each phase ends at a ga
 
 Phase 1 makes the current app trustworthy, phase 2 improves learning and the habit loop, phase 3 covers children's safety and privacy, and phase 4 prepares the launch.
 
-| ID | Improvement | Area | Value | Effort | Phase |
-| --- | --- | --- | --- | --- | --- |
-| I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 |
-| I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
-| I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
-| I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
-| I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
-| I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
-| I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
-| I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
-| I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
-| I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
-| I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
-| I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 |
-| I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
-| I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
-| I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
-| I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
+Status as of 15 Dec 2026 (version 2026-12-15.1):
+
+| ID | Improvement | Area | Value | Effort | Phase | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 | Partly: the owner tests on iPhone and Mac through the app link (voice reviews for Majed and Mariam done); microphone and recording need the downloaded file or the iOS app |
+| I2 | Arabic teacher reviews the words, stories and rules | Learning | High | Medium | 1 | Open: pack ready in `docs/teacher-review.pdf` (262 words, 27 stories) |
+| I3 | Native speech recognition inside the iOS app (F5.7) | Learning | High | Medium | 1 | Built; not yet run on a real iPhone |
+| I4 | Split the single file into modules | Engineering | Medium | Medium | 1 | Deferred: file about 380 KB of 600 KB; the 184-check suite runs on every change |
+| I5 | Adaptive review fed by all mistakes | Learning | High | Medium | 2 | Done |
+| I6 | Daily challenge | Habit | High | Low | 2 | Done |
+| I7 | Weekly goal and local reminders | Habit | High | Medium | 2 | Done (iOS reminder untested on a device) |
+| I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 | Open: needs a reference book or teacher |
+| I9 | More Noorani lessons (no Quranic text, nothing needing recitation) | Learning | Medium | High | 2 | Done: 17 lessons in 6 stages; 24 letter slots hidden until words are approved |
+| I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 | Drafted: `docs/privacy-policy.md`, `docs/kids-category-checklist.md`; in-app privacy note and per-child listening switch built |
+| I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 | Done; re-locks on close, two questions when the code is forgotten |
+| I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 | Done (the download does not work inside the Claude app viewer, only in the web app or iOS app) |
+| I13 | Accessibility: labels, larger text, reduced motion | Safety | Medium | Medium | 3 | Done in code (🔠 large text, pen names, labels); VoiceOver pass on a real device open |
+| I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 | Open |
+| I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 | Open |
+| I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 | Open (would change the privacy policy) |
+| I17 | Language: Arabic + English interface and English voice prompts for families abroad | Reach | High | Medium | 2 | Done (F20) |
+| I18 | Parent guide and English word meanings (option 2 of the language plan) | Reach | Medium | Medium | 3 | Open: waiting for the owner |
+
+**Next round (proposed):**
+1. Owner: teacher review (I2), publisher permission, and one session on a real iPhone with the downloaded file or a TestFlight build (I1, I3, VoiceOver for I13).
+2. Words for the 24 hidden Noorani letters once a teacher approves them.
+3. Voice review of the 41 new words (Majed and Mariam).
+4. Parent guide and English word meanings (I18), if the owner wants it.
+5. Store listing and pilot (I14, I15) after gate 1.
 
 ## 5. Implementation plans per feature
 
@@ -158,11 +204,11 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F2 Practice rows | Twelve small canvases reuse the same scoring with a lower coverage bar. | 1. Make coverage thresholds data per row. 2. Add a replay animation of the correct stroke. | Small cells are hard for small fingers |
 | F3 Word building | Tiles are placed in order from the word list. | 1. Add syllable tiles for long words. 2. Show the word's picture first. | Words in the list are not teacher-reviewed |
 | F4 Harakat | A table of letters with each mark drives the syllable and the challenge. | 1. Add a sukoon and shadda practice board. 2. Record real syllable audio, not synthetic speech. | Synthetic voices mispronounce some marks |
-| F5 Speech | The browser reads text aloud and listens for the answer. Normalisation removes marks before comparing. | 1. Add the native speech plugin on iOS. 2. Keep the skip path so no step ever blocks. 3. Log per-letter recognition failures on the device. | iOS web views have no speech recognition |
+| F5 Speech | The best on-device Arabic voice reads text aloud; the family can pick the voice and speed. The browser, or the native plugin in the iOS app, listens for the answer; normalisation removes marks and accepts common letter-name forms. Listening stops after 8 seconds; after 3 misses a parent can confirm. | 1. Test the native plugin on a real iPhone. 2. Record real syllable audio for the harakat. 3. Log per-letter recognition failures on the device. | Recognisers are trained on adults and miss many children's voices |
 | F6 Recording | The recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
 | F7 Level rules | The required steps are a function of the letter. A letter is mastered when all are flagged. | 1. Move the rules into one table that the dashboard also reads. 2. Add a parent override to mark a letter mastered. | Hidden rules confuse parents |
 | F8 Advanced | Forms use joining characters. Ladders and sentences are data lists. | 1. Add more sentences by theme. 2. Add reading of a word in all four forms. | Shaping differs by font |
-| F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. | 1. Add 15 more stories. 2. Move stories to a data file reviewed by a teacher. 3. Add read-aloud highlighting. | Content volume and review time |
+| F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. «Read to me» lights each word as it is read. | 1. Add 15 more stories. 2. Move stories to a data file reviewed by a teacher. | Content volume and review time |
 | F10 Word reading | A lexicon of about 230 words is filtered by letter position. Madd letters are excluded by vowel marks. | 1. Let a teacher edit the list as a table. 2. Mark each word with level and picture. | Rule edge cases, such as hamza seats |
 | F11 Profiles | One record per child plus a list. Switching reloads the page. | 1. Remove the reload by swapping state in place. 2. Add an age setting that changes difficulty. | Storage can be cleared by the browser |
 | F12 Rewards | Activities add XP and daily counts. Five a day opens a chest. | 1. Add a streak freeze earned by coins. 2. Add a sticker album page with sets. | Rewards can overshadow learning |
@@ -174,7 +220,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 94 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 192 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -190,14 +236,18 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 
 | Group | Checks | Requirements covered | What is exercised |
 | --- | --- | --- | --- |
-| A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
-| B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
+| A Non-functional | A01 to A17 | N1 to N13, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle, English digits |
+| B Letters | B01 to B16 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules, ه direction |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
-| D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| D Advanced, stories, words | D01 to D19 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion, sukun hat examples are true sukun words, tanween examples on the chosen letter, no ماما/بابا, vowelled voice text, challenge questions read aloud |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
-| H Layout and theme | H01 to H02 | F17 | widths, dark theme |
+| R Review, weekly goal, reminder | R01 to R13 | F18, F19 | mistake sources, Monday week, prize once, parent target, notification stub with and without the iOS plugin, permission refused |
+| M From the stories and daily-challenge branch | M01 to M26 | N6, F1.4, F3.1, F5.3 to F5.8, F6.1, F7.3, F9.7 to F9.9, F10.1, F13.5, F13.6, F14.2, F14.3, F15.4, F15.9 | button names and dialogs, letter-name forms, parent confirm, listening time limit, iOS plugin, old recordings, read-aloud, stage 4 structure and stars, backup and restore, gate lock-out and parent code, daily challenge, adaptive review, game audit, wobble on all letters |
+| L Language | L01 to L07 | F20 | first-run picker, existing families keep Arabic, both and English layouts at three widths, English spoken questions and 🔊 buttons, setting behind the gate |
+| P Fixes from the owner's test report, privacy and larger text | P01 to P10 | F12.1, F13.1, F13.6, F11.1, F5.1, F1.5, N8, F14.2, N4, N14 | mission counts a repeated step once, dashboard re-locks on close, two questions when the code is forgotten, a name is required, ✕ on sound check, pen colour names, messages below open panels, no Noorani letter without words |
+| H Layout and theme | H01 to H03 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
 **End-to-end journeys**
@@ -220,7 +270,29 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 
 ## 7. Test results
 
+**Phase 2 round 1 (10 Dec 2026):** 107 of 107 checks pass in 298 seconds. The file is now 239 KB, close to the 250 KB limit in N2; the next feature needs either a higher limit or the file split (roadmap I4). Syncing the owner's in-page edits first made 2 checks fail: D05 (the 6 new 8-page stories have 45 to 52 words; the owner chose to allow up to 60 for 8-page stories, so the check was updated) and B06 (the test did not scroll the pad into view on the longer page; test fixed).
+
+**Not yet covered by requirements or checks:** features the owner added inside the live page between 7 and 10 Dec: the daily challenge, review rounds (only the parts above are checked), the parent PIN, backup and restore, voice settings, and the story quizzes. They reach `main` through the phase 2 pull request untested.
+
+**First test round (7 Dec 2026):**
+
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
+
+Update, 7 Dec 2026 (Claude Code): the daily challenge (G16, G17) and backup and restore (E11, E12) added 4 checks; all 98 pass in 305 s.
+
+Update 2, 7 Dec 2026 (Claude Code): the Arabic voice and speech work added C12 to C17 and D13 to D15; all 107 pass in 354 s. B06 now follows each letter's guide path 6 px to one side for all 30 letters: the old version started on the top pixel of the letter, which for أ is the separate hamza, so its result depended on timing. G10 now builds 60 boards per level and checks every board type; this found a real defect (an Odd One Out board with no odd cell), now fixed.
+
+Update 3, 8 Dec 2026 (Claude Code): accessibility (A17), the parent gate lock-out and code (E13, E14) and adaptive review (G18, G19) added 5 checks; all 112 pass in 364 s. E13 and E14 type answers and the code in Arabic-Indic digits, as phones set to Arabic do.
+
+Update 4, 8 Dec 2026 (Claude Code): the owner's decisions are applied. The gate lock is 1 minute every time, and a missed pronunciation shows and plays the right name without counting as a mistake. C14 and E13 now check both; all 112 pass in 367 s.
+
+Update 6, 9 Dec 2026 (Claude Code): a deep audit of all games found wrong reading and wrong boards (see `docs/product-decisions.md`, "Games audit"). G20 to G23 now build thousands of rounds of every game at every level and check them; all 117 pass in 369 s.
+
+Update 7, 9 Dec 2026 (Claude Code): story stage 4 (F9.7, F9.8) added D16 (eight pages, a scene per page, three questions with three different options, full marks) and D17 (quiz flow and stars); D05 now allows 40 to 90 words in stage 4. All 119 pass in 369 s.
+
+Update 8, 10 Dec 2026 (Claude Code): «Read to me» now reads a whole line as one utterance; D13 now checks one utterance lit by voice word events, and D18 checks the timed light for voices without word events and the new speeds (0.6, 0.9, 1.1). All 120 pass in 371 s.
+
+Update 5, 8 Dec 2026 (Claude Code): the content review fixed 13 items (see `docs/content-review-2026-12-08.md`). F10 is a new check for those fixes, and F01 now checks that a doubled ya is not madd. All 113 pass in 367 s. F10 then grew to cover the owner's decisions on endings, pictures and example words; all 113 still pass.
 
 | Group | Checks | First run | Final run |
 | --- | --- | --- | --- |
@@ -237,7 +309,7 @@ All 94 checks pass on the final build, including the 5 end-to-end journeys, in 2
 **Measured values from the final run**
 
 - Page ready in 0.09 s; a letter tap responds in 16 ms.
-- File size 170 KB; no network requests after load.
+- File size 170 KB at that time (239 KB after phase 2 round 1); no network requests after load.
 - No horizontal scroll at 360, 390 or 430 px on any of 8 main screens.
 - All 30 letters complete when the arrows are followed; none of 23 dotted letters completes without its dots.
 - 29 letters have the full 2+2+2 word set; ة has its 2 end words, as designed.
@@ -272,7 +344,7 @@ One real product defect was found and fixed; the other first-run failures were f
 **Known limitations, not defects**
 
 - ة cannot have start or middle words.
-- The pronunciation check is skipped inside the iOS wrapper until a native speech plugin is added.
+- The pronunciation check inside the iOS app uses the native plugin; it has not yet been tried on a real iPhone.
 - The parent question is a single-digit multiplication that an older child may solve.
 
 ## 9. Risks and next steps
@@ -286,12 +358,14 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 | Religious content in Level 3 | Errors are sensitive for families | Review by a qualified Quran teacher |
 | Children's privacy rules | Store rejection or legal exposure | Privacy policy and kids-category checks in phase 3 |
 | Coins and prizes | Rewards can pull attention from learning | Daily coin cap; review after the pilot |
-| Single 170 KB file | Changes get harder and riskier | Split into modules; run this suite on every change |
+| Single file (about 320 KB; limit raised to 600 KB on 13 Dec 2026) | Changes get harder and riskier | Split into modules if it nears the limit; run this suite on every change |
 
 **Next steps**
 
 - [ ] Run the 7-item manual checklist on your iPhone
-- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher
+- [ ] Send the word lists, stories and Noorani rules to an Arabic teacher: the pack is ready in `docs/teacher-review.pdf` (made by `scripts/review_pack.py`)
 - [ ] Re-run `tests/letter_friends_tests.py` after every change
 - [x] Move the project to Claude Code as a repository, with the test suite
-- [ ] Start phase 2 of the roadmap after gate 1
+- [x] Phase 2 features built (review, daily challenge, weekly goal, Noorani path, language)
+- [x] Phase 3 code: parent gate and code, backup, privacy note and listening switch, larger text
+- [ ] Phase 3 paperwork: finish `docs/privacy-policy.md` (contact details, public URL) and `docs/kids-category-checklist.md`
