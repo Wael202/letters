@@ -430,12 +430,10 @@ function waqf(t){const p=String(t).trim().split(/\s+/),i=p.length-1,m=p[i].match
  if(/\u064B\u0627$/.test(w))w=w.replace(/\u064B\u0627$/,'\u064E\u0627');
  else if(/[\u064B-\u0651]+$/.test(w)){const sh=/\u0651/.test(w.match(/[\u064B-\u0651]+$/)[0]);w=w.replace(/[\u064B-\u0651]+$/,'')+(sh?'\u0651':'')+'\u0652'}
  p[i]=w+m[2];return p.join(' ')}
-/* voiceText(): syllables and single words say tanween as نون (بٍ → بِنْ، حِفْظٌ → حِفْظُنْ); sentences and story words stop on the last word.
-   Owner, 17 Dec 2026: a whole word sent as written (حِفْظٌ) was read with a stop on sukoon, so the tanween was lost; the Noorani
-   tanween lesson must say it. (Dec 2026 a whole word went as written because ثُومَنْ sounded wrong on iPhone: if one word still
-   sounds wrong, fix that word in the pronunciation review.) */
+/* voiceText(): short syllables (بٍ، بًا بٍ بٌ) say tanween as نون; whole words go as written; sentences and story words stop on the last word */
 function voiceText(t,o){const x=String(t).trim(),ws=x.split(/\s+/),syl=ws.every(w=>w.replace(/[\u064B-\u0652]/g,'').length<=2);
- return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):tanw(x)}
+ /* tanween spelled out as نْ only for short syllables (بٌ → بُنْ); a whole word goes as written (ثُومًا), which the voice reads better than ثُومَنْ */
+ return (o&&o.waqf)||(ws.length>1&&!syl)?waqf(x):syl?tanw(x):x}
 /* what the device voice receives: pronunciation lexicon first, then the vowel rules, then a clean form:
    NFC, no tatweel or joiners, shadda written before its vowel (some voices drop marks in the other order) */
 const PRON={/* 'text as shown': 'spelling the voice reads correctly' — filled from the parents' pronunciation review */};
@@ -471,7 +469,7 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-17.1';
+const APPV='2026-12-16.3';
 /* once (16 Dec 2026): the owner's saved way 3 for مَوْز did not fix «mooz»; drop it so the built-in fix below applies */
 try{if(!localStorage.getItem('harf-mig-mawz')){const I=JSON.parse(localStorage.getItem('harf-pitem')||'{}');
  for(const k of Object.keys(I))if(k.replace(/[\u064B-\u0652]/g,'')==='موز')delete I[k];localStorage.setItem('harf-pitem',JSON.stringify(I));localStorage.setItem('harf-mig-mawz','1')}}catch(e){}
@@ -484,7 +482,7 @@ const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'mawz'}],
  /* مَوْز: the iPhone voice said «mooz» (owner, 16 Dec 2026); «مَاوْز» made the a too long; Latin «mawz» (like «qobaah», «laam» that work on this voice) */
  [/\.compact\.ar-001\.Maged/i,Object.assign({'مَوْز':'mawz','رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
   /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */
-  'تِي':5,'تُو':5,'ثُو':5,'حُو':5,'خُو':5,'دِي':5,'دُو':5,'رُو':5,'زُو':5,'سِي':5,'سُو':5,'شُو':5,'ضِي':5,'ضُو':5,'طِي':5,'طُو':5,'قِطَّةٌ':1,
+  'تِي':5,'تُو':5,'ثُو':5,'حُو':5,'خُو':5,'دِي':5,'دُو':5,'رُو':5,'زُو':5,'سِي':5,'سُو':5,'شُو':5,'ضِي':5,'ضُو':5,'طِي':5,'طُو':5,'قِطَّةٌ':0,
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
   'بُو':5,'فُو':5,'قُو':5,'قِي':5,'قٌ':1,'كُو':5,'مُو':5,'مِي':5,'نُو':5,'نِي':5,'نٌ':2,'وِي':5,'وٍ':5,'وٌ':1,
   'يُو':5,'يِي':5,'يٍ':5,'يٌ':1,'غُو':5,'غِي':5,'غٍ':4,'غٌ':1,

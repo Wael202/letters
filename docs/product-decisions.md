@@ -29,7 +29,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Each Noorani topic menu has a short line above the lesson and each game: what the child does and how many right answers earn the star (owner, Dec 2026) | Noorani menus |
 | The madd letter is highlighted by colour and a soft background, never underlined: a line under ا looked like a kasra (تَاِ) on iPhone (owner, Dec 2026) | Noorani madd |
 | Madd lesson examples follow the chosen letter: under ت only words where ت carries the madd (تَا، تُو، تِي); if there are none, a note says so (owner, Dec 2026) | Noorani madd |
-| Tanween is spelled out as نْ for the voice only in short syllables (بٌ → بُنْ); whole words go to the voice as written (ثُومًا), because ثُومَنْ was read wrongly on iPhone (owner, Dec 2026) | Voice | **Replaced 17 Dec 2026: every tanween word is now spelled with نْ (see below).**
+| Tanween is spelled out as نْ for the voice only in short syllables (بٌ → بُنْ); whole words go to the voice as written (ثُومًا), because ثُومَنْ was read wrongly on iPhone (owner, Dec 2026) | Voice |
 | Sentence game has 35 sentences (23 added Dec 2026, need teacher review); for verbal sentences both orders (الْبَطَّةُ تَسْبَحُ / تَسْبَحُ الْبَطَّةُ) count as right (owner, Dec 2026) | Sentence game |
 | The hats screen shows the child's avatar in the vowel colour; the mouth shape for the vowel stays as a small badge (owner, Dec 2026) | Harakat |
 | The child may change their own avatar without the parent question: tap the friend (letters or hats screen) or «🎨 غيّر صورتي» in the player list. Name, delete and new child still behind the gate (owner, Dec 2026) | Profiles |
@@ -239,6 +239,3 @@ The owner does not want unicorn or rainbow pictures. Stickers: 🦄 → 🧸 (no
 ## 16 Dec 2026: مَوْز on the iPhone voice (version 2026-12-16.2)
 The owner's review marked مَوْز ❌: the iPhone voice (Majed) says «mooz», and way 3 did not fix it. Version 16.1 had wrongly saved way 3 for Mariam; that is undone. Now Majed (compact and super-compact) is sent مَاوْز (a long a before the w), to give «mawz». Needs the owner's listening check.
 - 16 Dec 2026 (version 2026-12-16.3): مَاوْز made the a too long (owner). Now sent as Latin «mawz», like other Latin spellings that work on Majed (qobaah, laam).
-
-## 17 Dec 2026: tanween is always said (version 2026-12-17.1)
-The owner found the Noorani tanween lesson reading words with a stop on sukoon (حِفْظٌ said as حِفْظْ), so the tanween was lost. Every single word or syllable with tanween now goes to the voice with its nun spelled out (حِفْظٌ → حِفْظُنْ، بَيْتًا → بَيْتَنْ، قِطَّةٌ → قِطَّتُنْ). This replaces the December choice to send whole words as written. Sentences and story lines still stop on the last word (waqf). Fixes the owner confirmed by ear for a voice (e.g. Majed نٍ → nen, Mariam بٌ → boon, Majed قِطَّةٌ as written) still win. Test D38 checks all 600+ tanween items.
