@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 7 Dec 2026, Chromium headless, 94 checks, 94 pass, 0 fail, 293 s.
+Last full run: 18 Dec 2026, Chromium headless, 101 checks, 101 pass, 0 fail, 300 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 169 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 182 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -92,6 +92,13 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G13 | F15.7 | Shop: avatar purchase deducts coins and equips; too few coins is refused | PASS | [[10, 0], [440, 1, '🐲']] |
 | G14 | F15.7 | Shop: mystery box gives a new sticker and costs 25 | PASS |  |
 | G15 | F15.7 | Bought avatars appear in the profile editor | PASS |  |
+| G16 | F18.1 | Daily goal: chest shows learn, brain break, rest; rest closes; goal bar reopens the choice | PASS | [True, True, True, True] |
+| G17 | F18.3 | Brain-break card is locked before the goal, open after; a third break the same day is refused | PASS | [True, True, True, True] |
+| G18 | F18.5 | Shape memory: pairs complete the board; a mismatch flips back and costs no coins | PASS | [True, [1, 12], 0] |
+| G19 | F18.6 | Switch the rule: the right box follows the current rule before and after the switch | PASS | [[], True] |
+| G20 | F18.7 | What comes next: 50 rows per level each have exactly one right answer among 3 | PASS | [] |
+| G21 | F18.8 | One fixed prize per break; difficulty rises after 2 good rounds and falls after 1 hard round | PASS | [2, [1, 2, 1]] |
+| G22 | F18.10 | Parent setting off hides the choice button and the card; brain-break screens fit 360 px with 44 px targets | PASS | [[], True, True, []] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |

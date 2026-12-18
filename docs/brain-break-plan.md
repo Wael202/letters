@@ -1,6 +1,7 @@
 # Plan: "Next step or break" and Brain Break games (proposal)
 
-Status: proposal for the owner, not built. As of 18 Dec 2026.
+Status: first release built on 18 Dec 2026 with the owner's chosen defaults (section 9): B1 to B3, 2 coins, 2 a day,
+no mid-session offer, no spoken names. B4 to B6 and the open options are not built.
 Proposed IDs: feature F18, roadmap item I17 (phase 2, "Teach and retain").
 
 ## 1. The idea in one paragraph

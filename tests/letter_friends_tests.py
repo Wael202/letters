@@ -751,6 +751,89 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        # ---- next step and brain break (F18)
+        @check('G16', 'F18.1', 'Daily goal: chest shows learn, brain break, rest; rest closes; goal bar reopens the choice')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days={};P.bb=null;for(let i=0;i<5;i++)reward(1)"); pg.wait_for_timeout(1800)
+            three = ev(pg, "['nsl','nsb','nsr'].every(i=>!!document.getElementById(i))")
+            ev(pg, "document.getElementById('nsr').click()")
+            rest_ = 'نَرَاكَ غَدًا' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true"); pg.click('#mission'); pg.wait_for_timeout(150)
+            again = ev(pg, "!document.getElementById('ov').hidden&&!!document.getElementById('nsb')")
+            ev(pg, "document.getElementById('nsl').click()")
+            learn = ev(pg, "document.getElementById('ov').hidden")
+            return three and rest_ and again and learn, [three, rest_, again, learn]
+
+        @check('G17', 'F18.3', 'Brain-break card is locked before the goal, open after; a third break the same day is refused')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days={};P.bb=null;level(4)")
+            locked = '🔒' in ev(pg, "document.getElementById('bbcard').innerText")
+            ev(pg, "bbOpen()"); not_open = ev(pg, "document.getElementById('ov').hidden")
+            ev(pg, "P.days[today()]=5;level(4)")
+            opn = '🧩' in ev(pg, "document.getElementById('bbcard').innerText")
+            ev(pg, "P.bb.d=today();P.bb.n=2;bbOpen()"); refused = ev(pg, "document.getElementById('ov').hidden")
+            return locked and not_open and opn and refused, [locked, not_open, opn, refused]
+
+        @check('G18', 'F18.5', 'Shape memory: pairs complete the board; a mismatch flips back and costs no coins')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days[today()]=5;P.bb=null;P.coins=10;bbOpen('m')")
+            ev(pg, "(()=>{const M=BB.mem;const a=0,b=M.cards.findIndex(c=>c.s!==M.cards[0].s);document.querySelector('.bbc[data-i=\"'+a+'\"]').click();document.querySelector('.bbc[data-i=\"'+b+'\"]').click()})()")
+            pg.wait_for_timeout(1000)
+            back = ev(pg, "document.querySelectorAll('.bbc.up').length") == 0 and ev(pg, "P.coins") == 10
+            ev(pg, "(()=>{const M=BB.mem,by={};M.cards.forEach((c,i)=>(by[c.s]=by[c.s]||[]).push(i));Object.values(by).forEach(([a,b])=>{document.querySelector('.bbc[data-i=\"'+a+'\"]').click();document.querySelector('.bbc[data-i=\"'+b+'\"]').click()})})()")
+            pg.wait_for_timeout(1000)
+            lv3 = ev(pg, "(()=>{const b=[];for(let r=0;r<20;r++){P.bb.lv.m=3;bbOpen('m');const M=BB.mem;if(M.cards.length!==12)b.push('n');const by={};M.cards.forEach(c=>(by[c.s]=by[c.s]||[]).push(c));Object.values(by).forEach(p=>{if(p.length!==2||p[0].c===p[1].c)b.push('pair')})}return b.length})()")
+            ev(pg, "BB.open=false;document.getElementById('ov').hidden=true")
+            return back and ev(pg, "[P.bb.n,P.coins]") == [1, 12] and lv3 == 0, [back, ev(pg, "[P.bb.n,P.coins]"), lv3]
+
+        @check('G19', 'F18.6', 'Switch the rule: the right box follows the current rule before and after the switch')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3]){const cs=swMake(lv);if(cs.length!==12)bad.push(lv+':n');
+               if(lv<3&&new Set(cs.map(c=>c.r)).size!==2)bad.push(lv+':noswitch');
+               cs.forEach(c=>{const bc=SWT.findIndex(t=>t.c===c.c),bs=SWT.findIndex(t=>t.s===c.s);if(bc===bs)bad.push('noconflict');if(swBox(c)!==(c.r==='c'?bc:bs))bad.push('box')})}return bad}""")
+            ev(pg, "P.bb=null;P.days[today()]=5;bbOpen('s');BB.sw2.cards=swMake(1);swDraw()")
+            ev(pg, "document.querySelectorAll('.bbbox')[1-swBox(BB.sw2.cards[0])].click()")
+            wrong_stays = ev(pg, "BB.sw2.i") == 0 and ev(pg, "BB.mist") == 1
+            for _i in range(12):
+                ev(pg, "document.querySelectorAll('.bbbox')[swBox(BB.sw2.cards[BB.sw2.i])].click()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return len(r) == 0 and wrong_stays and ev(pg, "P.bb.n") == 1, [r[:3], wrong_stays]
+
+        @check('G20', 'F18.7', 'What comes next: 50 rows per level each have exactly one right answer among 3')
+        def _():
+            bad = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let r=0;r<50;r++){const q=patMake(lv),k=u=>u.s+u.c;
+               if(q.opts.length!==3)bad.push(lv+':opts');if(new Set(q.opts.map(k)).size!==3)bad.push(lv+':dup');
+               if(q.opts.filter(u=>k(u)===k(q.ans)).length!==1)bad.push(lv+':ans');
+               if(lv===3&&(q.ans.s!==q.seq[4].s||q.ans.c!==q.seq[3].c))bad.push('3:rule')}return bad}""")
+            return len(bad) == 0, bad[:4]
+
+        @check('G21', 'F18.8', 'One fixed prize per break; difficulty rises after 2 good rounds and falls after 1 hard round')
+        def _():
+            ev(pg, "P.bb=null;P.days[today()]=5;P.coins=0;bbOpen('p')")
+            for _i in range(5):
+                ev(pg, "(()=>{const q=BB.pat.q;const i=q.opts.findIndex(u=>u.s===q.ans.s&&u.c===q.ans.c);document.querySelectorAll('.bbo')[i].click()})()"); pg.wait_for_timeout(700)
+            prize = ev(pg, "P.coins") == 2
+            ad = ev(pg, "(()=>{bbInit();P.bb.lv.p=1;P.bb.g.p=0;bbAdapt('p',true);const a=P.bb.lv.p;bbAdapt('p',true);const b=P.bb.lv.p;bbAdapt('p',false);return [a,b,P.bb.lv.p]})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return prize and ad == [1, 2, 1], [ev(pg, "P.coins"), ad]
+
+        @check('G22', 'F18.10', 'Parent setting off hides the choice button and the card; brain-break screens fit 360 px with 44 px targets')
+        def _():
+            pq = new_page(b, 360)
+            ev(pq, "P.days[today()]=5;P.bb=null;bbInit()")
+            bad = []
+            for k in ('m', 's', 'p'):
+                ev(pq, "P.bb.n=0;P.bb.lv.m=3;bbOpen('%s')" % k); pq.wait_for_timeout(100)
+                if ev(pq, "document.documentElement.scrollWidth-innerWidth") > 1: bad.append(k + ':scroll')
+                bad += ev(pq, """()=>[...document.querySelectorAll('#ovc button')].filter(x=>x.offsetParent&&(x.getBoundingClientRect().height<44||x.getBoundingClientRect().width<44)).map(x=>(x.className||x.id)+':'+Math.round(x.getBoundingClientRect().width))""")
+            ev(pq, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash();document.getElementById('dbb').click()")
+            off = ev(pq, "P.bb.on") is False
+            ev(pq, "document.getElementById('ov').hidden=true;nextStep();level(4)")
+            hidden = ev(pq, "!document.getElementById('nsb')&&!document.getElementById('bbcard')")
+            errs = list(pq.__errs); pq.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return len(bad) == 0 and off and hidden and len(errs) == 0, [bad[:4], off, hidden, errs[:2]]
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():

@@ -7,7 +7,7 @@ Contents: 1 Scope · 2 Functional requirements · 3 Non-functional requirements 
 
 ## 1. Scope and feature inventory
 
-Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 17 features in four areas: letters, reading, rewards and games, and adult tools.
+Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 18 features in four areas: letters, reading, rewards and games, and adult tools.
 
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
@@ -28,12 +28,13 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F15 | Games: Word Blocks, Falling Letters, Odd One Out, coins, shop | games tab | coins, levels, owned friends |
 | F16 | Offline install (PWA) and iOS wrapper | home screen, TestFlight | cache version |
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
+| F18 | Next step after the daily goal (learn, brain break, rest) and brain-break games | daily chest, goal bar, games tab | breaks per day, game levels, on/off |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
 ## 2. Functional requirements
 
-There are 59 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 69 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -96,6 +97,16 @@ There are 59 requirements, each with an acceptance criterion that a test can che
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
+| F18.1 | Reaching the daily goal shows the choice: keep learning, brain break, rest | three buttons after the chest; closing equals keep learning |
+| F18.2 | Tapping the finished goal bar reopens the choice | choice shown only when the day's count is at least 5 |
+| F18.3 | A brain break is locked until the daily goal is met | games-tab card shows a lock before, opens after |
+| F18.4 | At most 2 brain breaks a day | third attempt shows the "tomorrow" message |
+| F18.5 | Shape memory: pairs match by shape; a mismatch flips back and costs nothing | board completes; mistakes never end the round |
+| F18.6 | Switch the rule: sorting follows the rule shown, and the rule changes during the round | correct box depends on the current rule |
+| F18.7 | What comes next: the right answer follows the pattern | each generated row has exactly one correct option |
+| F18.8 | A finished break gives one fixed prize of 2 coins | coins rise by 2 once per break |
+| F18.9 | Difficulty adapts per game, levels 1 to 3 | level rises after 2 good rounds, falls after 1 hard round |
+| F18.10 | The parent can turn brain breaks off in the dashboard | with the setting off, no brain-break button or card appears |
 
 ## 3. Non-functional requirements
 
@@ -147,7 +158,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
-| I17 | "Next step or break" choice after the daily goal, with short brain-break games (proposal: `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
+| I17 | "Next step or break" choice after the daily goal, with short brain-break games (built: shape memory, switch the rule, what comes next; `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
 
 ## 5. Implementation plans per feature
 
@@ -171,11 +182,12 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F14 Noorani | Rule objects supply the marked-letter finder, the wrong version and the lesson cards. Madd is a separate set of games. | 1. Add the noon sakinah rules with the same rule object. 2. Add lam shamsiyya and qamariyya. 3. Add short Quranic phrases, teacher reviewed. | Religious content needs expert review |
 | F15 Games | Three games share coins, levels, stars and the shop. | 1. Add the daily challenge. 2. Add a coin cap per day. 3. Balance prices after the pilot. | Coins can feel like a casino to a child |
 | F16 Offline and iOS | A service worker caches the page and icons. The iOS project wraps the same page. | 1. Add an automated check that the cache list is complete. 2. Build the iOS project on a Mac and upload to TestFlight. | Cache version not bumped after a change |
+| F18 Next step and brain break | Built: the chest offers learn, brain break or rest; three brain-break games with levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Add wait-then-tap, shadow match and bubble breath. 2. Decide on a 15-minute mid-session offer. 3. Teacher review of the new Arabic labels. | A break can feel like more work if it is too long |
 | F17 Layout | Everything is right to left with flexible grids and theme variables. | 1. Test at 360, 390 and 430 px and in landscape. 2. Add larger-text support. | Small phones crop the falling-letters field |
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 94 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 101 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -197,7 +209,7 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
-| G Games and shop | G01 to G15 | F15 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
+| G Games, shop, brain break | G01 to G22 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -220,6 +232,8 @@ Every requirement in section 2 maps to at least one automated check, 94 in total
 - [ ] Text is readable with the phone's larger text setting
 
 ## 7. Test results
+
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G22) all 101 checks pass, in 300 seconds; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
@@ -254,6 +268,7 @@ One real product defect was found and fixed; the other first-run failures were f
 | ID | Found by | Defect | Cause | Fix | Status |
 | --- | --- | --- | --- | --- | --- |
 | D-1 | A14 | 10 buttons were smaller than the 44 px touch minimum: pen colours 32 px, level steps, tabs, the daily goal bar, the arrows and order toggles | sizes chosen for looks | minimum height 44 px for buttons, tabs, steps and the goal bar; pen colours 44 px | Fixed, published |
+| D-2 | G22 | The ✕ close button on the brain-break and next-step screens was 40 px wide | padding copied from older overlays | minimum width 44 px | Fixed |
 | T-1 | B03 | The script skipped single-point dot strokes, so dotted letters looked incomplete | test drew no line for a one-point chain | draw a dot for one-point chains | Fixed |
 | T-2 | B10, B11, F03 | Clicks landed on the daily chest pop-up, which correctly opened after 5 activities | earlier tests reached the daily goal | close the pop-up before finger gestures | Fixed |
 | T-3 | C11 | The blocked-microphone stub ran at set-up time | the browser runs a function returned by the script | wrap the stub | Fixed |

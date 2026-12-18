@@ -134,6 +134,16 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 [hidden]{display:none!important}
 button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+/* next step & brain break */
+.ns{display:flex;flex-direction:column;gap:10px;margin-top:14px}.nsb{width:100%;min-height:56px;font-size:20px}
+.gmbig.lock{filter:grayscale(.6);opacity:.8}
+.bbgrid{display:grid;gap:8px;margin-top:8px}.bbc{aspect-ratio:1;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--c3);color:#fff;font:inherit;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+.bbc.up{background:var(--card)}.bbc.got{border-color:#3bb6a5;box-shadow:0 0 0 3px #3bb6a5 inset}
+.bbrule{text-align:center;font-weight:800;font-size:20px;padding:10px;border-radius:16px;background:#ffbf3c33;margin:6px 0}.bbrule.sh{background:#7b5cff33}
+.bbcard{position:relative;width:140px;height:140px;margin:10px auto;border-radius:22px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.bbcue{position:absolute;top:4px;inset-inline-start:6px;font-size:24px}
+.bbdots{display:flex;gap:4px;justify-content:center;margin:6px 0}.bbdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bbdots i.on{background:#3bb6a5}
+.bbboxes,.bbopts{display:flex;gap:12px;justify-content:center;margin-top:10px}.bbbox,.bbo{min-width:96px;min-height:96px;border-radius:20px;border:3px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:6px}.bbo{border-style:solid}
+.bbrow{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:12px 0}.bbq{font-size:32px;font-weight:800;width:36px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .dtabs{display:flex;gap:6px}.dtabs button{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtabs .sel{border-color:#7b5cff;box-shadow:0 0 0 2px #7b5cff inset;font-weight:800}
@@ -436,7 +446,7 @@ function streak(){let n=0,miss=0;for(let i=0;i<400;i++){const k=new Date(Date.no
 function hud(){const n=P.days[today()]||0;
  $('cx').textContent='🪙 '+(P.coins||0);$('cs').textContent='🔥 '+streak();$('cp').textContent='🐾 '+done.size+' / '+LET.length;
  $('gbar').style.width=Math.min(100,n/GOAL*100)+'%';
- $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم — نراك غدًا!':'▶ مهمة اليوم '+n+' / '+GOAL}
+ $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم! اضغط: تعلّم أو استراحة':'▶ مهمة اليوم '+n+' / '+GOAL}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function chime(n){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
  (n>1?[523,659,784,1047]:[659,880]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;
@@ -454,7 +464,7 @@ function reward(xp,pal,nc){const k=today(),b=P.days[k]||0,cn=nc?0:Math.max(1,Mat
  toast(pal?'🐾 صديق جديد: '+LET.find(l=>l.ch===pal).name:'+'+xp+' ⭐'+(cn?' +'+cn+' 🪙 ':' ')+PRAISE[Math.random()*PRAISE.length|0]);
  const goal=b+1===GOAL;confetti(goal?140:pal?80:30);chime(goal||pal?2:1);if(goal)setTimeout(chest,1100)}
 function chest(){const s=STICK[P.chests%STICK.length];P.chests++;P.stk.push(s);save();
- ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم، عُد غدًا لصندوق جديد 🌙</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>')}
+ ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم 🎉 ماذا تريد الآن؟</div>'+nsHtml(false));nsWire()}
 function pals(){ov('<div class="top"><h1>أصدقائي<small>'+done.size+' / '+LET.length+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
  +'<div class="say">🔥 سلسلة '+streak()+' يوم · ⭐ '+P.xp+' · يوم راحة واحد مسموح، فلا تضيع سلسلتك.</div>'
  +'<div class="pals">'+LET.map((l,i)=>done.has(i)?'<div class="pal" style="background:'+COL[i%6]+'">'+l.ch+'</div>':'<div class="pal lock">💤</div>').join('')+'</div>'
@@ -794,7 +804,102 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات · المستوى '+P.wb.lv+'</span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
- const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
+ const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh);
+ if(bbInit().on){const bb=document.createElement('button'),can=bbCan();bb.className='gmbig'+(can?'':' lock');bb.id='bbcard';bb.style.background='linear-gradient(135deg,#3bb6a5,#7b5cff)';
+  bb.innerHTML='<span>'+(can?'🧩':goalMet()?'🌙':'🔒')+'</span><span><b>استراحة ذكية</b>'+(can?'لعبة قصيرة تريح العقل · '+(BBMAX-bbToday())+' متبقية اليوم':goalMet()?'غدًا استراحة جديدة':'أكمل مهمة اليوم لتفتحها')+'</span>';
+  bb.onclick=()=>can?bbOpen():toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');el.appendChild(bb)}}
+/* ---------- NEXT STEP & BRAIN BREAK: after the daily goal the child chooses learn, brain break or rest ---------- */
+/* brain breaks: B1 shape memory bbMem(), B2 switch the rule bbSw(), B3 what comes next bbPat(); max BBMAX a day, BBPRIZE coins each */
+const BBMAX=2,BBPRIZE=2,BBG=['m','s','p'],BBN={m:'ذاكرة الأشكال',s:'بدّل القاعدة',p:'ما التالي؟'},BBK={m:'ذاكرة',s:'مرونة',p:'تفكير'};
+const SHN=['c','q','t','s','h','d'],SHC=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c'];
+function shp(s,c,z){z=z||56;const st=' fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"';
+ const star=()=>{let p=[];for(let i=0;i<10;i++){const r=i%2?19:44,a=Math.PI*i/5-Math.PI/2;p.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
+ const b={c:'<circle cx="50" cy="50" r="40"'+st+'/>',q:'<rect x="12" y="12" width="76" height="76" rx="8"'+st+'/>',t:'<polygon points="50,8 93,88 7,88"'+st+'/>',
+  s:'<polygon points="'+star()+'"'+st+'/>',h:'<path d="M50 88C20 66 5 46 14 28C24 9 45 13 50 30C55 13 76 9 86 28C95 46 80 66 50 88Z"'+st+'/>',d:'<polygon points="50,5 95,50 50,95 5,50"'+st+'/>'}[s];
+ return '<svg viewBox="0 0 100 100" width="'+z+'" height="'+z+'" aria-hidden="true">'+b+'</svg>'}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function bbInit(){const d={d:'',n:0,on:true,i:0,lv:{m:1,s:1,p:1},g:{m:0,s:0,p:0},h:{}};
+ if(!P.bb||typeof P.bb!=='object')P.bb=d;for(const k in d)if(P.bb[k]==null||typeof P.bb[k]!==typeof d[k])P.bb[k]=d[k];
+ ['m','s','p'].forEach(k=>{if(!(P.bb.lv[k]>=1&&P.bb.lv[k]<=3))P.bb.lv[k]=1;if(!(P.bb.g[k]>=0))P.bb.g[k]=0});return P.bb}
+const goalMet=()=>(P.days[today()]||0)>=GOAL;
+const bbToday=()=>{const b=bbInit();return b.d===today()?b.n:0};
+const bbCan=()=>bbInit().on&&goalMet()&&bbToday()<BBMAX;
+/* keep learning: go to the next unfinished step, as the goal bar always did */
+function goLearn(){$('ov').hidden=true;let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)}
+function nsHtml(after){const b=bbInit(),left=BBMAX-bbToday();
+ const L='<button class="btn nsb" id="nsl">📚 أُكْمِلُ التَّعَلُّمَ</button>',
+  B=b.on?'<button class="btn nsb'+(left>0?'':' alt')+'" id="nsb" style="background:'+(left>0?'linear-gradient(135deg,#7b5cff,#3bb6a5)':'')+'">🧩 اِسْتِرَاحَةٌ ذَكِيَّةٌ'+(left>0?'':' · غدًا 🌙')+'</button>':'',
+  R='<button class="btn nsb alt" id="nsr">🌙 أَرْتَاحُ</button>';
+ return '<div class="ns">'+(after?R+L+B:L+B+R)+'</div>'}
+function nsWire(){const l=$('nsl'),b=$('nsb'),r=$('nsr');if(l)l.onclick=goLearn;if(r)r.onclick=rest;
+ if(b)b.onclick=()=>{if(bbCan())bbOpen();else toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا')}}
+function nextStep(after){ov('<div class="top"><h1>🌟 أحسنت!<small>ماذا تريد الآن؟</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div>'
+ +'<div class="say" style="text-align:center">'+(after?'استرحت قليلًا 😊 تابع أو ارتح.':'أنهيت مهمة اليوم! تعلَّم أكثر، أو العب استراحة قصيرة، أو ارتح.')+'</div>'+nsHtml(after));
+ nsWire();const x=$('ovx');if(x)x.onclick=goLearn}
+function rest(){const s=streak();
+ ov('<div class="big">🌙</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">نَرَاكَ غَدًا 👋</div>'
+ +'<div class="say" style="text-align:center">'+(goalMet()?'غدًا يومك رقم '+(s+1)+' في السلسلة 🔥':'ارتح قليلًا ثم عُد لتكمل مهمة اليوم')+'</div><div class="row"><button class="btn" id="ovx">إلى اللقاء</button></div>')}
+/* ----- shared frame for a brain break ----- */
+let BB=null;
+function bbOpen(k){const b=bbInit();if(!bbCan())return toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');
+ k=k||BBG[b.i%BBG.length];BB={k,sw:0,open:true,mist:0};bbFrame()}
+function bbFrame(){const k=BB.k,lv=bbInit().lv[k];
+ ov('<div class="top"><h1>🧩 '+BBN[k]+'<small>استراحة ذكية · المستوى '+lv+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div><div id="bbg"></div>'
+ +(BB.sw?'':'<div class="row"><button class="btn alt" id="bbsw">🔄 لعبة أخرى</button></div>'));
+ const x=$('ovx');x.onclick=()=>{BB.open=false;$('ov').hidden=true};
+ const s=$('bbsw');if(s)s.onclick=()=>{BB.sw=1;BB.k=BBG[(BBG.indexOf(BB.k)+1)%BBG.length];BB.mist=0;bbFrame()};
+ ({m:bbMem,s:bbSw,p:bbPat})[k](lv)}
+function bbAdapt(k,good){const b=bbInit();if(good){if(++b.g[k]>=2){b.lv[k]=Math.min(3,b.lv[k]+1);b.g[k]=0}}else{b.lv[k]=Math.max(1,b.lv[k]-1);b.g[k]=0}}
+function bbEnd(good){const b=bbInit(),k=BB.k,t=today();bbAdapt(k,good);
+ if(b.d!==t){b.d=t;b.n=0}b.n++;b.i=BBG.indexOf(k)+1;b.h[t]=(b.h[t]||0)+1;
+ Object.keys(b.h).forEach(d=>{if(Date.now()-new Date(d).getTime()>30*864e5)delete b.h[d]});
+ BB.open=false;addCoins(BBPRIZE);confetti(40);chime(2);toast('+'+BBPRIZE+' 🪙 '+PRAISE[Math.random()*PRAISE.length|0]);nextStep(true)}
+const wob=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+/* ----- B1 shape memory: find pairs with the same shape; level 3 pairs differ in colour ----- */
+function bbMem(lv){const np=[3,4,6][lv-1],sh=shuf(SHN.slice()).slice(0,np),cards=[];
+ sh.forEach((s,i)=>{cards.push({s,c:SHC[i%4]});cards.push({s,c:lv>2?SHC[(i+1)%4]:SHC[i%4]})});
+ const M=BB.mem={cards:shuf(cards),open:[],got:0,np,lock:false},g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">'+(lv>2?'طابق الشكل، ولو اختلف اللون 🔷':'اقلب بطاقتين وابحث عن الشكلين المتشابهين')+'</div><div class="bbgrid" style="grid-template-columns:repeat('+(np>3?4:3)+',1fr)">'
+  +M.cards.map((c,i)=>'<button class="bbc" data-i="'+i+'" aria-label="بطاقة '+(i+1)+'">?</button>').join('')+'</div>';
+ g.querySelectorAll('.bbc').forEach(el=>el.onclick=()=>bbFlip(+el.dataset.i))}
+function bbFlip(i){const M=BB.mem,el=document.querySelector('.bbc[data-i="'+i+'"]');
+ if(!M||M.lock||!el||el.classList.contains('up'))return;const c=M.cards[i];el.classList.add('up');el.innerHTML=shp(c.s,c.c,52);M.open.push(i);
+ if(M.open.length<2)return;const[a,b]=M.open;M.open=[];
+ if(M.cards[a].s===M.cards[b].s){chime(1);[a,b].forEach(j=>document.querySelector('.bbc[data-i="'+j+'"]').classList.add('got'));
+  if(++M.got===M.np)setTimeout(()=>bbEnd(BB.mist<=M.np*1.5),700)}
+ else{BB.mist++;M.lock=true;setTimeout(()=>{[a,b].forEach(j=>{const e=document.querySelector('.bbc[data-i="'+j+'"]');if(e){e.classList.remove('up');e.innerHTML='?'}});M.lock=false},800)}}
+/* ----- B2 switch the rule: sort by colour, then by shape (purple and yellow differ in lightness for colour-blind children) ----- */
+const SWT=[{s:'s',c:'#7b5cff'},{s:'h',c:'#ffbf3c'}];
+function swMake(lv){const out=[];for(let i=0;i<12;i++){const r=lv===1?(i<6?'c':'s'):lv===2?(Math.floor(i/3)%2?'s':'c'):(Math.random()<.5?'c':'s');
+ const x=Math.random()<.5?0:1;out.push({s:SWT[x].s,c:SWT[1-x].c,r,cue:lv>2})}return out}
+const swBox=(cd)=>cd.r==='c'?SWT.findIndex(t=>t.c===cd.c):SWT.findIndex(t=>t.s===cd.s);
+function bbSw(lv){BB.sw2={cards:swMake(lv),i:0,lv};swDraw()}
+function swDraw(){const S=BB.sw2,cd=S.cards[S.i],g=$('bbg'),rl=cd.r==='c'?'🎨 رتّب حسب اللون':'🔷 رتّب حسب الشكل';
+ g.innerHTML='<div class="bbrule'+(cd.r==='c'?'':' sh')+'" id="bbrl">'+rl+'</div><div class="bbcard" id="bbcd">'+(cd.cue?'<span class="bbcue">'+(cd.r==='c'?'🎨':'🔷')+'</span>':'')+shp(cd.s,cd.c,96)+'</div>'
+  +'<div class="bbdots">'+S.cards.map((x,i)=>'<i class="'+(i<S.i?'on':'')+'"></i>').join('')+'</div>'
+  +'<div class="bbboxes">'+SWT.map((t,i)=>'<button class="bbbox" data-b="'+i+'" aria-label="صندوق '+(i+1)+'">'+shp(t.s,t.c,64)+'</button>').join('')+'</div>';
+ g.querySelectorAll('.bbbox').forEach(el=>el.onclick=()=>swPick(+el.dataset.b))}
+function swPick(bx){const S=BB.sw2,cd=S.cards[S.i];
+ if(bx!==swBox(cd)){BB.mist++;wob($('bbcd'));return}
+ chime(1);S.i++;if(S.i>=S.cards.length)return bbEnd(BB.mist<=3);
+ const sw=!S.cards[S.i].cue&&S.cards[S.i].r!==cd.r;swDraw();if(sw){toast(S.cards[S.i].r==='c'?'🎨 الآن حسب اللون!':'🔷 الآن حسب الشكل!');wob($('bbrl'))}}
+/* ----- B3 what comes next: one right answer among 3 ----- */
+function patMake(lv){const ss=shuf(SHN.slice()),cs=shuf([0,1,2,3]),U=i=>({s:ss[i],c:SHC[cs[i]]});let seq=[],ans;
+ if(lv===3){const P2=[ss[0],ss[1]],C3=[SHC[cs[0]],SHC[cs[1]],SHC[cs[2]]];for(let i=0;i<7;i++)seq.push({s:P2[i%2],c:C3[i%3]})}
+ else{const pat=lv===1?[0,1]:['001','011','012'][Math.random()*3|0].split('').map(Number);const n=lv===1?6:7;for(let i=0;i<n;i++)seq.push(U(pat[i%pat.length]))}
+ ans=seq.pop();const key=u=>u.s+u.c,opts=[ans],seen=new Set([key(ans)]);
+ const cand=lv===3?[{s:ans.s===ss[0]?ss[1]:ss[0],c:ans.c},{s:ans.s,c:SHC[cs[1]]},{s:ss[2],c:SHC[cs[3]]}]:seq.concat([U(2),U(3)]);
+ for(const u of cand){if(opts.length>=3)break;if(!seen.has(key(u))){seen.add(key(u));opts.push(u)}}
+ return{seq,ans,opts:shuf(opts)}}
+function bbPat(lv){BB.pat={lv,r:0,n:5};patDraw()}
+function patDraw(){const T=BB.pat,q=T.q=patMake(T.lv),g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">ما الشكل التالي؟ ('+(T.r+1)+' / '+T.n+')</div><div class="bbrow" id="bbrw">'+q.seq.map(u=>'<span>'+shp(u.s,u.c,36)+'</span>').join('')+'<span class="bbq">؟</span></div>'
+  +'<div class="bbopts">'+q.opts.map((u,i)=>'<button class="bbo" data-o="'+i+'" aria-label="خيار '+(i+1)+'">'+shp(u.s,u.c,60)+'</button>').join('')+'</div>';
+ g.querySelectorAll('.bbo').forEach(el=>el.onclick=()=>patPick(+el.dataset.o,el))}
+function patPick(o,el){const T=BB.pat,u=T.q.opts[o];
+ if(u.s!==T.q.ans.s||u.c!==T.q.ans.c){BB.mist++;wob(el);return}
+ chime(1);$('bbrw').lastChild.outerHTML='<span>'+shp(u.s,u.c,36)+'</span>';
+ setTimeout(()=>{if(!BB.open)return;if(++T.r>=T.n)bbEnd(BB.mist<=2);else patDraw()},600)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -965,6 +1070,8 @@ function dash(sel){
  h+='<div class="row" style="gap:6px;margin-top:10px"><div class="dtile"><b>'+nd+'/'+LET.length+'</b><small>حروف متقنة</small></div><div class="dtile"><b>🔥 '+st+'</b><small>أيام متتالية</small></div><div class="dtile"><b>⭐ '+(d.xp||0)+'</b><small>نقاط</small></div><div class="dtile"><b>📖 '+rd+'</b><small>قصص</small></div></div>';
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
  h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+'</div>';
+ const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
+ h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
@@ -975,10 +1082,11 @@ function dash(sel){
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
+ $('dbb').onclick=()=>{if(sel===PR.active){bbInit().on=!P.bb.on;save();hud()}else{d.bb=Object.assign(d.bb||{},{on:!bd.on});try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
-$('mission').onclick=()=>{let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)};
+$('mission').onclick=()=>goalMet()?nextStep():goLearn();
 
 /* tabs */
 function tab(n){document.querySelector('.tabs[role=tablist]').hidden=false;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
