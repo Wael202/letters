@@ -34,7 +34,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 72 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 74 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -93,6 +93,8 @@ There are 72 requirements, each with an acceptance criterion that a test can che
 | F15.6 | Levels end with 1 to 3 stars and a bonus; every third level gives a chest | star count follows mistakes |
 | F15.7 | The shop sells avatars and a mystery sticker box | purchase deducts coins and equips the avatar |
 | F15.8 | A daily coin bonus can be taken once per day | second tap same day not offered |
+| F15.9 | Daily challenge: one fixed puzzle a day, 5 Odd One Out boards one level above the child's level | same boards all day for a child; different on another day |
+| F15.10 | The daily challenge gives 20 coins and a medal once a day | second finish the same day not offered; dashboard counts medals |
 | F16.1 | The installed app works offline after the first load | cache lists all files |
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
@@ -150,7 +152,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
 | I5 | Adaptive review that brings back weak letters and words | Learning | High | Medium | 2 |
-| I6 | Daily challenge: one set puzzle a day with a bigger prize | Habit | High | Low | 2 |
+| I6 | Daily challenge: one set puzzle a day with a bigger prize (built: Odd One Out boards, 20 coins and a medal) | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
@@ -183,14 +185,14 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F12 Rewards | Activities add XP and daily counts. Five a day opens a chest. | 1. Add a streak freeze earned by coins. 2. Add a sticker album page with sets. | Rewards can overshadow learning |
 | F13 Dashboard | It reads each child's stored data and draws totals, a 14-day chart and a letter grid. | 1. Add trouble letters and words from the help list. 2. Add a weekly summary message. 3. Add a PIN option. | A child may guess a short question |
 | F14 Noorani | Rule objects supply the marked-letter finder, the wrong version and the lesson cards. Madd is a separate set of games. | 1. Add the noon sakinah rules with the same rule object. 2. Add lam shamsiyya and qamariyya. 3. Add short Quranic phrases, teacher reviewed. | Religious content needs expert review |
-| F15 Games | Three games share coins, levels, stars and the shop. | 1. Add the daily challenge. 2. Add a coin cap per day. 3. Balance prices after the pilot. | Coins can feel like a casino to a child |
+| F15 Games | Three games share coins, levels, stars and the shop; a daily challenge gives 5 seeded Odd One Out boards. | 1. Owner confirms the daily challenge game and prize. 2. Add a coin cap per day. 3. Balance prices after the pilot. | Coins can feel like a casino to a child |
 | F16 Offline and iOS | A service worker caches the page and icons. The iOS project wraps the same page. | 1. Add an automated check that the cache list is complete. 2. Build the iOS project on a Mac and upload to TestFlight. | Cache version not bumped after a change |
 | F18 Next step and brain break | Built: the chest offers learn, brain break or rest; six brain-break games (memory, rule switch, patterns, wait then tap, shadow match, bubble breath), levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Decide on a 15-minute mid-session offer. 2. Teacher review of the new Arabic labels. 3. Check fish speed and drag feel on a real iPhone. | A break can feel like more work if it is too long |
 | F17 Layout | Everything is right to left with flexible grids and theme variables. | 1. Test at 360, 390 and 430 px and in landscape. 2. Add larger-text support. | Small phones crop the falling-letters field |
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 104 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 106 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -212,7 +214,7 @@ Every requirement in section 2 maps to at least one automated check, 104 in tota
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard | E01 to E10 | F11 to F13 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
-| G Games, shop, brain break | G01 to G25 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
+| G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -237,7 +239,7 @@ Every requirement in section 2 maps to at least one automated check, 104 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

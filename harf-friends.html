@@ -810,6 +810,8 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  el.appendChild(aDiv('say','🎮 العب واجمع العملات 🪙 ثم اشترِ جوائزك!'));
  const c=aDiv('coinbig','🪙 '+(P.coins||0));el.appendChild(c);
  if(P.cd!==today()){const bn=10+Math.min(streak(),7)*2,b=aBtn('🎁 مكافأة اليوم +'+bn+' 🪙',()=>{P.cd=today();addCoins(bn);confetti(80);chime(2);toast('+'+bn+' 🪙');gmDraw()},'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)}
+ {const d=document.createElement('button'),dn=dcDone();d.className='gmbig'+(dn?' lock':'');d.id='dccard';d.style.background='linear-gradient(135deg,#ffbf3c,#e85d9a)';
+  d.innerHTML='<span>'+(dn?'✅':'🏅')+'</span><span><b>تحدي اليوم</b>'+(dn?'أنهيته! تحدٍّ جديد غدًا':'لغز واحد كل يوم · جائزة '+DCPRIZE+' 🪙 وميدالية')+'</span>';d.onclick=dcStart;el.appendChild(d)}
  const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات · المستوى '+P.wb.lv+'</span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
@@ -864,7 +866,7 @@ function bbAdapt(k,good){const b=bbInit();if(good){if(++b.g[k]>=2){b.lv[k]=Math.
 function bbEnd(good){const b=bbInit(),k=BB.k,t=today();if(k!=='b')bbAdapt(k,good);BB.tok++;
  if(b.d!==t){b.d=t;b.n=0}b.n++;b.i=BBG.indexOf(k)+1;b.h[t]=(b.h[t]||0)+1;
  Object.keys(b.h).forEach(d=>{if(Date.now()-new Date(d).getTime()>30*864e5)delete b.h[d]});
- BB.open=false;addCoins(BBPRIZE);confetti(40);chime(2);toast('+'+BBPRIZE+' 🪙 '+PRAISE[Math.random()*PRAISE.length|0]);nextStep(true)}
+ BB.open=false;addCoins(BBPRIZE);if($('bbcard'))gmDraw();confetti(40);chime(2);toast('+'+BBPRIZE+' 🪙 '+PRAISE[Math.random()*PRAISE.length|0]);nextStep(true)}
 const wob=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
 /* ----- B1 shape memory: find pairs with the same shape; level 3 pairs differ in colour ----- */
 function bbMem(lv){const np=[3,4,6][lv-1],sh=shuf(SHN.slice()).slice(0,np),cards=[];
@@ -1075,7 +1077,7 @@ function odMake(lv){
  return{type,cells,odd,cols:cs,note,nm,t0:Date.now(),hint:false}}
 function odStart(){P.od=P.od||{lv:1,w:0};OD={lv:P.od.lv,r:0,need:5,mist:0,run:0,q:null};OD.q=odMake(OD.lv);odDraw()}
 function odDraw(){const el=$('gmc');el.innerHTML='';const q=OD.q;
- el.appendChild(aDiv('say','🔍 المستوى '+OD.lv+' · '+OD.r+' / '+OD.need+' · 🪙 '+OD.run));
+ el.appendChild(aDiv('say',(OD.dc?'🏅 تحدي اليوم · ':'🔍 ')+'المستوى '+OD.lv+' · '+OD.r+' / '+OD.need+' · 🪙 '+OD.run));
  el.appendChild(aDiv('say',q.note));
  const g=aDiv('odg');g.style.gridTemplateColumns='repeat('+q.cols+',1fr)';
  q.cells.forEach((t,i)=>{const b=document.createElement('button');b.className='odc'+(q.hint&&i===q.odd?' hint':'');b.textContent=t;b.onclick=()=>odTap(i,b);g.appendChild(b)});el.appendChild(g);
@@ -1085,12 +1087,24 @@ function odTap(i,b){const q=OD.q;if(OD.busy)return;
  OD.busy=true;b.classList.add('ok');const sec=(Date.now()-q.t0)/1000,c=sec<5?3:2;OD.run+=c;addCoins(c);flo('+'+c+' 🪙',b);chime(1);
  const L=LET.find(l=>l.ch===nz(q.nm));if(L&&q.type!=='M')speak(L.name);
  OD.r++;reward(3,false,true);
- setTimeout(()=>{OD.busy=false;if(OD.r>=OD.need)odWin();else{OD.q=odMake(OD.lv);odDraw()}},900)}
+ setTimeout(()=>{if(!OD)return;OD.busy=false;if(OD.r>=OD.need)OD.dc?dcWin():odWin();else{OD.q=OD.dc?OD.dc[OD.r]:odMake(OD.lv);OD.q.t0=Date.now();odDraw()}},900)}
 function odHint(){if(OD.busy)return;if((P.coins||0)<10)return toast('تحتاج ١٠ 🪙');addCoins(-10);OD.q.hint=true;odDraw()}
 function odWin(){const lv=OD.lv,st=OD.mist===0?3:OD.mist<=3?2:1,bon=st*5,run=OD.run;addCoins(bon);P.od.w=(P.od.w||0)+OD.need;save();confetti(160);chime(2);
  ov('<div class="big">🏆</div><div class="say">أحسنت! أكملت المستوى '+lv+'</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">جمعت '+(run+bon)+' 🪙 (منها '+bon+' مكافأة)'+(lv%3===0?'<br>🎁 هدية: صندوق ملصقات!':'')+'</div><div class="row"><button class="btn" id="wbn">المستوى التالي ▶</button><button class="btn alt" id="ovx">القائمة</button></div>');
  $('wbn').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();odStart();if(lv%3===0)setTimeout(chest,300)};
  $('ovx').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();OD=null;gmDraw();if(lv%3===0)setTimeout(chest,300)}}
+/* ---------- DAILY CHALLENGE: one fixed Odd One Out puzzle a day (seeded by date and child), bigger prize once a day ---------- */
+const DCPRIZE=20,DCN=5;
+function seedRng(str){let a=0;for(const ch of str)a=(Math.imul(a^ch.charCodeAt(0),2654435761)>>>0);return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function withRng(r,fn){const R=Math.random;Math.random=r;try{return fn()}finally{Math.random=R}}
+const dcDone=()=>(P.dc||{}).d===today();
+const dcLv=()=>Math.min(15,((P.od||{}).lv||1)+1);
+function dcBoards(day,id,lv){const r=seedRng(day+'|'+id);return Array.from({length:DCN},()=>withRng(r,()=>odMake(lv)))}
+function dcStart(){if(dcDone())return toast('✅ أنهيت تحدي اليوم — تحدٍّ جديد غدًا');P.od=P.od||{lv:1,w:0};const lv=dcLv(),bs=dcBoards(today(),PR.active,lv);
+ OD={lv,r:0,need:DCN,mist:0,run:0,dc:bs,q:bs[0]};OD.q.t0=Date.now();odDraw()}
+function dcWin(){P.dc={d:today(),n:((P.dc||{}).n||0)+1};addCoins(DCPRIZE);save();confetti(180);chime(2);const run=OD.run;OD=null;
+ ov('<div class="big">🏅</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت تحدي اليوم!</div><div class="say" style="text-align:center">+'+DCPRIZE+' 🪙 جائزة التحدي · جمعت '+(run+DCPRIZE)+' 🪙 · ميدالياتك: '+P.dc.n+' 🏅</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');
+ $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw()}}
 function shop(){P.own=P.own||[];const c=P.coins||0;
  let h='<div class="top"><h1>المتجر 🛍️<small>رصيدك: '+c+' 🪙</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="cards" style="grid-template-columns:repeat(4,1fr)">';
  SHOPAV.forEach(([a,pr])=>{const o=P.own.includes(a);h+='<button class="shi'+(o?' own':'')+'" data-a="'+a+'" data-p="'+pr+'"><b>'+a+'</b><small>'+(o?'✅ ملكك':pr+' 🪙')+'</small></button>'});
@@ -1132,7 +1146,7 @@ function dash(sel){
  h+='<div class="dtabs" id="dtabs">'+PR.list.map(p=>'<button data-id="'+p.id+'" class="'+(p.id===pf.id?'sel':'')+'">'+p.av+' '+esc(p.name)+'</button>').join('')+'</div>';
  h+='<div class="row" style="gap:6px;margin-top:10px"><div class="dtile"><b>'+nd+'/'+LET.length+'</b><small>حروف متقنة</small></div><div class="dtile"><b>🔥 '+st+'</b><small>أيام متتالية</small></div><div class="dtile"><b>⭐ '+(d.xp||0)+'</b><small>نقاط</small></div><div class="dtile"><b>📖 '+rd+'</b><small>قصص</small></div></div>';
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
- h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+'</div>';
+ h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+' · 🏅 تحديات اليوم: '+((d.dc||{}).n||0)+'</div>';
  const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
  h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';

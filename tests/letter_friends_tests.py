@@ -665,7 +665,7 @@ def main():
 
         @check('G03', 'F15.2', 'Word Blocks: a level can be finished, tiles pop, stars and coins are given')
         def _():
-            ev(pg, "P.wb={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig')[0].click()"); pg.wait_for_timeout(300)
+            ev(pg, "P.wb={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[0].click()"); pg.wait_for_timeout(300)
             solve_wb(1)
             return ev(pg, "P.wb.lv") == 2 and ev(pg, "P.coins") > 5, ev(pg, "[P.wb,P.coins]")
 
@@ -690,7 +690,7 @@ def main():
 
         @check('G07', 'F15.3', 'Falling Letters: tapping the needed letter fills the word and a level can be finished')
         def _():
-            ev(pg, "P.fl={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig')[1].click()"); pg.wait_for_timeout(300)
+            ev(pg, "P.fl={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[1].click()"); pg.wait_for_timeout(300)
             done_ = False
             for _i in range(260):
                 ev(pg, "(()=>{if(!FL)return;const n=flNeed();const it=FL.items.find(x=>x.c===n);if(it)flTap(it)})()")
@@ -882,6 +882,28 @@ def main():
             CUR['page'], CUR['errs'] = pg, pg.__errs
             return waits and done_ and tr == 'none' and not errs, [waits, done_, tr, errs[:2]]
 
+        @check('G26', 'F15.9', 'Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out')
+        def _():
+            r = ev(pg, """()=>{const k=a=>a.map(q=>q.type+q.odd+q.cells.join('')).join('|');P.od={lv:4,w:0};
+               const a=k(dcBoards('2026-12-18','p1',dcLv())),b=k(dcBoards('2026-12-18','p1',dcLv())),c=k(dcBoards('2026-12-19','p1',dcLv())),d=k(dcBoards('2026-12-18','p2',dcLv()));
+               return [a===b,a!==c,a!==d,dcLv(),dcBoards('2026-12-18','p1',5).length]}""")
+            return r == [True, True, True, 5, 5], r
+
+        @check('G27', 'F15.10', 'Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.dc=null;P.od={lv:1,w:0};P.coins=0;level(4)")
+            ev(pg, "document.getElementById('dccard').click()"); pg.wait_for_timeout(150)
+            ev(pg, "document.querySelectorAll('#gmc .odc')[(OD.q.odd+1)%OD.q.cells.length].click()")
+            free = ev(pg, "P.coins") == 0 and ev(pg, "OD.mist") == 1
+            boards = ev(pg, "OD.dc.map(q=>q.odd)")
+            for _i in range(5):
+                ev(pg, "document.getElementById('ov').hidden=true;document.querySelectorAll('#gmc .odc')[OD.q.odd].click()"); pg.wait_for_timeout(1050)
+            won = ev(pg, "[P.dc&&P.dc.n,P.dc&&P.dc.d===today(),P.coins>=20,P.od.lv]")
+            ev(pg, "document.getElementById('ov').hidden=true;level(4)")
+            done_ = '✅' in ev(pg, "document.getElementById('dccard').innerText")
+            ev(pg, "dcStart()"); again = ev(pg, "OD===null||!OD.dc")
+            return free and won == [1, True, True, 1] and done_ and again, [free, won, done_, again, boards]
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():
@@ -945,7 +967,7 @@ def main():
             ev(pg, "P.coins=200;P.wb={lv:1,w:0};P.fl={lv:1,w:0};P.od={lv:1,w:0};P.nq={}")
             pg.click('#lv4'); pg.wait_for_timeout(200)
             solve_wb_local = None
-            ev(pg, "document.querySelectorAll('#gmc .gmbig')[0].click()"); pg.wait_for_timeout(200)
+            ev(pg, "document.querySelectorAll('#gmc .gmbig:not(#dccard)')[0].click()"); pg.wait_for_timeout(200)
             for _i in range(60):
                 st = ev(pg, """()=>{const W=WB;if(!W)return 'none';if(W.words.every(z=>z.p===z.L.length))return 'done';
                       for(let i=0;i<W.words.length;i++){const n=wbNeed(i);if(n!==null){const t=W.cols.flat().find(z=>z.c===n);document.querySelector('.wt[data-id="'+t.id+'"]').click();return 'tap'}}return 'x'}""")
@@ -954,7 +976,7 @@ def main():
             pg.wait_for_timeout(2300)
             if not ev(pg, "document.getElementById('ov').hidden"): pg.click('#ovx')
             pg.wait_for_timeout(200)
-            ev(pg, "level(4);document.querySelectorAll('#gmc .gmbig')[2].click()"); pg.wait_for_timeout(200)
+            ev(pg, "level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[2].click()"); pg.wait_for_timeout(200)
             for _i in range(5):
                 ev(pg, "document.querySelectorAll('#gmc .odc')[OD.q.odd].click()"); pg.wait_for_timeout(1100)
             if not ev(pg, "document.getElementById('ov').hidden"): pg.click('#ovx')

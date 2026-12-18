@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 18 Dec 2026, Chromium headless, 104 checks, 104 pass, 0 fail, 312 s.
+Last full run: 18 Dec 2026, Chromium headless, 106 checks, 106 pass, 0 fail, 316 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 189 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 191 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -102,6 +102,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G23 | F18.11 | Wait then tap: only the right fish score; level 3 flips the rule; misses and wrong taps never end the round | PASS | [[], True, [1, 2]] |
 | G24 | F18.12 | Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break | PASS | [[], True, True, [1, 2]] |
 | G25 | F18.13 | Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size | PASS | [True, True, 'none', []] |
+| G26 | F15.9 | Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out | PASS | [True, True, True, 5, 5] |
+| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [6, 5, 6, 7, 5]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |
