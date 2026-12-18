@@ -147,6 +147,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
+| I17 | "Next step or break" choice after the daily goal, with short brain-break games (proposal: `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
 
 ## 5. Implementation plans per feature
 

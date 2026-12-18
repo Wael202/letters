@@ -38,6 +38,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
 - Daily challenge game.
+- Proposed, awaiting the owner: "keep learning, brain break or rest" after the daily goal, with brain-break games for memory, rule switching and patterns (`docs/brain-break-plan.md`, questions in section 9).
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
 - Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
