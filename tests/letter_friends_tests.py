@@ -837,6 +837,12 @@ def main():
                VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const c=spokenText('زَاي'),m1=spokenText('مَوْز');VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.super-compact.ar-001.Maged'}];const m2=spokenText('مَوْز');VOX=sv;return {a,b,c,m:[m1,m2]}}""")
             return r['a'] == ['zaay', 'تَاءٌ مَرْبُوطَةْ', 'boon', 'عِنْ', 'hu', 'lan', 'nun'] and r['b'] == 'zaay' and r['c'] != 'zaay' and r['m'] == ['mawz', 'mawz'], r
 
+        @check('D39', 'F5.4', 'Owner review of 18 Dec 2026 on the iPhone voice (Majed compact): long و words go by English spelling (koob, shoorbah, ghooreelaa, dukhaan, qubbaah); other voices unchanged')
+        def _():
+            r = ev(pg, """()=>{const sv=VOX,w=['كُوب','شُورْبَة','غُورِيلَا','دُخَان','قُبَّعَة'];VOX=[{name:'Majed',lang:'ar-001',voiceURI:'com.apple.voice.compact.ar-001.Maged'}];const a=w.map(x=>spokenText(x));
+               VOX=[];const b=spokenText('كُوب');VOX=sv;return {a,b}}""")
+            return r['a'] == ['koob', 'shoorbah', 'ghooreelaa', 'dukhaan', 'qubbaah'] and r['b'] != 'koob', r
+
         @check('D33', 'F5.4', 'Per-item voice fix: a text marked ❌ in the review shows 6 ways to send it (6 = English spelling, zaay) and ✏️ the parent\'s own spelling (qobaah); the choice is saved and used everywhere; a spelling line keeps the vowel of its last sound')
         def _():
             r = ev(pg, """()=>{localStorage.removeItem('harf-pitem');localStorage.removeItem('harf-pron');const d=spokenRate('طَبْل');

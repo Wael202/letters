@@ -467,10 +467,13 @@ const IVX=[null,k=>[k,null],k=>[k.replace(/[\u064B-\u0650\u0652\u0670]/g,''),nul
 /* VFIX: per-item fixes the owner confirmed by ear for a voice (matched in its id), used on every device with that voice;
    a parent's own choice on the device still wins. Majed super-compact (iPhone, Dec 2026 review: 389 ✅): سِي → see. */
 /* APPV: shown in the review and its export, so the owner can tell an old copy on the phone (bump on each publish) */
-const APPV='2026-12-17.2';
+const APPV='2026-12-18.1';
 /* once (16 Dec 2026): the owner's saved way 3 for مَوْز did not fix «mooz»; drop it so the built-in fix below applies */
 try{if(!localStorage.getItem('harf-mig-mawz')){const I=JSON.parse(localStorage.getItem('harf-pitem')||'{}');
  for(const k of Object.keys(I))if(k.replace(/[\u064B-\u0652]/g,'')==='موز')delete I[k];localStorage.setItem('harf-pitem',JSON.stringify(I));localStorage.setItem('harf-mig-mawz','1')}}catch(e){}
+/* once (18 Dec 2026): drop device choices for the words fixed in the review of 18 Dec, so the built-in fix applies */
+try{if(!localStorage.getItem('harf-mig-1218')){const I=JSON.parse(localStorage.getItem('harf-pitem')||'{}');
+ for(const k of ['قُبَّعَة','دُخَان','كُوب','شُورْبَة','غُورِيلَا'])delete I[k];localStorage.setItem('harf-pitem',JSON.stringify(I));localStorage.setItem('harf-mig-1218','1')}}catch(e){}
 const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'mawz'}],
  /* Mariam Enhanced (Mac, owner's review 14 Dec 2026): */
  [/Mariam \(Enhanced\)|enhanced\.ar-001\.Mariam/i,{'تَاءٌ مَرْبُوطَة':0,'زَاي':5,
@@ -478,7 +481,9 @@ const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'mawz'}],
   'صَغَّرَ':4,'فَخَّار':4,'صَقْر':1,'فُسْتَان':1,'بَطَّة':4,'بَاب':1}],
  /* Majed compact, words review (239 ✅): */
  /* مَوْز: the iPhone voice said «mooz» (owner, 16 Dec 2026); «مَاوْز» made the a too long; Latin «mawz» (like «qobaah», «laam» that work on this voice) */
- [/\.compact\.ar-001\.Maged/i,Object.assign({'مَوْز':'mawz','رَمْل':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':'qobaah','نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
+ [/\.compact\.ar-001\.Maged/i,Object.assign({'مَوْز':'mawz','رَمْل':5,
+  /* review of 18 Dec 2026 (❌ 7): long و after damma by English spelling, as for the syllables (boo, koo) that work here */
+  'كُوب':5,'شُورْبَة':5,'غُورِيلَا':5,'صَحْن':3,'قِطَّة':2,'دِمَاغ':0,'نَمْلَة':5,'وَجْه':0,'الطَّائِرَة':3,'الْقِطَّةُ تَحْتَ الْكُرْسِيِّ':1,'قُبَّعَة':5,'نَمْلَةٌ':'nam-latun','ذُو':'though','شَ':'شا','لَام':'laam',
   /* fourth review (13 Dec 2026): English spelling also right for these (ط ض with ee/oo too) */
   'تِي':5,'تُو':5,'ثُو':5,'حُو':5,'خُو':5,'دِي':5,'دُو':5,'رُو':5,'زُو':5,'سِي':5,'سُو':5,'شُو':5,'ضِي':5,'ضُو':5,'طِي':5,'طُو':5,'قِطَّةٌ':0,
   /* syllables review (13 Dec 2026), confirmed by ear: English spelling (6) for madd and kasratan, as written (2) for dammatan */
@@ -488,7 +493,7 @@ const VFIX=[[/super-compact\.ar-001\.Maged/i,{'سِي':5,'مَوْز':'mawz'}],
   'قٍ':'قٍٍ','نٍ':'nen','غَّ':0,'غَيْ':2,'عُو':"'u",'صُو':5,'صِي':5,'صٌ':5,'صٍ':5,'شِي':'شيي','ظِي':'ظيي','ظُو':'ظوو','عِي':'عيي',
   'زٌ':1,'زٍ':5,'ذِي':'ذيي','ذٌ':'ذُن','ذٍ':'ذين','دٌ':1,'دٍ':5,'خِي':'خيي','خٌ':1,'خٍ':'خِن','حَّ':5,'ثِي':'ثيي','ثٌ':1,'تٌ':1,'تٍ':4,
   /* eighth review (13 Dec 2026, 632 ✅) */
-  'دَلْو':5,'دُخَان':'دوخان','بُنْدُق':'بوندُق','أُمّ':5}
+  'دَلْو':5,'دُخَان':5,'بُنْدُق':'بوندُق','أُمّ':5}
   /* the same trend tried on ت to ش and on the tanween of ح ص ض ط ظ ع failed by ear (second review, 13 Dec 2026): those syllables
      need the teacher's recordings (short list in docs/recording-script.md) */
   )]];

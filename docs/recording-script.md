@@ -109,3 +109,8 @@
 | 27 | ي | يَ · يِ · يُ · يًا · يٍ · يٌ · يَا · يِي · يُو · أَيْ · يَوْ · يَيْ |
 
 بعد وصول الملفات: `python3 scripts/import_recordings.py <المجلد>` ثم `python3 scripts/build.py` والاختبارات.
+
+## Added 18 Dec 2026: لين words the iPhone voice cannot say
+Majed (iPhone) says «مُوز» for مَوْز and gets خَوْخ wrong; no spelling fixed it. Please record:
+
+مَوْز · خَوْخ

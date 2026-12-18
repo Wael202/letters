@@ -242,3 +242,6 @@ The owner's review marked مَوْز ❌: the iPhone voice (Majed) says «mooz»
 
 ## 17 Dec 2026: tanween change undone (version 2026-12-17.2)
 The owner tried version 17.1 (every tanween word spelled with نْ for the voice): "now they are almost all wrong". Undone: syllables say tanween as نْ, whole words go to the voice as written, as before. The original problem (a word in the Noorani tanween lesson read with a stop on sukoon) is to be fixed word by word, for the voice that shows it, once the owner names the words and voice.
+
+## 18 Dec 2026: Majed review fixes (version 2026-12-18.1)
+Owner's review on the iPhone (Majed compact, ❌ 7). كُوب، شُورْبَة، غُورِيلَا، دُخَان، قُبَّعَة now use way 6 (English spelling: koob, shoorbah, ghooreelaa, dukhaan, qubbaah), as the long-و syllables that work on this voice. The old spellings qobaah and دوخان were now heard as wrong. مَوْز and خَوْخ (لين) have no working spelling yet: added to the recording list for the teacher.
