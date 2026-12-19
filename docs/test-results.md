@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 121 checks, 121 pass, 0 fail, 331 s.
+Last full run: 19 Dec 2026, Chromium headless, 122 checks, 122 pass, 0 fail, 329 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 212 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 214 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 18 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -81,6 +81,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E20 | F22.1 | Weekly goal: counts days with the mission done in the last 7; reaching it gives 15 coins once in a week | PASS | [True, [4, 20], False, True] |
 | E21 | F22.2 | The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page | PASS | [7, 3, True] |
 | E22 | F22.3 | Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time | PASS | [True, '18:30'] |
+| E23 | N4 | Privacy summary: reachable only from the parent dashboard; it names local storage, the speech service and how to delete | PASS | [True, True, True] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |

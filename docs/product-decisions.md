@@ -44,6 +44,8 @@ The owner's decisions made while building the prototype, so future work keeps th
   itself sends no notifications because it has no server.
 - Accessibility (19 Dec 2026): spoken labels, dialog and live-region semantics, a focus outline, and two device settings in the
   dashboard: «خط أكبر» (larger text, drawing areas unchanged) and «حركة أقل» (no animations or confetti).
+- Privacy (19 Dec 2026): drafts in `docs/privacy-policy.md` and `docs/kids-category-checklist.md`, with an Arabic summary in the dashboard.
+  They say plainly that browser speech recognition may send audio to Apple or Google. Needs a lawyer and a hosted address.
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.

@@ -34,7 +34,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F21 | Parent PIN instead of the sum, and a short lock-out | parent gate, dashboard | PIN hash, wrong-try count |
 | F22 | Weekly goal and a daily calendar reminder | chest, friends page, dashboard | weekly target, bonus date, reminder time |
 
-All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
+All progress is stored on the device in the browser's storage. There is no account, no server and no network call by the app after the page loads. The browser's own speech recognition, used by «انطق», may send audio to Apple or Google (see `docs/privacy-policy.md`).
 
 ## 2. Functional requirements
 
@@ -141,7 +141,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | N1 | Performance | The page is ready in under 2 seconds and a tap responds in under 100 ms | headless load time; tap to DOM change |
 | N2 | Size | One file under 250 KB | file size |
 | N3 | Offline | After one visit every screen works without a network | service worker cache list; no external requests |
-| N4 | Privacy | No account, no analytics, no data leaves the device | network log shows no outgoing requests |
+| N4 | Privacy | No account, no analytics, no data leaves the device by the app; parents get a privacy summary | network log shows no outgoing requests; summary in the dashboard (E23) |
 | N5 | Child safety | No ads, links out or chat; adult areas behind a question | search for external links; gate test |
 | N6 | Accessibility | Tap targets at least 44 px; buttons have text or a label; contrast follows the theme | measured sizes; label check |
 | N7 | Layout | Works at 360 to 430 px wide, portrait, without horizontal scroll | width test at 360, 390, 430 |
@@ -175,7 +175,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I7 | Weekly goal and local reminders (built: weekly goal with bonus; reminder as a calendar file, since the app has no server for push) | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
-| I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
+| I10 | Privacy policy and the App Store kids-category checklist (drafts: `docs/privacy-policy.md`, `docs/kids-category-checklist.md`; legal review and hosting by the owner) | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion (built; still to check with VoiceOver on a real iPhone) | Safety | Medium | Medium | 3 |
@@ -213,7 +213,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 121 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 122 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -233,7 +233,7 @@ Every requirement in section 2 maps to at least one automated check, 121 in tota
 | B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
-| E Profiles, rewards, dashboard, review, backup, PIN, weekly goal | E01 to E22 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
+| E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout, theme, accessibility | H01 to H04 | F17 | widths, dark theme |
@@ -261,7 +261,7 @@ Every requirement in section 2 maps to at least one automated check, 121 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
@@ -330,7 +330,7 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 | Arabic content not reviewed | A child learns a wrong mark or rule | Teacher review before any pilot (gate 1) |
 | Behaviour on a real iPhone unknown | Speech, recording or tracing may feel different | Run the manual checklist in section 6 |
 | Religious content in Level 3 | Errors are sensitive for families | Review by a qualified Quran teacher |
-| Children's privacy rules | Store rejection or legal exposure | Privacy policy and kids-category checks in phase 3 |
+| Children's privacy rules | Store rejection or legal exposure | Drafts written; a lawyer reviews them, especially speech recognition, and the owner hosts the policy |
 | Coins and prizes | Rewards can pull attention from learning | Daily coin cap; review after the pilot |
 | Single 170 KB file | Changes get harder and riskier | Split into modules; run this suite on every change |
 

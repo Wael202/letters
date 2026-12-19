@@ -728,6 +728,17 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true")
             return ok and bad == '18:30', [ok, bad]
 
+        @check('E23', 'N4', 'Privacy summary: reachable only from the parent dashboard; it names local storage, the speech service and how to delete')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
+            pg.click('#dpv')
+            t = ev(pg, "document.getElementById('ovc').innerText")
+            ok = all(x in t for x in ('هذا الجهاز', 'التعرّف على الكلام', 'لحذف'))
+            pg.click('#pvx'); back = 'لوحة الأهل' in ev(pg, "document.getElementById('ovc').innerText")
+            only = html_text.count("privacy(()=>") == 1  # opened only from the dashboard
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return ok and back and only, [ok, back, only]
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 

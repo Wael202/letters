@@ -1199,6 +1199,16 @@ function icsFor(hm){const[H,M]=hm.split(':').map(Number),p=n=>String(n).padStart
   'SUMMARY:وقت أصدقاء الحروف 🦁','DESCRIPTION:عشر دقائق مع الحروف تكفي اليوم','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:وقت أصدقاء الحروف 🦁','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
 function rmSave(hm){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(hm))return toast('اختر وقتًا صحيحًا');try{localStorage.setItem(RMKEY,hm)}catch(e){}
  dlFile('letter-friends-reminder.ics',new Blob([icsFor(hm)],{type:'text/calendar'}),()=>toast('📅 افتح الملف لإضافة التذكير إلى التقويم'))}
+/* privacy summary for parents (full draft: docs/privacy-policy.md) */
+function privacy(back){
+ ov('<div class="top"><h1>🔒 الخصوصية<small>للأهل</small></h1><button class="btn alt" id="pvx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="رجوع">‹ رجوع</button></div>'
+ +'<div class="say" style="text-align:start;line-height:1.8">'
+ +'• لا حساب، ولا إعلانات، ولا تحليلات، ولا روابط خارجية، ولا مشتريات.<br>'
+ +'• كل ما يحفظه التطبيق يبقى على هذا الجهاز: اسم الطفل وصورته الرمزية، وتقدّمه، والإعدادات، والتسجيلات الصوتية إن سجّلتموها. لا يصلنا منه شيء.<br>'
+ +'• عند الضغط على «انطق» يستمع ميكروفون الجهاز عبر خدمة التعرّف على الكلام في الهاتف أو المتصفح، وقد تعالج هذه الخدمة الصوت على خوادم الشركة المزوّدة (مثل Apple أو Google). النطق اختياري.<br>'
+ +'• لا يخرج شيء إلا إذا اخترتم ذلك: مشاركة التقرير، أو حفظ نسخة احتياطية، أو ملف التذكير.<br>'
+ +'• لحذف بيانات طفل: الأطفال ← ✏️ ← حذف. لحذف كل شيء: احذفوا التطبيق أو بيانات الموقع من إعدادات المتصفح.'
+ +'</div>');$('pvx').onclick=back}
 /* ---------- BACKUP: save every child's progress to one file and restore it (parents only: inside the dashboard, behind gate()) ---------- */
 /* voice recordings (IndexedDB clips) are not in the file */
 const BKV=1,BKMAX=2e6,BKKEY='harf-backup-at';
@@ -1302,7 +1312,7 @@ function dash(sel){
   if(wk.length)h+='<div class="dh">حروف تحتاج مراجعة 🔁 <small style="font-weight:400;opacity:.7">(عدد الأخطاء)</small></div><div>'+wk.map(([c,w])=>'<span class="dchip">'+esc(c)+' ×'+w.e+'</span>').join('')+'</div>'}
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
- h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button><button class="btn alt" id="dpv">🔒 الخصوصية</button></div>';
  {const w=wgOf(d);let rm='17:00';try{rm=localStorage.getItem(RMKEY)||rm}catch(e){}
   h+='<div class="dh">🗓️ هدف الأسبوع و📅 التذكير</div><div class="say" id="wgl">'+wgLine(d)+' · مكافأة '+WGBON+' 🪙 عند إكماله</div><div class="row"><button class="btn alt" id="wgm" aria-label="أيام أقل">−</button><b style="align-self:center;font-size:20px;min-width:70px;text-align:center">'+w.n+' أيام</b><button class="btn alt" id="wgp" aria-label="أيام أكثر">+</button></div>'
    +'<div class="say">تذكير يومي في تقويم هاتفك (يعمل دون إنترنت ودون إشعارات من التطبيق):</div><div class="row"><input type="time" id="rmt" value="'+esc(rm)+'" aria-label="وقت التذكير" style="font:inherit;font-size:18px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px"><button class="btn alt" id="rms">📅 أضف إلى التقويم</button></div>'}
@@ -1318,6 +1328,7 @@ function dash(sel){
  const wgSet=k=>{const w=wgOf(d);w.n=Math.max(3,Math.min(7,w.n+k));if(sel===PR.active){P.wg=w;save()}else{d.wg=w;try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
  $('wgm').onclick=()=>wgSet(-1);$('wgp').onclick=()=>wgSet(1);$('rms').onclick=()=>rmSave($('rmt').value);
  $('a1b').onclick=()=>{a11ySet('big');dash(sel)};$('a1c').onclick=()=>{a11ySet('calm');dash(sel)};
+ $('dpv').onclick=()=>privacy(()=>dash(sel));
  $('pns').onclick=()=>pinForm(()=>dash(sel));if($('pnd'))$('pnd').onclick=()=>{pinDel();toast('🔓 أُلغي رمز الأهل');dash(sel)};
  $('bks').onclick=()=>bkSave(()=>dash(sel));$('bkr').onclick=()=>bkOpen(()=>dash(sel));
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
