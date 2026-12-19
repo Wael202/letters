@@ -41,6 +41,9 @@ The owner's decisions made while building the prototype, so future work keeps th
 ## Deferred or open (not started)
 
 - Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
+- Adaptive review: built on 19 Dec 2026 for the owner to confirm. Mistakes in building, speaking and Odd One Out (not tracing) bring a letter back
+  today; mastered letters return after 1, 3, 7, 14 and 30 days; a review shows up to 5 items (letters first, then story help words),
+  each gives 3 XP and 1 coin, and a finished review counts as one daily activity (`rvStart()`).
 - Daily challenge: built on 18 Dec 2026 as a proposal for the owner to confirm: 5 Odd One Out boards a day, the same all day for a child,
   one level above their Odd One Out level, 20 coins and a 🏅 medal once a day (`dcStart()`). The owner may prefer another game or prize.
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).

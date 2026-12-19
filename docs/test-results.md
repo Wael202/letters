@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 18 Dec 2026, Chromium headless, 106 checks, 106 pass, 0 fail, 316 s.
+Last full run: 19 Dec 2026, Chromium headless, 110 checks, 110 pass, 0 fail, 319 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 191 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 197 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 16 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -68,6 +68,10 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E08 | F12.1 | Daily mission counts to 5 and the chest opens at 5 | PASS | stickers 1 |
 | E09 | F12.2 | Streak survives one rest day and breaks after two | PASS | with rest day 3, two missed 1 |
 | E10 | F12.3 | Stickers are kept in the album | PASS |  |
+| E11 | F19.1 | Mistakes are recorded per letter: wrong build tile, wrong spoken letter, Odd One Out miss; tracing is not counted | PASS | [True, True, True, True] |
+| E12 | F19.2 | Review list: due letters the child has met, weakest first; unmet letters and later dates are left out; the button shows the count | PASS | ['تنب', False, '🔁 مراجعة اليوم · 3'] |
+| E13 | F19.3 | Review: picking the picture with the letter spaces the next review; a wrong pick retries and brings the letter back tomorrow | PASS | [[], True, [1, True, 3, True], True, [1, 4]] |
+| E14 | F19.4 | Review brings back story help words; mastering a letter schedules its first review tomorrow; the dashboard lists hard letters | PASS | [True, True, True] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
@@ -103,7 +107,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G24 | F18.12 | Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break | PASS | [[], True, True, [1, 2]] |
 | G25 | F18.13 | Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size | PASS | [True, True, 'none', []] |
 | G26 | F15.9 | Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out | PASS | [True, True, True, 5, 5] |
-| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [6, 5, 6, 7, 5]] |
+| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [0, 6, 1, 7, 0]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |

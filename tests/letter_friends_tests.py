@@ -215,6 +215,7 @@ def main():
         def _():
             res = ev(pg, """()=>{const bad=[];for(let i=0;i<30;i++){cur=i;done.delete(i);P.prog={};setup();if(!AR)AR=post(chains(G,startFor(G,st),S));
               for(const c of AR){if(c.length===1)stroke(c[0],c[0]);for(let k=0;k+1<c.length;k++)stroke(c[k],c[k+1])}drawing=false;check();if(!ok)bad.push(LET[i].ch)}cur=0;return bad}""")
+            pg.wait_for_timeout(1400); close_ov(pg)  # mastering letters opens the daily chest after 1.1 s; close it before finger gestures
             return len(res) == 0, 'not completed: %s' % res
 
         @check('B04', 'F1.3', 'Covering only the first stroke of a dotted letter does not complete it')
@@ -546,6 +547,54 @@ def main():
         def _():
             ev(pg, "document.getElementById('ov').hidden=true;pals()")
             return ev(pg, "document.getElementById('ovc').innerText.length") > 10
+
+        # ---- adaptive review (F19)
+        @check('E11', 'F19.1', 'Mistakes are recorded per letter: wrong build tile, wrong spoken letter, Odd One Out miss; tracing is not counted')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk={};tab(1)")
+            ev(pg, "(()=>{wi=0;placed=[];const need=[...WORDS[0].w][0];place(need==='ب'?'ت':'ب',document.createElement('button'))})()")
+            build = ev(pg, "(()=>{const c=nz([...WORDS[0].w][0]);return (P.wk[c]||{}).e})()") == 1
+            ev(pg, "cur=letI('ب');window.__heard='كلمة خاطئة تماما';document.getElementById('mic').click()"); pg.wait_for_timeout(200)
+            speak_ = ev(pg, "(P.wk['ب']||{}).e") == 1
+            ev(pg, "P.od={lv:1,w:0};odStart();OD.q=Object.assign(odMake(1),{type:'L',nm:'س'});odDraw();document.querySelectorAll('#gmc .odc')[(OD.q.odd+1)%OD.q.cells.length].click()")
+            odd = ev(pg, "(P.wk['س']||{}).e") == 1
+            ev(pg, "OD=null;cur=letI('ب');offTrack()")
+            trace = ev(pg, "(P.wk['ب']||{}).e") == 1
+            return build and speak_ and odd and trace, [build, speak_, odd, trace]
+
+        @check('E12', 'F19.2', 'Review list: due letters the child has met, weakest first; unmet letters and later dates are left out; the button shows the count')
+        def _():
+            r = ev(pg, """()=>{P.prog={};done.clear();P.help={};['ب','ت','س','ن'].forEach(c=>done.add(letI(c)));
+               P.wk={'ب':{b:3,due:today(),e:0,ok:3},'ت':{b:0,due:today(),e:4,ok:0},'س':{b:2,due:dayAdd(2),e:0,ok:1},'ك':{b:0,due:today(),e:5,ok:0}};hud();
+               return [rvLetters().join(''),document.getElementById('rvb').hidden,document.getElementById('rvb').textContent]}""")
+            return r[0] == 'تنب' and r[1] is False and r[2].endswith('3'), r
+
+        @check('E13', 'F19.3', 'Review: picking the picture with the letter spaces the next review; a wrong pick retries and brings the letter back tomorrow')
+        def _():
+            q = ev(pg, """()=>{const bad=[];LET.forEach(l=>{if(!rvPool(l.ch).length)return;for(let k=0;k<5;k++){const q=rvQ(l.ch);if(q.length!==3||q.filter(o=>o.ok).length!==1)bad.push(l.ch+':n');
+               q.forEach(o=>{const has=rawL(o.w).some(x=>isCh(x,l.ch));if(!!o.ok!==has)bad.push(l.ch+':'+o.w)})}});return bad}""")
+            ev(pg, "done.clear();P.prog={};['ب','ت'].forEach(c=>done.add(letI(c)));P.days={};P.coins=0;P.help={};P.wk={'ب':{b:2,due:today(),e:0,ok:1},'ت':{b:0,due:today(),e:2,ok:0}};rvStart()")
+            ev(pg, "(()=>{const q=RV.it[0].q;document.querySelectorAll('.rvo')[q.findIndex(o=>!o.ok)].click()})()")
+            retry = ev(pg, "RV.i") == 0 and ev(pg, "P.wk['ت'].e") == 3
+            ev(pg, "(()=>{const q=RV.it[0].q;document.querySelectorAll('.rvo')[q.findIndex(o=>o.ok)].click()})()"); pg.wait_for_timeout(1300)
+            ev(pg, "(()=>{const q=RV.it[1].q;document.querySelectorAll('.rvo')[q.findIndex(o=>o.ok)].click()})()"); pg.wait_for_timeout(1300)
+            wk = ev(pg, "[P.wk['ت'].b,P.wk['ت'].due===dayAdd(1),P.wk['ب'].b,P.wk['ب'].due===dayAdd(7)]")
+            end = 'أنهيت مراجعة اليوم' in ev(pg, "document.getElementById('ovc').innerText")
+            once = ev(pg, "[P.days[today()],P.coins]")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return len(q) == 0 and retry and wk == [1, True, 3, True] and end and once == [1, 4], [q[:4], retry, wk, end, once]
+
+        @check('E14', 'F19.4', 'Review brings back story help words; mastering a letter schedules its first review tomorrow; the dashboard lists hard letters')
+        def _():
+            ev(pg, "P.wk={};done.clear();P.help={};P.help[strip('بَيْت')]={w:'بَيْت',n:1};rvStart()")
+            ev(pg, "document.getElementById('rvsh').click();document.getElementById('rvk').click()")
+            words = ev(pg, "!P.help[strip('بَيْت')]")
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};const ch=LET[0].ch;REQ(ch).forEach(k=>flag(k,ch))")
+            sched = ev(pg, "(P.wk[LET[0].ch]||{}).due===dayAdd(1)")
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk['ت']={b:0,due:today(),e:4,ok:0};save();pgOk=Date.now();dash()")
+            dashok = 'ت ×4' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return words and sched and dashok, [words, sched, dashok]
 
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)

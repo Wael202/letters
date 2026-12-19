@@ -62,6 +62,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .chip{flex:1;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px}
 .goal{position:relative;display:block;width:100%;height:36px;border-radius:18px;border:0;padding:0;background:var(--line);overflow:hidden;margin-bottom:12px;font:inherit}
 .goal i{position:absolute;top:0;bottom:0;right:0;width:0;background:var(--c2);transition:width .4s}
+.goal.rvb{background:#7b5cff22;color:var(--ink);font-weight:800;font-size:15px;margin-top:-4px}
 .goal span{position:relative;display:block;text-align:center;line-height:36px;font-size:14px;font-weight:800;color:var(--ink)}
 #toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-90px);background:var(--c3);color:#fff;padding:10px 18px;border-radius:20px;font-weight:800;z-index:40;transition:transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;white-space:nowrap}
 #toast.on{transform:translate(-50%,0)}
@@ -200,6 +201,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
 <div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
+<button class="goal rvb" id="rvb" hidden></button>
 <div class="tabs" id="lvs"><button id="lv1" aria-selected="true">١ · الحروف</button><button id="lv2" aria-selected="false">٢ · القصص</button><button id="lv3" aria-selected="false">٣ · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t1" aria-selected="true">✍️ ارسم</button>
@@ -457,6 +459,7 @@ function streak(){let n=0,miss=0;for(let i=0;i<400;i++){const k=new Date(Date.no
 function hud(){const n=P.days[today()]||0;
  $('cx').textContent='🪙 '+(P.coins||0);$('cs').textContent='🔥 '+streak();$('cp').textContent='🐾 '+done.size+' / '+LET.length;
  $('gbar').style.width=Math.min(100,n/GOAL*100)+'%';
+ {const r=$('rvb'),k=rvItems().length;r.hidden=!k;r.textContent='🔁 مراجعة اليوم · '+k}
  $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم! اضغط: تعلّم أو استراحة':'▶ مهمة اليوم '+n+' / '+GOAL}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function chime(n){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
@@ -485,11 +488,11 @@ const REQ=ch=>['t','r','w','s'].concat(HL.some(h=>h[0]===ch)?['h']:[]);
 const stepOk=(f,k)=>f[k]||(k==='s'&&P.nomic);
 const lvDone=ch=>{const f=P.prog[ch]||{};return REQ(ch).every(k=>stepOk(f,k))};
 function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const nw=!f[k];f[k]=1;
- const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv)done.add(i);
+ const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv){done.add(i);rvLearned(ch)}
  reward(lv?30:nw?10:3,lv?ch:false);paintPicker()}
 function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<hv);if((f.m&7)===7&&!f.h)flag('h',ch)}
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
- if(!done.has(cur)&&lvDone(ch)){done.add(cur);save();reward(30,ch);paintPicker();return}
+ if(!done.has(cur)&&lvDone(ch)){done.add(cur);rvLearned(ch);save();reward(30,ch);paintPicker();return}
  const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
  $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('');
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
@@ -803,7 +806,7 @@ function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
 const WBC=['#e8505b','#ff8a3d','#2fa84f','#2f8fe0','#8a5cf0','#d94fa0','#1aa6a6','#b07d00'],wcol=c=>WBC[c.charCodeAt(0)%8];
 const WBL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية';
 const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل','او'];
-const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL])};
+const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL].filter(z=>z!==c))};
 const SHOPAV=[['🐲',60],['🤖',60],['🧚',80],['🦖',80],['🐙',100],['👑',150],['🚀',150],['🦸',200]];
 let WB=null,wbT=0;
 function addCoins(n){P.coins=(P.coins||0)+n;save();hud()}
@@ -1085,7 +1088,7 @@ function odDraw(){const el=$('gmc');el.innerHTML='';const q=OD.q;
  q.cells.forEach((t,i)=>{const b=document.createElement('button');b.className='odc'+(q.hint&&i===q.odd?' hint':'');b.textContent=t;b.onclick=()=>odTap(i,b);g.appendChild(b)});el.appendChild(g);
  const r=aDiv('row');r.appendChild(aBtn('💡 مساعدة · 10🪙',odHint,'x'));r.appendChild(aBtn('↩ رجوع',()=>{OD=null;gmDraw()}));el.appendChild(r)}
 function odTap(i,b){const q=OD.q;if(OD.busy)return;
- if(i!==q.odd){b.classList.add('no');OD.mist++;setTimeout(()=>b.classList.remove('no'),400);return}
+ if(i!==q.odd){b.classList.add('no');OD.mist++;if('LSFX'.includes(q.type))weak(q.nm);setTimeout(()=>b.classList.remove('no'),400);return}
  OD.busy=true;b.classList.add('ok');const sec=(Date.now()-q.t0)/1000,c=sec<5?3:2;OD.run+=c;addCoins(c);flo('+'+c+' 🪙',b);chime(1);
  const L=LET.find(l=>l.ch===nz(q.nm));if(L&&q.type!=='M')speak(L.name);
  OD.r++;reward(3,false,true);
@@ -1120,6 +1123,47 @@ function shop(){P.own=P.own||[];const c=P.coins||0;
   const left=STICK.filter(x=>!P.stk.includes(x)),s=mPick(left.length?left:STICK);P.stk.push(s);save();confetti(120);chime(2);
   ov('<div class="big">🎁</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك!</div><div class="row"><button class="btn" id="ovx">رائع!</button><button class="btn alt" id="shb2">🛍️ المتجر</button></div>');$('shb2').onclick=shop}}
 
+/* ---------- ADAPTIVE REVIEW: letters the child gets wrong come back today; mastered letters return after 1, 3, 7, 14, 30 days ---------- */
+/* P.wk[ch]={b:box 0-5,due:date,e:mistakes,ok:right answers}; mistakes come from weak(): build tiles, speaking, Odd One Out (not tracing) */
+const RVI=[0,1,3,7,14,30],RVMAX=5,RVL=4;
+const dayAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const letI=ch=>LET.findIndex(l=>l.ch===ch);
+const met=ch=>done.has(letI(ch))||!!(P.prog||{})[ch];
+function wkAll(){if(!P.wk||typeof P.wk!=='object'||Array.isArray(P.wk))P.wk={};return P.wk}
+function weak(c){c=nz(c);if(letI(c)<0)return;const W=wkAll(),w=W[c]=W[c]||{b:0,due:today(),e:0,ok:0};w.e=(w.e||0)+1;w.b=0;w.due=today();save();hud()}
+function rvLearned(ch){const W=wkAll();if(!W[ch])W[ch]={b:1,due:dayAdd(1),e:0,ok:0}}
+function rvLetters(){const W=wkAll(),t=today();
+ return LET.map(l=>l.ch).filter(ch=>{if(!met(ch))return false;const w=W[ch];if(!w)return done.has(letI(ch));return !(w.due>t)})
+  .sort((a,b)=>((W[a]||{b:1}).b-(W[b]||{b:1}).b)||(((W[b]||{}).e||0)-((W[a]||{}).e||0)))}
+function rvItems(){const L=rvLetters().filter(ch=>rvPool(ch).length).slice(0,RVL).map(ch=>({t:'l',ch})),W=Object.values(P.help||{}).filter(x=>x&&x.n>0);
+ return L.concat(W.slice(0,RVMAX-L.length).map(x=>({t:'w',x})))}
+const rvPool=ch=>{const r=rw(ch);return[...r.i,...r.m,...r.f]};
+function rvQ(ch){const ok=mPick(rvPool(ch)),others=shuf(LEX.filter(([w,e])=>e!==ok.e&&!rawL(w).some(x=>isCh(x,ch))));const opts=[{w:ok.w,e:ok.e,ok:1}];
+ for(const[w,e]of others){if(opts.length>=3)break;if(!opts.some(o=>o.e===e))opts.push({w,e,ok:0})}return shuf(opts)}
+let RV=null;
+function rvStart(){const it=rvItems();if(!it.length)return toast('🎉 لا توجد مراجعة اليوم');RV={it,i:0,n:it.length,tok:0};rvDraw()}
+function rvHead(){return '<div class="top"><h1>🔁 مراجعة اليوم<small>'+(RV.i+1)+' / '+RV.n+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div>'}
+function rvDraw(){if(RV.i>=RV.n)return rvEnd();const x=RV.it[RV.i];RV.tok++;RV.miss=0;
+ if(x.t==='l'){x.q=x.q||rvQ(x.ch);
+  ov(rvHead()+'<div class="word" style="min-height:110px">'+x.ch+'</div><div class="say" style="text-align:center">أين هذا الحرف؟ اختر الصورة التي في كلمتها هذا الحرف</div>'
+   +x.q.map((o,i)=>'<button class="rc rvo" data-i="'+i+'" style="width:100%;font:inherit;color:var(--ink)"><span class="re">'+o.e+'</span><span class="rwd" id="rvw'+i+'">'+o.w+'</span></button>').join(''));
+  document.querySelectorAll('.rvo').forEach(b=>b.onclick=()=>rvPick(+b.dataset.i,b))}
+ else{const w=x.x;
+  ov(rvHead()+'<div class="say" style="text-align:center">🔁 كلمة احتجتَ فيها إلى مساعدة. هل تقرؤها؟</div><div class="word" id="rvwd" style="font-size:64px">'+esc(strip(w.w))+'</div><div class="row" id="rvr"><button class="btn x" id="rvsh">👁 أظهر الحركات واسمع</button></div>');
+  $('rvsh').onclick=()=>{$('rvwd').textContent=w.w;speak(w.w);$('rvr').innerHTML='<button class="btn" id="rvk">عرفتها ✅</button><button class="btn alt" id="rvl">لاحقًا 🔁</button>';
+   $('rvk').onclick=()=>{w.n=Math.max(0,w.n-1);if(!w.n)delete P.help[strip(w.w)];rvGive();rvNext()};$('rvl').onclick=rvNext}}
+ $('ovx').onclick=()=>{RV.tok++;$('ov').hidden=true;hud()}}
+function rvPick(i,b){const x=RV.it[RV.i],o=x.q[i];if(RV.lock)return;speak(o.w);
+ if(!o.ok){RV.miss++;weak(x.ch);wob(b);return}
+ RV.lock=true;const W=wkAll(),w=W[x.ch]=W[x.ch]||{b:1,due:today(),e:0,ok:0};
+ if(RV.miss){w.b=1}else{w.b=Math.min(5,(w.b||0)+1);w.ok=(w.ok||0)+1}w.due=dayAdd(RVI[w.b]);save();
+ $('rvw'+i).innerHTML=hlWord(o.w,x.ch);b.style.borderColor='#3bb6a5';chime(1);rvGive();
+ const tk=RV.tok;setTimeout(()=>{RV.lock=false;if(RV.tok===tk&&!$('ov').hidden)rvNext()},1100)}
+/* each item: 3 XP and 1 coin; the whole review counts as one daily activity (in rvEnd) */
+function rvGive(){P.xp+=3;addCoins(1);toast('+3 ⭐ +1 🪙 '+PRAISE[Math.random()*PRAISE.length|0])}
+function rvNext(){RV.i++;rvDraw()}
+function rvEnd(){const n=RV.n;RV=null;
+ ov('<div class="big">🔁</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت مراجعة اليوم!</div><div class="say" style="text-align:center">راجعت '+n+(n>2&&n<11?' عناصر':' عنصرًا')+'. الحروف التي عرفتها تعود بعد أيام، والصعبة تعود أسرع.</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');reward(5)}
 /* ---------- PARENT DASHBOARD ---------- */
 let pgOk=0;
 function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[],xp:0,stk:[],reads:{},help:{},nomic:false};try{const t=localStorage.getItem('harf-v1:'+id);if(t)d=Object.assign(d,JSON.parse(t))}catch(e){}return d}
@@ -1154,6 +1198,8 @@ function dash(sel){
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
+ {const wk=Object.entries(d.wk||{}).filter(([c,w])=>w&&w.e>0).sort((a,b)=>b[1].e-a[1].e).slice(0,10);
+  if(wk.length)h+='<div class="dh">حروف تحتاج مراجعة 🔁 <small style="font-weight:400;opacity:.7">(عدد الأخطاء)</small></div><div>'+wk.map(([c,w])=>'<span class="dchip">'+esc(c)+' ×'+w.e+'</span>').join('')+'</div>'}
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
@@ -1165,6 +1211,7 @@ function dash(sel){
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
+$('rvb').onclick=rvStart;
 $('mission').onclick=()=>goalMet()?nextStep():goLearn();
 
 /* tabs */
@@ -1628,7 +1675,7 @@ function drawWord(){
 }
 function place(ch,btn){
  const w=[...WORDS[wi].w];
- if(ch!==w[placed.length]){btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
+ if(ch!==w[placed.length]){weak(w[placed.length]);btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
   $('form').textContent='ليس الآن — جرّب حرفًا آخر';return}
  btn.disabled=true;placed.push(ch);drawWord();
  const prev=placed.length>1?'الحرف السابق غيّر شكله!':'';
@@ -1685,7 +1732,7 @@ function hat(i,btn){
 
 /* ---------- PRONUNCIATION CHECK ---------- */
 function norm(s){return s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'')}
-function listen(targets,out,onOk){
+function listen(targets,out,onOk,onNo){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){P.nomic=true;save();lvl();out.textContent='هذا المتصفح لا يدعم التعرف على الصوت';return}
  try{speechSynthesis.cancel()}catch(e){}
@@ -1694,13 +1741,13 @@ function listen(targets,out,onOk){
  out.textContent='🎤 أنا أسمعك...';
  r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>norm(a.transcript));
   if(alts.some(a=>t.some(x=>a===x||a.includes(x))))onOk();
-  else out.textContent='سمعتُ: «'+e.results[0][0].transcript+'» — جرّب مرة أخرى'};
+  else{out.textContent='سمعتُ: «'+e.results[0][0].transcript+'» — جرّب مرة أخرى';if(onNo)onNo()}};
  r.onerror=e=>{got=true;if(e.error==='not-allowed'||e.error==='service-not-allowed'){P.nomic=true;save();lvl()}out.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?'اسمح باستخدام الميكروفون ثم حاول':'لم أسمعك، حاول مرة أخرى'};
  r.onend=()=>{if(!got)out.textContent='لم أسمع شيئًا، اضغط وتكلّم'};
  try{r.start()}catch(e){out.textContent='تعذّر تشغيل الميكروفون'}
 }
 $('mic').onclick=()=>listen([LET[cur].name],$('say'),()=>{
- $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')});
+ $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')},()=>weak(LET[cur].ch));
 $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
  $('pic').className='pic pop';$('form').textContent='🎤 ✓ '+WORDS[wi].en});
 
