@@ -370,7 +370,7 @@ function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا �
 
 /* ---------- APP VOICE: audio files made once by scripts/voice.py, played offline; device voice is the fallback ---------- */
 /* VKEYS lists the files that exist (filled in by scripts/build.py from voice/manifest.json; empty in the source file). */
-const VKEYS=''/*VKEYS*/,VSET=new Set(VKEYS?VKEYS.split(' '):[]);
+const VKEYS='122002e2c2942bfe 19b93da3391c51ad 70c21d84824e611c 779aff196f5c7875 8ca82eddc62d6073 8d1cb762f400e0c0 b73790f97b2d56a7'/*VKEYS*/,VSET=new Set(VKEYS?VKEYS.split(' '):[]);
 function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x01000193^0x9e3779b9;
  for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x01000193)+0x7f4a7c15>>>0}
  return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}

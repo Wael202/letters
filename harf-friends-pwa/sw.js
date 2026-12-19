@@ -1,9 +1,9 @@
 // Offline cache. Bump CACHE when you change any file so phones pick up the update.
-const CACHE='harf-friends-v39';
+const CACHE='harf-friends-v40';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 // App voice files (scripts/voice.py) live in their own cache, renamed only when the voice files change.
-const VCACHE='harf-voice-none';
-const VFILES=[];
+const VCACHE='harf-voice-74862f28';
+const VFILES=['./voice/122002e2c2942bfe.mp3','./voice/19b93da3391c51ad.mp3','./voice/70c21d84824e611c.mp3','./voice/779aff196f5c7875.mp3','./voice/8ca82eddc62d6073.mp3','./voice/8d1cb762f400e0c0.mp3','./voice/b73790f97b2d56a7.mp3'];
 // Fill the voice cache: reuse files from an older voice cache, download only the rest.
 async function vFill(){const c=await caches.open(VCACHE),have=new Set((await c.keys()).map(r=>new URL(r.url).pathname.split('/').pop()));
  let need=VFILES.filter(f=>!have.has(f.split('/').pop()));
