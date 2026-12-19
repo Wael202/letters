@@ -34,6 +34,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .rc{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:8px}
 .rc.ok{border-color:var(--c2);background:#3bb6a522}
 .re{font-size:34px}
+.taa .rwd{font-size:min(30px,7.2vw);white-space:nowrap}html.a-big .taa .rwd{font-size:min(30px,7.2vw)}.taa .re{font-size:28px}
 .rwd{flex:1;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:40px;text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
 .ill{max-width:360px;margin:6px auto;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
@@ -200,7 +201,7 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </head>
 <body>
 <div class="app">
-<div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
+<div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" hidden style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
 <div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <button class="goal rvb" id="rvb" hidden></button>
@@ -369,7 +370,7 @@ function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا �
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t);if(!c)return tts(t);
+ const c=REC_ON&&clips.get(t);if(!c)return tts(t);
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -377,6 +378,10 @@ async function loadClips(){try{db=await idb();const st=db.transaction('c').objec
  await new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){clips.set(c.key,{url:URL.createObjectURL(c.value)});c.continue()}else res()};q.onerror=()=>res()})}catch(e){}}
 function saveClip(k,b){clips.set(k,{url:URL.createObjectURL(b)});try{if(db)db.transaction('c','readwrite').objectStore('c').put(b,k)}catch(e){}}
 function delClip(k){clips.delete(k);try{if(db)db.transaction('c','readwrite').objectStore('c').delete(k)}catch(e){}}
+/* Voice recording is off for the first release (owner, 19 Dec 2026): it could not be tested on the web.
+   REC_ON=true shows the 🎙️ button again and lets saved clips replace the synthetic voice. Roadmap I20. */
+let REC_ON=false;
+function recUi(){$('aud').hidden=!REC_ON;if(!REC_ON)$('sheet').hidden=true}
 async function record(k,btn,done){
  if(rec){try{rec.stop()}catch(e){rec=null}return}
  const m=$('smsg');m.textContent='';const fail=t=>{m.textContent=t;try{m.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}toast('⚠️ تعذّر التسجيل — اقرأ الرسالة الحمراء')};const inFr=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -433,7 +438,7 @@ function sheetDraw(go){
  $('sskip').onclick=()=>{tgt=(tgt+1)%items.length;sheetDraw(true)};
  if(go){const c=el.querySelector('.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
 }
-$('aud').onclick=()=>{$('sheet').hidden=false;sheetDraw()};
+$('aud').onclick=()=>{if(!REC_ON)return;$('sheet').hidden=false;sheetDraw()};
 $('sclose').onclick=()=>{if(rec)rec.stop();$('sheet').hidden=true};
 $('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()};
 
@@ -1757,6 +1762,12 @@ function rwUnique(){const m=new Map();LET.forEach(l=>{const r=rw(l.ch);[...r.i,.
 function hlWord(w,ch){const a=[...w],ms=/[\u064B-\u065F\u0670]/;let out='';
  for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&ms.test(a[j]))j++;const cl=a.slice(i,j).join('');out+=isCh(a[i],ch)?'<span class="hl">'+cl+'</span>':cl;i=j}return out}
 let wl=-1;
+/* ة in the middle: when a letter joins after ة (here the ي of «mine») it is written as an open ت. Examples flagged for teacher review. */
+const TAA=[['🐱','قِطَّةٌ','قِطَّتِي'],['⚽','كُرَةٌ','كُرَتِي'],['🐟','سَمَكَةٌ','سَمَكَتِي']];
+function wrTaa(el){el.appendChild(aDiv('say','لا تأتي ة في وسط الكلمة: إذا جاء بعدها حرف تُكتب تاءً مفتوحة ت'));
+ TAA.forEach(([e,a,b])=>{const d=document.createElement('div');d.className='rc taa';
+  d.innerHTML='<span class="re">'+e+'</span><span class="rwd">'+hlWord(a,'ة')+' ← '+hlWord(b,'ت')+'</span>';
+  const s=document.createElement('button');s.className='ib';s.textContent='🔊';s.setAttribute('aria-label','استمع');s.style.color='#2f8fe0';s.onclick=()=>speak(a+'، '+b);d.appendChild(s);el.appendChild(d)})}
 function wrCard(o,ch){
  const d=document.createElement('div');d.className='rc'+(P.wr[o.w]?' ok':'');
  d.innerHTML='<span class="re">'+o.e+'</span><span class="rwd">'+hlWord(o.w,ch)+'</span>';
@@ -1778,7 +1789,7 @@ function wrDraw(){
  el.appendChild(aDiv('say','اقرأ كل كلمة بصوتٍ عالٍ · الحرف '+ch+' · '+got+' / '+all.length));
  [['i','في أول الكلمة'],['m','في وسط الكلمة'],['f','في آخر الكلمة']].forEach(([k,t])=>{
   el.appendChild(aDiv('say',t));
-  if(!r[k].length){el.appendChild(aDiv('say',ch==='ة'?'تأتي ة في آخر الكلمة فقط':'— لا توجد أمثلة بسيطة —'));return}
+  if(!r[k].length){if(ch==='ة'&&k==='m'){wrTaa(el);return}el.appendChild(aDiv('say',ch==='ة'?'تأتي ة في آخر الكلمة فقط':'— لا توجد أمثلة بسيطة —'));return}
   r[k].forEach(o=>el.appendChild(wrCard(o,ch)))});
  const m=aDiv('say','');m.id='wrmsg';el.appendChild(m)}
 
@@ -1892,7 +1903,7 @@ $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
  $('pic').className='pic pop';$('form').textContent='🎤 ✓ '+WORDS[wi].en});
 
 /* init */
-loadP();paintProfile();paintPens();paintArr();paintOrd();paintPicker();paintWords();hInit();loadClips();
+loadP();paintProfile();paintPens();paintArr();paintOrd();paintPicker();paintWords();hInit();recUi();if(REC_ON)loadClips();
 const go=()=>{setup();startWord()};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
 addEventListener('resize',()=>{if(!ok)setup()});

@@ -24,7 +24,7 @@ Letter Friends is an Arabic learning app for children aged about 4 to 8. Contact
 | Each child's first name or nickname and avatar (up to 3 children) | to tell the children apart | browser storage on this device |
 | Learning progress: letters, steps, stories read, words that needed help, letter mistakes, game levels, coins, stickers, days played | to continue learning and to show the parent dashboard | browser storage on this device |
 | Settings: parent PIN (stored as a hash), weekly goal, reminder time, larger text, less motion | to keep the parent's choices | browser storage on this device |
-| Voice recordings a parent or child chooses to make | to play a familiar voice instead of the synthetic one | browser database on this device |
+| Voice recordings a parent or child chooses to make (not in the first release) | to play a familiar voice instead of the synthetic one | browser database on this device |
 
 The app has no server. We cannot see, copy or delete this data, because we never receive it.
 
@@ -39,7 +39,7 @@ All three are behind the parent question or PIN.
 
 ## Microphone and speech
 
-- The microphone is used only after a tap: to check that a letter or word was said, or to record a voice clip.
+- The microphone is used only after a tap: to check that a letter or word was said, or, in a later release, to record a voice clip.
 - The app does not keep audio from the pronunciation check.
 - Speech recognition and the reading voice are provided by the device or browser. Some devices use online voices or
   online recognition. See the privacy policy of Apple, Google or the browser maker.

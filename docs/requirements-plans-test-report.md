@@ -16,7 +16,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
-| F6 | Recording the child's or parent's voice | recording sheet | clips in IndexedDB |
+| F6 | Recording the child's or parent's voice (hidden for the first release, switch `REC_ON`) | recording sheet | clips in IndexedDB |
 | F7 | Letter level rules: tracing plus half of the other steps | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
 | F9 | Level 2 illustrated stories, 40 words or fewer | Level 2 | stories read, help words |
@@ -38,7 +38,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 90 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 92 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -60,6 +60,7 @@ There are 90 requirements, each with an acceptance criterion that a test can che
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
+| F6.3 | Recording is hidden for the first release (owner, 19 Dec 2026) | no 🎙️ button; saved clips are not played; the code stays for a later release |
 | F7.1 | A letter is mastered when it is traced and half of its other steps are done (rows, word, speaking, plus harakat where it applies) | trace plus 2 of 3, or 2 of 4 |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
@@ -74,6 +75,7 @@ There are 90 requirements, each with an acceptance criterion that a test can che
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
 | F10.4 | Each word can be heard and recorded | tap plays; recording replaces it |
+| F10.5 | ة in the middle: the reading screen shows ة becoming ت when a letter follows (قِطَّةٌ ← قِطَّتِي) | 3 examples, both letters highlighted, a listen button, no overflow at 360 px |
 | F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
@@ -154,14 +156,14 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 
 ## 4. Improvement roadmap
 
-The roadmap runs in four phases over about 12 weeks, and each phase ends at a gate that must be met before the next one starts. Week numbers are proposals, not commitments.
+The owner set the first release for 3 to 5 weeks from 19 Dec 2026, free, on iOS, Android and the web, after a pilot with 3 families. Most of phases 2 and 3 are already built, so the phases are compressed; each phase still ends at a gate.
 
 | Phase | Weeks | Contents | Gate at the end |
 | --- | --- | --- | --- |
-| 1 Prove it | 1 to 2 | Fix test defects; teacher reviews words; test on a real iPhone; native speech plugin | Gate 1: teacher sign-off and no critical bugs |
-| 2 Teach and retain | 3 to 6 | Adaptive review loop; daily challenge game; weekly goal and reminder; Noorani noon and lam | Gate 2: pilot children finish a letter level |
-| 3 Safe to ship | 7 to 9 | Privacy policy; kids category checks; progress backup; accessibility pass | Gate 3: policy and checks done and signed off |
-| 4 Launch | 10 to 12 | Pilot with families; store listing; price and free trial; marketing plan | - |
+| 1 Prove it | 1 | Fix test defects; teacher reviews words; test on a real iPhone; native speech plugin | Gate 1: teacher sign-off and no critical bugs |
+| 2 Teach and retain | built | Adaptive review loop; daily challenge game; weekly goal and reminder; Noorani noon and lam; spoken colour and shape names (I19) | Gate 2: pilot children finish a letter level |
+| 3 Safe to ship | 2 to 3 | Privacy policy (legal review, hosting); kids category checks; progress backup and accessibility (built); Android build (I18) | Gate 3: policy and checks done and signed off |
+| 4 Launch | 3 to 5 | Pilot with 3 families; store listings on the App Store and Google Play (free); web release | First release |
 
 Phase 1 makes the current app trustworthy, phase 2 improves learning and the habit loop, phase 3 covers children's safety and privacy, and phase 4 prepares the launch.
 
@@ -180,10 +182,13 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion (built; still to check with VoiceOver on a real iPhone) | Safety | Medium | Medium | 3 |
-| I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
-| I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
+| I14 | Pilot with 3 families and measure what they finish (owner decision) | Business | High | Medium | 4 |
+| I15 | Store listings and screenshots; the app is free, so no price or trial (owner decision) | Business | High | Medium | 4 |
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
 | I17 | "Next step or break" choice after the daily goal, with short brain-break games (built: all six games; `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
+| I18 | Android app: add the Capacitor Android platform to the same `www` page, build and publish on Google Play (needs Android Studio and a Play developer account) | Business | High | Medium | 3 |
+| I20 | Voice recording (built, hidden for the first release): test on real phones, then switch `REC_ON` on | Learning | Medium | Low | after release |
+| I19 | Brain breaks say colour and shape names in Arabic (teacher-reviewed names, recorded or synthetic voice, a parent switch) | Learning | Medium | Low | 2 |
 
 ## 5. Implementation plans per feature
 
@@ -196,7 +201,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F3 Word building | Tiles are placed in order from the word list. | 1. Add syllable tiles for long words. 2. Show the word's picture first. | Words in the list are not teacher-reviewed |
 | F4 Harakat | A table of letters with each mark drives the syllable and the challenge. | 1. Add a sukoon and shadda practice board. 2. Record real syllable audio, not synthetic speech. | Synthetic voices mispronounce some marks |
 | F5 Speech | The browser reads text aloud and listens for the answer. Normalisation removes marks before comparing. | 1. Add the native speech plugin on iOS. 2. Keep the skip path so no step ever blocks. 3. Log per-letter recognition failures on the device. | iOS web views have no speech recognition |
-| F6 Recording | The recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
+| F6 Recording | Hidden for the first release (`REC_ON=false`); when on, the recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Test on real iPhones and Android phones, then switch it on (I20). 2. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
 | F7 Level rules | The required steps are a function of the letter. A letter is mastered when all are flagged. | 1. Move the rules into one table that the dashboard also reads. 2. Add a parent override to mark a letter mastered. | Hidden rules confuse parents |
 | F8 Advanced | Forms use joining characters. Ladders and sentences are data lists. | 1. Add more sentences by theme. 2. Add reading of a word in all four forms. | Shaping differs by font |
 | F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. | 1. Add 15 more stories. 2. Move stories to a data file reviewed by a teacher. 3. Add read-aloud highlighting. | Content volume and review time |
@@ -207,14 +212,14 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F14 Noorani | Rule objects supply the marked-letter finder, the wrong version and the lesson cards. Madd is a separate set of games. | 1. Done: sun and moon lam (`lm`) and spotting noon sakinah (`ns`) use the same rule object. 2. With a teacher, add idhar, idgham, iqlab and ikhfa (they need two-word phrases). 3. Add short Quranic phrases, teacher reviewed. | Religious content needs expert review |
 | F15 Games | Three games share coins, levels, stars and the shop; a daily challenge gives 5 seeded Odd One Out boards. | 1. Done: the owner confirmed the daily challenge game and prize. 2. Add a coin cap per day. 3. Balance prices after the pilot. | Coins can feel like a casino to a child |
 | F16 Offline and iOS | A service worker caches the page and icons. The iOS project wraps the same page. | 1. Add an automated check that the cache list is complete. 2. Build the iOS project on a Mac and upload to TestFlight. | Cache version not bumped after a change |
-| F18 Next step and brain break | Built: the chest offers learn, brain break or rest; six brain-break games (memory, rule switch, patterns, wait then tap, shadow match, bubble breath), levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Decide on a 15-minute mid-session offer. 2. Teacher review of the new Arabic labels. 3. Check fish speed and drag feel on a real iPhone. | A break can feel like more work if it is too long |
+| F18 Next step and brain break | Built: the chest offers learn, brain break or rest; six brain-break games (memory, rule switch, patterns, wait then tap, shadow match, bubble breath), levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Done: the owner decided no 15-minute mid-session offer. Next: spoken colour and shape names (I19). 2. Teacher review of the new Arabic labels. 3. Check fish speed and drag feel on a real iPhone. | A break can feel like more work if it is too long |
 | F19 Adaptive review | Built: per-letter Leitner boxes (`P.wk`), mistakes from build, speaking and Odd One Out, a daily review of up to 5 items with picture choices, story help words included; the dashboard lists hard letters. | 1. Done: the owner confirmed the schedule and what counts as a mistake. 2. Add harakat and word-reading mistakes. 3. Teacher checks the review words. | Too many reviews can feel like extra homework |
 | F20 Backup | Built: the dashboard writes a JSON file of all profiles and progress (share sheet on phones, download elsewhere) and restores it after strict checks and a confirmation. | 1. Add voice recordings to the backup. 2. Remind parents when the last backup is old. | A restored file replaces newer progress |
 | F17 Layout | Everything is right to left with flexible grids and theme variables. | 1. Test at 360, 390 and 430 px and in landscape. 2. Add larger-text support. | Small phones crop the falling-letters field |
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 124 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 126 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -232,8 +237,8 @@ Every requirement in section 2 maps to at least one automated check, 124 in tota
 | --- | --- | --- | --- |
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
 | B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
-| C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
-| D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording hidden |
+| D Advanced, stories, words | D01 to D13 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
@@ -262,7 +267,7 @@ Every requirement in section 2 maps to at least one automated check, 124 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

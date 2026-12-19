@@ -62,7 +62,7 @@ tap «لعبة أخرى» once to swap. Difficulty is kept per game and moves up
 
 ## 5. Limits that keep it healthy
 
-- **Unlocked by learning.** The brain break opens only after the daily mission (or the optional 15-minute offer).
+- **Unlocked by learning.** The brain break opens only after the daily mission .
 - **Short and capped.** At most 2 brain breaks a day, each about 2 minutes; after that the card says «غدًا استراحة جديدة».
 - **No coin farming.** A finished break gives one small fixed prize (a star or 2 coins), never per tap.
   This follows the risk "coins can feel like a casino" in the report (section 9). The owner may choose no coins at all.
@@ -121,6 +121,6 @@ Estimated effort: B1 to B3 with the choice screen, about 2 to 3 days including t
 
 1. Which games first? Proposed: shape memory, switch the rule, what comes next.
 2. Should a brain break give coins (proposed: 2), a star only, or nothing?
-3. Do you want the 15-minute mid-session break offer, or only after the daily goal?
+3. Do you want the 15-minute mid-session break offer, or only after the daily goal? **Answer (19 Dec 2026): only after the daily goal.**
 4. Limit of 2 breaks a day: right number?
-5. Should the games say colour and shape names in Arabic (needs teacher review), or stay without words?
+5. Should the games say colour and shape names in Arabic (needs teacher review), or stay without words? **Answer (19 Dec 2026): yes, on the roadmap as I19.**

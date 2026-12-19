@@ -396,9 +396,18 @@ def main():
             pn.click('#mic'); pn.wait_for_timeout(200)
             return ev(pn, "P.nomic") is True and len(pn.__errs) == 0
 
-        @check('C10', 'F6.1', 'A parent can record a clip and it replaces the synthetic voice')
+        @check('C12', 'F6.3', 'Voice recording is hidden for the first release: no 🎙️ button, saved clips are not played')
         def _():
             pr = new_page(b)
+            r = ev(pr, "(()=>{const a=document.getElementById('aud');const vis=!a.hidden&&a.offsetWidth>0;clips.set('بَاب',{url:'blob:x'});window.__spoken.length=0;speak('بَاب');const tts=window.__spoken.includes('بَاب');clips.delete('بَاب');return {REC_ON,vis,tts,sheet:document.getElementById('sheet').hidden}})()")
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            pr.context.close()
+            return r == {'REC_ON': False, 'vis': False, 'tts': True, 'sheet': True}, r
+
+        @check('C10', 'F6.1', 'Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice')
+        def _():
+            pr = new_page(b)
+            ev(pr, "REC_ON=true;recUi()")
             pr.click('#aud'); pr.wait_for_timeout(300)
             if not ev(pr, "!document.getElementById('sheet').hidden"):
                 return 'FAIL', 'recording sheet did not open'
@@ -413,7 +422,7 @@ def main():
         @check('C11', 'F6.2', 'Blocked microphone gives a clear message instead of failing silently')
         def _():
             pr = new_page(b)
-            ev(pr, "(()=>{navigator.mediaDevices.getUserMedia=async()=>{const e=new Error('x');e.name='NotAllowedError';throw e};return 1})()")
+            ev(pr, "(()=>{navigator.mediaDevices.getUserMedia=async()=>{const e=new Error('x');e.name='NotAllowedError';throw e};REC_ON=true;recUi();return 1})()")
             pr.click('#aud'); pr.wait_for_timeout(300)
             btn = pr.locator('#sheet button').filter(has_text='●').first
             btn.click(); pr.wait_for_timeout(400)
@@ -464,6 +473,15 @@ def main():
         def _():
             res = ev(pg, """()=>{const bad=[];for(const l of LET){const r=rwFor(l.ch);if(!(r.i.length===2&&r.m.length===2&&r.f.length===2))bad.push(l.ch+':'+r.i.length+r.m.length+r.f.length)}return bad}""")
             return ('PASS' if res == ['ة:002'] else 'FAIL', res)
+
+        @check('D13', 'F10.5', 'ة in the middle: the reading screen shows ة written as ت (قِطَّةٌ ← قِطَّتِي) with a listen button')
+        def _():
+            r = ev(pg, """()=>{tab(6);wl=LET.findIndex(l=>l.ch==='ة');wrDraw();const c=[...document.querySelectorAll('#wrc .rc.taa')];
+              const tx=document.getElementById('wrc').innerText;
+              return {n:c.length,pair:tx.includes('قِطَّةٌ')&&tx.includes('قِطَّتِي'),note:tx.includes('تاءً مفتوحة'),
+                btn:c.every(d=>{const b=d.querySelector('button.ib');return b&&b.getBoundingClientRect().width>=44&&d.scrollWidth<=d.clientWidth}),
+                hl:c.every(d=>d.querySelectorAll('.hl').length===2),ok:TAA.every(([e,a,b])=>a.endsWith('ةٌ')&&b.endsWith('تِي')&&a.replace('ةٌ','')===b.replace('تِي',''))}}""")
+            return all([r['n'] == 3, r['pair'], r['note'], r['btn'], r['hl'], r['ok']]), r
 
         @check('D09', 'F10.2', 'Every listed word really has the letter in the listed position')
         def _():

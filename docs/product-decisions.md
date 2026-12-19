@@ -2,6 +2,17 @@
 
 The owner's decisions made while building the prototype, so future work keeps them. Newest first within each area.
 
+## Launch (decided by the owner, 19 Dec 2026)
+
+- The app is free: no price, no free trial, no in-app purchases (coins stay a game currency only).
+- Platforms: iOS, Android and the web. Android is new: today's builds are the web app and iOS.
+- Pilot: shared with 3 families before the first release.
+- Timeline: first release in 3 to 5 weeks (by late January 2027), replacing the proposed 12-week roadmap.
+- No brain-break offer 15 minutes into a session; breaks open only after the daily goal.
+- Voice recording (the 🎙️ «صوتي» sheet) is hidden for the first release because it could not be tested on the web;
+  the code stays behind `REC_ON=false` and returns in a later release (I20). Saved clips are not played while it is off.
+- Spoken colour and shape names in the brain breaks: yes, added to the roadmap (I19); the Arabic names need teacher review.
+
 ## Content rules (decided by the owner)
 
 | Decision | Where in the code |
@@ -10,7 +21,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | Madd letters are not letter examples: نار، باب، عصا، دنيا were removed from Alif; madd و and ي are excluded the same way | `rawL()`, `isCh()` |
 | Alif examples use a written hamza (أ إ آ); بِئْر and سُؤَال are hamza middle words | `isCh()`, `LEX` |
 | حَظّ removed from the letter ح | `LEX` |
-| ة is end-only: it shows 2 end words and a note | `wrDraw()` |
+| ة is end-only: it shows 2 end words; the middle section shows ة becoming ت (قِطَّتِي) | `wrDraw()` |
 | Fathatan is written with a final alif (بًا), except on ة (قِطَّةً) | `RULES.tn` |
 | Short stories are 40 words or fewer and illustrated | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
@@ -52,12 +63,12 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 - After the daily goal the child chooses: keep learning, brain break («استراحة ذكية») or rest. The owner chose the suggested defaults (18 Dec 2026):
   all six games are built (shape memory, switch the rule, what comes next, wait then tap, shadow match, bubble breath); 2 coins per finished break; at most 2 breaks a day;
-  no 15-minute mid-session offer for now; no spoken colour or shape names yet. Plan: `docs/brain-break-plan.md`.
+  no 15-minute mid-session offer (confirmed by the owner on 19 Dec 2026); spoken colour and shape names are on the roadmap (I19). Plan: `docs/brain-break-plan.md`.
 - New Arabic labels for this feature (أُكْمِلُ التَّعَلُّمَ، اِسْتِرَاحَةٌ ذَكِيَّةٌ، أَرْتَاحُ، نَرَاكَ غَدًا، خُذْ نَفَسًا، أَخْرِجِ الهَوَاءَ and the game names) need teacher review.
 
 ## Deferred or open (not started)
 
-- Marketing strategy and pricing: deferred by the owner ("let's discuss this later").
+- Marketing strategy: still deferred by the owner. Pricing is decided: free (see Launch).
 - Adaptive review: built on 19 Dec 2026; the owner confirmed these choices the same day. Mistakes in building, speaking and Odd One Out (not tracing) bring a letter back
   today; mastered letters return after 1, 3, 7, 14 and 30 days; a review shows up to 5 items (letters first, then story help words),
   each gives 3 XP and 1 coin, and a finished review counts as one daily activity (`rvStart()`).
@@ -66,8 +77,8 @@ The owner's decisions made while building the prototype, so future work keeps th
   and «النون الساكنة» (spotting نْ in 11 words; the lesson only names the four rules and says they are learned with the teacher).
   All three word lists (`LMS`, `LMQ`, `NSW`) and the rule texts need teacher review before release.
 - Native speech-recognition plugin for the iOS app.
-- "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
-- Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
+- "ة becomes ت in the middle" (built 19 Dec 2026 at the owner's request): in the word-reading screen for ة, the middle section
+  shows قِطَّةٌ ← قِطَّتِي, كُرَةٌ ← كُرَتِي, سَمَكَةٌ ← سَمَكَتِي with a listen button (`wrTaa()`). Not scored. Needs teacher review.
 
 ## Delivery
 

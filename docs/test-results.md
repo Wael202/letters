@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 124 checks, 124 pass, 0 fail, 392 s.
+Last full run: 19 Dec 2026, Chromium headless, 126 checks, 126 pass, 0 fail, 393 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 217 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 218 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.09s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -45,7 +45,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | C07 | F5.3 | Pronunciation: a wrong answer shows what was heard and does not flag | PASS |  |
 | C08 | F5.2 | Microphone refused: step is skipped, never blocks | PASS | [True, True] |
 | C09 | F5.2 | No speech engine: app shows a message and keeps working | PASS |  |
-| C10 | F6.1 | A parent can record a clip and it replaces the synthetic voice | PASS | 1 clip(s) saved |
+| C12 | F6.3 | Voice recording is hidden for the first release: no 🎙️ button, saved clips are not played | PASS | {'REC_ON': False, 'vis': False, 'tts': True, 'sheet': True} |
+| C10 | F6.1 | Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice | PASS | 1 clip(s) saved |
 | C11 | F6.2 | Blocked microphone gives a clear message instead of failing silently | PASS | إذن الميكروفون مرفوض. اسمح بالميكروفون من إعدادات المتصفح له |
 | D01 | F8.1 | Letter forms: non-joining letters show isolated and end forms only | PASS |  |
 | D02 | F8.2 | Madd ladder: tapping the right syllable awards XP | PASS |  |
@@ -55,9 +56,10 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | D06 | F9.3 | Vowel marks fade through the stages | PASS |  |
 | D07 | F9.4 | Help words are recorded and can be cleared | PASS |  |
 | D08 | F10.1 | Six words per letter (2 start, 2 middle, 2 end): all letters except ة | PASS | ['ة:002'] |
+| D13 | F10.5 | ة in the middle: the reading screen shows ة written as ت (قِطَّةٌ ← قِطَّتِي) with a listen button | PASS | {'n': 3, 'pair': True, 'note': True, 'btn': True, 'hl': True, 'ok': True} |
 | D09 | F10.2 | Every listed word really has the letter in the listed position | PASS | [] |
 | D10 | F10.3 | Madd letters never count as the consonant (alif, waw, yaa) | PASS | [] |
-| D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 48 buttons |
+| D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 39 buttons |
 | D12 | F10.1 | Content list: hamza word set, zero words missing an emoji | PASS | 0 without emoji, 235 words |
 | E01 | F11.1 | Up to 3 profiles; the add button disappears at 3 | PASS |  |
 | E02 | F11.2 | Each profile has separate progress | PASS |  |
