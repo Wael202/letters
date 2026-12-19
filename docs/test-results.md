@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 113 checks, 113 pass, 0 fail, 321 s.
+Last full run: 19 Dec 2026, Chromium headless, 115 checks, 115 pass, 0 fail, 322 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 202 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 206 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 16 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -75,6 +75,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E15 | F20.1 | Backup: the dashboard saves one file with every child and their progress, and shows the date | PASS | [True, True, []] |
 | E16 | F20.2 | Restore: a valid file asks first, then replaces every child and their progress | PASS | [True, [123, 45, 'طفل ١,سارة', 9], []] |
 | E17 | F20.3 | Restore refuses broken, foreign, oversized or unsafe files and changes nothing | PASS | [None, 'هذا ليس ملف نسخة احتياطية صالحًا', 'هذا الملف ليس نسخة من أصدقاء الحروف', 'عدد الأطفال في الملف غير صالح', 'الملف يحتوي على بيانات غير مسموحة', 'بيانات طفل غير صالحة', 'بيانات تقدّم غير صالحة', 'الملف يحتوي على بيانات غير مسموحة', 'الملف كبير جدًا أو غير صالح', 'بيانات طفل غير صالحة'] |
+| E18 | F21.1 | Parent gate: 3 wrong answers lock it for a minute, even the right answer; it opens again after the minute | PASS | [True, True, True] |
+| E19 | F21.2 | Parent PIN: set in the dashboard, then asked instead of the sum; wrong PIN stays shut; "forgot PIN" removes it after a two-digit sum | PASS | [True, True, True, True, True, True, True] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
@@ -86,7 +88,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |

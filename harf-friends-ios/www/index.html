@@ -1209,12 +1209,45 @@ function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return 
 const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'};
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
 function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
+/* parent gate: a PIN when the parent set one, otherwise a multiplication; 3 wrong answers lock it for a minute;
+   "forgot PIN" asks a two-digit multiplication and removes the PIN */
+const GKEY='harf-gate',PINK='harf-pin',GMAX=3,GLOCK=60000;
+function gst(){try{const g=JSON.parse(localStorage.getItem(GKEY));return g&&typeof g==='object'?{n:+g.n||0,u:+g.u||0}:{n:0,u:0}}catch(e){return{n:0,u:0}}}
+function gsv(g){try{localStorage.setItem(GKEY,JSON.stringify(g))}catch(e){}}
+const pinH=(pin,s)=>{let h=2166136261;for(const c of s+'|'+pin){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+function pinGet(){try{const p=JSON.parse(localStorage.getItem(PINK));return p&&typeof p.h==='string'&&typeof p.s==='string'?p:null}catch(e){return null}}
+function pinSet(pin){const s=Math.random().toString(36).slice(2,10);try{localStorage.setItem(PINK,JSON.stringify({s,h:pinH(pin,s)}))}catch(e){}}
+function pinDel(){try{localStorage.removeItem(PINK)}catch(e){}}
+const GIN='style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"';
+const GTOP='<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>';
+function gLocked(){const g=gst(),s=Math.ceil((g.u-Date.now())/1000);if(s<=0)return false;
+ ov(GTOP+'<div class="big">🔒</div><div class="say" style="text-align:center">إجابات خاطئة كثيرة. حاول بعد '+s+' ثانية.</div>');return true}
+function gAsk(q,check,next,extra){
+ ov(GTOP+'<div class="say">'+q+'</div><input id="gin" '+(check.pin?'type="password" maxlength="4" autocomplete="off" ':'')+'inputmode="numeric" aria-label="الإجابة" '+GIN+'><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>'+(extra||''));
+ const go=()=>{if(gLockedNow())return gLocked();
+  if(check($('gin').value.trim())){gsv({n:0,u:0});pgOk=Date.now();next()}
+  else{const g=gst();g.n++;if(g.n>=GMAX){g.n=0;g.u=Date.now()+GLOCK;gsv(g);return gLocked()}gsv(g);
+   $('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى ('+(GMAX-g.n)+(GMAX-g.n===1?' محاولة باقية)':' محاولات باقية)');$('gin').value=''}};
+ $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+const gLockedNow=()=>gst().u>Date.now();
 function gate(next){
  if(Date.now()-pgOk<6e5)return next();
+ if(gLocked())return;
+ const pin=pinGet();
+ if(pin){const ck=v=>/^\d{4}$/.test(v)&&pinH(v,pin.s)===pin.h;ck.pin=1;
+  gAsk('أدخل رمز الأهل (٤ أرقام)',ck,next,'<div class="row"><button class="btn alt" id="gfg">نسيت الرمز؟</button></div>');
+  $('gfg').onclick=()=>{const a=11+Math.random()*19|0,b=11+Math.random()*19|0;
+   gAsk('لإلغاء الرمز: كم حاصل '+a+' × '+b+' ؟',v=>+v===a*b&&v!=='',()=>{pinDel();toast('🔓 أُلغي رمز الأهل');next()})};return}
  const a=3+Math.random()*6|0,b=3+Math.random()*6|0;
- ov('<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">كم حاصل '+a+' × '+b+' ؟</div><input id="gin" inputmode="numeric" style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>');
- const go=()=>{if(+$('gin').value===a*b){pgOk=Date.now();next()}else{$('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى';$('gin').value=''}};
- $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+ gAsk('كم حاصل '+a+' × '+b+' ؟',v=>v!==''&&+v===a*b,next)}
+function pinForm(back){
+ ov('<div class="top"><h1>🔐 رمز الأهل<small>٤ أرقام</small></h1></div><div class="say">اختر رمزًا من ٤ أرقام لا يعرفه الطفل. سيُطلب بدل سؤال الضرب.</div>'
+  +'<input id="pn1" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="الرمز" placeholder="الرمز" '+GIN+'><div style="height:8px"></div><input id="pn2" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="أعد الرمز" placeholder="أعد الرمز" '+GIN+'>'
+  +'<div class="row"><button class="btn" id="pnok">حفظ</button><button class="btn alt" id="pnno">إلغاء</button></div><div class="say" id="pnmsg"></div>');
+ $('pnno').onclick=back;
+ $('pnok').onclick=()=>{const a=$('pn1').value.trim(),b=$('pn2').value.trim();
+  if(!/^\d{4}$/.test(a))return $('pnmsg').textContent='الرمز ٤ أرقام';if(a!==b)return $('pnmsg').textContent='الرمزان غير متطابقين';
+  pinSet(a);toast('🔐 حُفظ رمز الأهل');back()}}
 function dReport(p,d){const nd=LET.filter(l=>letSt(d,l.ch).done).length;
  return p.name+' - أصدقاء الحروف\nالحروف المتقنة: '+nd+' / '+LET.length+'\nالسلسلة: '+streakOf(d)+' يوم\nالنقاط: '+(d.xp||0)+'\nالقصص المقروءة: '+Object.keys(d.reads||{}).length+' / '+STORIES.length}
 function dash(sel){
@@ -1239,6 +1272,7 @@ function dash(sel){
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ {const pn=!!pinGet();h+='<div class="dh">🔐 رمز الأهل</div><div class="say">'+(pn?'الرمز مفعّل: يُطلب لفتح لوحة الأهل وتعديل الأطفال.':'يُطلب الآن سؤال ضرب. يمكنك وضع رمز من ٤ أرقام بدلًا منه.')+' بعد ٣ أخطاء يُقفل الدخول دقيقة.</div><div class="row"><button class="btn alt" id="pns">'+(pn?'تغيير الرمز':'ضبط رمز')+'</button>'+(pn?'<button class="btn alt" id="pnd">إلغاء الرمز</button>':'')+'</div>'}
  {let la=null;try{la=localStorage.getItem(BKKEY)}catch(e){}
   h+='<div class="dh">💾 نسخة احتياطية <small style="font-weight:400;opacity:.7">(كل الأطفال على هذا الجهاز)</small></div><div class="say" id="bkst">'+(la?'آخر نسخة: '+esc(la):'لم تُحفظ نسخة بعد. احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع.')+' التسجيلات الصوتية لا تُحفظ في النسخة.</div><div class="row"><button class="btn alt" id="bks">💾 احفظ نسخة</button><button class="btn alt" id="bkr">📂 استرجع نسخة</button></div>'}
  ov(h);
@@ -1246,6 +1280,7 @@ function dash(sel){
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
  $('dbb').onclick=()=>{if(sel===PR.active){bbInit().on=!P.bb.on;save();hud()}else{d.bb=Object.assign(d.bb||{},{on:!bd.on});try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ $('pns').onclick=()=>pinForm(()=>dash(sel));if($('pnd'))$('pnd').onclick=()=>{pinDel();toast('🔓 أُلغي رمز الأهل');dash(sel)};
  $('bks').onclick=()=>bkSave(()=>dash(sel));$('bkr').onclick=()=>bkOpen(()=>dash(sel));
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;

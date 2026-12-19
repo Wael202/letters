@@ -642,6 +642,43 @@ def main():
                  bkCheck(m(o=>o.data.p1.pad='x'.repeat(2100000))),bkCheck(m(o=>o.profiles.list[0].av='"x'))]}""")
             return r[0] is None and all(isinstance(x, str) and x for x in r[1:]), r
 
+        # ---- parent PIN and lock-out (F21)
+        @check('E18', 'F21.1', 'Parent gate: 3 wrong answers lock it for a minute, even the right answer; it opens again after the minute')
+        def _():
+            mul = "(()=>{const x=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return x?+x[1]*+x[2]:null})()"
+            ev(pg, "localStorage.removeItem('harf-gate');localStorage.removeItem('harf-pin');pgOk=0;gate(()=>dash())")
+            for _i in range(3):
+                pg.fill('#gin', '1'); pg.click('#gok')
+            locked = '🔒' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "gate(()=>dash())")
+            still = ev(pg, "!document.getElementById('gin')") and not ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "localStorage.setItem('harf-gate',JSON.stringify({n:0,u:Date.now()-1}));gate(()=>dash())")
+            m = ev(pg, mul); pg.fill('#gin', str(m)); pg.click('#gok')
+            opened = ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            return locked and still and opened, [locked, still, opened]
+
+        @check('E19', 'F21.2', 'Parent PIN: set in the dashboard, then asked instead of the sum; wrong PIN stays shut; "forgot PIN" removes it after a two-digit sum')
+        def _():
+            mul = "(()=>{const x=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return x?[+x[1],+x[2]]:null})()"
+            ev(pg, "localStorage.removeItem('harf-gate');pgOk=Date.now();dash()")
+            pg.click('#pns'); pg.fill('#pn1', '2468'); pg.fill('#pn2', '2469'); pg.click('#pnok')
+            mismatch = ev(pg, "localStorage.getItem('harf-pin')") is None
+            pg.fill('#pn2', '2468'); pg.click('#pnok')
+            stored = ev(pg, "localStorage.getItem('harf-pin')")
+            hidden = stored is not None and '2468' not in stored
+            ev(pg, "pgOk=0;gate(()=>dash())")
+            asks = 'رمز الأهل' in ev(pg, "document.getElementById('ovc').innerText") and ev(pg, mul) is None
+            pg.fill('#gin', '1111'); pg.click('#gok')
+            shut = not ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            pg.fill('#gin', '2468'); pg.click('#gok')
+            opened = ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "pgOk=0;gate(()=>dash())"); pg.click('#gfg')
+            ab = ev(pg, mul); two = ab is not None and min(ab) >= 11
+            pg.fill('#gin', str(ab[0] * ab[1])); pg.click('#gok')
+            removed = ev(pg, "localStorage.getItem('harf-pin')") is None and ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "localStorage.removeItem('harf-gate');document.getElementById('ov').hidden=true")
+            return mismatch and hidden and asks and shut and opened and two and removed, [mismatch, hidden, asks, shut, opened, two, removed]
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 

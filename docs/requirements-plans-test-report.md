@@ -7,7 +7,7 @@ Contents: 1 Scope · 2 Functional requirements · 3 Non-functional requirements 
 
 ## 1. Scope and feature inventory
 
-Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 20 features in four areas: letters, reading, rewards and games, and adult tools.
+Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 21 features in four areas: letters, reading, rewards and games, and adult tools.
 
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
@@ -31,12 +31,13 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F18 | Next step after the daily goal (learn, brain break, rest) and brain-break games | daily chest, goal bar, games tab | breaks per day, game levels, on/off |
 | F19 | Adaptive review of weak and mastered letters and story help words | «مراجعة اليوم» button under the goal bar | per-letter box, due date, mistakes |
 | F20 | Progress backup and restore through a file | parent dashboard | date of the last backup |
+| F21 | Parent PIN instead of the sum, and a short lock-out | parent gate, dashboard | PIN hash, wrong-try count |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
 ## 2. Functional requirements
 
-There are 82 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 84 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -121,6 +122,8 @@ There are 82 requirements, each with an acceptance criterion that a test can che
 | F20.1 | The dashboard saves one file with every child's profile and progress | file holds all profiles and their data; the last backup date is shown |
 | F20.2 | Restoring a file asks first, then replaces all children and progress on the device | nothing changes until the parent confirms |
 | F20.3 | Broken, foreign, oversized or unsafe files are refused | a message explains; stored data is unchanged |
+| F21.1 | Three wrong answers lock the parent gate for one minute | even the right answer is refused while locked |
+| F21.2 | A parent can set a 4-digit PIN that is asked instead of the sum; "forgot PIN" removes it after a two-digit multiplication | the PIN is not stored as plain text |
 | F18.13 | Bubble breath: 5 slow breaths with a growing and shrinking bubble | starts only on tap; with reduced motion the bubble changes colour, not size |
 
 ## 3. Non-functional requirements
@@ -167,7 +170,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
-| I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
+| I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
@@ -204,7 +207,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 113 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 115 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -224,7 +227,7 @@ Every requirement in section 2 maps to at least one automated check, 113 in tota
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
-| E Profiles, rewards, dashboard, review, backup | E01 to E17 | F11 to F13, F19, F20 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
+| E Profiles, rewards, dashboard, review, backup, PIN | E01 to E19 | F11 to F13, F19 to F21 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
@@ -251,7 +254,7 @@ Every requirement in section 2 maps to at least one automated check, 113 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
@@ -309,7 +312,7 @@ One real product defect was found and fixed; the other first-run failures were f
 
 - ة cannot have start or middle words.
 - The pronunciation check is skipped inside the iOS wrapper until a native speech plugin is added.
-- The parent question is a single-digit multiplication that an older child may solve.
+- The parent question is a single-digit multiplication that an older child may solve; parents can now set a PIN instead.
 
 ## 9. Risks and next steps
 

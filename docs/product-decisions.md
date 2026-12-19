@@ -33,6 +33,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
 - Progress backup (19 Dec 2026): in the parent dashboard; one file for all children; restore replaces everything after a confirmation;
   voice recordings are not included. Files with `<`, `>` or unexpected fields are refused.
+- Parent PIN (19 Dec 2026): optional 4-digit PIN set in the dashboard replaces the sum; 3 wrong answers lock the gate for 1 minute;
+  "forgot PIN" asks a two-digit multiplication and removes the PIN. The PIN is stored hashed, which keeps it from a child's eyes, not from an attacker.
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.
