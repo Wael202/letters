@@ -42,6 +42,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Weekly goal (19 Dec 2026, for the owner to confirm): days with the daily mission done in the last 7; default 4, parent sets 3 to 7;
   15 coins once in any 7 days. Reminder: a calendar file with a daily alarm at a time the parent picks (default 17:00); the app
   itself sends no notifications because it has no server.
+- Accessibility (19 Dec 2026): spoken labels, dialog and live-region semantics, a focus outline, and two device settings in the
+  dashboard: «خط أكبر» (larger text, drawing areas unchanged) and «حركة أقل» (no animations or confetti).
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.

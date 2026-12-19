@@ -38,7 +38,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 87 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 89 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -103,6 +103,8 @@ There are 87 requirements, each with an acceptance criterion that a test can che
 | F16.2 | The iOS project wraps the same page | www/index.html equals the web app |
 | F17.1 | The layout is right to left on a 390 px wide screen | no horizontal scrolling |
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
+| F17.3 | Screen readers get spoken labels for icon buttons, counters and drawing areas; pop-ups are dialogs; short messages are announced | no unlabelled icon-only button on the main screens |
+| F17.4 | Parents can turn on larger text and less motion for the device | text grows without sideways scroll at 360 px; animations and confetti stop |
 | F18.1 | Reaching the daily goal shows the choice: keep learning, brain break, rest | three buttons after the chest; closing equals keep learning |
 | F18.2 | Tapping the finished goal bar reopens the choice | choice shown only when the day's count is at least 5 |
 | F18.3 | A brain break is locked until the daily goal is met | games-tab card shows a lock before, opens after |
@@ -176,7 +178,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
-| I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
+| I13 | Accessibility: VoiceOver labels, larger text, reduced motion (built; still to check with VoiceOver on a real iPhone) | Safety | Medium | Medium | 3 |
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
@@ -211,7 +213,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 119 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 121 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -234,7 +236,7 @@ Every requirement in section 2 maps to at least one automated check, 119 in tota
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal | E01 to E22 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
-| H Layout and theme | H01 to H02 | F17 | widths, dark theme |
+| H Layout, theme, accessibility | H01 to H04 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
 
 **End-to-end journeys**
@@ -254,11 +256,12 @@ Every requirement in section 2 maps to at least one automated check, 119 in tota
 - [ ] Falling Letters speed is fair at levels 1, 5 and 10
 - [ ] Brain break: the fish in wait-then-tap stay long enough, and dragging in shadow match feels natural
 - [ ] The installed home-screen app works in flight mode
-- [ ] Text is readable with the phone's larger text setting
+- [ ] Text is readable with the phone's larger text setting and with the app's «خط أكبر»
+- [ ] VoiceOver reads the top bar, the drawing pad and the pop-ups sensibly
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

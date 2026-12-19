@@ -1098,6 +1098,42 @@ def main():
             bl = pl.evaluate("getComputedStyle(document.body).backgroundColor")
             return bg != bl, '%s vs %s' % (bg, bl)
 
+        @check('H03', 'F17.3', 'Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced')
+        def _():
+            pa = new_page(b, 390)
+            ev(pa, "tab(1);mode(1)")
+            r1 = ev(pa, "['cx','cs','cp','csnd','pad'].map(i=>document.getElementById(i).getAttribute('aria-label')||'')")
+            ev(pa, "tab(1);mode(2)"); pa.wait_for_timeout(150)
+            cells = ev(pa, "[...document.querySelectorAll('#rgrid canvas')].filter(c=>c.getAttribute('aria-label')).length")
+            sem = ev(pa, "[document.getElementById('ov').getAttribute('role'),document.getElementById('toast').getAttribute('aria-live'),document.documentElement.lang,document.documentElement.dir]")
+            bad = []
+            for js in ("tab(1);mode(1)", "tab(2)", "tab(3)", "level(2)", "level(3)", "level(4)", "pgOk=Date.now();dash()", "P.days[today()]=5;bbOpen('m')"):
+                ev(pa, "document.getElementById('ov').hidden=true;" + js); pa.wait_for_timeout(120)
+                bad += ev(pa, """()=>[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.getAttribute('aria-label')&&(e.textContent||'').replace(/[^\\p{L}\\p{N}]/gu,'').length===0).map(e=>e.id||e.className||e.textContent)""")
+            errs = list(pa.__errs); pa.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = all(len(x) > 2 for x in r1) and cells == 12 and sem == ['dialog', 'polite', 'ar', 'rtl'] and not bad and not errs
+            return ok, [r1, cells, sem, sorted(set(bad))[:6], errs[:2]]
+
+        @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
+        def _():
+            pa = new_page(b, 360)
+            ev(pa, "pgOk=Date.now();dash()")
+            f0 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")
+            pa.click('#a1b'); pa.click('#a1c')
+            f1 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")
+            pressed = ev(pa, "[document.getElementById('a1b').getAttribute('aria-pressed'),document.getElementById('a1c').getAttribute('aria-pressed')]")
+            sw = []
+            for js in ("tab(1);mode(1)", "tab(1);mode(2)", "tab(2)", "tab(3)", "tab(4)", "tab(5)", "level(2)", "level(3)", "level(4)", "level(4);odStart()", "shop()", "pgOk=Date.now();dash()", "P.days[today()]=5;bbOpen('w')", "rvStart()"):
+                ev(pa, "document.getElementById('ov').hidden=true;" + js); pa.wait_for_timeout(120)
+                sw.append(ev(pa, "document.documentElement.scrollWidth-innerWidth"))
+            still = ev(pa, "(()=>{P.bb.n=0;bbOpen('w');return getComputedStyle(document.querySelector('.bbfish')).animationName})()") == 'none' and ev(pa, "calm()")
+            pa.reload(); pa.wait_for_timeout(300)
+            kept = ev(pa, "document.documentElement.className")
+            errs = list(pa.__errs); pa.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return f1 > f0 and pressed == ['true', 'true'] and max(sw) <= 1 and still and 'a-big' in kept and 'a-calm' in kept and not errs, [f0, f1, pressed, sw, still, kept, errs[:2]]
+
         # ------------------------------------------------------------------ I: end to end journeys
         pg = new_page(b)
 

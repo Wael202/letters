@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 119 checks, 119 pass, 0 fail, 326 s.
+Last full run: 19 Dec 2026, Chromium headless, 121 checks, 121 pass, 0 fail, 331 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 210 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 212 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 14 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 18 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -119,6 +119,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [0, 6, 1, 7, 0]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
+| H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
+| H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |
 | I02 | E2E | Journey 2: reward loop - daily mission, chest, coins, shop, new avatar in the profile | PASS | chest=True own=['🐲'] |
 | I03 | E2E | Journey 3: play every game, return to the hub, then see all of it on the parent dashboard | PASS | لوحة الأهل 👨‍👩‍👧 Parent dashboard ✕ إغلاق 🐲 طفل ١ 1/30 حروف متقنة 🔥 1 أيام متتالية ⭐ 150 نقاط 📖 0 قصص 🟢 لعب اليوم · هذا الأسبوع: 1 أيام لعب، 1 منها حقق الهدف اليومي 🧱 بلوكات الكلمات: المستوى 2 · 2 كلم |
