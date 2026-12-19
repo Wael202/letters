@@ -34,6 +34,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .rc{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:8px}
 .rc.ok{border-color:var(--c2);background:#3bb6a522}
 .re{font-size:34px}
+.taa .rwd{font-size:min(30px,7.2vw);white-space:nowrap}html.a-big .taa .rwd{font-size:min(30px,7.2vw)}.taa .re{font-size:28px}
 .rwd{flex:1;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:40px;text-align:center;line-height:1.5}
 .hl{color:var(--c1)}
 .ill{max-width:360px;margin:6px auto;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
@@ -62,6 +63,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .chip{flex:1;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px}
 .goal{position:relative;display:block;width:100%;height:36px;border-radius:18px;border:0;padding:0;background:var(--line);overflow:hidden;margin-bottom:12px;font:inherit}
 .goal i{position:absolute;top:0;bottom:0;right:0;width:0;background:var(--c2);transition:width .4s}
+.goal.rvb{background:#7b5cff22;color:var(--ink);font-weight:800;font-size:15px;margin-top:-4px}
 .goal span{position:relative;display:block;text-align:center;line-height:36px;font-size:14px;font-weight:800;color:var(--ink)}
 #toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-90px);background:var(--c3);color:#fff;padding:10px 18px;border-radius:20px;font-weight:800;z-index:40;transition:transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;white-space:nowrap}
 #toast.on{transform:translate(-50%,0)}
@@ -134,6 +136,31 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 [hidden]{display:none!important}
 button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+/* next step & brain break */
+.ns{display:flex;flex-direction:column;gap:10px;margin-top:14px}.nsb{width:100%;min-height:56px;font-size:20px}
+.gmbig.lock{filter:grayscale(.6);opacity:.8}
+.bbgrid{display:grid;gap:8px;margin-top:8px}.bbc{aspect-ratio:1;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--c3);color:#fff;font:inherit;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+.bbc.up{background:var(--card)}.bbc.got{border-color:#3bb6a5;box-shadow:0 0 0 3px #3bb6a5 inset}
+.bbrule{text-align:center;font-weight:800;font-size:20px;padding:10px;border-radius:16px;background:#ffbf3c33;margin:6px 0}.bbrule.sh{background:#7b5cff33}
+.bbcard{position:relative;width:140px;height:140px;margin:10px auto;border-radius:22px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.bbcue{position:absolute;top:4px;inset-inline-start:6px;font-size:24px}
+.bbdots{display:flex;gap:4px;justify-content:center;margin:6px 0}.bbdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bbdots i.on{background:#3bb6a5}
+.bbboxes,.bbopts{display:flex;gap:12px;justify-content:center;margin-top:10px}.bbbox,.bbo{min-width:96px;min-height:96px;border-radius:20px;border:3px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:6px}.bbo{border-style:solid}
+.bbsample{text-align:center;opacity:.9}
+.bbpond{position:relative;height:200px;border-radius:22px;background:linear-gradient(#bfe8f5,#7ccbe6);overflow:hidden;margin-top:6px}
+.bbfish{position:absolute;border:0;background:none;padding:4px;min-width:96px;min-height:72px;animation:swim 1.6s ease-in-out infinite alternate;transition:opacity .25s}
+.bbfish.got{opacity:0;transform:scale(1.3)}.bbfish.gone{opacity:0}@keyframes swim{to{translate:-14px 4px}}
+.bbzs,.bbzp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.bbsh,.bbpc{width:76px;height:76px;border-radius:18px;border:3px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
+.bbsh svg{opacity:.45}.bbsh.got svg{opacity:1}.bbsh.got{border-style:solid;border-color:#3bb6a5}.bbpc{border-style:solid;position:relative}.bbpc.sel{box-shadow:0 0 0 4px #7b5cff}
+.bbbw{height:230px;display:flex;align-items:center;justify-content:center}
+.bbub{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fd8ff 45%,#7b5cff);transition:transform 4s ease-in-out,background 1s;box-shadow:0 0 30px #7b5cff55}
+.bbub.in{transform:scale(1.8)}
+html.a-calm *{animation:none!important;transition:none!important}html.a-calm .bbub.in{transform:none;background:radial-gradient(circle at 35% 30%,#fff,#bff5dd 45%,#3bb6a5)}
+:focus-visible{outline:3px solid #7b5cff;outline-offset:2px}
+html.a-big .say{font-size:17px}html.a-big .btn{font-size:19px}html.a-big .step,html.a-big .tabs button{font-size:17px}html.a-big .chip{font-size:17px}html.a-big .goal span{font-size:16px}
+html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:25px}html.a-big .rwd{font-size:46px}html.a-big .top h1 small{font-size:15px}html.a-big .dchip{font-size:17px}
+@media (prefers-reduced-motion:reduce){.bbub.in{transform:none;background:radial-gradient(circle at 35% 30%,#fff,#bff5dd 45%,#3bb6a5)}}
+.bbrow{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:12px 0}.bbq{font-size:32px;font-weight:800;width:36px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .dtabs{display:flex;gap:6px}.dtabs button{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtabs .sel{border-color:#7b5cff;box-shadow:0 0 0 2px #7b5cff inset;font-weight:800}
@@ -174,9 +201,10 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 </head>
 <body>
 <div class="app">
-<div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
-<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" style="flex:0 0 52px">🔊</button></div>
+<div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" hidden style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
+<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
+<button class="goal rvb" id="rvb" hidden></button>
 <div class="tabs" id="lvs"><button id="lv1" aria-selected="true">١ · الحروف</button><button id="lv2" aria-selected="false">٢ · القصص</button><button id="lv3" aria-selected="false">٣ · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t1" aria-selected="true">✍️ ارسم</button>
@@ -265,7 +293,7 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 <div id="slist"></div>
 <div id="sbar"><button class="btn" id="srec">●</button><button class="btn alt" id="sskip">تخطَّ ›</button></div>
 </div></div>
-<canvas id="fx"></canvas><div id="toast"></div><div id="ov" hidden><div class="sin" id="ovc"></div></div>
+<canvas id="fx"></canvas><div id="toast" role="status" aria-live="polite"></div><div id="ov" hidden role="dialog" aria-modal="true"><div class="sin" id="ovc" tabindex="-1"></div></div>
 <script>
 const LET=[
  {ch:'ق',name:'قاف',hint:'Qaf'},
@@ -338,11 +366,35 @@ function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا �
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
 
+/* ---------- APP VOICE: audio files made once by scripts/voice.py, played offline; device voice is the fallback ---------- */
+/* VKEYS lists the files that exist (filled in by scripts/build.py from voice/manifest.json; empty in the source file). */
+const VKEYS=''/*VKEYS*/,VSET=new Set(VKEYS?VKEYS.split(' '):[]);
+function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x01000193^0x9e3779b9;
+ for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x01000193)+0x7f4a7c15>>>0}
+ return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
+let vMiss=new Set();
+/* every text the app can speak, for scripts/voice.py and the coverage check */
+function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String(t).trim().normalize('NFC');o.set(vKey(t),t)}};
+ const hs=HL.map(h=>h[0]);
+ LET.forEach(l=>add(l.name));
+ hs.forEach(c=>{[0,1,2].forEach(v=>{add(c+HV[v].m);add(c+'\u0651'+HV[v].m)});add('أَ'+c+'\u0652');
+  Object.values(LADD).forEach(l=>l.forEach(x=>add(c+x[0])));
+  MCH.forEach(m=>{add(mSyl(c,m[0],false));add(mSyl(c,m[0],true))})});
+ LEX.forEach(([w])=>add(w));WORDS.forEach(w=>add(w.say));SEN.forEach(x=>add(x[0]));
+ STORIES.forEach(st=>st.p.forEach(txt=>{add(txt);txt.split(' ').forEach(add)}));
+ Object.entries(RULES).forEach(([k,R])=>{const p=rpool(k);p.pos.forEach(x=>add(x.w));p.neg.forEach(x=>add(x.w));
+  (R.letters?[...R.letters]:hs).forEach(c=>R.cmp(c).forEach(x=>{add(x[0]);add(x[1])}))});
+ TAA.forEach(([e,a,b])=>add(a+'، '+b));
+ return [...o].map(([k,t])=>({k,t}))}
+function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);return false}
+ try{speechSynthesis.cancel()}catch(e){}stopSR();
+ const a=new Audio('voice/'+k+'.mp3');curA=a;a.play().catch(()=>{if(curA===a)tts(t)});return true}
+
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=clips.get(t);if(!c)return tts(t);
+ const c=REC_ON&&clips.get(t);if(!c){if(vPlay(t))return;return tts(t)}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -350,6 +402,10 @@ async function loadClips(){try{db=await idb();const st=db.transaction('c').objec
  await new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){clips.set(c.key,{url:URL.createObjectURL(c.value)});c.continue()}else res()};q.onerror=()=>res()})}catch(e){}}
 function saveClip(k,b){clips.set(k,{url:URL.createObjectURL(b)});try{if(db)db.transaction('c','readwrite').objectStore('c').put(b,k)}catch(e){}}
 function delClip(k){clips.delete(k);try{if(db)db.transaction('c','readwrite').objectStore('c').delete(k)}catch(e){}}
+/* Voice recording is off for the first release (owner, 19 Dec 2026): it could not be tested on the web.
+   REC_ON=true shows the 🎙️ button again and lets saved clips replace the synthetic voice. Roadmap I20. */
+let REC_ON=false;
+function recUi(){$('aud').hidden=!REC_ON;if(!REC_ON)$('sheet').hidden=true}
 async function record(k,btn,done){
  if(rec){try{rec.stop()}catch(e){rec=null}return}
  const m=$('smsg');m.textContent='';const fail=t=>{m.textContent=t;try{m.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}toast('⚠️ تعذّر التسجيل — اقرأ الرسالة الحمراء')};const inFr=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -406,7 +462,7 @@ function sheetDraw(go){
  $('sskip').onclick=()=>{tgt=(tgt+1)%items.length;sheetDraw(true)};
  if(go){const c=el.querySelector('.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
 }
-$('aud').onclick=()=>{$('sheet').hidden=false;sheetDraw()};
+$('aud').onclick=()=>{if(!REC_ON)return;$('sheet').hidden=false;sheetDraw()};
 $('sclose').onclick=()=>{if(rec)rec.stop();$('sheet').hidden=true};
 $('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()};
 
@@ -433,42 +489,54 @@ function streak(){let n=0,miss=0;for(let i=0;i<400;i++){const k=new Date(Date.no
  if((P.days[k]||0)>=GOAL){n++;miss=0}else if(i>0){if(++miss>1)break}}return n}
 function hud(){const n=P.days[today()]||0;
  $('cx').textContent='🪙 '+(P.coins||0);$('cs').textContent='🔥 '+streak();$('cp').textContent='🐾 '+done.size+' / '+LET.length;
+ $('cx').setAttribute('aria-label','العملات '+(P.coins||0)+'، المتجر');$('cs').setAttribute('aria-label','أيام متتالية '+streak());$('cp').setAttribute('aria-label','الأصدقاء '+done.size+' من '+LET.length);
  $('gbar').style.width=Math.min(100,n/GOAL*100)+'%';
- $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم — نراك غدًا!':'▶ مهمة اليوم '+n+' / '+GOAL}
+ {const r=$('rvb'),k=rvItems().length;r.hidden=!k;r.textContent='🔁 مراجعة اليوم · '+k}
+ $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم! اضغط: تعلّم أو استراحة':'▶ مهمة اليوم '+n+' / '+GOAL}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function chime(n){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
  (n>1?[523,659,784,1047]:[659,880]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;
   o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
   o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)});
  navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
-function confetti(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function confetti(n){if(calm())return;
  const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
  const ps=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-3,r:Math.random()*6+3,c:COL[Math.random()*6|0],a:Math.random()*6}));
  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);
   ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
   if(++f<70)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
-function ov(h){$('ovc').innerHTML=h;$('ov').hidden=false;const x=$('ovx');if(x)x.onclick=()=>{$('ov').hidden=true}}
+/* accessibility settings for this device: larger text, less motion (parents set them in the dashboard) */
+const AKEY='harf-a11y';
+function a11y(){try{return Object.assign({big:false,calm:false},JSON.parse(localStorage.getItem(AKEY))||{})}catch(e){return{big:false,calm:false}}}
+function a11yApply(){const a=a11y(),r=document.documentElement;r.classList.toggle('a-big',!!a.big);r.classList.toggle('a-calm',!!a.calm)}
+function a11ySet(k){const a=a11y();a[k]=!a[k];try{localStorage.setItem(AKEY,JSON.stringify({big:!!a.big,calm:!!a.calm}))}catch(e){}a11yApply()}
+a11yApply();
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('a-calm');
+function ov(h){$('ovc').innerHTML=h;$('ov').hidden=false;try{$('ovc').focus({preventScroll:true})}catch(e){}const x=$('ovx');if(x)x.onclick=()=>{$('ov').hidden=true}}
 function reward(xp,pal,nc){const k=today(),b=P.days[k]||0,cn=nc?0:Math.max(1,Math.round(xp/3));P.days[k]=b+1;P.xp+=xp;P.coins=(P.coins||0)+cn;save();hud();
  toast(pal?'🐾 صديق جديد: '+LET.find(l=>l.ch===pal).name:'+'+xp+' ⭐'+(cn?' +'+cn+' 🪙 ':' ')+PRAISE[Math.random()*PRAISE.length|0]);
  const goal=b+1===GOAL;confetti(goal?140:pal?80:30);chime(goal||pal?2:1);if(goal)setTimeout(chest,1100)}
-function chest(){const s=STICK[P.chests%STICK.length];P.chests++;P.stk.push(s);save();
- ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم، عُد غدًا لصندوق جديد 🌙</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>')}
+function chest(){const s=STICK[P.chests%STICK.length];P.chests++;P.stk.push(s);save();const wb=wgCheck();
+ ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم 🎉 ماذا تريد الآن؟</div><div class="say">'+wgLine(P)+(wb?' · أكملت هدف الأسبوع! +'+WGBON+' 🪙':'')+'</div>'+nsHtml(false));nsWire()}
 function pals(){ov('<div class="top"><h1>أصدقائي<small>'+done.size+' / '+LET.length+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
- +'<div class="say">🔥 سلسلة '+streak()+' يوم · ⭐ '+P.xp+' · يوم راحة واحد مسموح، فلا تضيع سلسلتك.</div>'
+ +'<div class="say">🔥 سلسلة '+streak()+' يوم · ⭐ '+P.xp+' · يوم راحة واحد مسموح، فلا تضيع سلسلتك.</div><div class="say">'+wgLine(P)+'</div>'
  +'<div class="pals">'+LET.map((l,i)=>done.has(i)?'<div class="pal" style="background:'+COL[i%6]+'">'+l.ch+'</div>':'<div class="pal lock">💤</div>').join('')+'</div>'
  +(P.stk.length?'<div class="say" style="margin-top:14px">ملصقاتي</div><div class="big" style="font-size:36px;line-height:1.5">'+P.stk.join(' ')+'</div>':''))}
 /* a level = every practice for one letter; creature unlocks only when all are done */
 const REQ=ch=>['t','r','w','s'].concat(HL.some(h=>h[0]===ch)?['h']:[]);
 const stepOk=(f,k)=>f[k]||(k==='s'&&P.nomic);
-const lvDone=ch=>{const f=P.prog[ch]||{};return REQ(ch).every(k=>stepOk(f,k))};
+/* owner's rule (19 Dec 2026): tracing is always required, plus half of the other steps (rounded up: 2 of 3, or 2 of 4 with harakat) */
+const lvNeed=ch=>Math.ceil((REQ(ch).length-1)/2);
+const lvMet=(ch,ok)=>ok('t')&&REQ(ch).filter(k=>k!=='t'&&ok(k)).length>=lvNeed(ch);
+const lvDone=ch=>{const f=P.prog[ch]||{};return lvMet(ch,k=>stepOk(f,k))};
 function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const nw=!f[k];f[k]=1;
- const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv)done.add(i);
+ const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv){done.add(i);rvLearned(ch)}
  reward(lv?30:nw?10:3,lv?ch:false);paintPicker()}
 function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<hv);if((f.m&7)===7&&!f.h)flag('h',ch)}
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
- if(!done.has(cur)&&lvDone(ch)){done.add(cur);save();reward(30,ch);paintPicker();return}
+ if(!done.has(cur)&&lvDone(ch)){done.add(cur);rvLearned(ch);save();reward(30,ch);paintPicker();return}
  const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
- $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('');
+ $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('')+'<div class="say" style="flex-basis:100%;text-align:center;margin:2px 0 0">✍️ ارسم مطلوب، ثم '+lvNeed(ch)+' من الباقي</div>';
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
 function goStep(k){const ch=LET[cur].ch;
  if(k==='t'||k==='s'){tab(1);mode(1);if(k==='s')toast('🎤 اضغط انطق وقل اسم الحرف')}
@@ -495,10 +563,12 @@ function chainsOld(G,st,S){
  fx.forEach(c=>{const p=m[m.length-1];if(p&&Math.hypot(c[0].x-p[p.length-1].x,c[0].y-p[p.length-1].y)<lim*.9)m[m.length-1]=p.concat(c);else m.push(c)});
  return m}
 /* Arabic loops (و ه ف ق ص ض ع ...) are written counter-clockwise: if a closed loop was traced clockwise, reverse it */
-/* per-letter teaching rules: ه starts at the top and circles counter-clockwise (from the left); أ = body first (top to bottom), then the hamza */
+/* per-letter teaching rules: ه starts at the top and goes round to the right first (hand-set in WP); أ = body first (top to bottom), then the hamza */
 /* stroke extraction v2: body first, start at top-right, loops counter-clockwise, stray spurs dropped */
 /* ع غ: stroke 1 = small top half circle (start top right, go down and round); stroke 2 = big half circle from the right of the lower arm, going left */
 const WP={'\u0639':[[[.48,0],[.25,.02],[.05,.12],[.19,.27]],[[.82,.22],[.42,.36],[0,.6],[.2,.88],[.55,1],[1,.9]]]};WP['\u063a']=WP['\u0639'];
+/* ه (owner, 19 Dec 2026): start at the top, go down the right side, along the bottom to the left, then up the left side back to the top */
+WP['\u0647']=[[[.5,0],[1,.45],[.6,1],[0,.55],[.2,.04],[.45,0]]];
 /* hand-set stroke route (snapped onto the real centre line): start at the top, half circle, then down and round */
 function wpPath(G,g,wp,lim){
  const xs=g.map(i=>G[i].x),ys=g.map(i=>G[i].y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -714,12 +784,18 @@ function nqTap(el){const need=5,pl=mpool();
   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast('تلميح: '+MCH.find(x=>x[0]===q.t)[2])}});
  const r=aDiv('row');r.appendChild(aBtn('🔊 استمع',()=>speak(q.x.w)));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 
-/* ---------- NOORANI: MORE RULES (tanween, shadda, leen, qalqalah) ---------- */
+/* ---------- NOORANI: MORE RULES (tanween, shadda, leen, qalqalah, sun lam, noon sakinah) ---------- */
 const TK=/[ًٌٍ]/;
 const NW='قَلَمٌ|✏️ بَيْتٌ|🏠 كِتَابٌ|📖 وَلَدٌ|👦 كَلْبٌ|🐶 جَمَلٌ|🐪 شَمْسٌ|☀️ قَمَرٌ|🌙 بَابٌ|🚪 شَجَرَةٌ|🌳 قِطَّةٌ|🐱 كُرَةٌ|⚽ سَمَكَةٌ|🐟 وَرْدَةٌ|🌹 طَائِرٌ|🐦 بَيْتًا|🏠 قَلَمًا|✏️ كِتَابًا|📖 وَلَدًا|👦 كَلْبًا|🐶 شَمْسًا|☀️ قَمَرًا|🌙 بَابًا|🚪 قِطَّةً|🐱 كُرَةً|⚽ وَرْدَةً|🌹 بَيْتٍ|🏠 قَلَمٍ|✏️ كِتَابٍ|📖 وَلَدٍ|👦 كَلْبٍ|🐶 بَابٍ|🚪 شَمْسٍ|☀️ قَمَرٍ|🌙 سَمَكَةٍ|🐟'.split(' ').map(x=>x.split('|'));
 const mk=(f)=>w=>toks(w).map((x,i,t)=>f(x,i,t)?i:-1).filter(i=>i>=0);
 const rebuild=t=>t.map(x=>x.c+x.m).join('');
 const QL='قطبجد';
+/* sun and moon lam, noon sakinah: word lists flagged for teacher review in docs/product-decisions.md */
+const LSN='تثدذرزسشصضطظلن',LQ='أبجحخعغفقكمهوي';
+const wlist=s=>s.split(' ').map(x=>x.split('|'));
+const LMS=wlist('الشَّمْسُ|☀️ التُّفَّاحُ|🍎 الدُّبُّ|🐻 الزَّرَافَةُ|🦒 السَّمَكَةُ|🐟 الصَّقْرُ|🦅 الطَّائِرُ|🐦 النَّحْلَةُ|🐝 النَّمِرُ|🐯 الثَّعْلَبُ|🦊 الذِّئْبُ|🐺 اللَّيْمُونُ|🍋 الضِّفْدَعُ|🐸 الشَّجَرَةُ|🌳 السَّيَّارَةُ|🚗 الدِّيكُ|🐓 التِّمْسَاحُ|🐊');
+const LMQ=wlist('الْقَمَرُ|🌙 الْبَيْتُ|🏠 الْكِتَابُ|📖 الْقِطَّةُ|🐱 الْكَلْبُ|🐶 الْجَمَلُ|🐪 الْفِيلُ|🐘 الْبَطَّةُ|🦆 الْأَرْنَبُ|🐰 الْحِصَانُ|🐴 الْخَرُوفُ|🐑 الْعِنَبُ|🍇 الْمَوْزُ|🍌 الْوَرْدَةُ|🌹 الْيَدُ|✋ الْبَحْرُ|🌊 الْكُرَةُ|⚽ الْمِفْتَاحُ|🔑');
+const NSW=wlist('مِنْشَارٌ|🪚 قُنْفُذٌ|🦔 كَنْزٌ|💰 مِنْطَادٌ|🎈 عَنْكَبُوتٌ|🕷️ سُنْبُلَةٌ|🌾 مَنْزِلٌ|🏠 أَنْفٌ|👃 بِنْتٌ|👧 سِنْجَابٌ|🐿️ بُنْدُقٌ|🌰');
 const RULES={
  tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ً ٌ ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW,neg:()=>LEX,
   lab:['✅ فيه تنوين','❌ لا يوجد تنوين'],hint:'ابحث عن الحرف الذي عليه علامتان (وبعد تنوين الفتح ألف)',
@@ -736,7 +812,17 @@ const RULES={
  ql:{n:'القلقلة',ic:'قْ',sm:'حروف قطب جد',rule:'حروف القلقلة: ق ط ب ج د — إذا سكنت ارتدّ صوتها قليلًا',idx:mk((x,i,t)=>QL.includes(x.c)&&(x.m.includes('ْ')||(i===t.length-1&&!/[ً-ّ]/.test(x.m)))),pos:()=>LEX,neg:()=>LEX,
   lab:['✅ فيه قلقلة','❌ لا يوجد قلقلة'],hint:'ابحث عن حرف من «قطب جد» ساكن',
   vr:w=>{const t=toks(w),i=RULES.ql.idx(w)[0];if(i!==undefined){if(t[i].m.includes('ْ'))t[i].m=t[i].m.replace('ْ','َ');else t[i].m+='َ'}return rebuild(t)},
-  cmp:c=>[[c+'َ',c+'ْ','حرف متحرك','ساكن: يرتدّ الصوت قليلًا',1,1]],letters:QL}};
+  cmp:c=>[[c+'َ',c+'ْ','حرف متحرك','ساكن: يرتدّ الصوت قليلًا',1,1]],letters:QL},
+ lm:{n:'اللام الشمسية',ic:'الشّ',sm:'لام «ال» التي لا تُنطق',rule:'في «ال»: قبل الحروف الشمسية لا تُنطق اللام ويُشدَّد الحرف بعدها، وقبل الحروف القمرية تُنطق اللام ساكنة',
+  idx:mk((x,i,t)=>i===1&&t[0].c==='ا'&&x.c==='ل'&&t[2]&&t[2].m.includes('ّ')),pos:()=>LMS,neg:()=>LMQ,
+  lab:['☀️ لام شمسية','🌙 لام قمرية'],hint:'اللام التي لا تُنطق، وبعدها حرف عليه شدّة',tq:'اضغط على اللام التي لا تُنطق',no:'هذه لام قمرية تُنطق 🌙',yes:'انظر جيدًا: بعد اللام شدّة ☀️',
+  vr:w=>{const t=toks(w);if(t[1]&&t[2]){t[1].m='ْ';t[2].m=t[2].m.replace('ّ','')}return rebuild(t)},
+  cmp:c=>{const q=LQ[LSN.indexOf(c)]||'ق';return[['ال'+c+'َّ','الْ'+q+'َ','☀️ '+c+' شمسي: اللام لا تُنطق','🌙 '+q+' قمري: اللام تُنطق',1,1]]},letters:LSN},
+ ns:{n:'النون الساكنة',ic:'نْ',sm:'نون عليها سكون',rule:'النون الساكنة نون عليها سكون (نْ). لها أحكام: الإظهار والإدغام والإقلاب والإخفاء، نتعلّمها مع المعلّم',
+  idx:mk(x=>x.c==='ن'&&x.m.includes('ْ')),pos:()=>NSW,neg:()=>LEX,
+  lab:['✅ فيها نون ساكنة','❌ لا توجد نون ساكنة'],hint:'ابحث عن النون التي فوقها سكون ◌ْ',tq:'اضغط على النون الساكنة',
+  vr:w=>{const t=toks(w),i=RULES.ns.idx(w)[0];if(i!==undefined)t[i].m=t[i].m.replace('ْ','َ');return rebuild(t)},
+  cmp:c=>[[c+'َنَ',c+'َنْ','نون متحركة','نون ساكنة',1,1]],letters:null}};
 const RP={};
 function rpool(k){if(RP[k])return RP[k];const R=RULES[k],pos=R.pos().filter(([w])=>R.idx(w).length),neg=R.neg().filter(([w])=>!R.idx(w).length&&(k!=='ql'||true));
  RP[k]={pos:pos.map(([w,e])=>({w,e,n:R.idx(w).length})),neg:neg.map(([w,e])=>({w,e}))};return RP[k]}
@@ -764,12 +850,12 @@ function rSort(el){const k=N3.ch,R=RULES[k],need=6,pl=rpool(k);
  const row=aDiv('row');row.style.gap='10px';
  [[R.lab[0],true],[R.lab[1],false]].forEach(([t,v])=>{const b=aBtn(t,()=>{if(N3.busy)return;
    if(v===q.m){N3.busy=true;w.innerHTML=wHr(q.x.w,k,true);speak(q.x.w);setTimeout(()=>{N3.busy=false;nqOk(need)},900)}
-   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast(q.m?'انظر جيدًا، هنا '+R.n:'لا يوجد '+R.n+' هنا');speak(q.x.w)}},'x');b.style.flex='1';row.appendChild(b)});
+   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast(q.m?(R.yes||'انظر جيدًا، هنا '+R.n):(R.no||'لا يوجد '+R.n+' هنا'));speak(q.x.w)}},'x');b.style.flex='1';row.appendChild(b)});
  el.appendChild(row);rBack(el,()=>speak(q.x.w))}
 function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
  if(!N3.q)N3.q={x:mPick(pl.pos.filter(x=>x.n===1))};
  const q=N3.q,ci=R.idx(q.x.w)[0],tw=toks(q.x.w),ok2=new Set([ci]);if(k==='tn'&&tw[ci].m.includes('ً')&&tw[ci+1]&&tw[ci+1].c==='ا')ok2.add(ci+1);nqProg(el,need);
- el.appendChild(aDiv('say',q.x.e+' · اضغط على الحرف الذي فيه '+R.n));
+ el.appendChild(aDiv('say',q.x.e+' · '+(R.tq||'اضغط على الحرف الذي فيه '+R.n)));
  const w=aDiv('mw');w.innerHTML=wHr(q.x.w,k,false);el.appendChild(w);
  w.querySelectorAll('span').forEach(sp=>sp.onclick=()=>{if(N3.busy)return;
   if(ok2.has(+sp.dataset.i)){N3.busy=true;sp.classList.add('md');speak(q.x.w);setTimeout(()=>{N3.busy=false;nqOk(need)},900)}
@@ -780,7 +866,7 @@ function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
 const WBC=['#e8505b','#ff8a3d','#2fa84f','#2f8fe0','#8a5cf0','#d94fa0','#1aa6a6','#b07d00'],wcol=c=>WBC[c.charCodeAt(0)%8];
 const WBL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية';
 const SIMG=['بتثنيئ','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','كل','او'];
-const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL])};
+const simOf=c=>{const g=SIMG.find(x=>x.includes(c));return g?mPick([...g].filter(z=>z!==c)):mPick([...WBL].filter(z=>z!==c))};
 const SHOPAV=[['🐲',60],['🤖',60],['🧚',80],['🦖',80],['🐙',100],['👑',150],['🚀',150],['🦸',200]];
 let WB=null,wbT=0;
 function addCoins(n){P.coins=(P.coins||0)+n;save();hud()}
@@ -789,10 +875,161 @@ function gmDraw(){P.wb=P.wb||{lv:1,w:0};const el=$('gmc');el.innerHTML='';WB=nul
  el.appendChild(aDiv('say','🎮 العب واجمع العملات 🪙 ثم اشترِ جوائزك!'));
  const c=aDiv('coinbig','🪙 '+(P.coins||0));el.appendChild(c);
  if(P.cd!==today()){const bn=10+Math.min(streak(),7)*2,b=aBtn('🎁 مكافأة اليوم +'+bn+' 🪙',()=>{P.cd=today();addCoins(bn);confetti(80);chime(2);toast('+'+bn+' 🪙');gmDraw()},'x');b.style.width='100%';b.style.marginTop='8px';el.appendChild(b)}
+ {const d=document.createElement('button'),dn=dcDone();d.className='gmbig'+(dn?' lock':'');d.id='dccard';d.style.background='linear-gradient(135deg,#ffbf3c,#e85d9a)';
+  d.innerHTML='<span>'+(dn?'✅':'🏅')+'</span><span><b>تحدي اليوم</b>'+(dn?'أنهيته! تحدٍّ جديد غدًا':'لغز واحد كل يوم · جائزة '+DCPRIZE+' 🪙 وميدالية')+'</span>';d.onclick=dcStart;el.appendChild(d)}
  const g=document.createElement('button');g.className='gmbig';g.innerHTML='<span>🧱</span><span><b>بلوكات الكلمات</b>رتّب الحروف لتكوّن الكلمات · المستوى '+P.wb.lv+'</span>';g.onclick=wbStart;el.appendChild(g);
  const sh=document.createElement('button');sh.className='gmbig';sh.style.background='linear-gradient(135deg,#ffbf3c,#ff7a59)';sh.innerHTML='<span>🛍️</span><span><b>المتجر</b>أصدقاء جدد وصناديق مفاجآت</span>';sh.onclick=shop;
  const fb=document.createElement('button');fb.className='gmbig';fb.style.background='linear-gradient(135deg,#2f8fe0,#1aa6a6)';fb.innerHTML='<span>⬇️</span><span><b>حروف تتساقط</b>اصطد الحروف قبل أن تسقط · المستوى '+((P.fl||{}).lv||1)+'</span>';fb.onclick=flStart;el.appendChild(fb);
- const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh)}
+ const ob=document.createElement('button');ob.className='gmbig';ob.style.background='linear-gradient(135deg,#e85d9a,#ff7a59)';ob.innerHTML='<span>🔍</span><span><b>اكتشف المختلف</b>جد الحرف المختلف بين الحروف المتشابهة · المستوى '+((P.od||{}).lv||1)+'</span>';ob.onclick=odStart;el.appendChild(ob);el.appendChild(sh);
+ if(bbInit().on){const bb=document.createElement('button'),can=bbCan();bb.className='gmbig'+(can?'':' lock');bb.id='bbcard';bb.style.background='linear-gradient(135deg,#3bb6a5,#7b5cff)';
+  bb.innerHTML='<span>'+(can?'🧩':goalMet()?'🌙':'🔒')+'</span><span><b>استراحة ذكية</b>'+(can?'لعبة قصيرة تريح العقل · '+(BBMAX-bbToday())+' متبقية اليوم':goalMet()?'غدًا استراحة جديدة':'أكمل مهمة اليوم لتفتحها')+'</span>';
+  bb.onclick=()=>can?bbOpen():toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');el.appendChild(bb)}}
+/* ---------- NEXT STEP & BRAIN BREAK: after the daily goal the child chooses learn, brain break or rest ---------- */
+/* brain breaks: B1 shape memory bbMem(), B2 switch the rule bbSw(), B3 what comes next bbPat(), B4 wait then tap bbGo(), B5 shadow match bbZ(), B6 bubble breath bbBr(); max BBMAX a day, BBPRIZE coins each */
+const BBMAX=2,BBPRIZE=2,BBG=['m','s','p','w','z','b'],BBN={m:'ذاكرة الأشكال',s:'بدّل القاعدة',p:'ما التالي؟',w:'انتظر ثم المس',z:'ظلّ الشكل',b:'نفس الفقاعة'},BBK={m:'ذاكرة',s:'مرونة',p:'تفكير',w:'انتباه',z:'أشكال',b:'هدوء'};
+const SHN=['c','q','t','s','h','d'],SHC=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c'];
+function shp(s,c,z){z=z||56;const st=' fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"';
+ const star=()=>{let p=[];for(let i=0;i<10;i++){const r=i%2?19:44,a=Math.PI*i/5-Math.PI/2;p.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
+ const b={c:'<circle cx="50" cy="50" r="40"'+st+'/>',q:'<rect x="12" y="12" width="76" height="76" rx="8"'+st+'/>',t:'<polygon points="50,8 93,88 7,88"'+st+'/>',
+  s:'<polygon points="'+star()+'"'+st+'/>',h:'<path d="M50 88C20 66 5 46 14 28C24 9 45 13 50 30C55 13 76 9 86 28C95 46 80 66 50 88Z"'+st+'/>',d:'<polygon points="50,5 95,50 50,95 5,50"'+st+'/>',l:'<polygon points="15,8 45,8 45,60 88,60 88,92 15,92"'+st+'/>',m:'<path d="M70 8A42 42 0 1 0 70 92A52 52 0 0 1 70 8Z"'+st+'/>'}[s];
+ return '<svg viewBox="0 0 100 100" width="'+z+'" height="'+z+'" aria-hidden="true">'+b+'</svg>'}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function bbInit(){const d={d:'',n:0,on:true,i:0,lv:{m:1,s:1,p:1},g:{m:0,s:0,p:0},h:{}};
+ if(!P.bb||typeof P.bb!=='object')P.bb=d;for(const k in d)if(P.bb[k]==null||typeof P.bb[k]!==typeof d[k])P.bb[k]=d[k];
+ ['m','s','p','w','z','b'].forEach(k=>{if(!(P.bb.lv[k]>=1&&P.bb.lv[k]<=3))P.bb.lv[k]=1;if(!(P.bb.g[k]>=0))P.bb.g[k]=0});return P.bb}
+const goalMet=()=>(P.days[today()]||0)>=GOAL;
+const bbToday=()=>{const b=bbInit();return b.d===today()?b.n:0};
+const bbCan=()=>bbInit().on&&goalMet()&&bbToday()<BBMAX;
+/* keep learning: go to the next unfinished step, as the goal bar always did */
+function goLearn(){$('ov').hidden=true;let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)}
+function nsHtml(after){const b=bbInit(),left=BBMAX-bbToday();
+ const L='<button class="btn nsb" id="nsl">📚 أُكْمِلُ التَّعَلُّمَ</button>',
+  B=b.on?'<button class="btn nsb'+(left>0?'':' alt')+'" id="nsb" style="background:'+(left>0?'linear-gradient(135deg,#7b5cff,#3bb6a5)':'')+'">🧩 اِسْتِرَاحَةٌ ذَكِيَّةٌ'+(left>0?'':' · غدًا 🌙')+'</button>':'',
+  R='<button class="btn nsb alt" id="nsr">🌙 أَرْتَاحُ</button>';
+ return '<div class="ns">'+(after?R+L+B:L+B+R)+'</div>'}
+function nsWire(){const l=$('nsl'),b=$('nsb'),r=$('nsr');if(l)l.onclick=goLearn;if(r)r.onclick=rest;
+ if(b)b.onclick=()=>{if(bbCan())bbOpen();else toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا')}}
+function nextStep(after){ov('<div class="top"><h1>🌟 أحسنت!<small>ماذا تريد الآن؟</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div>'
+ +'<div class="say" style="text-align:center">'+(after?'استرحت قليلًا 😊 تابع أو ارتح.':'أنهيت مهمة اليوم! تعلَّم أكثر، أو العب استراحة قصيرة، أو ارتح.')+'</div>'+nsHtml(after));
+ nsWire();const x=$('ovx');if(x)x.onclick=goLearn}
+function rest(){const s=streak();
+ ov('<div class="big">🌙</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">نَرَاكَ غَدًا 👋</div>'
+ +'<div class="say" style="text-align:center">'+(goalMet()?'غدًا يومك رقم '+(s+1)+' في السلسلة 🔥':'ارتح قليلًا ثم عُد لتكمل مهمة اليوم')+'</div><div class="say" style="text-align:center">'+wgLine(P)+'</div><div class="row"><button class="btn" id="ovx">إلى اللقاء</button></div>')}
+/* ----- shared frame for a brain break ----- */
+let BB=null;
+function bbOpen(k){const b=bbInit();if(!bbCan())return toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');
+ k=k||BBG[b.i%BBG.length];BB={k,sw:0,open:true,mist:0};bbFrame()}
+function bbFrame(){const k=BB.k,lv=bbInit().lv[k];BB.tok=(BB.tok||0)+1;
+ ov('<div class="top"><h1>🧩 '+BBN[k]+'<small>استراحة ذكية'+(k==='b'?'':' · المستوى '+lv)+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div><div id="bbg"></div>'
+ +(BB.sw?'':'<div class="row"><button class="btn alt" id="bbsw">🔄 لعبة أخرى</button></div>'));
+ const x=$('ovx');x.onclick=()=>{BB.open=false;BB.tok++;$('ov').hidden=true};
+ const s=$('bbsw');if(s)s.onclick=()=>{BB.sw=1;BB.k=BBG[(BBG.indexOf(BB.k)+1)%BBG.length];BB.mist=0;bbFrame()};
+ ({m:bbMem,s:bbSw,p:bbPat,w:bbGo,z:bbZ,b:bbBr})[k](lv)}
+/* run fn later only if the same game screen is still open */
+function bbLater(fn,ms){const tk=BB.tok;setTimeout(()=>{if(BB&&BB.open&&BB.tok===tk)fn()},ms)}
+function bbAdapt(k,good){const b=bbInit();if(good){if(++b.g[k]>=2){b.lv[k]=Math.min(3,b.lv[k]+1);b.g[k]=0}}else{b.lv[k]=Math.max(1,b.lv[k]-1);b.g[k]=0}}
+function bbEnd(good){const b=bbInit(),k=BB.k,t=today();if(k!=='b')bbAdapt(k,good);BB.tok++;
+ if(b.d!==t){b.d=t;b.n=0}b.n++;b.i=BBG.indexOf(k)+1;b.h[t]=(b.h[t]||0)+1;
+ Object.keys(b.h).forEach(d=>{if(Date.now()-new Date(d).getTime()>30*864e5)delete b.h[d]});
+ BB.open=false;addCoins(BBPRIZE);if($('bbcard'))gmDraw();confetti(40);chime(2);toast('+'+BBPRIZE+' 🪙 '+PRAISE[Math.random()*PRAISE.length|0]);nextStep(true)}
+const wob=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+/* ----- B1 shape memory: find pairs with the same shape; level 3 pairs differ in colour ----- */
+function bbMem(lv){const np=[3,4,6][lv-1],sh=shuf(SHN.slice()).slice(0,np),cards=[];
+ sh.forEach((s,i)=>{cards.push({s,c:SHC[i%4]});cards.push({s,c:lv>2?SHC[(i+1)%4]:SHC[i%4]})});
+ const M=BB.mem={cards:shuf(cards),open:[],got:0,np,lock:false},g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">'+(lv>2?'طابق الشكل، ولو اختلف اللون 🔷':'اقلب بطاقتين وابحث عن الشكلين المتشابهين')+'</div><div class="bbgrid" style="grid-template-columns:repeat('+(np>3?4:3)+',1fr)">'
+  +M.cards.map((c,i)=>'<button class="bbc" data-i="'+i+'" aria-label="بطاقة '+(i+1)+'">?</button>').join('')+'</div>';
+ g.querySelectorAll('.bbc').forEach(el=>el.onclick=()=>bbFlip(+el.dataset.i))}
+function bbFlip(i){const M=BB.mem,el=document.querySelector('.bbc[data-i="'+i+'"]');
+ if(!M||M.lock||!el||el.classList.contains('up'))return;const c=M.cards[i];el.classList.add('up');el.innerHTML=shp(c.s,c.c,52);M.open.push(i);
+ if(M.open.length<2)return;const[a,b]=M.open;M.open=[];
+ if(M.cards[a].s===M.cards[b].s){chime(1);[a,b].forEach(j=>document.querySelector('.bbc[data-i="'+j+'"]').classList.add('got'));
+  if(++M.got===M.np)bbLater(()=>bbEnd(BB.mist<=M.np*1.5),700)}
+ else{BB.mist++;M.lock=true;setTimeout(()=>{[a,b].forEach(j=>{const e=document.querySelector('.bbc[data-i="'+j+'"]');if(e){e.classList.remove('up');e.innerHTML='?'}});M.lock=false},800)}}
+/* ----- B2 switch the rule: sort by colour, then by shape (purple and yellow differ in lightness for colour-blind children) ----- */
+const SWT=[{s:'s',c:'#7b5cff'},{s:'h',c:'#ffbf3c'}];
+function swMake(lv){const out=[];for(let i=0;i<12;i++){const r=lv===1?(i<6?'c':'s'):lv===2?(Math.floor(i/3)%2?'s':'c'):(Math.random()<.5?'c':'s');
+ const x=Math.random()<.5?0:1;out.push({s:SWT[x].s,c:SWT[1-x].c,r,cue:lv>2})}return out}
+const swBox=(cd)=>cd.r==='c'?SWT.findIndex(t=>t.c===cd.c):SWT.findIndex(t=>t.s===cd.s);
+function bbSw(lv){BB.sw2={cards:swMake(lv),i:0,lv};swDraw()}
+function swDraw(){const S=BB.sw2,cd=S.cards[S.i],g=$('bbg'),rl=cd.r==='c'?'🎨 رتّب حسب اللون':'🔷 رتّب حسب الشكل';
+ g.innerHTML='<div class="bbrule'+(cd.r==='c'?'':' sh')+'" id="bbrl">'+rl+'</div><div class="bbcard" id="bbcd">'+(cd.cue?'<span class="bbcue">'+(cd.r==='c'?'🎨':'🔷')+'</span>':'')+shp(cd.s,cd.c,96)+'</div>'
+  +'<div class="bbdots">'+S.cards.map((x,i)=>'<i class="'+(i<S.i?'on':'')+'"></i>').join('')+'</div>'
+  +'<div class="bbboxes">'+SWT.map((t,i)=>'<button class="bbbox" data-b="'+i+'" aria-label="صندوق '+(i+1)+'">'+shp(t.s,t.c,64)+'</button>').join('')+'</div>';
+ g.querySelectorAll('.bbbox').forEach(el=>el.onclick=()=>swPick(+el.dataset.b))}
+function swPick(bx){const S=BB.sw2,cd=S.cards[S.i];
+ if(bx!==swBox(cd)){BB.mist++;wob($('bbcd'));return}
+ chime(1);S.i++;if(S.i>=S.cards.length)return bbEnd(BB.mist<=3);
+ const sw=!S.cards[S.i].cue&&S.cards[S.i].r!==cd.r;swDraw();if(sw){toast(S.cards[S.i].r==='c'?'🎨 الآن حسب اللون!':'🔷 الآن حسب الشكل!');wob($('bbrl'))}}
+/* ----- B3 what comes next: one right answer among 3 ----- */
+function patMake(lv){const ss=shuf(SHN.slice()),cs=shuf([0,1,2,3]),U=i=>({s:ss[i],c:SHC[cs[i]]});let seq=[],ans;
+ if(lv===3){const P2=[ss[0],ss[1]],C3=[SHC[cs[0]],SHC[cs[1]],SHC[cs[2]]];for(let i=0;i<7;i++)seq.push({s:P2[i%2],c:C3[i%3]})}
+ else{const pat=lv===1?[0,1]:['001','011','012'][Math.random()*3|0].split('').map(Number);const n=lv===1?6:7;for(let i=0;i<n;i++)seq.push(U(pat[i%pat.length]))}
+ ans=seq.pop();const key=u=>u.s+u.c,opts=[ans],seen=new Set([key(ans)]);
+ const cand=lv===3?[{s:ans.s===ss[0]?ss[1]:ss[0],c:ans.c},{s:ans.s,c:SHC[cs[1]]},{s:ss[2],c:SHC[cs[3]]}]:seq.concat([U(2),U(3)]);
+ for(const u of cand){if(opts.length>=3)break;if(!seen.has(key(u))){seen.add(key(u));opts.push(u)}}
+ return{seq,ans,opts:shuf(opts)}}
+function bbPat(lv){BB.pat={lv,r:0,n:5};patDraw()}
+function patDraw(){const T=BB.pat,q=T.q=patMake(T.lv),g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">ما الشكل التالي؟ ('+(T.r+1)+' / '+T.n+')</div><div class="bbrow" id="bbrw">'+q.seq.map(u=>'<span>'+shp(u.s,u.c,36)+'</span>').join('')+'<span class="bbq">؟</span></div>'
+  +'<div class="bbopts">'+q.opts.map((u,i)=>'<button class="bbo" data-o="'+i+'" aria-label="خيار '+(i+1)+'">'+shp(u.s,u.c,60)+'</button>').join('')+'</div>';
+ g.querySelectorAll('.bbo').forEach(el=>el.onclick=()=>patPick(+el.dataset.o,el))}
+function patPick(o,el){const T=BB.pat,u=T.q.opts[o];
+ if(u.s!==T.q.ans.s||u.c!==T.q.ans.c){BB.mist++;wob(el);return}
+ chime(1);$('bbrw').lastChild.outerHTML='<span>'+shp(u.s,u.c,36)+'</span>';
+ bbLater(()=>{if(++T.r>=T.n)bbEnd(BB.mist<=2);else patDraw()},600)}
+/* ----- B4 wait, then tap: tap only the striped green fish; at level 3 the rule flips to "every fish except it" ----- */
+function fish(c,st,z){z=z||88;return '<svg viewBox="0 0 120 80" width="'+z+'" height="'+(z*2/3|0)+'" aria-hidden="true"><polygon points="98,40 118,18 118,62" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"/><ellipse cx="55" cy="40" rx="46" ry="28" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width="3"/>'
+ +(st?'<path d="M44 15v50M60 13v54M76 17v46" stroke="#fff" stroke-width="7" stroke-linecap="round"/>':'')+'<circle cx="26" cy="34" r="6" fill="#fff"/><circle cx="25" cy="34" r="3" fill="#222"/></svg>'}
+const GOC=['#7b5cff','#ffbf3c'];
+function goMake(lv){const n=[10,12,12][lv-1],out=[];
+ for(let h=0;h<2;h++){const m=n/2,t=Math.floor(m*.5),a=shuf(Array.from({length:m},(x,i)=>i<t));a.forEach(x=>out.push({t:x,c:x?'#3bb6a5':GOC[Math.random()*2|0],r:lv>2&&h?'n':'g'}))}return out}
+const goHit=f=>f.r==='g'?f.t:!f.t;
+function bbGo(lv){BB.go={fs:goMake(lv),i:-1,ms:[1900,1500,1500][lv-1],miss:0,tm:0};goNext()}
+function goNext(){const G=BB.go,g=$('bbg');if(!g)return;clearTimeout(G.tm);G.i++;
+ if(G.i>=G.fs.length)return bbEnd(BB.mist+G.miss<=3);
+ const f=G.fs[G.i],prev=G.i?G.fs[G.i-1].r:f.r,rl=f.r==='g'?'المس السمكة الخضراء المخطّطة فقط':'المس كل سمكة إلا الخضراء المخطّطة';
+ g.innerHTML='<div class="bbrule'+(f.r==='g'?'':' sh')+'" id="bbrl">'+(f.r==='g'?'👆 ':'✋ ')+rl+'</div><div class="bbsample">'+fish('#3bb6a5',1,60)+'</div>'
+  +'<div class="bbpond" id="bbpd"><button class="bbfish" id="bbfi" style="inset-inline-start:'+(5+Math.random()*55|0)+'%;top:'+(10+Math.random()*90|0)+'px" aria-label="سمكة">'+fish(f.c,f.t)+'</button></div>'
+  +'<div class="bbdots">'+G.fs.map((x,i)=>'<i class="'+(i<G.i?'on':'')+'"></i>').join('')+'</div>';
+ if(f.r!==prev){toast('✋ الآن المس كل سمكة إلا الخضراء!');wob($('bbrl'))}
+ $('bbfi').onclick=goTap;const tk=BB.tok;
+ G.tm=setTimeout(()=>{if(!BB||BB.tok!==tk||!BB.open)return;if(goHit(f)&&!f.done)G.miss++;$('bbfi').classList.add('gone');G.tm=setTimeout(()=>{if(BB.tok===tk&&BB.open)goNext()},250)},G.ms)}
+function goTap(){const G=BB.go,f=G.fs[G.i],el=$('bbfi');if(!f||f.done)return;
+ if(goHit(f)){f.done=1;chime(1);el.classList.add('got');clearTimeout(G.tm);const tk=BB.tok;G.tm=setTimeout(()=>{if(BB.tok===tk&&BB.open)goNext()},350)}
+ else{f.done=1;BB.mist++;wob(el)}}
+/* ----- B5 shadow match: drag (or tap, then tap) each shape onto its shadow; level 3 shadows are turned ----- */
+function zMake(lv){const n=[3,5,4][lv-1],ss=shuf((lv>2?['t','h','l','m','s']:SHN).slice()).slice(0,n);
+ return{pc:ss.map((s,i)=>({s,c:SHC[i%4]})),sh:shuf(ss.map(s=>({s,rot:lv>2?[90,180,270][Math.random()*3|0]:0})))}}
+function bbZ(lv){BB.z={lv,b:0,nb:2};zDraw()}
+function zDraw(){const Z=BB.z,q=Z.q=zMake(Z.lv),g=$('bbg');Z.sel=null;Z.got=0;
+ const rs=(r,h)=>'<span style="display:inline-flex;transform:rotate('+r+'deg)">'+h+'</span>';
+ g.innerHTML='<div class="say" style="text-align:center">اسحب كل شكل إلى ظلّه'+(Z.lv>2?'، الظلّ مقلوب قليلًا 🔄':'')+' ('+(Z.b+1)+' / '+Z.nb+')</div>'
+  +'<div class="bbzs">'+q.sh.map((x,i)=>'<button class="bbsh" data-i="'+i+'" aria-label="ظل '+(i+1)+'">'+rs(x.rot,shp(x.s,'#3a3a4a',56))+'</button>').join('')+'</div>'
+  +'<div class="bbzp">'+q.pc.map((x,i)=>'<button class="bbpc" data-i="'+i+'" aria-label="شكل '+(i+1)+'">'+shp(x.s,x.c,56)+'</button>').join('')+'</div>';
+ q.sh.forEach((x,i)=>{x.el=g.querySelector('.bbsh[data-i="'+i+'"]');x.el.onclick=()=>zDrop(i)});
+ q.pc.forEach((x,i)=>{const el=x.el=g.querySelector('.bbpc[data-i="'+i+'"]');let o=null;
+  el.onpointerdown=e=>{if(x.done)return;zSel(i);o={x:e.clientX,y:e.clientY,m:0};try{el.setPointerCapture(e.pointerId)}catch(_){}};
+  el.onpointermove=e=>{if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;if(Math.hypot(dx,dy)>10)o.m=1;if(o.m){el.style.transform='translate('+dx+'px,'+dy+'px)';el.style.zIndex=5}};
+  el.onpointerup=e=>{if(!o)return;const m=o.m;o=null;el.style.transform='';el.style.zIndex='';if(!m)return;
+   el.style.visibility='hidden';const t=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';const s=t&&t.closest&&t.closest('.bbsh');if(s)zDrop(+s.dataset.i)};
+  el.onpointercancel=()=>{o=null;el.style.transform=''}})}
+function zSel(i){const Z=BB.z;Z.sel=i;Z.q.pc.forEach((x,j)=>x.el.classList.toggle('sel',j===i))}
+function zDrop(i){const Z=BB.z,q=Z.q,sh=q.sh[i];if(Z.sel==null||sh.done)return;const pc=q.pc[Z.sel];
+ if(pc.s!==sh.s){BB.mist++;wob(pc.el);return}
+ sh.done=pc.done=1;chime(1);sh.el.classList.add('got');sh.el.innerHTML='<span style="display:inline-flex;transform:rotate('+sh.rot+'deg)">'+shp(pc.s,pc.c,56)+'</span>';
+ pc.el.classList.remove('sel');pc.el.style.visibility='hidden';Z.sel=null;
+ if(++Z.got===q.pc.length){bbLater(()=>{if(++Z.b>=Z.nb)bbEnd(BB.mist<=2);else zDraw()},700)}}
+/* ----- B6 bubble breath: breathe in while the bubble grows, out while it shrinks; reduced motion changes colour only ----- */
+function bbBr(){BB.br={i:0,n:5,ms:4000};const g=$('bbg');
+ g.innerHTML='<div class="say" style="text-align:center">تنفّس مع الفقاعة، خمس مرات 🫧</div><div class="bbbw"><div class="bbub" id="bbub"></div></div>'
+  +'<div class="bbrule" id="brl" style="min-height:48px">جاهز؟</div><div class="bbdots">'+'<i></i>'.repeat(5)+'</div><div class="row"><button class="btn" id="brgo">▶ ابدأ</button></div>';
+ $('brgo').onclick=()=>{$('brgo').parentNode.remove();brStep(true)}}
+function brStep(inh){const R=BB.br,b=$('bbub'),l=$('brl');if(!b)return;
+ if(inh&&R.i>=R.n)return bbEnd(true);
+ b.style.transitionDuration=R.ms+'ms';b.classList.toggle('in',inh);l.textContent=inh?'🌬️ خُذْ نَفَسًا…':'😮‍💨 أَخْرِجِ الهَوَاءَ…';
+ if(!inh){R.i++;document.querySelectorAll('.bbdots i').forEach((d,j)=>d.classList.toggle('on',j<R.i))}
+ bbLater(()=>brStep(!inh),R.ms)}
 function wbMake(lv){
  const ok=/^[ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي]+$/,nW=lv<2?2:lv<5?3:lv<9?4:5,maxL=Math.min(6,3+Math.floor((lv-1)/2)),minL=lv<2?2:lv<8?3:4;
  const learned=new Set([...done].map(i=>LET[i].ch));if(learned.has('أ'))learned.add('ا');
@@ -857,7 +1094,7 @@ function flDraw(){const el=$('gmc');el.innerHTML='';const lv=P.fl.lv;
  const r=aDiv('row');r.style.flexWrap='wrap';r.appendChild(aBtn('❄️ تجميد · 8🪙',flFreeze,'x'));r.appendChild(aBtn('🔊 استمع',()=>{const x=FL.words[FL.wi];x&&speak(x.w)}));r.appendChild(aBtn('↩ رجوع',()=>{FL=null;gmDraw()}));el.appendChild(r);
  flCard();FL.t0=performance.now();requestAnimationFrame(flLoop)}
 function flCard(){const cd=$('flcard'),x=FL.words[FL.wi];if(!cd||!x)return;cd.innerHTML='';
- const e=document.createElement('button');e.className='em';e.textContent=x.e;e.onclick=()=>speak(x.w);cd.appendChild(e);
+ const e=document.createElement('button');e.className='em';e.textContent=x.e;e.setAttribute('aria-label','استمع');e.onclick=()=>speak(x.w);cd.appendChild(e);
  const sl=aDiv('wsl');x.L.forEach((ch,k)=>{const q=document.createElement('i');if(k<FL.p){q.className='f';q.style.setProperty('--tc',wcol(ch));q.textContent=ch}sl.appendChild(q)});cd.appendChild(sl);
  if(P.fl.lv<=3)cd.appendChild(aDiv('wtx',x.w));
  const h=document.querySelector('#gmc .say');if(h)h.textContent='⬇️ المستوى '+P.fl.lv+' · 🪙 '+FL.run+(FL.combo>1?' · 🔥 ×'+FL.combo:'')+' · كلمة '+(FL.wi+1)+' / '+FL.words.length}
@@ -905,22 +1142,34 @@ function odMake(lv){
  return{type,cells,odd,cols:cs,note,nm,t0:Date.now(),hint:false}}
 function odStart(){P.od=P.od||{lv:1,w:0};OD={lv:P.od.lv,r:0,need:5,mist:0,run:0,q:null};OD.q=odMake(OD.lv);odDraw()}
 function odDraw(){const el=$('gmc');el.innerHTML='';const q=OD.q;
- el.appendChild(aDiv('say','🔍 المستوى '+OD.lv+' · '+OD.r+' / '+OD.need+' · 🪙 '+OD.run));
+ el.appendChild(aDiv('say',(OD.dc?'🏅 تحدي اليوم · ':'🔍 ')+'المستوى '+OD.lv+' · '+OD.r+' / '+OD.need+' · 🪙 '+OD.run));
  el.appendChild(aDiv('say',q.note));
  const g=aDiv('odg');g.style.gridTemplateColumns='repeat('+q.cols+',1fr)';
  q.cells.forEach((t,i)=>{const b=document.createElement('button');b.className='odc'+(q.hint&&i===q.odd?' hint':'');b.textContent=t;b.onclick=()=>odTap(i,b);g.appendChild(b)});el.appendChild(g);
  const r=aDiv('row');r.appendChild(aBtn('💡 مساعدة · 10🪙',odHint,'x'));r.appendChild(aBtn('↩ رجوع',()=>{OD=null;gmDraw()}));el.appendChild(r)}
 function odTap(i,b){const q=OD.q;if(OD.busy)return;
- if(i!==q.odd){b.classList.add('no');OD.mist++;setTimeout(()=>b.classList.remove('no'),400);return}
+ if(i!==q.odd){b.classList.add('no');OD.mist++;if('LSFX'.includes(q.type))weak(q.nm);setTimeout(()=>b.classList.remove('no'),400);return}
  OD.busy=true;b.classList.add('ok');const sec=(Date.now()-q.t0)/1000,c=sec<5?3:2;OD.run+=c;addCoins(c);flo('+'+c+' 🪙',b);chime(1);
  const L=LET.find(l=>l.ch===nz(q.nm));if(L&&q.type!=='M')speak(L.name);
  OD.r++;reward(3,false,true);
- setTimeout(()=>{OD.busy=false;if(OD.r>=OD.need)odWin();else{OD.q=odMake(OD.lv);odDraw()}},900)}
+ setTimeout(()=>{if(!OD)return;OD.busy=false;if(OD.r>=OD.need)OD.dc?dcWin():odWin();else{OD.q=OD.dc?OD.dc[OD.r]:odMake(OD.lv);OD.q.t0=Date.now();odDraw()}},900)}
 function odHint(){if(OD.busy)return;if((P.coins||0)<10)return toast('تحتاج ١٠ 🪙');addCoins(-10);OD.q.hint=true;odDraw()}
 function odWin(){const lv=OD.lv,st=OD.mist===0?3:OD.mist<=3?2:1,bon=st*5,run=OD.run;addCoins(bon);P.od.w=(P.od.w||0)+OD.need;save();confetti(160);chime(2);
  ov('<div class="big">🏆</div><div class="say">أحسنت! أكملت المستوى '+lv+'</div><div class="mstars" style="font-size:38px">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><div class="say">جمعت '+(run+bon)+' 🪙 (منها '+bon+' مكافأة)'+(lv%3===0?'<br>🎁 هدية: صندوق ملصقات!':'')+'</div><div class="row"><button class="btn" id="wbn">المستوى التالي ▶</button><button class="btn alt" id="ovx">القائمة</button></div>');
  $('wbn').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();odStart();if(lv%3===0)setTimeout(chest,300)};
  $('ovx').onclick=()=>{$('ov').hidden=true;P.od.lv=lv+1;save();OD=null;gmDraw();if(lv%3===0)setTimeout(chest,300)}}
+/* ---------- DAILY CHALLENGE: one fixed Odd One Out puzzle a day (seeded by date and child), bigger prize once a day ---------- */
+const DCPRIZE=20,DCN=5;
+function seedRng(str){let a=0;for(const ch of str)a=(Math.imul(a^ch.charCodeAt(0),2654435761)>>>0);return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function withRng(r,fn){const R=Math.random;Math.random=r;try{return fn()}finally{Math.random=R}}
+const dcDone=()=>(P.dc||{}).d===today();
+const dcLv=()=>Math.min(15,((P.od||{}).lv||1)+1);
+function dcBoards(day,id,lv){const r=seedRng(day+'|'+id);return Array.from({length:DCN},()=>withRng(r,()=>odMake(lv)))}
+function dcStart(){if(dcDone())return toast('✅ أنهيت تحدي اليوم — تحدٍّ جديد غدًا');P.od=P.od||{lv:1,w:0};const lv=dcLv(),bs=dcBoards(today(),PR.active,lv);
+ OD={lv,r:0,need:DCN,mist:0,run:0,dc:bs,q:bs[0]};OD.q.t0=Date.now();odDraw()}
+function dcWin(){P.dc={d:today(),n:((P.dc||{}).n||0)+1};addCoins(DCPRIZE);save();confetti(180);chime(2);const run=OD.run;OD=null;
+ ov('<div class="big">🏅</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت تحدي اليوم!</div><div class="say" style="text-align:center">+'+DCPRIZE+' 🪙 جائزة التحدي · جمعت '+(run+DCPRIZE)+' 🪙 · ميدالياتك: '+P.dc.n+' 🏅</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');
+ $('ovx').onclick=()=>{$('ov').hidden=true;gmDraw()}}
 function shop(){P.own=P.own||[];const c=P.coins||0;
  let h='<div class="top"><h1>المتجر 🛍️<small>رصيدك: '+c+' 🪙</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="cards" style="grid-template-columns:repeat(4,1fr)">';
  SHOPAV.forEach(([a,pr])=>{const o=P.own.includes(a);h+='<button class="shi'+(o?' own':'')+'" data-a="'+a+'" data-p="'+pr+'"><b>'+a+'</b><small>'+(o?'✅ ملكك':pr+' 🪙')+'</small></button>'});
@@ -934,6 +1183,109 @@ function shop(){P.own=P.own||[];const c=P.coins||0;
   const left=STICK.filter(x=>!P.stk.includes(x)),s=mPick(left.length?left:STICK);P.stk.push(s);save();confetti(120);chime(2);
   ov('<div class="big">🎁</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك!</div><div class="row"><button class="btn" id="ovx">رائع!</button><button class="btn alt" id="shb2">🛍️ المتجر</button></div>');$('shb2').onclick=shop}}
 
+/* ---------- ADAPTIVE REVIEW: letters the child gets wrong come back today; mastered letters return after 1, 3, 7, 14, 30 days ---------- */
+/* P.wk[ch]={b:box 0-5,due:date,e:mistakes,ok:right answers}; mistakes come from weak(): build tiles, speaking, Odd One Out (not tracing) */
+const RVI=[0,1,3,7,14,30],RVMAX=5,RVL=4;
+const dayAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const letI=ch=>LET.findIndex(l=>l.ch===ch);
+const met=ch=>done.has(letI(ch))||!!(P.prog||{})[ch];
+function wkAll(){if(!P.wk||typeof P.wk!=='object'||Array.isArray(P.wk))P.wk={};return P.wk}
+function weak(c){c=nz(c);if(letI(c)<0)return;const W=wkAll(),w=W[c]=W[c]||{b:0,due:today(),e:0,ok:0};w.e=(w.e||0)+1;w.b=0;w.due=today();save();hud()}
+function rvLearned(ch){const W=wkAll();if(!W[ch])W[ch]={b:1,due:dayAdd(1),e:0,ok:0}}
+function rvLetters(){const W=wkAll(),t=today();
+ return LET.map(l=>l.ch).filter(ch=>{if(!met(ch))return false;const w=W[ch];if(!w)return done.has(letI(ch));return !(w.due>t)})
+  .sort((a,b)=>((W[a]||{b:1}).b-(W[b]||{b:1}).b)||(((W[b]||{}).e||0)-((W[a]||{}).e||0)))}
+function rvItems(){const L=rvLetters().filter(ch=>rvPool(ch).length).slice(0,RVL).map(ch=>({t:'l',ch})),W=Object.values(P.help||{}).filter(x=>x&&x.n>0);
+ return L.concat(W.slice(0,RVMAX-L.length).map(x=>({t:'w',x})))}
+const rvPool=ch=>{const r=rw(ch);return[...r.i,...r.m,...r.f]};
+function rvQ(ch){const ok=mPick(rvPool(ch)),others=shuf(LEX.filter(([w,e])=>e!==ok.e&&!rawL(w).some(x=>isCh(x,ch))));const opts=[{w:ok.w,e:ok.e,ok:1}];
+ for(const[w,e]of others){if(opts.length>=3)break;if(!opts.some(o=>o.e===e))opts.push({w,e,ok:0})}return shuf(opts)}
+let RV=null;
+function rvStart(){const it=rvItems();if(!it.length)return toast('🎉 لا توجد مراجعة اليوم');RV={it,i:0,n:it.length,tok:0};rvDraw()}
+function rvHead(){return '<div class="top"><h1>🔁 مراجعة اليوم<small>'+(RV.i+1)+' / '+RV.n+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div>'}
+function rvDraw(){if(RV.i>=RV.n)return rvEnd();const x=RV.it[RV.i];RV.tok++;RV.miss=0;
+ if(x.t==='l'){x.q=x.q||rvQ(x.ch);
+  ov(rvHead()+'<div class="word" style="min-height:110px">'+x.ch+'</div><div class="say" style="text-align:center">أين هذا الحرف؟ اختر الصورة التي في كلمتها هذا الحرف</div>'
+   +x.q.map((o,i)=>'<button class="rc rvo" data-i="'+i+'" style="width:100%;font:inherit;color:var(--ink)"><span class="re">'+o.e+'</span><span class="rwd" id="rvw'+i+'">'+o.w+'</span></button>').join(''));
+  document.querySelectorAll('.rvo').forEach(b=>b.onclick=()=>rvPick(+b.dataset.i,b))}
+ else{const w=x.x;
+  ov(rvHead()+'<div class="say" style="text-align:center">🔁 كلمة احتجتَ فيها إلى مساعدة. هل تقرؤها؟</div><div class="word" id="rvwd" style="font-size:64px">'+esc(strip(w.w))+'</div><div class="row" id="rvr"><button class="btn x" id="rvsh">👁 أظهر الحركات واسمع</button></div>');
+  $('rvsh').onclick=()=>{$('rvwd').textContent=w.w;speak(w.w);$('rvr').innerHTML='<button class="btn" id="rvk">عرفتها ✅</button><button class="btn alt" id="rvl">لاحقًا 🔁</button>';
+   $('rvk').onclick=()=>{w.n=Math.max(0,w.n-1);if(!w.n)delete P.help[strip(w.w)];rvGive();rvNext()};$('rvl').onclick=rvNext}}
+ $('ovx').onclick=()=>{RV.tok++;$('ov').hidden=true;hud()}}
+function rvPick(i,b){const x=RV.it[RV.i],o=x.q[i];if(RV.lock)return;speak(o.w);
+ if(!o.ok){RV.miss++;weak(x.ch);wob(b);return}
+ RV.lock=true;const W=wkAll(),w=W[x.ch]=W[x.ch]||{b:1,due:today(),e:0,ok:0};
+ if(RV.miss){w.b=1}else{w.b=Math.min(5,(w.b||0)+1);w.ok=(w.ok||0)+1}w.due=dayAdd(RVI[w.b]);save();
+ $('rvw'+i).innerHTML=hlWord(o.w,x.ch);b.style.borderColor='#3bb6a5';chime(1);rvGive();
+ const tk=RV.tok;setTimeout(()=>{RV.lock=false;if(RV.tok===tk&&!$('ov').hidden)rvNext()},1100)}
+/* each item: 3 XP and 1 coin; the whole review counts as one daily activity (in rvEnd) */
+function rvGive(){P.xp+=3;addCoins(1);toast('+3 ⭐ +1 🪙 '+PRAISE[Math.random()*PRAISE.length|0])}
+function rvNext(){RV.i++;rvDraw()}
+function rvEnd(){const n=RV.n;RV=null;
+ ov('<div class="big">🔁</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت مراجعة اليوم!</div><div class="say" style="text-align:center">راجعت '+n+(n>2&&n<11?' عناصر':' عنصرًا')+'. الحروف التي عرفتها تعود بعد أيام، والصعبة تعود أسرع.</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');reward(5)}
+/* ---------- WEEKLY GOAL & REMINDER: days with the daily mission done in the last 7 days; a calendar file for a daily reminder (no network) ---------- */
+const WGDEF=4,WGBON=15,RMKEY='harf-remind';
+const wgOf=d=>Object.assign({n:WGDEF,r:''},(d&&d.wg&&typeof d.wg==='object')?d.wg:{});
+const wgDays=d=>{let c=0;for(let i=0;i<7;i++)if(((d.days||{})[dk(i)]||0)>=GOAL)c++;return c};
+/* called when today's mission is done: gives the weekly bonus at most once in any 7 days; returns true when given */
+function wgCheck(){const w=P.wg=wgOf(P),t=today();if(wgDays(P)<w.n)return false;
+ if(w.r&&(new Date(t)-new Date(w.r))/864e5<7)return false;w.r=t;addCoins(WGBON);save();return true}
+const wgLine=d=>{const w=wgOf(d),n=wgDays(d);return '🗓️ هدف الأسبوع: '+Math.min(n,w.n)+' / '+w.n+' أيام'+(n>=w.n?' ✅':'')};
+/* hand a file to the share sheet on phones, or download it elsewhere */
+function dlFile(name,blob,ok){
+ try{const f=new File([blob],name,{type:blob.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(ok).catch(()=>{});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(ok)ok()}
+function icsFor(hm){const[H,M]=hm.split(':').map(Number),p=n=>String(n).padStart(2,'0'),d=new Date();if(d.getHours()*60+d.getMinutes()>=H*60+M)d.setDate(d.getDate()+1);
+ const st=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(H)+p(M)+'00',now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Letter Friends//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:harf-reminder-'+Date.now()+'@letter-friends','DTSTAMP:'+now,'DTSTART:'+st,'DURATION:PT15M','RRULE:FREQ=DAILY',
+  'SUMMARY:وقت أصدقاء الحروف 🦁','DESCRIPTION:عشر دقائق مع الحروف تكفي اليوم','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:وقت أصدقاء الحروف 🦁','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function rmSave(hm){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(hm))return toast('اختر وقتًا صحيحًا');try{localStorage.setItem(RMKEY,hm)}catch(e){}
+ dlFile('letter-friends-reminder.ics',new Blob([icsFor(hm)],{type:'text/calendar'}),()=>toast('📅 افتح الملف لإضافة التذكير إلى التقويم'))}
+/* privacy summary for parents (full draft: docs/privacy-policy.md) */
+function privacy(back){
+ ov('<div class="top"><h1>🔒 الخصوصية<small>للأهل</small></h1><button class="btn alt" id="pvx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="رجوع">‹ رجوع</button></div>'
+ +'<div class="say" style="text-align:start;line-height:1.8">'
+ +'• لا حساب، ولا إعلانات، ولا تحليلات، ولا روابط خارجية، ولا مشتريات.<br>'
+ +'• كل ما يحفظه التطبيق يبقى على هذا الجهاز: اسم الطفل وصورته الرمزية، وتقدّمه، والإعدادات، والتسجيلات الصوتية إن سجّلتموها. لا يصلنا منه شيء.<br>'
+ +'• عند الضغط على «انطق» يستمع ميكروفون الجهاز عبر خدمة التعرّف على الكلام في الهاتف أو المتصفح، وقد تعالج هذه الخدمة الصوت على خوادم الشركة المزوّدة (مثل Apple أو Google). النطق اختياري.<br>'
+ +'• لا يخرج شيء إلا إذا اخترتم ذلك: مشاركة التقرير، أو حفظ نسخة احتياطية، أو ملف التذكير.<br>'
+ +'• لحذف بيانات طفل: الأطفال ← ✏️ ← حذف. لحذف كل شيء: احذفوا التطبيق أو بيانات الموقع من إعدادات المتصفح.'
+ +'</div>');$('pvx').onclick=back}
+/* ---------- BACKUP: save every child's progress to one file and restore it (parents only: inside the dashboard, behind gate()) ---------- */
+/* voice recordings (IndexedDB clips) are not in the file */
+const BKV=1,BKMAX=2e6,BKKEY='harf-backup-at';
+function bkData(){save();const data={};
+ PR.list.forEach(p=>{try{const t=localStorage.getItem('harf-v1:'+p.id);data[p.id]=t?JSON.parse(t):{}}catch(e){data[p.id]={}}});
+ return{app:'harf-friends',v:BKV,at:new Date().toISOString(),profiles:{list:PR.list.map(p=>({id:p.id,name:p.name,av:p.av})),active:PR.active},data}}
+function bkSave(after){const name='harf-friends-backup-'+today()+'.json',blob=new Blob([JSON.stringify(bkData())],{type:'application/json'});
+ dlFile(name,blob,()=>{try{localStorage.setItem(BKKEY,today())}catch(e){}toast('💾 حُفظت النسخة الاحتياطية');if(after)after()})}
+/* returns an error message, or null when the backup can be restored */
+function bkCheck(txt){if(typeof txt!=='string'||txt.length>BKMAX)return 'الملف كبير جدًا أو غير صالح';
+ if(/[<>]|__proto__|"constructor"|"prototype"/.test(txt))return 'الملف يحتوي على بيانات غير مسموحة';
+ let o;try{o=JSON.parse(txt)}catch(e){return 'هذا ليس ملف نسخة احتياطية صالحًا'}
+ if(!o||o.app!=='harf-friends'||o.v!==BKV)return 'هذا الملف ليس نسخة من أصدقاء الحروف';
+ const L=o.profiles&&o.profiles.list;if(!Array.isArray(L)||L.length<1||L.length>3)return 'عدد الأطفال في الملف غير صالح';
+ const ids=new Set();for(const p of L){if(!p||typeof p.id!=='string'||!/^[A-Za-z0-9_-]{1,24}$/.test(p.id)||ids.has(p.id))return 'بيانات طفل غير صالحة';ids.add(p.id);
+  if(typeof p.name!=='string'||!p.name.trim()||p.name.length>40||typeof p.av!=='string'||!p.av||p.av.length>16||/["&']/.test(p.av))return 'بيانات طفل غير صالحة'}
+ if(!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'لا توجد بيانات تقدّم في الملف';
+ for(const id of ids){const d=o.data[id];if(d!=null&&(typeof d!=='object'||Array.isArray(d)))return 'بيانات تقدّم غير صالحة'}
+ return null}
+function bkApply(o){const L=o.profiles.list.map(p=>({id:p.id,name:p.name.trim().slice(0,40),av:p.av}));
+ try{PR.list.forEach(p=>localStorage.removeItem('harf-v1:'+p.id));
+  L.forEach(p=>localStorage.setItem('harf-v1:'+p.id,JSON.stringify(o.data[p.id]||{})));
+  PR={list:L,active:L.some(p=>p.id===o.profiles.active)?o.profiles.active:L[0].id};savePR()}catch(e){toast('تعذّر الحفظ على هذا الجهاز');return false}
+ location.reload();return true}
+function bkOpen(back){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.id='bkin';i.hidden=true;document.body.appendChild(i);
+ i.onchange=()=>{const f=i.files&&i.files[0];i.remove();if(!f)return;if(f.size>BKMAX)return toast('الملف كبير جدًا');
+  f.text().then(t=>{const err=bkCheck(t);if(err)return ov('<div class="big">⚠️</div><div class="say" style="text-align:center">'+esc(err)+'</div><div class="say" style="text-align:center">لم يتغيّر شيء.</div><div class="row"><button class="btn" id="ovx">حسنًا</button></div>');
+   const o=JSON.parse(t),when=new Date(o.at).toLocaleDateString('ar');
+   ov('<div class="top"><h1>📂 استرجاع نسخة<small>للأهل فقط</small></h1></div><div class="say">نسخة بتاريخ '+esc(when==='Invalid Date'?'غير معروف':when)+' فيها: '+o.profiles.list.map(p=>esc(p.av+' '+p.name)).join('، ')+'</div>'
+    +'<div class="say">⚠️ سيحلّ هذا محلّ تقدّم كل الأطفال على هذا الجهاز. التسجيلات الصوتية تبقى كما هي.</div><div class="row"><button class="btn" id="bkyes">نعم، استرجع</button><button class="btn alt" id="bkno">إلغاء</button></div>');
+   $('bkyes').onclick=()=>bkApply(o);$('bkno').onclick=back})}
+ i.click()}
 /* ---------- PARENT DASHBOARD ---------- */
 let pgOk=0;
 function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[],xp:0,stk:[],reads:{},help:{},nomic:false};try{const t=localStorage.getItem('harf-v1:'+id);if(t)d=Object.assign(d,JSON.parse(t))}catch(e){}return d}
@@ -942,13 +1294,46 @@ function streakOf(d){let n=0,miss=0;for(let i=0;i<400;i++){if(((d.days||{})[dk(i
 function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return i;return -1}
 const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'};
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
-function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
+function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||lvMet(ch,k=>stepD(d,f,k))}}
+/* parent gate: a PIN when the parent set one, otherwise a multiplication; 3 wrong answers lock it for a minute;
+   "forgot PIN" asks a two-digit multiplication and removes the PIN */
+const GKEY='harf-gate',PINK='harf-pin',GMAX=3,GLOCK=60000;
+function gst(){try{const g=JSON.parse(localStorage.getItem(GKEY));return g&&typeof g==='object'?{n:+g.n||0,u:+g.u||0}:{n:0,u:0}}catch(e){return{n:0,u:0}}}
+function gsv(g){try{localStorage.setItem(GKEY,JSON.stringify(g))}catch(e){}}
+const pinH=(pin,s)=>{let h=2166136261;for(const c of s+'|'+pin){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+function pinGet(){try{const p=JSON.parse(localStorage.getItem(PINK));return p&&typeof p.h==='string'&&typeof p.s==='string'?p:null}catch(e){return null}}
+function pinSet(pin){const s=Math.random().toString(36).slice(2,10);try{localStorage.setItem(PINK,JSON.stringify({s,h:pinH(pin,s)}))}catch(e){}}
+function pinDel(){try{localStorage.removeItem(PINK)}catch(e){}}
+const GIN='style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"';
+const GTOP='<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>';
+function gLocked(){const g=gst(),s=Math.ceil((g.u-Date.now())/1000);if(s<=0)return false;
+ ov(GTOP+'<div class="big">🔒</div><div class="say" style="text-align:center">إجابات خاطئة كثيرة. حاول بعد '+s+' ثانية.</div>');return true}
+function gAsk(q,check,next,extra){
+ ov(GTOP+'<div class="say">'+q+'</div><input id="gin" '+(check.pin?'type="password" maxlength="4" autocomplete="off" ':'')+'inputmode="numeric" aria-label="الإجابة" '+GIN+'><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>'+(extra||''));
+ const go=()=>{if(gLockedNow())return gLocked();
+  if(check($('gin').value.trim())){gsv({n:0,u:0});pgOk=Date.now();next()}
+  else{const g=gst();g.n++;if(g.n>=GMAX){g.n=0;g.u=Date.now()+GLOCK;gsv(g);return gLocked()}gsv(g);
+   $('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى ('+(GMAX-g.n)+(GMAX-g.n===1?' محاولة باقية)':' محاولات باقية)');$('gin').value=''}};
+ $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+const gLockedNow=()=>gst().u>Date.now();
 function gate(next){
  if(Date.now()-pgOk<6e5)return next();
+ if(gLocked())return;
+ const pin=pinGet();
+ if(pin){const ck=v=>/^\d{4}$/.test(v)&&pinH(v,pin.s)===pin.h;ck.pin=1;
+  gAsk('أدخل رمز الأهل (٤ أرقام)',ck,next,'<div class="row"><button class="btn alt" id="gfg">نسيت الرمز؟</button></div>');
+  $('gfg').onclick=()=>{const a=11+Math.random()*19|0,b=11+Math.random()*19|0;
+   gAsk('لإلغاء الرمز: كم حاصل '+a+' × '+b+' ؟',v=>+v===a*b&&v!=='',()=>{pinDel();toast('🔓 أُلغي رمز الأهل');next()})};return}
  const a=3+Math.random()*6|0,b=3+Math.random()*6|0;
- ov('<div class="top"><h1>للأهل فقط 👨‍👩‍👧<small>Parents only</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div class="say">كم حاصل '+a+' × '+b+' ؟</div><input id="gin" inputmode="numeric" style="width:100%;font:inherit;font-size:24px;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><div class="row"><button class="btn" id="gok">دخول</button></div><div class="say" id="gmsg"></div>');
- const go=()=>{if(+$('gin').value===a*b){pgOk=Date.now();next()}else{$('gmsg').textContent='إجابة غير صحيحة، حاول مرة أخرى';$('gin').value=''}};
- $('gok').onclick=go;$('gin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('gin').focus()}catch(e){}},50)}
+ gAsk('كم حاصل '+a+' × '+b+' ؟',v=>v!==''&&+v===a*b,next)}
+function pinForm(back){
+ ov('<div class="top"><h1>🔐 رمز الأهل<small>٤ أرقام</small></h1></div><div class="say">اختر رمزًا من ٤ أرقام لا يعرفه الطفل. سيُطلب بدل سؤال الضرب.</div>'
+  +'<input id="pn1" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="الرمز" placeholder="الرمز" '+GIN+'><div style="height:8px"></div><input id="pn2" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="أعد الرمز" placeholder="أعد الرمز" '+GIN+'>'
+  +'<div class="row"><button class="btn" id="pnok">حفظ</button><button class="btn alt" id="pnno">إلغاء</button></div><div class="say" id="pnmsg"></div>');
+ $('pnno').onclick=back;
+ $('pnok').onclick=()=>{const a=$('pn1').value.trim(),b=$('pn2').value.trim();
+  if(!/^\d{4}$/.test(a))return $('pnmsg').textContent='الرمز ٤ أرقام';if(a!==b)return $('pnmsg').textContent='الرمزان غير متطابقين';
+  pinSet(a);toast('🔐 حُفظ رمز الأهل');back()}}
 function dReport(p,d){const nd=LET.filter(l=>letSt(d,l.ch).done).length;
  return p.name+' - أصدقاء الحروف\nالحروف المتقنة: '+nd+' / '+LET.length+'\nالسلسلة: '+streakOf(d)+' يوم\nالنقاط: '+(d.xp||0)+'\nالقصص المقروءة: '+Object.keys(d.reads||{}).length+' / '+STORIES.length}
 function dash(sel){
@@ -962,21 +1347,40 @@ function dash(sel){
  h+='<div class="dtabs" id="dtabs">'+PR.list.map(p=>'<button data-id="'+p.id+'" class="'+(p.id===pf.id?'sel':'')+'">'+p.av+' '+esc(p.name)+'</button>').join('')+'</div>';
  h+='<div class="row" style="gap:6px;margin-top:10px"><div class="dtile"><b>'+nd+'/'+LET.length+'</b><small>حروف متقنة</small></div><div class="dtile"><b>🔥 '+st+'</b><small>أيام متتالية</small></div><div class="dtile"><b>⭐ '+(d.xp||0)+'</b><small>نقاط</small></div><div class="dtile"><b>📖 '+rd+'</b><small>قصص</small></div></div>';
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
- h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+'</div>';
- h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
+ h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+' · 🏅 تحديات اليوم: '+((d.dc||{}).n||0)+'</div>';
+ const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
+ h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
+ h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من '+((MCH.length+1+Object.keys(RULES).length)*4).toLocaleString('ar-EG')+'</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
+ {const wk=Object.entries(d.wk||{}).filter(([c,w])=>w&&w.e>0).sort((a,b)=>b[1].e-a[1].e).slice(0,10);
+  if(wk.length)h+='<div class="dh">حروف تحتاج مراجعة 🔁 <small style="font-weight:400;opacity:.7">(عدد الأخطاء)</small></div><div>'+wk.map(([c,w])=>'<span class="dchip">'+esc(c)+' ×'+w.e+'</span>').join('')+'</div>'}
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
- h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button><button class="btn alt" id="dpv">🔒 الخصوصية</button></div>';
+ {const w=wgOf(d);let rm='17:00';try{rm=localStorage.getItem(RMKEY)||rm}catch(e){}
+  h+='<div class="dh">🗓️ هدف الأسبوع و📅 التذكير</div><div class="say" id="wgl">'+wgLine(d)+' · مكافأة '+WGBON+' 🪙 عند إكماله</div><div class="row"><button class="btn alt" id="wgm" aria-label="أيام أقل">−</button><b style="align-self:center;font-size:20px;min-width:70px;text-align:center">'+w.n+' أيام</b><button class="btn alt" id="wgp" aria-label="أيام أكثر">+</button></div>'
+   +'<div class="say">تذكير يومي في تقويم هاتفك (يعمل دون إنترنت ودون إشعارات من التطبيق):</div><div class="row"><input type="time" id="rmt" value="'+esc(rm)+'" aria-label="وقت التذكير" style="font:inherit;font-size:18px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px"><button class="btn alt" id="rms">📅 أضف إلى التقويم</button></div>'}
+ {const a=a11y();h+='<div class="dh">♿ سهولة الاستخدام <small style="font-weight:400;opacity:.7">(لهذا الجهاز)</small></div><div class="row"><button class="btn alt'+(a.big?' on':'')+'" id="a1b" aria-pressed="'+a.big+'">🔠 خط أكبر'+(a.big?' ✓':'')+'</button><button class="btn alt'+(a.calm?' on':'')+'" id="a1c" aria-pressed="'+a.calm+'">🐢 حركة أقل'+(a.calm?' ✓':'')+'</button></div>'}
+ {const pn=!!pinGet();h+='<div class="dh">🔐 رمز الأهل</div><div class="say">'+(pn?'الرمز مفعّل: يُطلب لفتح لوحة الأهل وتعديل الأطفال.':'يُطلب الآن سؤال ضرب. يمكنك وضع رمز من ٤ أرقام بدلًا منه.')+' بعد ٣ أخطاء يُقفل الدخول دقيقة.</div><div class="row"><button class="btn alt" id="pns">'+(pn?'تغيير الرمز':'ضبط رمز')+'</button>'+(pn?'<button class="btn alt" id="pnd">إلغاء الرمز</button>':'')+'</div>'}
+ {let la=null;try{la=localStorage.getItem(BKKEY)}catch(e){}
+  h+='<div class="dh">💾 نسخة احتياطية <small style="font-weight:400;opacity:.7">(كل الأطفال على هذا الجهاز)</small></div><div class="say" id="bkst">'+(la?'آخر نسخة: '+esc(la):'لم تُحفظ نسخة بعد. احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع.')+' التسجيلات الصوتية لا تُحفظ في النسخة.</div><div class="row"><button class="btn alt" id="bks">💾 احفظ نسخة</button><button class="btn alt" id="bkr">📂 استرجع نسخة</button></div>'}
  ov(h);
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
+ $('dbb').onclick=()=>{if(sel===PR.active){bbInit().on=!P.bb.on;save();hud()}else{d.bb=Object.assign(d.bb||{},{on:!bd.on});try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ const wgSet=k=>{const w=wgOf(d);w.n=Math.max(3,Math.min(7,w.n+k));if(sel===PR.active){P.wg=w;save()}else{d.wg=w;try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ $('wgm').onclick=()=>wgSet(-1);$('wgp').onclick=()=>wgSet(1);$('rms').onclick=()=>rmSave($('rmt').value);
+ $('a1b').onclick=()=>{a11ySet('big');dash(sel)};$('a1c').onclick=()=>{a11ySet('calm');dash(sel)};
+ $('dpv').onclick=()=>privacy(()=>dash(sel));
+ $('pns').onclick=()=>pinForm(()=>dash(sel));if($('pnd'))$('pnd').onclick=()=>{pinDel();toast('🔓 أُلغي رمز الأهل');dash(sel)};
+ $('bks').onclick=()=>bkSave(()=>dash(sel));$('bkr').onclick=()=>bkOpen(()=>dash(sel));
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
-$('mission').onclick=()=>{let i=ordIdx().find(k=>!done.has(k));if(i===undefined)i=-1;if(i<0)i=(cur+1)%LET.length;cur=i;tab(1);mode(1);paintPicker();setup();const m=REQ(LET[i].ch).find(k=>!stepOk(P.prog[LET[i].ch]||{},k));if(m)goStep(m)};
+$('rvb').onclick=rvStart;
+$('mission').onclick=()=>goalMet()?nextStep():goLearn();
 
 /* tabs */
 function tab(n){document.querySelector('.tabs[role=tablist]').hidden=false;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
@@ -1010,6 +1414,7 @@ let S=300,cur=0,ink,ictx,mask=null,allow=null,lim=null,drawing=false,last=null,o
 const FONT=s=>s+'px Amiri,"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif';
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function setup(){
+ pad.setAttribute('role','img');pad.setAttribute('aria-label','لوح الرسم: ارسم حرف '+LET[cur].name+' بإصبعك');
  const r=pad.getBoundingClientRect();S=Math.round(r.width)||300;const d=window.devicePixelRatio||1;
  pad.width=pad.height=S*d;ctx.setTransform(d,0,0,d,0,0);
  ink=document.createElement('canvas');ink.width=ink.height=S;ictx=ink.getContext('2d');
@@ -1133,7 +1538,7 @@ function rowsBuild(){
 function mkCell(i){
  const {s,mk,G,st}=RW,row=i/4|0,d=window.devicePixelRatio||1;
  const wrap=document.createElement('div');wrap.className='cell';
- const c=document.createElement('canvas');c.width=c.height=s*d;c.style.width=c.style.height=s+'px';
+ const c=document.createElement('canvas');c.width=c.height=s*d;c.style.width=c.style.height=s+'px';c.setAttribute('role','img');c.setAttribute('aria-label','خانة التدريب '+(i+1));
  const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','امسح');
  wrap.appendChild(c);wrap.appendChild(xb);$('rgrid').appendChild(wrap);
  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
@@ -1381,6 +1786,12 @@ function rwUnique(){const m=new Map();LET.forEach(l=>{const r=rw(l.ch);[...r.i,.
 function hlWord(w,ch){const a=[...w],ms=/[\u064B-\u065F\u0670]/;let out='';
  for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&ms.test(a[j]))j++;const cl=a.slice(i,j).join('');out+=isCh(a[i],ch)?'<span class="hl">'+cl+'</span>':cl;i=j}return out}
 let wl=-1;
+/* ة in the middle: when a letter joins after ة (here the ي of «mine») it is written as an open ت. Examples flagged for teacher review. */
+const TAA=[['🐱','قِطَّةٌ','قِطَّتِي'],['⚽','كُرَةٌ','كُرَتِي'],['🐟','سَمَكَةٌ','سَمَكَتِي']];
+function wrTaa(el){el.appendChild(aDiv('say','لا تأتي ة في وسط الكلمة: إذا جاء بعدها حرف تُكتب تاءً مفتوحة ت'));
+ TAA.forEach(([e,a,b])=>{const d=document.createElement('div');d.className='rc taa';
+  d.innerHTML='<span class="re">'+e+'</span><span class="rwd">'+hlWord(a,'ة')+' ← '+hlWord(b,'ت')+'</span>';
+  const s=document.createElement('button');s.className='ib';s.textContent='🔊';s.setAttribute('aria-label','استمع');s.style.color='#2f8fe0';s.onclick=()=>speak(a+'، '+b);d.appendChild(s);el.appendChild(d)})}
 function wrCard(o,ch){
  const d=document.createElement('div');d.className='rc'+(P.wr[o.w]?' ok':'');
  d.innerHTML='<span class="re">'+o.e+'</span><span class="rwd">'+hlWord(o.w,ch)+'</span>';
@@ -1402,7 +1813,7 @@ function wrDraw(){
  el.appendChild(aDiv('say','اقرأ كل كلمة بصوتٍ عالٍ · الحرف '+ch+' · '+got+' / '+all.length));
  [['i','في أول الكلمة'],['m','في وسط الكلمة'],['f','في آخر الكلمة']].forEach(([k,t])=>{
   el.appendChild(aDiv('say',t));
-  if(!r[k].length){el.appendChild(aDiv('say',ch==='ة'?'تأتي ة في آخر الكلمة فقط':'— لا توجد أمثلة بسيطة —'));return}
+  if(!r[k].length){if(ch==='ة'&&k==='m'){wrTaa(el);return}el.appendChild(aDiv('say',ch==='ة'?'تأتي ة في آخر الكلمة فقط':'— لا توجد أمثلة بسيطة —'));return}
   r[k].forEach(o=>el.appendChild(wrCard(o,ch)))});
  const m=aDiv('say','');m.id='wrmsg';el.appendChild(m)}
 
@@ -1439,7 +1850,7 @@ function drawWord(){
 }
 function place(ch,btn){
  const w=[...WORDS[wi].w];
- if(ch!==w[placed.length]){btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
+ if(ch!==w[placed.length]){weak(w[placed.length]);btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);
   $('form').textContent='ليس الآن — جرّب حرفًا آخر';return}
  btn.disabled=true;placed.push(ch);drawWord();
  const prev=placed.length>1?'الحرف السابق غيّر شكله!':'';
@@ -1496,7 +1907,7 @@ function hat(i,btn){
 
 /* ---------- PRONUNCIATION CHECK ---------- */
 function norm(s){return s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'')}
-function listen(targets,out,onOk){
+function listen(targets,out,onOk,onNo){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){P.nomic=true;save();lvl();out.textContent='هذا المتصفح لا يدعم التعرف على الصوت';return}
  try{speechSynthesis.cancel()}catch(e){}
@@ -1505,18 +1916,18 @@ function listen(targets,out,onOk){
  out.textContent='🎤 أنا أسمعك...';
  r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>norm(a.transcript));
   if(alts.some(a=>t.some(x=>a===x||a.includes(x))))onOk();
-  else out.textContent='سمعتُ: «'+e.results[0][0].transcript+'» — جرّب مرة أخرى'};
+  else{out.textContent='سمعتُ: «'+e.results[0][0].transcript+'» — جرّب مرة أخرى';if(onNo)onNo()}};
  r.onerror=e=>{got=true;if(e.error==='not-allowed'||e.error==='service-not-allowed'){P.nomic=true;save();lvl()}out.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?'اسمح باستخدام الميكروفون ثم حاول':'لم أسمعك، حاول مرة أخرى'};
  r.onend=()=>{if(!got)out.textContent='لم أسمع شيئًا، اضغط وتكلّم'};
  try{r.start()}catch(e){out.textContent='تعذّر تشغيل الميكروفون'}
 }
 $('mic').onclick=()=>listen([LET[cur].name],$('say'),()=>{
- $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')});
+ $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')},()=>weak(LET[cur].ch));
 $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
  $('pic').className='pic pop';$('form').textContent='🎤 ✓ '+WORDS[wi].en});
 
 /* init */
-loadP();paintProfile();paintPens();paintArr();paintOrd();paintPicker();paintWords();hInit();loadClips();
+loadP();paintProfile();paintPens();paintArr();paintOrd();paintPicker();paintWords();hInit();recUi();if(REC_ON)loadClips();
 const go=()=>{setup();startWord()};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
 addEventListener('resize',()=>{if(!ok)setup()});

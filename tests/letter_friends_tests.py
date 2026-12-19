@@ -215,6 +215,7 @@ def main():
         def _():
             res = ev(pg, """()=>{const bad=[];for(let i=0;i<30;i++){cur=i;done.delete(i);P.prog={};setup();if(!AR)AR=post(chains(G,startFor(G,st),S));
               for(const c of AR){if(c.length===1)stroke(c[0],c[0]);for(let k=0;k+1<c.length;k++)stroke(c[k],c[k+1])}drawing=false;check();if(!ok)bad.push(LET[i].ch)}cur=0;return bad}""")
+            pg.wait_for_timeout(1400); close_ov(pg)  # mastering letters opens the daily chest after 1.1 s; close it before finger gestures
             return len(res) == 0, 'not completed: %s' % res
 
         @check('B04', 'F1.3', 'Covering only the first stroke of a dotted letter does not complete it')
@@ -296,23 +297,34 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B12', 'F7.1', 'A letter needs all required steps; harakat only where the letter has them')
+        @check('B12', 'F7.1', 'Letter steps: trace, rows, word, speaking, and harakat only where the letter has them; trace plus half of the rest are needed')
         def _():
-            a = ev(pg, "[REQ('ب'),REQ('ء')]")
-            return 'h' in a[0] and set(['t', 'r', 'w', 's']) <= set(a[0]), a
+            a = ev(pg, "[REQ('ب'),REQ('ء'),lvNeed('ب'),lvNeed('ء')]")
+            return 'h' in a[0] and set(['t', 'r', 'w', 's']) <= set(a[0]) and 'h' not in a[1] and a[2] == 2 and a[3] == 2, a
 
-        @check('B13', 'F7.1', 'Letter is not mastered with a step missing')
+        @check('B13', 'F7.1', 'Not mastered without tracing, or with tracing and only one other step')
         def _():
             ev(pg, "P.prog={};done.clear();P.nomic=false")
-            ev(pg, "for(const k of ['t','r','w'])flag(k,'ب')")
-            return ev(pg, "lvDone('ب')") is False
+            ev(pg, "for(const k of ['r','w','s','h'])flag(k,'ب')")
+            no_trace = ev(pg, "lvDone('ب')") is False
+            ev(pg, "P.prog={};done.clear();for(const k of ['t','r'])flag(k,'ب')")
+            one = ev(pg, "lvDone('ب')") is False
+            return no_trace and one, [no_trace, one]
 
-        @check('B14', 'F7.2', 'Finishing the last step masters the letter, adds a friend and a bonus')
+        @check('B14', 'F7.2', 'Tracing plus two other steps masters the letter, adds a friend and a bonus')
         def _():
-            ev(pg, "P.prog={};done.clear();P.xp=0")
-            ev(pg, "for(const k of REQ('ب'))flag(k,'ب')")
-            d = ev(pg, "[done.size,P.xp]")
-            return d[0] == 1 and d[1] >= 30, d
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};done.clear();P.xp=0")
+            ev(pg, "for(const k of ['t','w','s'])flag(k,'ب')")
+            d = ev(pg, "[done.size,P.xp,letSt(P,'ب').done]")
+            return d[0] == 1 and d[1] >= 30 and d[2] is True, d
+
+        @check('B15', 'F1.2', 'ه starts at the top and goes round to the right first, then along the bottom and up the left side')
+        def _():
+            r = ev(pg, """()=>{cur=letI('ه');setup();if(!AR)AR=post(chains(G,startFor(G,st),S));const c=AR[0],n=c.length,
+               ys=G.map(p=>p.y),xs=G.map(p=>p.x),y0=Math.min(...ys),y1=Math.max(...ys),x0=Math.min(...xs),x1=Math.max(...xs),cx=(x0+x1)/2,cy=(y0+y1)/2;
+               const right=c.findIndex(p=>p.x>x1-(x1-x0)*.15),bottom=c.findIndex(p=>p.y>y1-(y1-y0)*.15),left=c.findIndex(p=>p.x<x0+(x1-x0)*.15);
+               cur=0;setup();return [AR.length,c[0].y<y0+(y1-y0)*.15,right>0&&right<bottom&&bottom<left]}""")
+            return r == [1, True, True], r
 
         # ------------------------------------------------------------------ C: build, harakat, speech, recording
         pg = new_page(b)
@@ -384,9 +396,18 @@ def main():
             pn.click('#mic'); pn.wait_for_timeout(200)
             return ev(pn, "P.nomic") is True and len(pn.__errs) == 0
 
-        @check('C10', 'F6.1', 'A parent can record a clip and it replaces the synthetic voice')
+        @check('C12', 'F6.3', 'Voice recording is hidden for the first release: no 🎙️ button, saved clips are not played')
         def _():
             pr = new_page(b)
+            r = ev(pr, "(()=>{const a=document.getElementById('aud');const vis=!a.hidden&&a.offsetWidth>0;clips.set('بَاب',{url:'blob:x'});window.__spoken.length=0;speak('بَاب');const tts=window.__spoken.includes('بَاب');clips.delete('بَاب');return {REC_ON,vis,tts,sheet:document.getElementById('sheet').hidden}})()")
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            pr.context.close()
+            return r == {'REC_ON': False, 'vis': False, 'tts': True, 'sheet': True}, r
+
+        @check('C10', 'F6.1', 'Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice')
+        def _():
+            pr = new_page(b)
+            ev(pr, "REC_ON=true;recUi()")
             pr.click('#aud'); pr.wait_for_timeout(300)
             if not ev(pr, "!document.getElementById('sheet').hidden"):
                 return 'FAIL', 'recording sheet did not open'
@@ -401,7 +422,7 @@ def main():
         @check('C11', 'F6.2', 'Blocked microphone gives a clear message instead of failing silently')
         def _():
             pr = new_page(b)
-            ev(pr, "(()=>{navigator.mediaDevices.getUserMedia=async()=>{const e=new Error('x');e.name='NotAllowedError';throw e};return 1})()")
+            ev(pr, "(()=>{navigator.mediaDevices.getUserMedia=async()=>{const e=new Error('x');e.name='NotAllowedError';throw e};REC_ON=true;recUi();return 1})()")
             pr.click('#aud'); pr.wait_for_timeout(300)
             btn = pr.locator('#sheet button').filter(has_text='●').first
             btn.click(); pr.wait_for_timeout(400)
@@ -452,6 +473,15 @@ def main():
         def _():
             res = ev(pg, """()=>{const bad=[];for(const l of LET){const r=rwFor(l.ch);if(!(r.i.length===2&&r.m.length===2&&r.f.length===2))bad.push(l.ch+':'+r.i.length+r.m.length+r.f.length)}return bad}""")
             return ('PASS' if res == ['ة:002'] else 'FAIL', res)
+
+        @check('D13', 'F10.5', 'ة in the middle: the reading screen shows ة written as ت (قِطَّةٌ ← قِطَّتِي) with a listen button')
+        def _():
+            r = ev(pg, """()=>{tab(6);wl=LET.findIndex(l=>l.ch==='ة');wrDraw();const c=[...document.querySelectorAll('#wrc .rc.taa')];
+              const tx=document.getElementById('wrc').innerText;
+              return {n:c.length,pair:tx.includes('قِطَّةٌ')&&tx.includes('قِطَّتِي'),note:tx.includes('تاءً مفتوحة'),
+                btn:c.every(d=>{const b=d.querySelector('button.ib');return b&&b.getBoundingClientRect().width>=44&&d.scrollWidth<=d.clientWidth}),
+                hl:c.every(d=>d.querySelectorAll('.hl').length===2),ok:TAA.every(([e,a,b])=>a.endsWith('ةٌ')&&b.endsWith('تِي')&&a.replace('ةٌ','')===b.replace('تِي',''))}}""")
+            return all([r['n'] == 3, r['pair'], r['note'], r['btn'], r['hl'], r['ok']]), r
 
         @check('D09', 'F10.2', 'Every listed word really has the letter in the listed position')
         def _():
@@ -547,6 +577,186 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true;pals()")
             return ev(pg, "document.getElementById('ovc').innerText.length") > 10
 
+        # ---- adaptive review (F19)
+        @check('E11', 'F19.1', 'Mistakes are recorded per letter: wrong build tile, wrong spoken letter, Odd One Out miss; tracing is not counted')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk={};tab(1)")
+            ev(pg, "(()=>{wi=0;placed=[];const need=[...WORDS[0].w][0];place(need==='ب'?'ت':'ب',document.createElement('button'))})()")
+            build = ev(pg, "(()=>{const c=nz([...WORDS[0].w][0]);return (P.wk[c]||{}).e})()") == 1
+            ev(pg, "cur=letI('ب');window.__heard='كلمة خاطئة تماما';document.getElementById('mic').click()"); pg.wait_for_timeout(200)
+            speak_ = ev(pg, "(P.wk['ب']||{}).e") == 1
+            ev(pg, "P.od={lv:1,w:0};odStart();OD.q=Object.assign(odMake(1),{type:'L',nm:'س'});odDraw();document.querySelectorAll('#gmc .odc')[(OD.q.odd+1)%OD.q.cells.length].click()")
+            odd = ev(pg, "(P.wk['س']||{}).e") == 1
+            ev(pg, "OD=null;cur=letI('ب');offTrack()")
+            trace = ev(pg, "(P.wk['ب']||{}).e") == 1
+            return build and speak_ and odd and trace, [build, speak_, odd, trace]
+
+        @check('E12', 'F19.2', 'Review list: due letters the child has met, weakest first; unmet letters and later dates are left out; the button shows the count')
+        def _():
+            r = ev(pg, """()=>{P.prog={};done.clear();P.help={};['ب','ت','س','ن'].forEach(c=>done.add(letI(c)));
+               P.wk={'ب':{b:3,due:today(),e:0,ok:3},'ت':{b:0,due:today(),e:4,ok:0},'س':{b:2,due:dayAdd(2),e:0,ok:1},'ك':{b:0,due:today(),e:5,ok:0}};hud();
+               return [rvLetters().join(''),document.getElementById('rvb').hidden,document.getElementById('rvb').textContent]}""")
+            return r[0] == 'تنب' and r[1] is False and r[2].endswith('3'), r
+
+        @check('E13', 'F19.3', 'Review: picking the picture with the letter spaces the next review; a wrong pick retries and brings the letter back tomorrow')
+        def _():
+            q = ev(pg, """()=>{const bad=[];LET.forEach(l=>{if(!rvPool(l.ch).length)return;for(let k=0;k<5;k++){const q=rvQ(l.ch);if(q.length!==3||q.filter(o=>o.ok).length!==1)bad.push(l.ch+':n');
+               q.forEach(o=>{const has=rawL(o.w).some(x=>isCh(x,l.ch));if(!!o.ok!==has)bad.push(l.ch+':'+o.w)})}});return bad}""")
+            ev(pg, "done.clear();P.prog={};['ب','ت'].forEach(c=>done.add(letI(c)));P.days={};P.coins=0;P.help={};P.wk={'ب':{b:2,due:today(),e:0,ok:1},'ت':{b:0,due:today(),e:2,ok:0}};rvStart()")
+            ev(pg, "(()=>{const q=RV.it[0].q;document.querySelectorAll('.rvo')[q.findIndex(o=>!o.ok)].click()})()")
+            retry = ev(pg, "RV.i") == 0 and ev(pg, "P.wk['ت'].e") == 3
+            ev(pg, "(()=>{const q=RV.it[0].q;document.querySelectorAll('.rvo')[q.findIndex(o=>o.ok)].click()})()"); pg.wait_for_timeout(1300)
+            ev(pg, "(()=>{const q=RV.it[1].q;document.querySelectorAll('.rvo')[q.findIndex(o=>o.ok)].click()})()"); pg.wait_for_timeout(1300)
+            wk = ev(pg, "[P.wk['ت'].b,P.wk['ت'].due===dayAdd(1),P.wk['ب'].b,P.wk['ب'].due===dayAdd(7)]")
+            end = 'أنهيت مراجعة اليوم' in ev(pg, "document.getElementById('ovc').innerText")
+            once = ev(pg, "[P.days[today()],P.coins]")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return len(q) == 0 and retry and wk == [1, True, 3, True] and end and once == [1, 4], [q[:4], retry, wk, end, once]
+
+        @check('E14', 'F19.4', 'Review brings back story help words; mastering a letter schedules its first review tomorrow; the dashboard lists hard letters')
+        def _():
+            ev(pg, "P.wk={};done.clear();P.help={};P.help[strip('بَيْت')]={w:'بَيْت',n:1};rvStart()")
+            ev(pg, "document.getElementById('rvsh').click();document.getElementById('rvk').click()")
+            words = ev(pg, "!P.help[strip('بَيْت')]")
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};const ch=LET[0].ch;REQ(ch).forEach(k=>flag(k,ch))")
+            sched = ev(pg, "(P.wk[LET[0].ch]||{}).due===dayAdd(1)")
+            ev(pg, "document.getElementById('ov').hidden=true;P.wk['ت']={b:0,due:today(),e:4,ok:0};save();pgOk=Date.now();dash()")
+            dashok = 'ت ×4' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return words and sched and dashok, [words, sched, dashok]
+
+        # ---- progress backup (F20)
+        @check('E15', 'F20.1', 'Backup: the dashboard saves one file with every child and their progress, and shows the date')
+        def _():
+            pb = new_page(b)
+            ev(pb, "P.xp=123;P.coins=45;save();PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();localStorage.setItem('harf-v1:p2',JSON.stringify({xp:9,coins:1}));pgOk=Date.now();dash()")
+            with pb.expect_download() as di:
+                pb.click('#bks')
+            path = os.path.join(OUT, 'backup-test.json'); di.value.save_as(path)
+            o = json.load(open(path, encoding='utf8')); os.remove(path)
+            ok = o['app'] == 'harf-friends' and [p['id'] for p in o['profiles']['list']] == ['p1', 'p2'] and o['data']['p1']['xp'] == 123 and o['data']['p2']['xp'] == 9
+            shown = ev(pb, "document.getElementById('bkst').textContent.includes(today())")
+            CUR['bkfile'] = json.dumps(o, ensure_ascii=False)
+            errs = list(pb.__errs); pb.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return ok and shown and not errs, [ok, shown, errs[:2]]
+
+        @check('E16', 'F20.2', 'Restore: a valid file asks first, then replaces every child and their progress')
+        def _():
+            pr = new_page(b)
+            path = os.path.join(OUT, 'backup-test.json'); open(path, 'w', encoding='utf8').write(CUR.get('bkfile', '{}'))
+            ev(pr, "P.xp=1;save();pgOk=Date.now();dash()")
+            with pr.expect_file_chooser() as fc:
+                pr.click('#bkr')
+            fc.value.set_files(path); pr.wait_for_timeout(300)
+            asks = 'سيحلّ هذا محلّ' in ev(pr, "document.getElementById('ovc').innerText") and ev(pr, "P.xp") == 1
+            ev(pr, "document.getElementById('bkno').click()")
+            with pr.expect_file_chooser() as fc:
+                pr.click('#bkr')
+            fc.value.set_files(path); pr.wait_for_timeout(300)
+            with pr.expect_navigation():
+                pr.click('#bkyes')
+            pr.wait_for_timeout(400)
+            got = ev(pr, "[P.xp,P.coins,PR.list.map(p=>p.name).join(','),JSON.parse(localStorage.getItem('harf-v1:p2')).xp]")
+            os.remove(path); errs = list(pr.__errs); pr.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return asks and got == [123, 45, 'طفل ١,سارة', 9] and not errs, [asks, got, errs[:2]]
+
+        @check('E17', 'F20.3', 'Restore refuses broken, foreign, oversized or unsafe files and changes nothing')
+        def _():
+            r = ev(pg, """()=>{const ok={app:'harf-friends',v:1,at:'2026-12-19',profiles:{list:[{id:'p1',name:'a',av:'🦁'}],active:'p1'},data:{p1:{xp:1}}};
+               const m=f=>{const o=JSON.parse(JSON.stringify(ok));f(o);return JSON.stringify(o)};
+               return [bkCheck(JSON.stringify(ok)),bkCheck('{bad'),bkCheck(m(o=>o.app='other')),bkCheck(m(o=>o.profiles.list=[1,2,3,4].map(i=>({id:'p'+i,name:'a',av:'x'})))),
+                 bkCheck(m(o=>o.profiles.list[0].av='<img src=x>')),bkCheck(m(o=>o.profiles.list[0].id='a b')),bkCheck(m(o=>o.data.p1=[1])),bkCheck(JSON.stringify(ok).replace('"xp":1','"__proto__":{"x":1}')),
+                 bkCheck(m(o=>o.data.p1.pad='x'.repeat(2100000))),bkCheck(m(o=>o.profiles.list[0].av='"x'))]}""")
+            return r[0] is None and all(isinstance(x, str) and x for x in r[1:]), r
+
+        # ---- parent PIN and lock-out (F21)
+        @check('E18', 'F21.1', 'Parent gate: 3 wrong answers lock it for a minute, even the right answer; it opens again after the minute')
+        def _():
+            mul = "(()=>{const x=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return x?+x[1]*+x[2]:null})()"
+            ev(pg, "localStorage.removeItem('harf-gate');localStorage.removeItem('harf-pin');pgOk=0;gate(()=>dash())")
+            for _i in range(3):
+                pg.fill('#gin', '1'); pg.click('#gok')
+            locked = '🔒' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "gate(()=>dash())")
+            still = ev(pg, "!document.getElementById('gin')") and not ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "localStorage.setItem('harf-gate',JSON.stringify({n:0,u:Date.now()-1}));gate(()=>dash())")
+            m = ev(pg, mul); pg.fill('#gin', str(m)); pg.click('#gok')
+            opened = ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            return locked and still and opened, [locked, still, opened]
+
+        @check('E19', 'F21.2', 'Parent PIN: set in the dashboard, then asked instead of the sum; wrong PIN stays shut; "forgot PIN" removes it after a two-digit sum')
+        def _():
+            mul = "(()=>{const x=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return x?[+x[1],+x[2]]:null})()"
+            ev(pg, "localStorage.removeItem('harf-gate');pgOk=Date.now();dash()")
+            pg.click('#pns'); pg.fill('#pn1', '2468'); pg.fill('#pn2', '2469'); pg.click('#pnok')
+            mismatch = ev(pg, "localStorage.getItem('harf-pin')") is None
+            pg.fill('#pn2', '2468'); pg.click('#pnok')
+            stored = ev(pg, "localStorage.getItem('harf-pin')")
+            hidden = stored is not None and '2468' not in stored
+            ev(pg, "pgOk=0;gate(()=>dash())")
+            asks = 'رمز الأهل' in ev(pg, "document.getElementById('ovc').innerText") and ev(pg, mul) is None
+            pg.fill('#gin', '1111'); pg.click('#gok')
+            shut = not ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            pg.fill('#gin', '2468'); pg.click('#gok')
+            opened = ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "pgOk=0;gate(()=>dash())"); pg.click('#gfg')
+            ab = ev(pg, mul); two = ab is not None and min(ab) >= 11
+            pg.fill('#gin', str(ab[0] * ab[1])); pg.click('#gok')
+            removed = ev(pg, "localStorage.getItem('harf-pin')") is None and ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
+            ev(pg, "localStorage.removeItem('harf-gate');document.getElementById('ov').hidden=true")
+            return mismatch and hidden and asks and shut and opened and two and removed, [mismatch, hidden, asks, shut, opened, two, removed]
+
+        # ---- weekly goal and reminder (F22)
+        @check('E20', 'F22.1', 'Weekly goal: counts days with the mission done in the last 7; reaching it gives 15 coins once in a week')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.wg={n:4,r:''};P.days={};for(let i=1;i<4;i++)P.days[dk(i)]=5;P.coins=0;for(let i=0;i<5;i++)reward(1)")
+            pg.wait_for_timeout(1400)
+            shown = 'أكملت هدف الأسبوع' in ev(pg, "document.getElementById('ovc').innerText")
+            c1 = ev(pg, "[wgDays(P),P.coins]")
+            again = ev(pg, "wgCheck()")
+            ev(pg, "P.wg.r=dk(7)")
+            later = ev(pg, "wgCheck()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return shown and c1 == [4, 20] and again is False and later is True, [shown, c1, again, later]
+
+        @check('E21', 'F22.2', 'The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page')
+        def _():
+            ev(pg, "P.wg={n:4,r:''};pgOk=Date.now();dash()")
+            for _i in range(6): pg.click('#wgp')
+            hi = ev(pg, "P.wg.n")
+            for _i in range(6): pg.click('#wgm')
+            lo = ev(pg, "P.wg.n")
+            ev(pg, "pals()")
+            child = 'هدف الأسبوع' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return hi == 7 and lo == 3 and child, [hi, lo, child]
+
+        @check('E22', 'F22.3', 'Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time')
+        def _():
+            ev(pg, "pgOk=Date.now();dash()")
+            pg.fill('#rmt', '18:30')
+            with pg.expect_download() as di:
+                pg.click('#rms')
+            path = os.path.join(OUT, 'reminder-test.ics'); di.value.save_as(path)
+            t = open(path, encoding='utf8', newline='').read(); os.remove(path)
+            ok = all(x in t for x in ('BEGIN:VCALENDAR', 'RRULE:FREQ=DAILY', 'T183000', 'BEGIN:VALARM', 'END:VCALENDAR')) and '\r\n' in t
+            bad = ev(pg, "(()=>{rmSave('25:99');return localStorage.getItem('harf-remind')})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return ok and bad == '18:30', [ok, bad]
+
+        @check('E23', 'N4', 'Privacy summary: reachable only from the parent dashboard; it names local storage, the speech service and how to delete')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
+            pg.click('#dpv')
+            t = ev(pg, "document.getElementById('ovc').innerText")
+            ok = all(x in t for x in ('هذا الجهاز', 'التعرّف على الكلام', 'لحذف'))
+            pg.click('#pvx'); back = 'لوحة الأهل' in ev(pg, "document.getElementById('ovc').innerText")
+            only = html_text.count("privacy(()=>") == 1  # opened only from the dashboard
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return ok and back and only, [ok, back, only]
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 
@@ -590,10 +800,10 @@ def main():
             c = ev(pg, "N3.n")
             return a == 1 and b2 == 2 and c == 2, 'n after long=%d, short=%d, wrong short=%d' % (a, b2, c)
 
-        @check('F04', 'F14.3', 'Tanween, shadda, leen and qalqalah: all 12 games can be finished')
+        @check('F04', 'F14.3', 'Tanween, shadda, leen, qalqalah, sun lam and noon sakinah: all 18 games can be finished')
         def _():
             fails = []
-            for k in ['tn', 'sd', 'ln', 'ql']:
+            for k in ['tn', 'sd', 'ln', 'ql', 'lm', 'ns']:
                 for g, need in (('h', 5), ('s', 6), ('t', 5)):
                     ev(pg, "(a)=>{N3.ch=a[0];N3.g=a[1];N3.v='play';N3.n=0;N3.q=null;nqDraw()}", [k, g])
                     for _i in range(need):
@@ -631,6 +841,27 @@ def main():
             pg.wait_for_timeout(300)
             return ev(pg, "[N3.v,N3.n]") == ['play', 0]
 
+        @check('F10', 'F14.6', 'Sun lam words: shadda after a silent lam; moon lam words: sukoon on the lam; both chapters in the menu')
+        def _():
+            r = ev(pg, """()=>{const bad=[];
+              LMS.forEach(([w])=>{const t=toks(w);if(t[0].c!=='ا'||t[1].c!=='ل'||t[1].m||!t[2].m.includes('ّ')||!LSN.includes(t[2].c))bad.push(w)});
+              LMQ.forEach(([w])=>{const t=toks(w);if(t[0].c!=='ا'||t[1].m!=='ْ'||t[2].m.includes('ّ')||!LQ.includes(t[2].c))bad.push(w)});
+              NSW.forEach(([w])=>{if(RULES.ns.idx(w).length!==1)bad.push(w)});
+              [...LMS,...LMQ,...NSW].forEach(([w])=>{const t=toks(w);if(!t[t.length-1].m)bad.push('end:'+w)});
+              N3.v='home';nqDraw();const tx=document.getElementById('nqc').innerText;
+              return {bad,menu:tx.includes('اللام الشمسية')&&tx.includes('النون الساكنة')}}""")
+            return len(r['bad']) == 0 and r['menu'], r
+
+        @check('F11', 'F14.6', 'Tap game in the sun lam chapter accepts only the silent lam')
+        def _():
+            ev(pg, "N3.ch='lm';N3.g='t';N3.v='play';N3.n=0;N3.q={x:{w:'الشَّمْسُ',e:'☀️',n:1}};nqDraw()")
+            ev(pg, "document.querySelector('#nqc .mw span[data-i=\"2\"]').click()")
+            pg.wait_for_timeout(300)
+            a = ev(pg, "N3.n")
+            ev(pg, "document.querySelector('#nqc .mw span[data-i=\"1\"]').click()")
+            pg.wait_for_timeout(1200)
+            return a == 0 and ev(pg, "N3.n") == 1, a
+
         @check('F09', 'F14.1', 'Stars are counted per chapter and shown on the home screen')
         def _():
             ev(pg, "N3.v='home';nqDraw()")
@@ -665,7 +896,7 @@ def main():
 
         @check('G03', 'F15.2', 'Word Blocks: a level can be finished, tiles pop, stars and coins are given')
         def _():
-            ev(pg, "P.wb={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig')[0].click()"); pg.wait_for_timeout(300)
+            ev(pg, "P.wb={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[0].click()"); pg.wait_for_timeout(300)
             solve_wb(1)
             return ev(pg, "P.wb.lv") == 2 and ev(pg, "P.coins") > 5, ev(pg, "[P.wb,P.coins]")
 
@@ -690,7 +921,7 @@ def main():
 
         @check('G07', 'F15.3', 'Falling Letters: tapping the needed letter fills the word and a level can be finished')
         def _():
-            ev(pg, "P.fl={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig')[1].click()"); pg.wait_for_timeout(300)
+            ev(pg, "P.fl={lv:1,w:0};P.coins=0;level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[1].click()"); pg.wait_for_timeout(300)
             done_ = False
             for _i in range(260):
                 ev(pg, "(()=>{if(!FL)return;const n=flNeed();const it=FL.items.find(x=>x.c===n);if(it)flTap(it)})()")
@@ -751,6 +982,159 @@ def main():
             ev(pg, "P.own=['🐲'];pgOk=Date.now();profForm(PR.list[0])")
             return '🐲' in ev(pg, "document.getElementById('pav').innerText")
 
+        # ---- next step and brain break (F18)
+        @check('G16', 'F18.1', 'Daily goal: chest shows learn, brain break, rest; rest closes; goal bar reopens the choice')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days={};P.bb=null;for(let i=0;i<5;i++)reward(1)"); pg.wait_for_timeout(1800)
+            three = ev(pg, "['nsl','nsb','nsr'].every(i=>!!document.getElementById(i))")
+            ev(pg, "document.getElementById('nsr').click()")
+            rest_ = 'نَرَاكَ غَدًا' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true"); pg.click('#mission'); pg.wait_for_timeout(150)
+            again = ev(pg, "!document.getElementById('ov').hidden&&!!document.getElementById('nsb')")
+            ev(pg, "document.getElementById('nsl').click()")
+            learn = ev(pg, "document.getElementById('ov').hidden")
+            return three and rest_ and again and learn, [three, rest_, again, learn]
+
+        @check('G17', 'F18.3', 'Brain-break card is locked before the goal, open after; a third break the same day is refused')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days={};P.bb=null;level(4)")
+            locked = '🔒' in ev(pg, "document.getElementById('bbcard').innerText")
+            ev(pg, "bbOpen()"); not_open = ev(pg, "document.getElementById('ov').hidden")
+            ev(pg, "P.days[today()]=5;level(4)")
+            opn = '🧩' in ev(pg, "document.getElementById('bbcard').innerText")
+            ev(pg, "P.bb.d=today();P.bb.n=2;bbOpen()"); refused = ev(pg, "document.getElementById('ov').hidden")
+            return locked and not_open and opn and refused, [locked, not_open, opn, refused]
+
+        @check('G18', 'F18.5', 'Shape memory: pairs complete the board; a mismatch flips back and costs no coins')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.days[today()]=5;P.bb=null;P.coins=10;bbOpen('m')")
+            ev(pg, "(()=>{const M=BB.mem;const a=0,b=M.cards.findIndex(c=>c.s!==M.cards[0].s);document.querySelector('.bbc[data-i=\"'+a+'\"]').click();document.querySelector('.bbc[data-i=\"'+b+'\"]').click()})()")
+            pg.wait_for_timeout(1000)
+            back = ev(pg, "document.querySelectorAll('.bbc.up').length") == 0 and ev(pg, "P.coins") == 10
+            ev(pg, "(()=>{const M=BB.mem,by={};M.cards.forEach((c,i)=>(by[c.s]=by[c.s]||[]).push(i));Object.values(by).forEach(([a,b])=>{document.querySelector('.bbc[data-i=\"'+a+'\"]').click();document.querySelector('.bbc[data-i=\"'+b+'\"]').click()})})()")
+            pg.wait_for_timeout(1000)
+            lv3 = ev(pg, "(()=>{const b=[];for(let r=0;r<20;r++){P.bb.lv.m=3;bbOpen('m');const M=BB.mem;if(M.cards.length!==12)b.push('n');const by={};M.cards.forEach(c=>(by[c.s]=by[c.s]||[]).push(c));Object.values(by).forEach(p=>{if(p.length!==2||p[0].c===p[1].c)b.push('pair')})}return b.length})()")
+            ev(pg, "BB.open=false;document.getElementById('ov').hidden=true")
+            return back and ev(pg, "[P.bb.n,P.coins]") == [1, 12] and lv3 == 0, [back, ev(pg, "[P.bb.n,P.coins]"), lv3]
+
+        @check('G19', 'F18.6', 'Switch the rule: the right box follows the current rule before and after the switch')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3]){const cs=swMake(lv);if(cs.length!==12)bad.push(lv+':n');
+               if(lv<3&&new Set(cs.map(c=>c.r)).size!==2)bad.push(lv+':noswitch');
+               cs.forEach(c=>{const bc=SWT.findIndex(t=>t.c===c.c),bs=SWT.findIndex(t=>t.s===c.s);if(bc===bs)bad.push('noconflict');if(swBox(c)!==(c.r==='c'?bc:bs))bad.push('box')})}return bad}""")
+            ev(pg, "P.bb=null;P.days[today()]=5;bbOpen('s');BB.sw2.cards=swMake(1);swDraw()")
+            ev(pg, "document.querySelectorAll('.bbbox')[1-swBox(BB.sw2.cards[0])].click()")
+            wrong_stays = ev(pg, "BB.sw2.i") == 0 and ev(pg, "BB.mist") == 1
+            for _i in range(12):
+                ev(pg, "document.querySelectorAll('.bbbox')[swBox(BB.sw2.cards[BB.sw2.i])].click()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return len(r) == 0 and wrong_stays and ev(pg, "P.bb.n") == 1, [r[:3], wrong_stays]
+
+        @check('G20', 'F18.7', 'What comes next: 50 rows per level each have exactly one right answer among 3')
+        def _():
+            bad = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let r=0;r<50;r++){const q=patMake(lv),k=u=>u.s+u.c;
+               if(q.opts.length!==3)bad.push(lv+':opts');if(new Set(q.opts.map(k)).size!==3)bad.push(lv+':dup');
+               if(q.opts.filter(u=>k(u)===k(q.ans)).length!==1)bad.push(lv+':ans');
+               if(lv===3&&(q.ans.s!==q.seq[4].s||q.ans.c!==q.seq[3].c))bad.push('3:rule')}return bad}""")
+            return len(bad) == 0, bad[:4]
+
+        @check('G21', 'F18.8', 'One fixed prize per break; difficulty rises after 2 good rounds and falls after 1 hard round')
+        def _():
+            ev(pg, "P.bb=null;P.days[today()]=5;P.coins=0;bbOpen('p')")
+            for _i in range(5):
+                ev(pg, "(()=>{const q=BB.pat.q;const i=q.opts.findIndex(u=>u.s===q.ans.s&&u.c===q.ans.c);document.querySelectorAll('.bbo')[i].click()})()"); pg.wait_for_timeout(700)
+            prize = ev(pg, "P.coins") == 2
+            ad = ev(pg, "(()=>{bbInit();P.bb.lv.p=1;P.bb.g.p=0;bbAdapt('p',true);const a=P.bb.lv.p;bbAdapt('p',true);const b=P.bb.lv.p;bbAdapt('p',false);return [a,b,P.bb.lv.p]})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return prize and ad == [1, 2, 1], [ev(pg, "P.coins"), ad]
+
+        @check('G22', 'F18.10', 'Parent setting off hides the choice button and the card; brain-break screens fit 360 px with 44 px targets')
+        def _():
+            pq = new_page(b, 360)
+            ev(pq, "P.days[today()]=5;P.bb=null;bbInit()")
+            bad = []
+            for k in ('m', 's', 'p', 'w', 'z', 'b'):
+                ev(pq, "P.bb.n=0;P.bb.lv.m=3;P.bb.lv.z=3;bbOpen('%s')" % k); pq.wait_for_timeout(100)
+                if ev(pq, "document.documentElement.scrollWidth-innerWidth") > 1: bad.append(k + ':scroll')
+                bad += ev(pq, """()=>[...document.querySelectorAll('#ovc button')].filter(x=>x.offsetParent&&(x.getBoundingClientRect().height<44||x.getBoundingClientRect().width<44)).map(x=>(x.className||x.id)+':'+Math.round(x.getBoundingClientRect().width))""")
+            ev(pq, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash();document.getElementById('dbb').click()")
+            off = ev(pq, "P.bb.on") is False
+            ev(pq, "document.getElementById('ov').hidden=true;nextStep();level(4)")
+            hidden = ev(pq, "!document.getElementById('nsb')&&!document.getElementById('bbcard')")
+            errs = list(pq.__errs); pq.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return len(bad) == 0 and off and hidden and len(errs) == 0, [bad[:4], off, hidden, errs[:2]]
+
+        @check('G23', 'F18.11', 'Wait then tap: only the right fish score; level 3 flips the rule; misses and wrong taps never end the round')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let k=0;k<20;k++){const fs=goMake(lv),t=fs.filter(f=>f.t).length;
+               if(fs.length!==[10,12,12][lv-1])bad.push(lv+':n');if(t<fs.length*.3||t>fs.length*.5)bad.push(lv+':ratio'+t);
+               if(lv<3&&fs.some(f=>f.r!=='g'))bad.push(lv+':rule');if(lv===3&&(fs[0].r!=='g'||fs[11].r!=='n'))bad.push('3:flip')}
+               const a={t:true,r:'g'},b={t:false,r:'g'},c={t:true,r:'n'},d={t:false,r:'n'};if(!(goHit(a)&&!goHit(b)&&!goHit(c)&&goHit(d)))bad.push('hit');return bad}""")
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;P.days[today()]=5;P.coins=0;bbOpen('w');BB.go.ms=150")
+            wrong = False
+            for _i in range(60):
+                st = ev(pg, """(()=>{if(!BB.open)return 'end';const f=BB.go.fs[BB.go.i];if(f&&!f.done&&!goHit(f)&&!window.__w){window.__w=1;document.getElementById('bbfi').click();return 'w'}
+                   if(f&&goHit(f)&&!f.done)document.getElementById('bbfi').click();return BB.go.i})()""")
+                if st == 'end': break
+                if st == 'w': wrong = ev(pg, "BB.mist") == 1 and ev(pg, "BB.open")
+                pg.wait_for_timeout(120)
+            return len(r) == 0 and wrong and ev(pg, "[P.bb.n,P.coins]") == [1, 2], [r[:3], wrong, ev(pg, "[P.bb.n,P.coins]")]
+
+        @check('G24', 'F18.12', 'Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(const lv of [1,2,3])for(let k=0;k<20;k++){const q=zMake(lv);if(q.pc.length!==[3,5,4][lv-1])bad.push(lv+':n');
+               if(new Set(q.pc.map(x=>x.s)).size!==q.pc.length)bad.push(lv+':dup');if(q.pc.map(x=>x.s).sort().join()!==q.sh.map(x=>x.s).sort().join())bad.push(lv+':set');
+               if(lv<3&&q.sh.some(x=>x.rot))bad.push(lv+':rot');if(lv===3&&q.sh.some(x=>!x.rot))bad.push('3:norot')}return bad}""")
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;bbInit();P.days[today()]=5;P.coins=0;bbOpen('z')"); pg.wait_for_timeout(100)
+            ev(pg, "(()=>{const q=BB.z.q;zSel(0);zDrop(q.sh.findIndex(s=>s.s!==q.pc[0].s))})()")
+            wrong = ev(pg, "BB.mist") == 1 and ev(pg, "BB.z.got") == 0
+            ti = ev(pg, "BB.z.q.sh.findIndex(s=>s.s===BB.z.q.pc[0].s)")
+            a = pg.locator('.bbpc[data-i="0"]').bounding_box(); t = pg.locator('.bbsh[data-i="%d"]' % ti).bounding_box()
+            pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2); pg.mouse.down()
+            pg.mouse.move(t['x'] + t['width'] / 2, t['y'] + t['height'] / 2, steps=8); pg.mouse.up()
+            drag = ev(pg, "BB.z.got") == 1
+            for _b in range(2):
+                ev(pg, "(()=>{const q=BB.z.q;q.pc.forEach((p,i)=>{if(p.done)return;p.el.click();zSel(i);q.sh.find(s=>s.s===p.s&&!s.done).el.click()})})()")
+                pg.wait_for_timeout(900)
+            return len(r) == 0 and wrong and drag and ev(pg, "[P.bb.n,P.coins]") == [1, 2], [r[:3], wrong, drag, ev(pg, "[P.bb.n,P.coins]")]
+
+        @check('G25', 'F18.13', 'Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.bb=null;bbInit();P.days[today()]=5;P.coins=0;bbOpen('b');BB.br.ms=120")
+            pg.wait_for_timeout(400)
+            waits = ev(pg, "BB.br.i===0&&!document.getElementById('bbub').classList.contains('in')")
+            ev(pg, "document.getElementById('brgo').click()"); pg.wait_for_timeout(1800)
+            done_ = ev(pg, "[P.bb.n,P.coins,P.bb.lv.b]") == [1, 2, 1]
+            pr = new_page(b, 360, reduced=True)
+            ev(pr, "P.days[today()]=5;P.bb=null;bbInit();bbOpen('b');BB.br.ms=2000;document.getElementById('brgo').click()"); pr.wait_for_timeout(200)
+            tr = ev(pr, "getComputedStyle(document.getElementById('bbub')).transform")
+            errs = list(pr.__errs); pr.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return waits and done_ and tr == 'none' and not errs, [waits, done_, tr, errs[:2]]
+
+        @check('G26', 'F15.9', 'Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out')
+        def _():
+            r = ev(pg, """()=>{const k=a=>a.map(q=>q.type+q.odd+q.cells.join('')).join('|');P.od={lv:4,w:0};
+               const a=k(dcBoards('2026-12-18','p1',dcLv())),b=k(dcBoards('2026-12-18','p1',dcLv())),c=k(dcBoards('2026-12-19','p1',dcLv())),d=k(dcBoards('2026-12-18','p2',dcLv()));
+               return [a===b,a!==c,a!==d,dcLv(),dcBoards('2026-12-18','p1',5).length]}""")
+            return r == [True, True, True, 5, 5], r
+
+        @check('G27', 'F15.10', 'Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.dc=null;P.od={lv:1,w:0};P.coins=0;level(4)")
+            ev(pg, "document.getElementById('dccard').click()"); pg.wait_for_timeout(150)
+            ev(pg, "document.querySelectorAll('#gmc .odc')[(OD.q.odd+1)%OD.q.cells.length].click()")
+            free = ev(pg, "P.coins") == 0 and ev(pg, "OD.mist") == 1
+            boards = ev(pg, "OD.dc.map(q=>q.odd)")
+            for _i in range(5):
+                ev(pg, "document.getElementById('ov').hidden=true;document.querySelectorAll('#gmc .odc')[OD.q.odd].click()"); pg.wait_for_timeout(1050)
+            won = ev(pg, "[P.dc&&P.dc.n,P.dc&&P.dc.d===today(),P.coins>=20,P.od.lv]")
+            ev(pg, "document.getElementById('ov').hidden=true;level(4)")
+            done_ = '✅' in ev(pg, "document.getElementById('dccard').innerText")
+            ev(pg, "dcStart()"); again = ev(pg, "OD===null||!OD.dc")
+            return free and won == [1, True, True, 1] and done_ and again, [free, won, done_, again, boards]
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():
@@ -763,6 +1147,80 @@ def main():
             ctx2 = b.new_context(color_scheme='light', viewport={'width': 390, 'height': 800}); pl = ctx2.new_page(); pl.goto(URL); pl.wait_for_timeout(300)
             bl = pl.evaluate("getComputedStyle(document.body).backgroundColor")
             return bg != bl, '%s vs %s' % (bg, bl)
+
+        @check('H03', 'F17.3', 'Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced')
+        def _():
+            pa = new_page(b, 390)
+            ev(pa, "tab(1);mode(1)")
+            r1 = ev(pa, "['cx','cs','cp','csnd','pad'].map(i=>document.getElementById(i).getAttribute('aria-label')||'')")
+            ev(pa, "tab(1);mode(2)"); pa.wait_for_timeout(150)
+            cells = ev(pa, "[...document.querySelectorAll('#rgrid canvas')].filter(c=>c.getAttribute('aria-label')).length")
+            sem = ev(pa, "[document.getElementById('ov').getAttribute('role'),document.getElementById('toast').getAttribute('aria-live'),document.documentElement.lang,document.documentElement.dir]")
+            bad = []
+            for js in ("tab(1);mode(1)", "tab(2)", "tab(3)", "level(2)", "level(3)", "level(4)", "pgOk=Date.now();dash()", "P.days[today()]=5;bbOpen('m')"):
+                ev(pa, "document.getElementById('ov').hidden=true;" + js); pa.wait_for_timeout(120)
+                bad += ev(pa, """()=>[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&!e.getAttribute('aria-label')&&(e.textContent||'').replace(/[^\\p{L}\\p{N}]/gu,'').length===0).map(e=>e.id||e.className||e.textContent)""")
+            errs = list(pa.__errs); pa.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = all(len(x) > 2 for x in r1) and cells == 12 and sem == ['dialog', 'polite', 'ar', 'rtl'] and not bad and not errs
+            return ok, [r1, cells, sem, sorted(set(bad))[:6], errs[:2]]
+
+        @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
+        def _():
+            pa = new_page(b, 360)
+            ev(pa, "pgOk=Date.now();dash()")
+            f0 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")
+            pa.click('#a1b'); pa.click('#a1c')
+            f1 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")
+            pressed = ev(pa, "[document.getElementById('a1b').getAttribute('aria-pressed'),document.getElementById('a1c').getAttribute('aria-pressed')]")
+            sw = []
+            for js in ("tab(1);mode(1)", "tab(1);mode(2)", "tab(2)", "tab(3)", "tab(4)", "tab(5)", "level(2)", "level(3)", "level(4)", "level(4);odStart()", "shop()", "pgOk=Date.now();dash()", "P.days[today()]=5;bbOpen('w')", "rvStart()"):
+                ev(pa, "document.getElementById('ov').hidden=true;" + js); pa.wait_for_timeout(120)
+                sw.append(ev(pa, "document.documentElement.scrollWidth-innerWidth"))
+            still = ev(pa, "(()=>{P.bb.n=0;bbOpen('w');return getComputedStyle(document.querySelector('.bbfish')).animationName})()") == 'none' and ev(pa, "calm()")
+            pa.reload(); pa.wait_for_timeout(300)
+            kept = ev(pa, "document.documentElement.className")
+            errs = list(pa.__errs); pa.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return f1 > f0 and pressed == ['true', 'true'] and max(sw) <= 1 and still and 'a-big' in kept and 'a-calm' in kept and not errs, [f0, f1, pressed, sw, still, kept, errs[:2]]
+
+        # ------------------------------------------------------------------ V: app voice (generated audio files)
+        AUD = "window.__aud=[];window.__audFail=false;window.Audio=function(src){this.src=src;window.__aud.push(src)};window.Audio.prototype.play=function(){return window.__audFail?Promise.reject(new Error('x')):Promise.resolve()};window.Audio.prototype.pause=function(){};"
+
+        @check('V01', 'F23.1', 'Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading)')
+        def _():
+            pv = new_page(b)
+            r = ev(pv, AUD + """(()=>{voiceLines().forEach(x=>VSET.add(x.k));vMiss=new Set();window.__spoken.length=0;
+              const clickAll=sel=>[...document.querySelectorAll(sel)].forEach(b=>{try{b.click()}catch(e){}});
+              STORIES.forEach((st,i)=>st.p.forEach((_,j)=>{rs=i;rp=j;rt=new Set();rh=new Set();rshow=false;rdDraw();clickAll('#rdc .wd');[...document.querySelectorAll('#rdc button')].filter(b=>b.textContent.includes('اقرأ لي')).forEach(b=>b.click())}));
+              for(const k of ['ا','و','ي','x',...Object.keys(RULES)]){N3.ch=k;N3.v='lesson';N3.c=null;nqDraw();clickAll('#nqc .mcard')}
+              for(const m of ['m','t','f']){am=m;aQ=null;advDraw();clickAll('#advc .cards button, #advc .fc')}
+              tab(3);for(const d of [false,true]){dbl=d;[...document.querySelectorAll('#hats button')].slice(0,3).forEach(b=>b.click())}
+              tab(6);LET.forEach((l,i)=>{wl=i;wrDraw();clickAll('#wrc .ib')});
+              return {miss:[...vMiss].slice(0,8),n:vMiss.size,files:window.__aud.length,tts:window.__spoken.length}})()""")
+            errs = list(pv.__errs); pv.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return r['n'] == 0 and r['files'] > 300 and r['tts'] == 0 and not errs, [r, errs[:2]]
+
+        @check('V02', 'F23.2', 'App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks')
+        def _():
+            pv = new_page(b)
+            r = ev(pv, AUD + """(async()=>{VSET.add(vKey('بَابٌ'));window.__spoken.length=0;
+              speak('بَابٌ');const a=[...window.__aud],t1=window.__spoken.length;
+              speak('كَلِمَةٌ غَيْرُ مَوْجُودَةٍ');const t2=window.__spoken.includes('كَلِمَةٌ غَيْرُ مَوْجُودَةٍ');
+              window.__audFail=true;speak('بَابٌ');await new Promise(r=>setTimeout(r,50));const t3=window.__spoken.includes('بَابٌ');
+              return {a,t1,t2,t3,k:vKey(' بَابٌ ')===vKey('بَابٌ')}})()""")
+            errs = list(pv.__errs); pv.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = r['a'] == ['voice/' + ev(pg, "vKey('بَابٌ')") + '.mp3'] and r['t1'] == 0 and r['t2'] and r['t3'] and r['k']
+            return ok and not errs, [r, errs[:2]]
+
+        @check('V03', 'F23.3', 'The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache')
+        def _():
+            src = open(HTML, encoding='utf8').read()
+            sw = open(os.path.join(os.path.dirname(HTML), 'harf-friends-pwa', 'sw.js'), encoding='utf8').read() if os.path.exists(os.path.join(os.path.dirname(HTML), 'harf-friends-pwa', 'sw.js')) else ''
+            n = ev(pg, "voiceLines().length")
+            return "''/*VKEYS*/" in src and 'VCACHE' in sw and n > 1000, [n, 'VCACHE' in sw]
 
         # ------------------------------------------------------------------ I: end to end journeys
         pg = new_page(b)
@@ -814,7 +1272,7 @@ def main():
             ev(pg, "P.coins=200;P.wb={lv:1,w:0};P.fl={lv:1,w:0};P.od={lv:1,w:0};P.nq={}")
             pg.click('#lv4'); pg.wait_for_timeout(200)
             solve_wb_local = None
-            ev(pg, "document.querySelectorAll('#gmc .gmbig')[0].click()"); pg.wait_for_timeout(200)
+            ev(pg, "document.querySelectorAll('#gmc .gmbig:not(#dccard)')[0].click()"); pg.wait_for_timeout(200)
             for _i in range(60):
                 st = ev(pg, """()=>{const W=WB;if(!W)return 'none';if(W.words.every(z=>z.p===z.L.length))return 'done';
                       for(let i=0;i<W.words.length;i++){const n=wbNeed(i);if(n!==null){const t=W.cols.flat().find(z=>z.c===n);document.querySelector('.wt[data-id="'+t.id+'"]').click();return 'tap'}}return 'x'}""")
@@ -823,7 +1281,7 @@ def main():
             pg.wait_for_timeout(2300)
             if not ev(pg, "document.getElementById('ov').hidden"): pg.click('#ovx')
             pg.wait_for_timeout(200)
-            ev(pg, "level(4);document.querySelectorAll('#gmc .gmbig')[2].click()"); pg.wait_for_timeout(200)
+            ev(pg, "level(4);document.querySelectorAll('#gmc .gmbig:not(#dccard)')[2].click()"); pg.wait_for_timeout(200)
             for _i in range(5):
                 ev(pg, "document.querySelectorAll('#gmc .odc')[OD.q.odd].click()"); pg.wait_for_timeout(1100)
             if not ev(pg, "document.getElementById('ov').hidden"): pg.click('#ovx')
