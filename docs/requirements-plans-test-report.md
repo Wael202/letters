@@ -16,7 +16,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
-| F6 | Recording the child's or parent's voice (hidden for the first release, switch `REC_ON`) | recording sheet | clips in IndexedDB |
+| F6 | Recording the child's or parent's voice (later release, not in the first release; switch `REC_ON`) | recording sheet | clips in IndexedDB |
 | F7 | Letter level rules: tracing plus half of the other steps | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
 | F9 | Level 2 illustrated stories, 40 words or fewer | Level 2 | stories read, help words |
@@ -61,7 +61,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
-| F6.3 | Recording is hidden for the first release (owner, 19 Dec 2026) | no 🎙️ button; saved clips are not played; the code stays for a later release |
+| F6.3 | Recording is not in the first release (owner, 19 Dec 2026) | no 🎙️ button or «سجّل صوتك» sheet in the page; saved clips are not played; the code stays in an inactive template for a later release (I20) |
 | F7.1 | A letter is mastered when it is traced and half of its other steps are done (rows, word, speaking, plus harakat where it applies) | trace plus 2 of 3, or 2 of 4 |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
@@ -173,7 +173,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 
 | ID | Improvement | Area | Value | Effort | Phase |
 | --- | --- | --- | --- | --- | --- |
-| I1 | Test speech, recording and tracing on a real iPhone | Learning | High | Low | 1 |
+| I1 | Test speech and tracing on a real iPhone | Learning | High | Low | 1 |
 | I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
 | I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
@@ -184,7 +184,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases (built: sun and moon lam, spotting noon sakinah; its four rules and Quranic phrases wait for a qualified teacher) | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist (drafts: `docs/privacy-policy.md`, `docs/kids-category-checklist.md`; legal review and hosting by the owner) | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
-| I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
+| I12 | Progress backup and restore through a file (built) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion (built; still to check with VoiceOver on a real iPhone) | Safety | Medium | Medium | 3 |
 | I14 | Pilot with 3 families and measure what they finish (owner decision) | Business | High | Medium | 4 |
 | I15 | Store listings and screenshots; the app is free, so no price or trial (owner decision) | Business | High | Medium | 4 |
@@ -192,7 +192,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I17 | "Next step or break" choice after the daily goal, with short brain-break games (built: all six games; `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
 | I18 | Android app: add the Capacitor Android platform to the same `www` page, build and publish on Google Play (needs Android Studio and a Play developer account) | Business | High | Medium | 3 |
 | I21 | App voice (F23, built): make the files once with a generated voice (`scripts/voice.py`), teacher listening check, later replace with a teacher's recordings | Learning | High | Low | 3 |
-| I20 | Voice recording (built, hidden for the first release): test on real phones, then switch `REC_ON` on | Learning | Medium | Low | after release |
+| I20 | Voice recording (built, taken out of the first release): test on real phones, then switch `REC_ON` on | Learning | Medium | Low | after release |
 | I19 | Brain breaks say colour and shape names in Arabic (teacher-reviewed names, recorded or synthetic voice, a parent switch) | Learning | Medium | Low | 2 |
 
 ## 5. Implementation plans per feature
@@ -206,7 +206,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F3 Word building | Tiles are placed in order from the word list. | 1. Add syllable tiles for long words. 2. Show the word's picture first. | Words in the list are not teacher-reviewed |
 | F4 Harakat | A table of letters with each mark drives the syllable and the challenge. | 1. Add a sukoon and shadda practice board. 2. Record real syllable audio, not synthetic speech. | Synthetic voices mispronounce some marks |
 | F5 Speech | The browser reads text aloud and listens for the answer. Normalisation removes marks before comparing. | 1. Add the native speech plugin on iOS. 2. Keep the skip path so no step ever blocks. 3. Log per-letter recognition failures on the device. | iOS web views have no speech recognition |
-| F6 Recording | Hidden for the first release (`REC_ON=false`); when on, the recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Test on real iPhones and Android phones, then switch it on (I20). 2. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
+| F6 Recording | Not in the first release (`REC_ON=false`, the UI sits in an inactive template); when on, the recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Test on real iPhones and Android phones, then switch it on (I20). 2. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
 | F7 Level rules | The required steps are a function of the letter. A letter is mastered when all are flagged. | 1. Move the rules into one table that the dashboard also reads. 2. Add a parent override to mark a letter mastered. | Hidden rules confuse parents |
 | F8 Advanced | Forms use joining characters. Ladders and sentences are data lists. | 1. Add more sentences by theme. 2. Add reading of a word in all four forms. | Shaping differs by font |
 | F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. | 1. Add 15 more stories. 2. Move stories to a data file reviewed by a teacher. 3. Add read-aloud highlighting. | Content volume and review time |
@@ -242,7 +242,7 @@ Every requirement in section 2 maps to at least one automated check, 129 in tota
 | --- | --- | --- | --- |
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
 | B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
-| C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording hidden |
+| C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording not in the page |
 | D Advanced, stories, words | D01 to D13 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
@@ -262,7 +262,6 @@ Every requirement in section 2 maps to at least one automated check, 129 in tota
 **Manual checklist for a real iPhone**
 
 - [ ] The Arabic voice reads letters, syllables with marks, and tanween clearly
-- [ ] Recording your own voice saves and plays back
 - [ ] Tracing with a finger feels natural, and the out-of-bounds reset is not too strict
 - [ ] The hold-the-sound game timing suits a child's press
 - [ ] Falling Letters speed is fair at levels 1, 5 and 10
@@ -273,7 +272,7 @@ Every requirement in section 2 maps to at least one automated check, 129 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; with recording taken out of the page (C12 updated), Vercel hosting and the two-language privacy page, 129 of 129 again, plus 5 of 5 web-host checks; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
@@ -340,7 +339,7 @@ The biggest open risk is content accuracy, not code: every Arabic word, vowel ma
 | Risk | Effect | Mitigation |
 | --- | --- | --- |
 | Arabic content not reviewed | A child learns a wrong mark or rule | Teacher review before any pilot (gate 1) |
-| Behaviour on a real iPhone unknown | Speech, recording or tracing may feel different | Run the manual checklist in section 6 |
+| Behaviour on a real iPhone unknown | Speech or tracing may feel different | Run the manual checklist in section 6 |
 | Religious content in Level 3 | Errors are sensitive for families | Review by a qualified Quran teacher |
 | Children's privacy rules | Store rejection or legal exposure | Drafts written; a lawyer reviews them, especially speech recognition, and the owner hosts the policy |
 | Coins and prizes | Rewards can pull attention from learning | Daily coin cap; review after the pilot |

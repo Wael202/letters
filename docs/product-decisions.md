@@ -15,6 +15,10 @@ The owner's decisions made while building the prototype, so future work keeps th
   the code stays behind `REC_ON=false` and returns in a later release (I20). Saved clips are not played while it is off.
 - Spoken colour and shape names in the brain breaks: yes, added to the roadmap (I19); the Arabic names need teacher review.
 
+- Web hosting: Vercel (owner, 19 Dec 2026). The privacy policy is published in Arabic and English at `/privacy`
+  next to the web app. The Arabic policy is for parents and does not carry full vowel marks (the rule is for children's content).
+  No analytics or toolbar at the host; strict security headers in `vercel.json` (`docs/hosting-plan.md`).
+
 ## Content rules (decided by the owner)
 
 | Decision | Where in the code |

@@ -144,7 +144,8 @@ def main():
             d = os.path.join(os.path.dirname(os.path.abspath(HTML)), 'harf-friends-pwa')
             sw = open(os.path.join(d, 'sw.js'), encoding='utf8').read()
             files = [f for f in os.listdir(d) if f not in ('sw.js', 'README.txt') and not f.startswith('icon-512-mask')]
-            miss = [f for f in files if f not in sw and not (f == 'index.html' and './' in sw)]
+            # pages are cached by their clean address (vercel.json cleanUrls): privacy.html as ./privacy
+            miss = [f for f in files if f not in sw and not (f == 'index.html' and './' in sw) and not (f.endswith('.html') and "'./%s'" % f[:-5] in sw)]
             return len(miss) == 0, 'missing from cache: %s' % miss
 
         @check('A09', 'F16.2', 'iOS project page equals the web-app page')
@@ -154,10 +155,11 @@ def main():
             c = open(os.path.join(d, 'harf-friends-ios', 'www', 'index.html'), encoding='utf8').read()
             return a == c
 
-        @check('A10', 'F16.1', 'Web-app bundle page differs from source only by manifest and service worker lines')
+        @check('A10', 'F16.1', 'Web-app bundle page differs from source only by manifest and service worker lines (and the filled-in voice list)')
         def _():
             d = os.path.dirname(os.path.abspath(HTML))
-            a = open(os.path.join(d, 'harf-friends-pwa', 'index.html'), encoding='utf8').read().split('\n')
+            # the build fills in the voice-file list (VKEYS); compare with that list emptied again
+            a = re.sub(r"const VKEYS='[^']*'/\*VKEYS\*/", "const VKEYS=''/*VKEYS*/", open(os.path.join(d, 'harf-friends-pwa', 'index.html'), encoding='utf8').read()).split('\n')
             s = html_text.split('\n')
             extra = [l for l in a if l not in s]
             missing = [l for l in s if l not in a]
@@ -396,13 +398,13 @@ def main():
             pn.click('#mic'); pn.wait_for_timeout(200)
             return ev(pn, "P.nomic") is True and len(pn.__errs) == 0
 
-        @check('C12', 'F6.3', 'Voice recording is hidden for the first release: no 🎙️ button, saved clips are not played')
+        @check('C12', 'F6.3', 'Voice recording is not in the first release: no 🎙️ button or «سجّل صوتك» sheet in the page or its text, saved clips are not played')
         def _():
             pr = new_page(b)
-            r = ev(pr, "(()=>{const a=document.getElementById('aud');const vis=!a.hidden&&a.offsetWidth>0;clips.set('بَاب',{url:'blob:x'});window.__spoken.length=0;speak('بَاب');const tts=window.__spoken.includes('بَاب');clips.delete('بَاب');return {REC_ON,vis,tts,sheet:document.getElementById('sheet').hidden}})()")
+            r = ev(pr, "(()=>{const txt=document.body.innerText;clips.set('بَاب',{url:'blob:x'});window.__spoken.length=0;speak('بَاب');const tts=window.__spoken.includes('بَاب');clips.delete('بَاب');return {REC_ON,aud:!!document.getElementById('aud'),sheet:!!document.getElementById('sheet'),words:/سجّل صوتك/.test(txt),tts}})()")
             CUR['page'], CUR['errs'] = pg, pg.__errs
             pr.context.close()
-            return r == {'REC_ON': False, 'vis': False, 'tts': True, 'sheet': True}, r
+            return r == {'REC_ON': False, 'aud': False, 'sheet': False, 'words': False, 'tts': True}, r
 
         @check('C10', 'F6.1', 'Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice')
         def _():

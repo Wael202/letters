@@ -1,20 +1,20 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 129 checks, 129 pass, 0 fail, 396 s.
+Last full run: 19 Dec 2026, Chromium headless, 129 checks, 129 pass, 0 fail, 395 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 220 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 221 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 16 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
 | A08 | N3 | Service worker cache lists every file of the web-app bundle | PASS | missing from cache: [] |
 | A09 | F16.2 | iOS project page equals the web-app page | PASS |  |
-| A10 | F16.1 | Web-app bundle page differs from source only by manifest and service worker lines | PASS | 3 extra lines, 0 source lines missing (bundle out of date) |
+| A10 | F16.1 | Web-app bundle page differs from source only by manifest and service worker lines (and the filled-in voice list) | PASS | 3 extra lines, 0 source lines missing (bundle out of date) |
 | A11 | N7 | No horizontal scroll at 360 px in all main screens | PASS |  |
 | A12 | N7 | No horizontal scroll at 390 px in all main screens | PASS |  |
 | A13 | N7 | No horizontal scroll at 430 px in all main screens | PASS |  |
@@ -45,7 +45,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | C07 | F5.3 | Pronunciation: a wrong answer shows what was heard and does not flag | PASS |  |
 | C08 | F5.2 | Microphone refused: step is skipped, never blocks | PASS | [True, True] |
 | C09 | F5.2 | No speech engine: app shows a message and keeps working | PASS |  |
-| C12 | F6.3 | Voice recording is hidden for the first release: no 🎙️ button, saved clips are not played | PASS | {'REC_ON': False, 'vis': False, 'tts': True, 'sheet': True} |
+| C12 | F6.3 | Voice recording is not in the first release: no 🎙️ button or «سجّل صوتك» sheet in the page or its text, saved clips are not played | PASS | {'REC_ON': False, 'aud': False, 'sheet': False, 'words': False, 'tts': True} |
 | C10 | F6.1 | Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice | PASS | 1 clip(s) saved |
 | C11 | F6.2 | Blocked microphone gives a clear message instead of failing silently | PASS | إذن الميكروفون مرفوض. اسمح بالميكروفون من إعدادات المتصفح له |
 | D01 | F8.1 | Letter forms: non-joining letters show isolated and end forms only | PASS |  |

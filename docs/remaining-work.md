@@ -28,10 +28,12 @@ Decided on 19 Dec 2026: free on iOS, Android and the web; a pilot with 3 familie
 no 15-minute break offer; spoken colour and shape names added to the roadmap (I19). Still open:
 
 - The marketing plan.
-- Store texts and screenshots, and a hosted web address for the web app and the privacy policy.
+- Store texts and screenshots.
+- Web hosting on Vercel: ready in the repository (`vercel.json`, `/privacy` in Arabic and English); the owner
+  creates the Vercel project, fills in the policy's contact details and checks Vercel's plan terms (`docs/hosting-plan.md`).
 - I21 app voice: Google approved, voice Kore chosen, 7 of 1,166 files made on 19 Dec 2026. Google's daily limit is 100
   requests, so the rest takes about 12 days unless Google raises the limit; then a teacher listens to them (`docs/voice-plan.md`).
-- I20: voice recording is hidden; test it on real phones before switching `REC_ON` on.
+- I20 (later release): voice recording is out of the first release; its code waits in an inactive template. Test it on real phones before switching `REC_ON` on.
 - I19: the Arabic colour and shape names to use (then it can be built).
 
 ## Not built on purpose
@@ -39,4 +41,3 @@ no 15-minute break offer; spoken colour and shape names added to the roadmap (I1
 - I4 Split the file into modules: it conflicts with the rule to keep the app in one offline file. The test suite already runs on every change.
 - I16 Opt-in usage counts: they need a server, and the app makes no network calls.
 - Push notifications: no server; the reminder is a calendar file instead.
-- Voice recordings are not part of the backup file.

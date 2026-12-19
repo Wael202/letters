@@ -201,7 +201,7 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </head>
 <body>
 <div class="app">
-<div class="top"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1><button class="btn alt" id="aud" hidden style="padding:8px 12px;font-size:14px">🎙️ صوتي</button></div>
+<div class="top" id="apptop"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1></div>
 <div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <button class="goal rvb" id="rvb" hidden></button>
@@ -285,14 +285,15 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </section>
 </div>
 
-<div id="sheet" hidden><div class="sin">
+<!-- Voice recording (I20) is not in the first release: its button and sheet live in this inert template and are added only when REC_ON is true. -->
+<template id="rectpl"><button class="btn alt" id="aud" hidden style="padding:8px 12px;font-size:14px">🎙️ صوتي</button><div id="sheet" hidden><div class="sin">
 <div class="top"><h1>سجّل صوتك<small>Record your own voice</small></h1><button class="btn alt" id="sclose" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>
 <div class="say">اضغط ● وانطق (حتى 4 ثوانٍ)، وسيسمع الطفل صوتك بدل الصوت الآلي. تُحفظ التسجيلات على هذا الجهاز فقط.</div>
 <div class="tabs"><button id="sl" aria-selected="true">الحروف</button><button id="sw" aria-selected="false">الكلمات</button><button id="ssy" aria-selected="false">المقاطع</button><button id="ssr" aria-selected="false">قراءة</button><button id="ssn" aria-selected="false">الجمل</button></div>
 <div class="say" id="scount"></div><div class="say" id="smsg" style="color:#e5484d"></div>
 <div id="slist"></div>
 <div id="sbar"><button class="btn" id="srec">●</button><button class="btn alt" id="sskip">تخطَّ ›</button></div>
-</div></div>
+</div></div></template>
 <canvas id="fx"></canvas><div id="toast" role="status" aria-live="polite"></div><div id="ov" hidden role="dialog" aria-modal="true"><div class="sin" id="ovc" tabindex="-1"></div></div>
 <script>
 const LET=[
@@ -367,8 +368,9 @@ function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا �
  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
 
 /* ---------- APP VOICE: audio files made once by scripts/voice.py, played offline; device voice is the fallback ---------- */
-/* VKEYS lists the files that exist (filled in by scripts/build.py from voice/manifest.json; empty in the source file). */
-const VKEYS=''/*VKEYS*/,VSET=new Set(VKEYS?VKEYS.split(' '):[]);
+/* VKEYS lists the files that exist as key.fingerprint (filled in by scripts/build.py from voice/manifest.json; empty in the source file).
+   The fingerprint goes into the file address, so a remade file is fetched again while unchanged files stay cached. */
+const VKEYS=''/*VKEYS*/,VVER=new Map(VKEYS?VKEYS.split(' ').map(x=>x.split('.')):[]),VSET=new Set(VVER.keys());
 function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x01000193^0x9e3779b9;
  for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x01000193)+0x7f4a7c15>>>0}
  return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
@@ -388,7 +390,7 @@ function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String
  return [...o].map(([k,t])=>({k,t}))}
 function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);return false}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- const a=new Audio('voice/'+k+'.mp3');curA=a;a.play().catch(()=>{if(curA===a)tts(t)});return true}
+ const a=new Audio('voice/'+k+'.mp3'+(VVER.get(k)?'?v='+VVER.get(k):''));curA=a;a.play().catch(()=>{if(curA===a)tts(t)});return true}
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
@@ -405,7 +407,10 @@ function delClip(k){clips.delete(k);try{if(db)db.transaction('c','readwrite').ob
 /* Voice recording is off for the first release (owner, 19 Dec 2026): it could not be tested on the web.
    REC_ON=true shows the 🎙️ button again and lets saved clips replace the synthetic voice. Roadmap I20. */
 let REC_ON=false;
-function recUi(){$('aud').hidden=!REC_ON;if(!REC_ON)$('sheet').hidden=true}
+function recUi(){
+ if(!REC_ON){const s=$('sheet'),a=$('aud');if(s)s.hidden=true;if(a)a.hidden=true;return}
+ if(!$('sheet')){const t=$('rectpl').content.cloneNode(true),a=t.querySelector('#aud');a.hidden=false;$('apptop').appendChild(a);document.body.insertBefore(t,$('fx'));recWire();if(!clips.size)loadClips()}
+ $('aud').hidden=false}
 async function record(k,btn,done){
  if(rec){try{rec.stop()}catch(e){rec=null}return}
  const m=$('smsg');m.textContent='';const fail=t=>{m.textContent=t;try{m.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}toast('⚠️ تعذّر التسجيل — اقرأ الرسالة الحمراء')};const inFr=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -462,9 +467,9 @@ function sheetDraw(go){
  $('sskip').onclick=()=>{tgt=(tgt+1)%items.length;sheetDraw(true)};
  if(go){const c=el.querySelector('.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
 }
-$('aud').onclick=()=>{if(!REC_ON)return;$('sheet').hidden=false;sheetDraw()};
+function recWire(){$('aud').onclick=()=>{if(!REC_ON)return;$('sheet').hidden=false;sheetDraw()};
 $('sclose').onclick=()=>{if(rec)rec.stop();$('sheet').hidden=true};
-$('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()};
+$('sl').onclick=()=>{sw='l';sheetDraw()};$('sw').onclick=()=>{sw='w';sheetDraw()};$('ssy').onclick=()=>{sw='s';sheetDraw()};$('ssn').onclick=()=>{sw='n';sheetDraw()};$('ssr').onclick=()=>{sw='r';sheetDraw()}}
 
 /* ---------- REWARDS & DAILY HABIT ---------- */
 /* ---------- PROFILES: up to 3 children on this device, each with their own progress ---------- */
@@ -1249,8 +1254,9 @@ function privacy(back){
  ov('<div class="top"><h1>🔒 الخصوصية<small>للأهل</small></h1><button class="btn alt" id="pvx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="رجوع">‹ رجوع</button></div>'
  +'<div class="say" style="text-align:start;line-height:1.8">'
  +'• لا حساب، ولا إعلانات، ولا تحليلات، ولا روابط خارجية، ولا مشتريات.<br>'
- +'• كل ما يحفظه التطبيق يبقى على هذا الجهاز: اسم الطفل وصورته الرمزية، وتقدّمه، والإعدادات، والتسجيلات الصوتية إن سجّلتموها. لا يصلنا منه شيء.<br>'
+ +'• كل ما يحفظه التطبيق يبقى على هذا الجهاز: اسم الطفل وصورته الرمزية، وتقدّمه، والإعدادات. لا يصلنا منه شيء.<br>'
  +'• عند الضغط على «انطق» يستمع ميكروفون الجهاز عبر خدمة التعرّف على الكلام في الهاتف أو المتصفح، وقد تعالج هذه الخدمة الصوت على خوادم الشركة المزوّدة (مثل Apple أو Google). النطق اختياري.<br>'
+ +'• صوت القراءة ملفات صوتية مدمجة في التطبيق، تعمل دون إنترنت.<br>'
  +'• لا يخرج شيء إلا إذا اخترتم ذلك: مشاركة التقرير، أو حفظ نسخة احتياطية، أو ملف التذكير.<br>'
  +'• لحذف بيانات طفل: الأطفال ← ✏️ ← حذف. لحذف كل شيء: احذفوا التطبيق أو بيانات الموقع من إعدادات المتصفح.'
  +'</div>');$('pvx').onclick=back}
@@ -1283,7 +1289,7 @@ function bkOpen(back){const i=document.createElement('input');i.type='file';i.ac
   f.text().then(t=>{const err=bkCheck(t);if(err)return ov('<div class="big">⚠️</div><div class="say" style="text-align:center">'+esc(err)+'</div><div class="say" style="text-align:center">لم يتغيّر شيء.</div><div class="row"><button class="btn" id="ovx">حسنًا</button></div>');
    const o=JSON.parse(t),when=new Date(o.at).toLocaleDateString('ar');
    ov('<div class="top"><h1>📂 استرجاع نسخة<small>للأهل فقط</small></h1></div><div class="say">نسخة بتاريخ '+esc(when==='Invalid Date'?'غير معروف':when)+' فيها: '+o.profiles.list.map(p=>esc(p.av+' '+p.name)).join('، ')+'</div>'
-    +'<div class="say">⚠️ سيحلّ هذا محلّ تقدّم كل الأطفال على هذا الجهاز. التسجيلات الصوتية تبقى كما هي.</div><div class="row"><button class="btn" id="bkyes">نعم، استرجع</button><button class="btn alt" id="bkno">إلغاء</button></div>');
+    +'<div class="say">⚠️ سيحلّ هذا محلّ تقدّم كل الأطفال على هذا الجهاز.</div><div class="row"><button class="btn" id="bkyes">نعم، استرجع</button><button class="btn alt" id="bkno">إلغاء</button></div>');
    $('bkyes').onclick=()=>bkApply(o);$('bkno').onclick=back})}
  i.click()}
 /* ---------- PARENT DASHBOARD ---------- */

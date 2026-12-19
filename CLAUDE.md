@@ -7,6 +7,9 @@ for the app itself, no network calls. Treat the child's safety and the accuracy 
 - Edit only `harf-friends.html`. Never edit `harf-friends-pwa/index.html` or `harf-friends-ios/www/index.html` by hand:
   run `python3 scripts/build.py` after every change (it also bumps the service-worker cache, which installed apps need).
 - After any change run `python3 tests/letter_friends_tests.py harf-friends.html`. It must report `fail: 0`.
+  After changing `vercel.json`, `harf-friends-pwa/sw.js` or the voice files, also run `python3 tests/web_host_check.py`.
+- The privacy policy has two sources, `docs/privacy-policy.md` and `docs/privacy-policy.ar.md`; keep them in step
+  (the build makes `harf-friends-pwa/privacy.html`).
   Add or update a check in the same group when you add or change a feature.
 
 ## Plans and decisions
