@@ -31,6 +31,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Noorani order: madd first (ا و ي and all together), then tanween, shadda, leen, qalqalah. Each chapter: lesson plus 3 games.
 - Games: Word Blocks (colour-coded letters that pop), Falling Letters (with a freeze, taps work while frozen), Odd One Out (letters with shadda, tanween, other marks and forms to make it harder). Higher levels were made harder on request.
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
+- Progress backup (19 Dec 2026): in the parent dashboard; one file for all children; restore replaces everything after a confirmation;
+  voice recordings are not included. Files with `<`, `>` or unexpected fields are refused.
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.

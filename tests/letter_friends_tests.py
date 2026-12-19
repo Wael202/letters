@@ -596,6 +596,52 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true")
             return words and sched and dashok, [words, sched, dashok]
 
+        # ---- progress backup (F20)
+        @check('E15', 'F20.1', 'Backup: the dashboard saves one file with every child and their progress, and shows the date')
+        def _():
+            pb = new_page(b)
+            ev(pb, "P.xp=123;P.coins=45;save();PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();localStorage.setItem('harf-v1:p2',JSON.stringify({xp:9,coins:1}));pgOk=Date.now();dash()")
+            with pb.expect_download() as di:
+                pb.click('#bks')
+            path = os.path.join(OUT, 'backup-test.json'); di.value.save_as(path)
+            o = json.load(open(path, encoding='utf8')); os.remove(path)
+            ok = o['app'] == 'harf-friends' and [p['id'] for p in o['profiles']['list']] == ['p1', 'p2'] and o['data']['p1']['xp'] == 123 and o['data']['p2']['xp'] == 9
+            shown = ev(pb, "document.getElementById('bkst').textContent.includes(today())")
+            CUR['bkfile'] = json.dumps(o, ensure_ascii=False)
+            errs = list(pb.__errs); pb.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return ok and shown and not errs, [ok, shown, errs[:2]]
+
+        @check('E16', 'F20.2', 'Restore: a valid file asks first, then replaces every child and their progress')
+        def _():
+            pr = new_page(b)
+            path = os.path.join(OUT, 'backup-test.json'); open(path, 'w', encoding='utf8').write(CUR.get('bkfile', '{}'))
+            ev(pr, "P.xp=1;save();pgOk=Date.now();dash()")
+            with pr.expect_file_chooser() as fc:
+                pr.click('#bkr')
+            fc.value.set_files(path); pr.wait_for_timeout(300)
+            asks = 'سيحلّ هذا محلّ' in ev(pr, "document.getElementById('ovc').innerText") and ev(pr, "P.xp") == 1
+            ev(pr, "document.getElementById('bkno').click()")
+            with pr.expect_file_chooser() as fc:
+                pr.click('#bkr')
+            fc.value.set_files(path); pr.wait_for_timeout(300)
+            with pr.expect_navigation():
+                pr.click('#bkyes')
+            pr.wait_for_timeout(400)
+            got = ev(pr, "[P.xp,P.coins,PR.list.map(p=>p.name).join(','),JSON.parse(localStorage.getItem('harf-v1:p2')).xp]")
+            os.remove(path); errs = list(pr.__errs); pr.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return asks and got == [123, 45, 'طفل ١,سارة', 9] and not errs, [asks, got, errs[:2]]
+
+        @check('E17', 'F20.3', 'Restore refuses broken, foreign, oversized or unsafe files and changes nothing')
+        def _():
+            r = ev(pg, """()=>{const ok={app:'harf-friends',v:1,at:'2026-12-19',profiles:{list:[{id:'p1',name:'a',av:'🦁'}],active:'p1'},data:{p1:{xp:1}}};
+               const m=f=>{const o=JSON.parse(JSON.stringify(ok));f(o);return JSON.stringify(o)};
+               return [bkCheck(JSON.stringify(ok)),bkCheck('{bad'),bkCheck(m(o=>o.app='other')),bkCheck(m(o=>o.profiles.list=[1,2,3,4].map(i=>({id:'p'+i,name:'a',av:'x'})))),
+                 bkCheck(m(o=>o.profiles.list[0].av='<img src=x>')),bkCheck(m(o=>o.profiles.list[0].id='a b')),bkCheck(m(o=>o.data.p1=[1])),bkCheck(JSON.stringify(ok).replace('"xp":1','"__proto__":{"x":1}')),
+                 bkCheck(m(o=>o.data.p1.pad='x'.repeat(2100000))),bkCheck(m(o=>o.profiles.list[0].av='"x'))]}""")
+            return r[0] is None and all(isinstance(x, str) and x for x in r[1:]), r
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 

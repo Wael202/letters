@@ -7,7 +7,7 @@ Contents: 1 Scope · 2 Functional requirements · 3 Non-functional requirements 
 
 ## 1. Scope and feature inventory
 
-Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 19 features in four areas: letters, reading, rewards and games, and adult tools.
+Letter Friends is a single-file Arabic learning app for children aged about 4 to 8, delivered as a web page, an installable iPhone web app and a TestFlight project. It has 20 features in four areas: letters, reading, rewards and games, and adult tools.
 
 | ID | Feature | Where in the app | Data kept |
 | --- | --- | --- | --- |
@@ -30,12 +30,13 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
 | F18 | Next step after the daily goal (learn, brain break, rest) and brain-break games | daily chest, goal bar, games tab | breaks per day, game levels, on/off |
 | F19 | Adaptive review of weak and mastered letters and story help words | «مراجعة اليوم» button under the goal bar | per-letter box, due date, mistakes |
+| F20 | Progress backup and restore through a file | parent dashboard | date of the last backup |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call after the page loads.
 
 ## 2. Functional requirements
 
-There are 79 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 82 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -117,6 +118,9 @@ There are 79 requirements, each with an acceptance criterion that a test can che
 | F19.3 | A right pick moves the letter's next review out (1, 3, 7, 14, 30 days); a mistake brings it back today, and a right pick after a mistake brings it back tomorrow | due dates follow the schedule |
 | F19.4 | Mastering a letter schedules its first review tomorrow; a review counts once toward the daily mission | one activity per finished review |
 | F19.5 | The parent dashboard lists the letters with the most mistakes | letters and counts match stored data |
+| F20.1 | The dashboard saves one file with every child's profile and progress | file holds all profiles and their data; the last backup date is shown |
+| F20.2 | Restoring a file asks first, then replaces all children and progress on the device | nothing changes until the parent confirms |
+| F20.3 | Broken, foreign, oversized or unsafe files are refused | a message explains; stored data is unchanged |
 | F18.13 | Bubble breath: 5 slow breaths with a growing and shrinking bubble | starts only on tap; with reduced motion the bubble changes colour, not size |
 
 ## 3. Non-functional requirements
@@ -164,7 +168,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out | Safety | Medium | Low | 3 |
-| I12 | Progress backup and restore through a file | Safety | Medium | Low | 3 |
+| I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
 | I13 | Accessibility: VoiceOver labels, larger text, reduced motion | Safety | Medium | Medium | 3 |
 | I14 | Pilot with a few families and measure what they finish | Business | High | Medium | 4 |
 | I15 | Store listing, screenshots, price and free trial | Business | High | Medium | 4 |
@@ -195,11 +199,12 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F16 Offline and iOS | A service worker caches the page and icons. The iOS project wraps the same page. | 1. Add an automated check that the cache list is complete. 2. Build the iOS project on a Mac and upload to TestFlight. | Cache version not bumped after a change |
 | F18 Next step and brain break | Built: the chest offers learn, brain break or rest; six brain-break games (memory, rule switch, patterns, wait then tap, shadow match, bubble breath), levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Decide on a 15-minute mid-session offer. 2. Teacher review of the new Arabic labels. 3. Check fish speed and drag feel on a real iPhone. | A break can feel like more work if it is too long |
 | F19 Adaptive review | Built: per-letter Leitner boxes (`P.wk`), mistakes from build, speaking and Odd One Out, a daily review of up to 5 items with picture choices, story help words included; the dashboard lists hard letters. | 1. Done: the owner confirmed the schedule and what counts as a mistake. 2. Add harakat and word-reading mistakes. 3. Teacher checks the review words. | Too many reviews can feel like extra homework |
+| F20 Backup | Built: the dashboard writes a JSON file of all profiles and progress (share sheet on phones, download elsewhere) and restores it after strict checks and a confirmation. | 1. Add voice recordings to the backup. 2. Remind parents when the last backup is old. | A restored file replaces newer progress |
 | F17 Layout | Everything is right to left with flexible grids and theme variables. | 1. Test at 360, 390 and 430 px and in landscape. 2. Add larger-text support. | Small phones crop the falling-letters field |
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 110 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 113 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -219,7 +224,7 @@ Every requirement in section 2 maps to at least one automated check, 110 in tota
 | B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
-| E Profiles, rewards, dashboard, review | E01 to E14 | F11 to F13, F19 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
+| E Profiles, rewards, dashboard, review, backup | E01 to E17 | F11 to F13, F19, F20 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout and theme | H01 to H02 | F17 | widths, dark theme |
@@ -246,7 +251,7 @@ Every requirement in section 2 maps to at least one automated check, 110 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

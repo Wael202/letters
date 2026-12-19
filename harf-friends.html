@@ -1162,6 +1162,42 @@ function rvGive(){P.xp+=3;addCoins(1);toast('+3 ⭐ +1 🪙 '+PRAISE[Math.random
 function rvNext(){RV.i++;rvDraw()}
 function rvEnd(){const n=RV.n;RV=null;
  ov('<div class="big">🔁</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت مراجعة اليوم!</div><div class="say" style="text-align:center">راجعت '+n+(n>2&&n<11?' عناصر':' عنصرًا')+'. الحروف التي عرفتها تعود بعد أيام، والصعبة تعود أسرع.</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');reward(5)}
+/* ---------- BACKUP: save every child's progress to one file and restore it (parents only: inside the dashboard, behind gate()) ---------- */
+/* voice recordings (IndexedDB clips) are not in the file */
+const BKV=1,BKMAX=2e6,BKKEY='harf-backup-at';
+function bkData(){save();const data={};
+ PR.list.forEach(p=>{try{const t=localStorage.getItem('harf-v1:'+p.id);data[p.id]=t?JSON.parse(t):{}}catch(e){data[p.id]={}}});
+ return{app:'harf-friends',v:BKV,at:new Date().toISOString(),profiles:{list:PR.list.map(p=>({id:p.id,name:p.name,av:p.av})),active:PR.active},data}}
+function bkSave(after){const name='harf-friends-backup-'+today()+'.json',blob=new Blob([JSON.stringify(bkData())],{type:'application/json'});
+ const ok=()=>{try{localStorage.setItem(BKKEY,today())}catch(e){}toast('💾 حُفظت النسخة الاحتياطية');if(after)after()};
+ try{const f=new File([blob],name,{type:'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(ok).catch(()=>{});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);ok()}
+/* returns an error message, or null when the backup can be restored */
+function bkCheck(txt){if(typeof txt!=='string'||txt.length>BKMAX)return 'الملف كبير جدًا أو غير صالح';
+ if(/[<>]|__proto__|"constructor"|"prototype"/.test(txt))return 'الملف يحتوي على بيانات غير مسموحة';
+ let o;try{o=JSON.parse(txt)}catch(e){return 'هذا ليس ملف نسخة احتياطية صالحًا'}
+ if(!o||o.app!=='harf-friends'||o.v!==BKV)return 'هذا الملف ليس نسخة من أصدقاء الحروف';
+ const L=o.profiles&&o.profiles.list;if(!Array.isArray(L)||L.length<1||L.length>3)return 'عدد الأطفال في الملف غير صالح';
+ const ids=new Set();for(const p of L){if(!p||typeof p.id!=='string'||!/^[A-Za-z0-9_-]{1,24}$/.test(p.id)||ids.has(p.id))return 'بيانات طفل غير صالحة';ids.add(p.id);
+  if(typeof p.name!=='string'||!p.name.trim()||p.name.length>40||typeof p.av!=='string'||!p.av||p.av.length>16||/["&']/.test(p.av))return 'بيانات طفل غير صالحة'}
+ if(!o.data||typeof o.data!=='object'||Array.isArray(o.data))return 'لا توجد بيانات تقدّم في الملف';
+ for(const id of ids){const d=o.data[id];if(d!=null&&(typeof d!=='object'||Array.isArray(d)))return 'بيانات تقدّم غير صالحة'}
+ return null}
+function bkApply(o){const L=o.profiles.list.map(p=>({id:p.id,name:p.name.trim().slice(0,40),av:p.av}));
+ try{PR.list.forEach(p=>localStorage.removeItem('harf-v1:'+p.id));
+  L.forEach(p=>localStorage.setItem('harf-v1:'+p.id,JSON.stringify(o.data[p.id]||{})));
+  PR={list:L,active:L.some(p=>p.id===o.profiles.active)?o.profiles.active:L[0].id};savePR()}catch(e){toast('تعذّر الحفظ على هذا الجهاز');return false}
+ location.reload();return true}
+function bkOpen(back){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.id='bkin';i.hidden=true;document.body.appendChild(i);
+ i.onchange=()=>{const f=i.files&&i.files[0];i.remove();if(!f)return;if(f.size>BKMAX)return toast('الملف كبير جدًا');
+  f.text().then(t=>{const err=bkCheck(t);if(err)return ov('<div class="big">⚠️</div><div class="say" style="text-align:center">'+esc(err)+'</div><div class="say" style="text-align:center">لم يتغيّر شيء.</div><div class="row"><button class="btn" id="ovx">حسنًا</button></div>');
+   const o=JSON.parse(t),when=new Date(o.at).toLocaleDateString('ar');
+   ov('<div class="top"><h1>📂 استرجاع نسخة<small>للأهل فقط</small></h1></div><div class="say">نسخة بتاريخ '+esc(when==='Invalid Date'?'غير معروف':when)+' فيها: '+o.profiles.list.map(p=>esc(p.av+' '+p.name)).join('، ')+'</div>'
+    +'<div class="say">⚠️ سيحلّ هذا محلّ تقدّم كل الأطفال على هذا الجهاز. التسجيلات الصوتية تبقى كما هي.</div><div class="row"><button class="btn" id="bkyes">نعم، استرجع</button><button class="btn alt" id="bkno">إلغاء</button></div>');
+   $('bkyes').onclick=()=>bkApply(o);$('bkno').onclick=back})}
+ i.click()}
 /* ---------- PARENT DASHBOARD ---------- */
 let pgOk=0;
 function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[],xp:0,stk:[],reads:{},help:{},nomic:false};try{const t=localStorage.getItem('harf-v1:'+id);if(t)d=Object.assign(d,JSON.parse(t))}catch(e){}return d}
@@ -1201,11 +1237,14 @@ function dash(sel){
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ {let la=null;try{la=localStorage.getItem(BKKEY)}catch(e){}
+  h+='<div class="dh">💾 نسخة احتياطية <small style="font-weight:400;opacity:.7">(كل الأطفال على هذا الجهاز)</small></div><div class="say" id="bkst">'+(la?'آخر نسخة: '+esc(la):'لم تُحفظ نسخة بعد. احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع.')+' التسجيلات الصوتية لا تُحفظ في النسخة.</div><div class="row"><button class="btn alt" id="bks">💾 احفظ نسخة</button><button class="btn alt" id="bkr">📂 استرجع نسخة</button></div>'}
  ov(h);
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
  $('dbb').onclick=()=>{if(sel===PR.active){bbInit().on=!P.bb.on;save();hud()}else{d.bb=Object.assign(d.bb||{},{on:!bd.on});try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ $('bks').onclick=()=>bkSave(()=>dash(sel));$('bkr').onclick=()=>bkOpen(()=>dash(sel));
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
 $('cpr').onclick=profiles;
 $('cx').onclick=shop;$('cs').onclick=$('cp').onclick=pals;
