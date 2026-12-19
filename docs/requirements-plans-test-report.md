@@ -164,7 +164,7 @@ The owner set the first release for 3 to 5 weeks from 19 Dec 2026, free, on iOS,
 
 | Phase | Weeks | Contents | Gate at the end |
 | --- | --- | --- | --- |
-| 1 Prove it | 1 | Fix test defects; teacher reviews words; test on a real iPhone; native speech plugin | Gate 1: teacher sign-off and no critical bugs |
+| 1 Prove it | 1 | Teacher reviews words and the app voice; test on a real iPhone; native speech plugin (test defects fixed) | Gate 1: teacher sign-off and no critical bugs |
 | 2 Teach and retain | built | Adaptive review loop; daily challenge game; weekly goal and reminder; Noorani noon and lam; spoken colour and shape names (I19) | Gate 2: pilot children finish a letter level |
 | 3 Safe to ship | 2 to 3 | Privacy policy (legal review, hosting); kids category checks; progress backup and accessibility (built); Android build (I18) | Gate 3: policy and checks done and signed off |
 | 4 Launch | 3 to 5 | Pilot with 3 families; store listings on the App Store and Google Play (free); web release | First release |

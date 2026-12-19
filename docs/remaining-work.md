@@ -29,8 +29,8 @@ no 15-minute break offer; spoken colour and shape names added to the roadmap (I1
 
 - The marketing plan.
 - Store texts and screenshots, and a hosted web address for the web app and the privacy policy.
-- I21 app voice: the owner approves Google text-to-speech and provides an API key; then make the files, pick the voice
-  and have a teacher listen to them (`docs/voice-plan.md`).
+- I21 app voice: Google approved, voice Kore chosen, 7 of 1,166 files made on 19 Dec 2026. Google's daily limit is 100
+  requests, so the rest takes about 12 days unless Google raises the limit; then a teacher listens to them (`docs/voice-plan.md`).
 - I20: voice recording is hidden; test it on real phones before switching `REC_ON` on.
 - I19: the Arabic colour and shape names to use (then it can be built).
 
