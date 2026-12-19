@@ -39,6 +39,9 @@ The owner's decisions made while building the prototype, so future work keeps th
   voice recordings are not included. Files with `<`, `>` or unexpected fields are refused.
 - Parent PIN (19 Dec 2026): optional 4-digit PIN set in the dashboard replaces the sum; 3 wrong answers lock the gate for 1 minute;
   "forgot PIN" asks a two-digit multiplication and removes the PIN. The PIN is stored hashed, which keeps it from a child's eyes, not from an attacker.
+- Weekly goal (19 Dec 2026, for the owner to confirm): days with the daily mission done in the last 7; default 4, parent sets 3 to 7;
+  15 coins once in any 7 days. Reminder: a calendar file with a daily alarm at a time the parent picks (default 17:00); the app
+  itself sends no notifications because it has no server.
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.

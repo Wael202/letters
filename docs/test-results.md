@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 116 checks, 116 pass, 0 fail, 324 s.
+Last full run: 19 Dec 2026, Chromium headless, 119 checks, 119 pass, 0 fail, 326 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 206 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 210 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 14 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -78,6 +78,9 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E17 | F20.3 | Restore refuses broken, foreign, oversized or unsafe files and changes nothing | PASS | [None, 'هذا ليس ملف نسخة احتياطية صالحًا', 'هذا الملف ليس نسخة من أصدقاء الحروف', 'عدد الأطفال في الملف غير صالح', 'الملف يحتوي على بيانات غير مسموحة', 'بيانات طفل غير صالحة', 'بيانات تقدّم غير صالحة', 'الملف يحتوي على بيانات غير مسموحة', 'الملف كبير جدًا أو غير صالح', 'بيانات طفل غير صالحة'] |
 | E18 | F21.1 | Parent gate: 3 wrong answers lock it for a minute, even the right answer; it opens again after the minute | PASS | [True, True, True] |
 | E19 | F21.2 | Parent PIN: set in the dashboard, then asked instead of the sum; wrong PIN stays shut; "forgot PIN" removes it after a two-digit sum | PASS | [True, True, True, True, True, True, True] |
+| E20 | F22.1 | Weekly goal: counts days with the mission done in the last 7; reaching it gives 15 coins once in a week | PASS | [True, [4, 20], False, True] |
+| E21 | F22.2 | The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page | PASS | [7, 3, True] |
+| E22 | F22.3 | Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time | PASS | [True, '18:30'] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |

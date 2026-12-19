@@ -690,6 +690,44 @@ def main():
             ev(pg, "localStorage.removeItem('harf-gate');document.getElementById('ov').hidden=true")
             return mismatch and hidden and asks and shut and opened and two and removed, [mismatch, hidden, asks, shut, opened, two, removed]
 
+        # ---- weekly goal and reminder (F22)
+        @check('E20', 'F22.1', 'Weekly goal: counts days with the mission done in the last 7; reaching it gives 15 coins once in a week')
+        def _():
+            ev(pg, "document.getElementById('ov').hidden=true;P.wg={n:4,r:''};P.days={};for(let i=1;i<4;i++)P.days[dk(i)]=5;P.coins=0;for(let i=0;i<5;i++)reward(1)")
+            pg.wait_for_timeout(1400)
+            shown = 'أكملت هدف الأسبوع' in ev(pg, "document.getElementById('ovc').innerText")
+            c1 = ev(pg, "[wgDays(P),P.coins]")
+            again = ev(pg, "wgCheck()")
+            ev(pg, "P.wg.r=dk(7)")
+            later = ev(pg, "wgCheck()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return shown and c1 == [4, 20] and again is False and later is True, [shown, c1, again, later]
+
+        @check('E21', 'F22.2', 'The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page')
+        def _():
+            ev(pg, "P.wg={n:4,r:''};pgOk=Date.now();dash()")
+            for _i in range(6): pg.click('#wgp')
+            hi = ev(pg, "P.wg.n")
+            for _i in range(6): pg.click('#wgm')
+            lo = ev(pg, "P.wg.n")
+            ev(pg, "pals()")
+            child = 'هدف الأسبوع' in ev(pg, "document.getElementById('ovc').innerText")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return hi == 7 and lo == 3 and child, [hi, lo, child]
+
+        @check('E22', 'F22.3', 'Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time')
+        def _():
+            ev(pg, "pgOk=Date.now();dash()")
+            pg.fill('#rmt', '18:30')
+            with pg.expect_download() as di:
+                pg.click('#rms')
+            path = os.path.join(OUT, 'reminder-test.ics'); di.value.save_as(path)
+            t = open(path, encoding='utf8', newline='').read(); os.remove(path)
+            ok = all(x in t for x in ('BEGIN:VCALENDAR', 'RRULE:FREQ=DAILY', 'T183000', 'BEGIN:VALARM', 'END:VCALENDAR')) and '\r\n' in t
+            bad = ev(pg, "(()=>{rmSave('25:99');return localStorage.getItem('harf-remind')})()")
+            ev(pg, "document.getElementById('ov').hidden=true")
+            return ok and bad == '18:30', [ok, bad]
+
         # ------------------------------------------------------------------ F: Noorani
         pg = new_page(b)
 

@@ -475,10 +475,10 @@ function ov(h){$('ovc').innerHTML=h;$('ov').hidden=false;const x=$('ovx');if(x)x
 function reward(xp,pal,nc){const k=today(),b=P.days[k]||0,cn=nc?0:Math.max(1,Math.round(xp/3));P.days[k]=b+1;P.xp+=xp;P.coins=(P.coins||0)+cn;save();hud();
  toast(pal?'🐾 صديق جديد: '+LET.find(l=>l.ch===pal).name:'+'+xp+' ⭐'+(cn?' +'+cn+' 🪙 ':' ')+PRAISE[Math.random()*PRAISE.length|0]);
  const goal=b+1===GOAL;confetti(goal?140:pal?80:30);chime(goal||pal?2:1);if(goal)setTimeout(chest,1100)}
-function chest(){const s=STICK[P.chests%STICK.length];P.chests++;P.stk.push(s);save();
- ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم 🎉 ماذا تريد الآن؟</div>'+nsHtml(false));nsWire()}
+function chest(){const s=STICK[P.chests%STICK.length];P.chests++;P.stk.push(s);save();const wb=wgCheck();
+ ov('<div class="big">🎁</div><div class="say">صندوق اليوم</div><div class="big">'+s+'</div><div class="say">ملصق جديد في مجموعتك! أنهيت مهمة اليوم 🎉 ماذا تريد الآن؟</div><div class="say">'+wgLine(P)+(wb?' · أكملت هدف الأسبوع! +'+WGBON+' 🪙':'')+'</div>'+nsHtml(false));nsWire()}
 function pals(){ov('<div class="top"><h1>أصدقائي<small>'+done.size+' / '+LET.length+'</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
- +'<div class="say">🔥 سلسلة '+streak()+' يوم · ⭐ '+P.xp+' · يوم راحة واحد مسموح، فلا تضيع سلسلتك.</div>'
+ +'<div class="say">🔥 سلسلة '+streak()+' يوم · ⭐ '+P.xp+' · يوم راحة واحد مسموح، فلا تضيع سلسلتك.</div><div class="say">'+wgLine(P)+'</div>'
  +'<div class="pals">'+LET.map((l,i)=>done.has(i)?'<div class="pal" style="background:'+COL[i%6]+'">'+l.ch+'</div>':'<div class="pal lock">💤</div>').join('')+'</div>'
  +(P.stk.length?'<div class="say" style="margin-top:14px">ملصقاتي</div><div class="big" style="font-size:36px;line-height:1.5">'+P.stk.join(' ')+'</div>':''))}
 /* a level = every practice for one letter; creature unlocks only when all are done */
@@ -857,7 +857,7 @@ function nextStep(after){ov('<div class="top"><h1>🌟 أحسنت!<small>ماذ�
  nsWire();const x=$('ovx');if(x)x.onclick=goLearn}
 function rest(){const s=streak();
  ov('<div class="big">🌙</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">نَرَاكَ غَدًا 👋</div>'
- +'<div class="say" style="text-align:center">'+(goalMet()?'غدًا يومك رقم '+(s+1)+' في السلسلة 🔥':'ارتح قليلًا ثم عُد لتكمل مهمة اليوم')+'</div><div class="row"><button class="btn" id="ovx">إلى اللقاء</button></div>')}
+ +'<div class="say" style="text-align:center">'+(goalMet()?'غدًا يومك رقم '+(s+1)+' في السلسلة 🔥':'ارتح قليلًا ثم عُد لتكمل مهمة اليوم')+'</div><div class="say" style="text-align:center">'+wgLine(P)+'</div><div class="row"><button class="btn" id="ovx">إلى اللقاء</button></div>')}
 /* ----- shared frame for a brain break ----- */
 let BB=null;
 function bbOpen(k){const b=bbInit();if(!bbCan())return toast(goalMet()?'🌙 غدًا استراحة جديدة':'🔒 أكمل مهمة اليوم أولًا');
@@ -1167,6 +1167,26 @@ function rvGive(){P.xp+=3;addCoins(1);toast('+3 ⭐ +1 🪙 '+PRAISE[Math.random
 function rvNext(){RV.i++;rvDraw()}
 function rvEnd(){const n=RV.n;RV=null;
  ov('<div class="big">🔁</div><div class="say" style="text-align:center;font-size:20px;font-weight:800">أنهيت مراجعة اليوم!</div><div class="say" style="text-align:center">راجعت '+n+(n>2&&n<11?' عناصر':' عنصرًا')+'. الحروف التي عرفتها تعود بعد أيام، والصعبة تعود أسرع.</div><div class="row"><button class="btn" id="ovx">رائع!</button></div>');reward(5)}
+/* ---------- WEEKLY GOAL & REMINDER: days with the daily mission done in the last 7 days; a calendar file for a daily reminder (no network) ---------- */
+const WGDEF=4,WGBON=15,RMKEY='harf-remind';
+const wgOf=d=>Object.assign({n:WGDEF,r:''},(d&&d.wg&&typeof d.wg==='object')?d.wg:{});
+const wgDays=d=>{let c=0;for(let i=0;i<7;i++)if(((d.days||{})[dk(i)]||0)>=GOAL)c++;return c};
+/* called when today's mission is done: gives the weekly bonus at most once in any 7 days; returns true when given */
+function wgCheck(){const w=P.wg=wgOf(P),t=today();if(wgDays(P)<w.n)return false;
+ if(w.r&&(new Date(t)-new Date(w.r))/864e5<7)return false;w.r=t;addCoins(WGBON);save();return true}
+const wgLine=d=>{const w=wgOf(d),n=wgDays(d);return '🗓️ هدف الأسبوع: '+Math.min(n,w.n)+' / '+w.n+' أيام'+(n>=w.n?' ✅':'')};
+/* hand a file to the share sheet on phones, or download it elsewhere */
+function dlFile(name,blob,ok){
+ try{const f=new File([blob],name,{type:blob.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(ok).catch(()=>{});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(ok)ok()}
+function icsFor(hm){const[H,M]=hm.split(':').map(Number),p=n=>String(n).padStart(2,'0'),d=new Date();if(d.getHours()*60+d.getMinutes()>=H*60+M)d.setDate(d.getDate()+1);
+ const st=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(H)+p(M)+'00',now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Letter Friends//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:harf-reminder-'+Date.now()+'@letter-friends','DTSTAMP:'+now,'DTSTART:'+st,'DURATION:PT15M','RRULE:FREQ=DAILY',
+  'SUMMARY:وقت أصدقاء الحروف 🦁','DESCRIPTION:عشر دقائق مع الحروف تكفي اليوم','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:وقت أصدقاء الحروف 🦁','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function rmSave(hm){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(hm))return toast('اختر وقتًا صحيحًا');try{localStorage.setItem(RMKEY,hm)}catch(e){}
+ dlFile('letter-friends-reminder.ics',new Blob([icsFor(hm)],{type:'text/calendar'}),()=>toast('📅 افتح الملف لإضافة التذكير إلى التقويم'))}
 /* ---------- BACKUP: save every child's progress to one file and restore it (parents only: inside the dashboard, behind gate()) ---------- */
 /* voice recordings (IndexedDB clips) are not in the file */
 const BKV=1,BKMAX=2e6,BKKEY='harf-backup-at';
@@ -1174,11 +1194,7 @@ function bkData(){save();const data={};
  PR.list.forEach(p=>{try{const t=localStorage.getItem('harf-v1:'+p.id);data[p.id]=t?JSON.parse(t):{}}catch(e){data[p.id]={}}});
  return{app:'harf-friends',v:BKV,at:new Date().toISOString(),profiles:{list:PR.list.map(p=>({id:p.id,name:p.name,av:p.av})),active:PR.active},data}}
 function bkSave(after){const name='harf-friends-backup-'+today()+'.json',blob=new Blob([JSON.stringify(bkData())],{type:'application/json'});
- const ok=()=>{try{localStorage.setItem(BKKEY,today())}catch(e){}toast('💾 حُفظت النسخة الاحتياطية');if(after)after()};
- try{const f=new File([blob],name,{type:'application/json'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(ok).catch(()=>{});return}}catch(e){}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
- setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);ok()}
+ dlFile(name,blob,()=>{try{localStorage.setItem(BKKEY,today())}catch(e){}toast('💾 حُفظت النسخة الاحتياطية');if(after)after()})}
 /* returns an error message, or null when the backup can be restored */
 function bkCheck(txt){if(typeof txt!=='string'||txt.length>BKMAX)return 'الملف كبير جدًا أو غير صالح';
  if(/[<>]|__proto__|"constructor"|"prototype"/.test(txt))return 'الملف يحتوي على بيانات غير مسموحة';
@@ -1275,6 +1291,9 @@ function dash(sel){
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
  h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div>';
+ {const w=wgOf(d);let rm='17:00';try{rm=localStorage.getItem(RMKEY)||rm}catch(e){}
+  h+='<div class="dh">🗓️ هدف الأسبوع و📅 التذكير</div><div class="say" id="wgl">'+wgLine(d)+' · مكافأة '+WGBON+' 🪙 عند إكماله</div><div class="row"><button class="btn alt" id="wgm" aria-label="أيام أقل">−</button><b style="align-self:center;font-size:20px;min-width:70px;text-align:center">'+w.n+' أيام</b><button class="btn alt" id="wgp" aria-label="أيام أكثر">+</button></div>'
+   +'<div class="say">تذكير يومي في تقويم هاتفك (يعمل دون إنترنت ودون إشعارات من التطبيق):</div><div class="row"><input type="time" id="rmt" value="'+esc(rm)+'" aria-label="وقت التذكير" style="font:inherit;font-size:18px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px"><button class="btn alt" id="rms">📅 أضف إلى التقويم</button></div>'}
  {const pn=!!pinGet();h+='<div class="dh">🔐 رمز الأهل</div><div class="say">'+(pn?'الرمز مفعّل: يُطلب لفتح لوحة الأهل وتعديل الأطفال.':'يُطلب الآن سؤال ضرب. يمكنك وضع رمز من ٤ أرقام بدلًا منه.')+' بعد ٣ أخطاء يُقفل الدخول دقيقة.</div><div class="row"><button class="btn alt" id="pns">'+(pn?'تغيير الرمز':'ضبط رمز')+'</button>'+(pn?'<button class="btn alt" id="pnd">إلغاء الرمز</button>':'')+'</div>'}
  {let la=null;try{la=localStorage.getItem(BKKEY)}catch(e){}
   h+='<div class="dh">💾 نسخة احتياطية <small style="font-weight:400;opacity:.7">(كل الأطفال على هذا الجهاز)</small></div><div class="say" id="bkst">'+(la?'آخر نسخة: '+esc(la):'لم تُحفظ نسخة بعد. احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع.')+' التسجيلات الصوتية لا تُحفظ في النسخة.</div><div class="row"><button class="btn alt" id="bks">💾 احفظ نسخة</button><button class="btn alt" id="bkr">📂 استرجع نسخة</button></div>'}
@@ -1283,6 +1302,8 @@ function dash(sel){
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
  $('dbb').onclick=()=>{if(sel===PR.active){bbInit().on=!P.bb.on;save();hud()}else{d.bb=Object.assign(d.bb||{},{on:!bd.on});try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ const wgSet=k=>{const w=wgOf(d);w.n=Math.max(3,Math.min(7,w.n+k));if(sel===PR.active){P.wg=w;save()}else{d.wg=w;try{localStorage.setItem('harf-v1:'+sel,JSON.stringify(d))}catch(e){}}dash(sel)};
+ $('wgm').onclick=()=>wgSet(-1);$('wgp').onclick=()=>wgSet(1);$('rms').onclick=()=>rmSave($('rmt').value);
  $('pns').onclick=()=>pinForm(()=>dash(sel));if($('pnd'))$('pnd').onclick=()=>{pinDel();toast('🔓 أُلغي رمز الأهل');dash(sel)};
  $('bks').onclick=()=>bkSave(()=>dash(sel));$('bkr').onclick=()=>bkOpen(()=>dash(sel));
  $('dsh').onclick=()=>{const t=dReport(pf,d);if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('تم نسخ التقرير')}catch(e){toast(t)}}}}
