@@ -9,6 +9,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Pilot: shared with 3 families before the first release.
 - Timeline: first release in 3 to 5 weeks (by late January 2027), replacing the proposed 12-week roadmap.
 - No brain-break offer 15 minutes into a session; breaks open only after the daily goal.
+- App voice (19 Dec 2026): the owner chose a generated voice first, teacher recordings later. Files are made once
+  before release and shipped in the app; the app stays offline. Waiting for the owner's approval of Google text-to-speech (`docs/voice-plan.md`).
 - Voice recording (the 🎙️ «صوتي» sheet) is hidden for the first release because it could not be tested on the web;
   the code stays behind `REC_ON=false` and returns in a later release (I20). Saved clips are not played while it is off.
 - Spoken colour and shape names in the brain breaks: yes, added to the roadmap (I19); the Arabic names need teacher review.

@@ -368,11 +368,35 @@ function tts(t){try{const ss=window.speechSynthesis;if(!ss){toast('🔇 هذا �
  ttsU=u;const go=()=>{try{ss.resume()}catch(e){}ss.speak(u)};
  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,80)}else go()}catch(e){}}
 
+/* ---------- APP VOICE: audio files made once by scripts/voice.py, played offline; device voice is the fallback ---------- */
+/* VKEYS lists the files that exist (filled in by scripts/build.py from voice/manifest.json; empty in the source file). */
+const VKEYS=''/*VKEYS*/,VSET=new Set(VKEYS?VKEYS.split(' '):[]);
+function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x01000193^0x9e3779b9;
+ for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x01000193)+0x7f4a7c15>>>0}
+ return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
+let vMiss=new Set();
+/* every text the app can speak, for scripts/voice.py and the coverage check */
+function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String(t).trim().normalize('NFC');o.set(vKey(t),t)}};
+ const hs=HL.map(h=>h[0]);
+ LET.forEach(l=>add(l.name));
+ hs.forEach(c=>{[0,1,2].forEach(v=>{add(c+HV[v].m);add(c+'\u0651'+HV[v].m)});add('أَ'+c+'\u0652');
+  Object.values(LADD).forEach(l=>l.forEach(x=>add(c+x[0])));
+  MCH.forEach(m=>{add(mSyl(c,m[0],false));add(mSyl(c,m[0],true))})});
+ LEX.forEach(([w])=>add(w));WORDS.forEach(w=>add(w.say));SEN.forEach(x=>add(x[0]));
+ STORIES.forEach(st=>st.p.forEach(txt=>{add(txt);txt.split(' ').forEach(add)}));
+ Object.entries(RULES).forEach(([k,R])=>{const p=rpool(k);p.pos.forEach(x=>add(x.w));p.neg.forEach(x=>add(x.w));
+  (R.letters?[...R.letters]:hs).forEach(c=>R.cmp(c).forEach(x=>{add(x[0]);add(x[1])}))});
+ TAA.forEach(([e,a,b])=>add(a+'، '+b));
+ return [...o].map(([k,t])=>({k,t}))}
+function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);return false}
+ try{speechSynthesis.cancel()}catch(e){}stopSR();
+ const a=new Audio('voice/'+k+'.mp3');curA=a;a.play().catch(()=>{if(curA===a)tts(t)});return true}
+
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=REC_ON&&clips.get(t);if(!c)return tts(t);
+ const c=REC_ON&&clips.get(t);if(!c){if(vPlay(t))return;return tts(t)}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}

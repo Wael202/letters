@@ -32,13 +32,14 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F19 | Adaptive review of weak and mastered letters and story help words | «مراجعة اليوم» button under the goal bar | per-letter box, due date, mistakes |
 | F20 | Progress backup and restore through a file | parent dashboard | date of the last backup |
 | F21 | Parent PIN instead of the sum, and a short lock-out | parent gate, dashboard | PIN hash, wrong-try count |
+| F23 | App voice: generated audio files played offline, device voice as fallback | every 🔊 | voice/ files, list in the page |
 | F22 | Weekly goal and a daily calendar reminder | chest, friends page, dashboard | weekly target, bonus date, reminder time |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call by the app after the page loads. The browser's own speech recognition, used by «انطق», may send audio to Apple or Google (see `docs/privacy-policy.md`).
 
 ## 2. Functional requirements
 
-There are 92 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 95 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -132,6 +133,9 @@ There are 92 requirements, each with an acceptance criterion that a test can che
 | F21.2 | A parent can set a 4-digit PIN that is asked instead of the sum; "forgot PIN" removes it after a two-digit multiplication | the PIN is not stored as plain text |
 | F22.1 | The weekly goal counts days in the last 7 with the daily mission done; reaching it gives 15 coins at most once in 7 days | count and bonus follow stored days |
 | F22.2 | The parent sets the weekly goal from 3 to 7 days (default 4); the child sees it on the chest, friends and rest screens | limits hold |
+| F23.1 | Every text the app speaks has a voice-file key (`voiceLines()`) | no text spoken on the main screens is missing from the list |
+| F23.2 | A text with a file plays it; otherwise, or if the file fails, the device voice speaks | no request leaves the device; the child is never stuck |
+| F23.3 | The build lists the files in the page and the service worker keeps them in their own cache | an app update does not download the voice again |
 | F22.3 | The dashboard gives a calendar file (.ics) with a daily event and alarm at a chosen time | file has a daily rule and an alarm; no network or notification permission is used |
 | F18.13 | Bubble breath: 5 slow breaths with a growing and shrinking bubble | starts only on tap; with reduced motion the bubble changes colour, not size |
 
@@ -187,6 +191,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I16 | Opt-in usage counts that never leave identifiable data | Business | Medium | Medium | 4 |
 | I17 | "Next step or break" choice after the daily goal, with short brain-break games (built: all six games; `docs/brain-break-plan.md`) | Habit | High | Medium | 2 |
 | I18 | Android app: add the Capacitor Android platform to the same `www` page, build and publish on Google Play (needs Android Studio and a Play developer account) | Business | High | Medium | 3 |
+| I21 | App voice (F23, built): make the files once with a generated voice (`scripts/voice.py`), teacher listening check, later replace with a teacher's recordings | Learning | High | Low | 3 |
 | I20 | Voice recording (built, hidden for the first release): test on real phones, then switch `REC_ON` on | Learning | Medium | Low | after release |
 | I19 | Brain breaks say colour and shape names in Arabic (teacher-reviewed names, recorded or synthetic voice, a parent switch) | Learning | Medium | Low | 2 |
 
@@ -219,7 +224,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 126 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 129 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -243,6 +248,7 @@ Every requirement in section 2 maps to at least one automated check, 126 in tota
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout, theme, accessibility | H01 to H04 | F17 | widths, dark theme |
+| V App voice | V01 to V03 | F23 | every spoken text has a file key, file playback with fallback, build and cache |
 | I End-to-end | I01 to I05 | all | journeys below |
 
 **End-to-end journeys**
@@ -267,7 +273,7 @@ Every requirement in section 2 maps to at least one automated check, 126 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

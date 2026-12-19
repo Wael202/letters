@@ -1,7 +1,7 @@
 # What is left after the 19 Dec 2026 build
 
 All roadmap items that can be built inside this repository are built and covered by the automated checks
-(`tests/letter_friends_tests.py`, 125 of 125 pass). The work below needs a person, a device or a decision
+(`tests/letter_friends_tests.py`, 129 of 129 pass). The work below needs a person, a device or a decision
 that cannot be supplied here.
 
 ## Needs a qualified reviewer
@@ -29,6 +29,8 @@ no 15-minute break offer; spoken colour and shape names added to the roadmap (I1
 
 - The marketing plan.
 - Store texts and screenshots, and a hosted web address for the web app and the privacy policy.
+- I21 app voice: the owner approves Google text-to-speech and provides an API key; then make the files, pick the voice
+  and have a teacher listen to them (`docs/voice-plan.md`).
 - I20: voice recording is hidden; test it on real phones before switching `REC_ON` on.
 - I19: the Arabic colour and shape names to use (then it can be built).
 

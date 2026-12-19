@@ -1184,6 +1184,44 @@ def main():
             CUR['page'], CUR['errs'] = pg, pg.__errs
             return f1 > f0 and pressed == ['true', 'true'] and max(sw) <= 1 and still and 'a-big' in kept and 'a-calm' in kept and not errs, [f0, f1, pressed, sw, still, kept, errs[:2]]
 
+        # ------------------------------------------------------------------ V: app voice (generated audio files)
+        AUD = "window.__aud=[];window.__audFail=false;window.Audio=function(src){this.src=src;window.__aud.push(src)};window.Audio.prototype.play=function(){return window.__audFail?Promise.reject(new Error('x')):Promise.resolve()};window.Audio.prototype.pause=function(){};"
+
+        @check('V01', 'F23.1', 'Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading)')
+        def _():
+            pv = new_page(b)
+            r = ev(pv, AUD + """(()=>{voiceLines().forEach(x=>VSET.add(x.k));vMiss=new Set();window.__spoken.length=0;
+              const clickAll=sel=>[...document.querySelectorAll(sel)].forEach(b=>{try{b.click()}catch(e){}});
+              STORIES.forEach((st,i)=>st.p.forEach((_,j)=>{rs=i;rp=j;rt=new Set();rh=new Set();rshow=false;rdDraw();clickAll('#rdc .wd');[...document.querySelectorAll('#rdc button')].filter(b=>b.textContent.includes('اقرأ لي')).forEach(b=>b.click())}));
+              for(const k of ['ا','و','ي','x',...Object.keys(RULES)]){N3.ch=k;N3.v='lesson';N3.c=null;nqDraw();clickAll('#nqc .mcard')}
+              for(const m of ['m','t','f']){am=m;aQ=null;advDraw();clickAll('#advc .cards button, #advc .fc')}
+              tab(3);for(const d of [false,true]){dbl=d;[...document.querySelectorAll('#hats button')].slice(0,3).forEach(b=>b.click())}
+              tab(6);LET.forEach((l,i)=>{wl=i;wrDraw();clickAll('#wrc .ib')});
+              return {miss:[...vMiss].slice(0,8),n:vMiss.size,files:window.__aud.length,tts:window.__spoken.length}})()""")
+            errs = list(pv.__errs); pv.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            return r['n'] == 0 and r['files'] > 300 and r['tts'] == 0 and not errs, [r, errs[:2]]
+
+        @check('V02', 'F23.2', 'App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks')
+        def _():
+            pv = new_page(b)
+            r = ev(pv, AUD + """(async()=>{VSET.add(vKey('بَابٌ'));window.__spoken.length=0;
+              speak('بَابٌ');const a=[...window.__aud],t1=window.__spoken.length;
+              speak('كَلِمَةٌ غَيْرُ مَوْجُودَةٍ');const t2=window.__spoken.includes('كَلِمَةٌ غَيْرُ مَوْجُودَةٍ');
+              window.__audFail=true;speak('بَابٌ');await new Promise(r=>setTimeout(r,50));const t3=window.__spoken.includes('بَابٌ');
+              return {a,t1,t2,t3,k:vKey(' بَابٌ ')===vKey('بَابٌ')}})()""")
+            errs = list(pv.__errs); pv.context.close()
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = r['a'] == ['voice/' + ev(pg, "vKey('بَابٌ')") + '.mp3'] and r['t1'] == 0 and r['t2'] and r['t3'] and r['k']
+            return ok and not errs, [r, errs[:2]]
+
+        @check('V03', 'F23.3', 'The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache')
+        def _():
+            src = open(HTML, encoding='utf8').read()
+            sw = open(os.path.join(os.path.dirname(HTML), 'harf-friends-pwa', 'sw.js'), encoding='utf8').read() if os.path.exists(os.path.join(os.path.dirname(HTML), 'harf-friends-pwa', 'sw.js')) else ''
+            n = ev(pg, "voiceLines().length")
+            return "''/*VKEYS*/" in src and 'VCACHE' in sw and n > 1000, [n, 'VCACHE' in sw]
+
         # ------------------------------------------------------------------ I: end to end journeys
         pg = new_page(b)
 

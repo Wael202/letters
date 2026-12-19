@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 harf-friends-ios/ios/
 .DS_Store
+voice-samples/
