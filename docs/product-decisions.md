@@ -31,6 +31,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Noorani order: madd first (ا و ي and all together), then tanween, shadda, leen, qalqalah. Each chapter: lesson plus 3 games.
 - Games: Word Blocks (colour-coded letters that pop), Falling Letters (with a freeze, taps work while frozen), Odd One Out (letters with shadda, tanween, other marks and forms to make it harder). Higher levels were made harder on request.
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
+- Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
+  20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 - After the daily goal the child chooses: keep learning, brain break («استراحة ذكية») or rest. The owner chose the suggested defaults (18 Dec 2026):
@@ -44,8 +46,6 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Adaptive review: built on 19 Dec 2026; the owner confirmed these choices the same day. Mistakes in building, speaking and Odd One Out (not tracing) bring a letter back
   today; mastered letters return after 1, 3, 7, 14 and 30 days; a review shows up to 5 items (letters first, then story help words),
   each gives 3 XP and 1 coin, and a finished review counts as one daily activity (`rvStart()`).
-- Daily challenge: built on 18 Dec 2026 as a proposal for the owner to confirm: 5 Odd One Out boards a day, the same all day for a child,
-  one level above their Odd One Out level, 20 coins and a 🏅 medal once a day (`dcStart()`). The owner may prefer another game or prize.
 - Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
 - Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
