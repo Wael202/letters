@@ -24,7 +24,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F11 | Up to 3 child profiles per device | profile chip | one record per child |
 | F12 | XP, streak, daily mission, chest, stickers | top bar | XP, days, stickers |
 | F13 | Parent dashboard behind a maths question | profile chip | reads child data |
-| F14 | Level 3 Noorani: madd, tanween, shadda, leen, qalqalah | Level 3 | stars per chapter |
+| F14 | Level 3 Noorani: madd, tanween, shadda, leen, qalqalah, sun and moon lam, noon sakinah | Level 3 | stars per chapter |
 | F15 | Games: Word Blocks, Falling Letters, Odd One Out, coins, shop | games tab | coins, levels, owned friends |
 | F16 | Offline install (PWA) and iOS wrapper | home screen, TestFlight | cache version |
 | F17 | Right-to-left layout, light and dark theme, phone sizes | everywhere | none |
@@ -38,7 +38,7 @@ All progress is stored on the device in the browser's storage. There is no accou
 
 ## 2. Functional requirements
 
-There are 89 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
+There are 90 requirements, each with an acceptance criterion that a test can check. "Child" means the active profile.
 
 | Req | Requirement | Acceptance criterion |
 | --- | --- | --- |
@@ -89,6 +89,7 @@ There are 89 requirements, each with an acceptance criterion that a test can che
 | F14.3 | Tanween, shadda, leen and qalqalah chapters | each has lesson, hear-and-choose, sort, find-it |
 | F14.4 | Fathatan is written with a final alif except on ة | بًا shown; قطّةً has no alif |
 | F14.5 | A wrong answer never ends a round | the child can retry the same item |
+| F14.6 | Sun and moon lam, and noon sakinah chapters (word lists flagged for teacher review) | sun lam words have a silent lam and shadda; moon lam words a lam with sukoon; each noon word has one نْ |
 | F15.1 | Coins are earned in every activity and shown in the top bar | balance equals stored coins |
 | F15.2 | Word Blocks: tapping tiles spells target words; correct tiles pop and drop | words complete only with the right letters in order |
 | F15.3 | Falling Letters: tapping the needed falling letter fills the word; freeze stops them | tiles tappable while frozen |
@@ -174,7 +175,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | I6 | Daily challenge: one set puzzle a day with a bigger prize (built: Odd One Out boards, 20 coins and a medal) | Habit | High | Low | 2 |
 | I7 | Weekly goal and local reminders (built: weekly goal with bonus; reminder as a calendar file, since the app has no server for push) | Habit | High | Medium | 2 |
 | I8 | Verify stroke order against a handwriting reference | Learning | Medium | Medium | 2 |
-| I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases | Learning | Medium | High | 2 |
+| I9 | More Noorani lessons: noon sakinah, lam, short Quranic phrases (built: sun and moon lam, spotting noon sakinah; its four rules and Quranic phrases wait for a qualified teacher) | Learning | Medium | High | 2 |
 | I10 | Privacy policy and the App Store kids-category checklist (drafts: `docs/privacy-policy.md`, `docs/kids-category-checklist.md`; legal review and hosting by the owner) | Safety | High | Medium | 3 |
 | I11 | Parent gate with a PIN option and a short lock-out (built) | Safety | Medium | Low | 3 |
 | I12 | Progress backup and restore through a file (built; voice recordings are not included) | Safety | Medium | Low | 3 |
@@ -203,7 +204,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F11 Profiles | One record per child plus a list. Switching reloads the page. | 1. Remove the reload by swapping state in place. 2. Add an age setting that changes difficulty. | Storage can be cleared by the browser |
 | F12 Rewards | Activities add XP and daily counts. Five a day opens a chest. | 1. Add a streak freeze earned by coins. 2. Add a sticker album page with sets. | Rewards can overshadow learning |
 | F13 Dashboard | It reads each child's stored data and draws totals, a 14-day chart, a letter grid and the hardest letters. | 1. Done: trouble letters and help words are listed. 2. Add a weekly summary message. 3. Add a PIN option. | A child may guess a short question |
-| F14 Noorani | Rule objects supply the marked-letter finder, the wrong version and the lesson cards. Madd is a separate set of games. | 1. Add the noon sakinah rules with the same rule object. 2. Add lam shamsiyya and qamariyya. 3. Add short Quranic phrases, teacher reviewed. | Religious content needs expert review |
+| F14 Noorani | Rule objects supply the marked-letter finder, the wrong version and the lesson cards. Madd is a separate set of games. | 1. Done: sun and moon lam (`lm`) and spotting noon sakinah (`ns`) use the same rule object. 2. With a teacher, add idhar, idgham, iqlab and ikhfa (they need two-word phrases). 3. Add short Quranic phrases, teacher reviewed. | Religious content needs expert review |
 | F15 Games | Three games share coins, levels, stars and the shop; a daily challenge gives 5 seeded Odd One Out boards. | 1. Done: the owner confirmed the daily challenge game and prize. 2. Add a coin cap per day. 3. Balance prices after the pilot. | Coins can feel like a casino to a child |
 | F16 Offline and iOS | A service worker caches the page and icons. The iOS project wraps the same page. | 1. Add an automated check that the cache list is complete. 2. Build the iOS project on a Mac and upload to TestFlight. | Cache version not bumped after a change |
 | F18 Next step and brain break | Built: the chest offers learn, brain break or rest; six brain-break games (memory, rule switch, patterns, wait then tap, shadow match, bubble breath), levels 1 to 3; 2 a day; 2 coins each; parent on/off. | 1. Decide on a 15-minute mid-session offer. 2. Teacher review of the new Arabic labels. 3. Check fish speed and drag feel on a real iPhone. | A break can feel like more work if it is too long |
@@ -213,7 +214,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 122 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 124 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -234,7 +235,7 @@ Every requirement in section 2 maps to at least one automated check, 122 in tota
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
-| F Noorani | F01 to F09 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
+| F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout, theme, accessibility | H01 to H04 | F17 | widths, dark theme |
 | I End-to-end | I01 to I05 | all | journeys below |
@@ -261,7 +262,7 @@ Every requirement in section 2 maps to at least one automated check, 122 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

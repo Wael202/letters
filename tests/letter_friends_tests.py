@@ -782,10 +782,10 @@ def main():
             c = ev(pg, "N3.n")
             return a == 1 and b2 == 2 and c == 2, 'n after long=%d, short=%d, wrong short=%d' % (a, b2, c)
 
-        @check('F04', 'F14.3', 'Tanween, shadda, leen and qalqalah: all 12 games can be finished')
+        @check('F04', 'F14.3', 'Tanween, shadda, leen, qalqalah, sun lam and noon sakinah: all 18 games can be finished')
         def _():
             fails = []
-            for k in ['tn', 'sd', 'ln', 'ql']:
+            for k in ['tn', 'sd', 'ln', 'ql', 'lm', 'ns']:
                 for g, need in (('h', 5), ('s', 6), ('t', 5)):
                     ev(pg, "(a)=>{N3.ch=a[0];N3.g=a[1];N3.v='play';N3.n=0;N3.q=null;nqDraw()}", [k, g])
                     for _i in range(need):
@@ -822,6 +822,27 @@ def main():
             ev(pg, "[...document.querySelectorAll('#nqc .row .btn.x')][N3.q.m?1:0].click()")
             pg.wait_for_timeout(300)
             return ev(pg, "[N3.v,N3.n]") == ['play', 0]
+
+        @check('F10', 'F14.6', 'Sun lam words: shadda after a silent lam; moon lam words: sukoon on the lam; both chapters in the menu')
+        def _():
+            r = ev(pg, """()=>{const bad=[];
+              LMS.forEach(([w])=>{const t=toks(w);if(t[0].c!=='ا'||t[1].c!=='ل'||t[1].m||!t[2].m.includes('ّ')||!LSN.includes(t[2].c))bad.push(w)});
+              LMQ.forEach(([w])=>{const t=toks(w);if(t[0].c!=='ا'||t[1].m!=='ْ'||t[2].m.includes('ّ')||!LQ.includes(t[2].c))bad.push(w)});
+              NSW.forEach(([w])=>{if(RULES.ns.idx(w).length!==1)bad.push(w)});
+              [...LMS,...LMQ,...NSW].forEach(([w])=>{const t=toks(w);if(!t[t.length-1].m)bad.push('end:'+w)});
+              N3.v='home';nqDraw();const tx=document.getElementById('nqc').innerText;
+              return {bad,menu:tx.includes('اللام الشمسية')&&tx.includes('النون الساكنة')}}""")
+            return len(r['bad']) == 0 and r['menu'], r
+
+        @check('F11', 'F14.6', 'Tap game in the sun lam chapter accepts only the silent lam')
+        def _():
+            ev(pg, "N3.ch='lm';N3.g='t';N3.v='play';N3.n=0;N3.q={x:{w:'الشَّمْسُ',e:'☀️',n:1}};nqDraw()")
+            ev(pg, "document.querySelector('#nqc .mw span[data-i=\"2\"]').click()")
+            pg.wait_for_timeout(300)
+            a = ev(pg, "N3.n")
+            ev(pg, "document.querySelector('#nqc .mw span[data-i=\"1\"]').click()")
+            pg.wait_for_timeout(1200)
+            return a == 0 and ev(pg, "N3.n") == 1, a
 
         @check('F09', 'F14.1', 'Stars are counted per chapter and shown on the home screen')
         def _():

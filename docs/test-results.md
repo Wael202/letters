@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 122 checks, 122 pass, 0 fail, 329 s.
+Last full run: 19 Dec 2026, Chromium headless, 124 checks, 124 pass, 0 fail, 392 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 214 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 217 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.09s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -85,11 +85,13 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
-| F04 | F14.3 | Tanween, shadda, leen and qalqalah: all 12 games can be finished | PASS | [] |
-| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 235, True], 'sd': [18, 217, True], 'ln': [25, 210, True], 'ql': [45, 190, True]} |
+| F04 | F14.3 | Tanween, shadda, leen, qalqalah, sun lam and noon sakinah: all 18 games can be finished | PASS | [] |
+| F05 | F14.3 | Rule pools are not empty and word variants really differ | PASS | {'tn': [35, 235, True], 'sd': [18, 217, True], 'ln': [25, 210, True], 'ql': [45, 190, True], 'lm': [17, 18, True], 'ns': [11, 227, True]} |
 | F06 | F14.4 | Fathatan is written with a final alif except on ة; hear game variant drops it | PASS | ['بًا', 'كِتَابَ', 'كُرَةَ'] |
 | F07 | F14.4 | No tanween word ends in an alif after ة (ة takes no alif) | PASS | [] |
 | F08 | F14.5 | A wrong answer in a game keeps the round open | PASS |  |
+| F10 | F14.6 | Sun lam words: shadda after a silent lam; moon lam words: sukoon on the lam; both chapters in the menu | PASS | {'bad': [], 'menu': True} |
+| F11 | F14.6 | Tap game in the sun lam chapter accepts only the silent lam | PASS | 0 |
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |

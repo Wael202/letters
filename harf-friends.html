@@ -755,12 +755,18 @@ function nqTap(el){const need=5,pl=mpool();
   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast('تلميح: '+MCH.find(x=>x[0]===q.t)[2])}});
  const r=aDiv('row');r.appendChild(aBtn('🔊 استمع',()=>speak(q.x.w)));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 
-/* ---------- NOORANI: MORE RULES (tanween, shadda, leen, qalqalah) ---------- */
+/* ---------- NOORANI: MORE RULES (tanween, shadda, leen, qalqalah, sun lam, noon sakinah) ---------- */
 const TK=/[ًٌٍ]/;
 const NW='قَلَمٌ|✏️ بَيْتٌ|🏠 كِتَابٌ|📖 وَلَدٌ|👦 كَلْبٌ|🐶 جَمَلٌ|🐪 شَمْسٌ|☀️ قَمَرٌ|🌙 بَابٌ|🚪 شَجَرَةٌ|🌳 قِطَّةٌ|🐱 كُرَةٌ|⚽ سَمَكَةٌ|🐟 وَرْدَةٌ|🌹 طَائِرٌ|🐦 بَيْتًا|🏠 قَلَمًا|✏️ كِتَابًا|📖 وَلَدًا|👦 كَلْبًا|🐶 شَمْسًا|☀️ قَمَرًا|🌙 بَابًا|🚪 قِطَّةً|🐱 كُرَةً|⚽ وَرْدَةً|🌹 بَيْتٍ|🏠 قَلَمٍ|✏️ كِتَابٍ|📖 وَلَدٍ|👦 كَلْبٍ|🐶 بَابٍ|🚪 شَمْسٍ|☀️ قَمَرٍ|🌙 سَمَكَةٍ|🐟'.split(' ').map(x=>x.split('|'));
 const mk=(f)=>w=>toks(w).map((x,i,t)=>f(x,i,t)?i:-1).filter(i=>i>=0);
 const rebuild=t=>t.map(x=>x.c+x.m).join('');
 const QL='قطبجد';
+/* sun and moon lam, noon sakinah: word lists flagged for teacher review in docs/product-decisions.md */
+const LSN='تثدذرزسشصضطظلن',LQ='أبجحخعغفقكمهوي';
+const wlist=s=>s.split(' ').map(x=>x.split('|'));
+const LMS=wlist('الشَّمْسُ|☀️ التُّفَّاحُ|🍎 الدُّبُّ|🐻 الزَّرَافَةُ|🦒 السَّمَكَةُ|🐟 الصَّقْرُ|🦅 الطَّائِرُ|🐦 النَّحْلَةُ|🐝 النَّمِرُ|🐯 الثَّعْلَبُ|🦊 الذِّئْبُ|🐺 اللَّيْمُونُ|🍋 الضِّفْدَعُ|🐸 الشَّجَرَةُ|🌳 السَّيَّارَةُ|🚗 الدِّيكُ|🐓 التِّمْسَاحُ|🐊');
+const LMQ=wlist('الْقَمَرُ|🌙 الْبَيْتُ|🏠 الْكِتَابُ|📖 الْقِطَّةُ|🐱 الْكَلْبُ|🐶 الْجَمَلُ|🐪 الْفِيلُ|🐘 الْبَطَّةُ|🦆 الْأَرْنَبُ|🐰 الْحِصَانُ|🐴 الْخَرُوفُ|🐑 الْعِنَبُ|🍇 الْمَوْزُ|🍌 الْوَرْدَةُ|🌹 الْيَدُ|✋ الْبَحْرُ|🌊 الْكُرَةُ|⚽ الْمِفْتَاحُ|🔑');
+const NSW=wlist('مِنْشَارٌ|🪚 قُنْفُذٌ|🦔 كَنْزٌ|💰 مِنْطَادٌ|🎈 عَنْكَبُوتٌ|🕷️ سُنْبُلَةٌ|🌾 مَنْزِلٌ|🏠 أَنْفٌ|👃 بِنْتٌ|👧 سِنْجَابٌ|🐿️ بُنْدُقٌ|🌰');
 const RULES={
  tn:{n:'التنوين',ic:'بٌ',sm:'نون ساكنة في آخر الاسم',rule:'التنوين نون ساكنة تُنطق ولا تُكتب: ً ٌ ٍ',idx:mk(x=>TK.test(x.m)),pos:()=>NW,neg:()=>LEX,
   lab:['✅ فيه تنوين','❌ لا يوجد تنوين'],hint:'ابحث عن الحرف الذي عليه علامتان (وبعد تنوين الفتح ألف)',
@@ -777,7 +783,17 @@ const RULES={
  ql:{n:'القلقلة',ic:'قْ',sm:'حروف قطب جد',rule:'حروف القلقلة: ق ط ب ج د — إذا سكنت ارتدّ صوتها قليلًا',idx:mk((x,i,t)=>QL.includes(x.c)&&(x.m.includes('ْ')||(i===t.length-1&&!/[ً-ّ]/.test(x.m)))),pos:()=>LEX,neg:()=>LEX,
   lab:['✅ فيه قلقلة','❌ لا يوجد قلقلة'],hint:'ابحث عن حرف من «قطب جد» ساكن',
   vr:w=>{const t=toks(w),i=RULES.ql.idx(w)[0];if(i!==undefined){if(t[i].m.includes('ْ'))t[i].m=t[i].m.replace('ْ','َ');else t[i].m+='َ'}return rebuild(t)},
-  cmp:c=>[[c+'َ',c+'ْ','حرف متحرك','ساكن: يرتدّ الصوت قليلًا',1,1]],letters:QL}};
+  cmp:c=>[[c+'َ',c+'ْ','حرف متحرك','ساكن: يرتدّ الصوت قليلًا',1,1]],letters:QL},
+ lm:{n:'اللام الشمسية',ic:'الشّ',sm:'لام «ال» التي لا تُنطق',rule:'في «ال»: قبل الحروف الشمسية لا تُنطق اللام ويُشدَّد الحرف بعدها، وقبل الحروف القمرية تُنطق اللام ساكنة',
+  idx:mk((x,i,t)=>i===1&&t[0].c==='ا'&&x.c==='ل'&&t[2]&&t[2].m.includes('ّ')),pos:()=>LMS,neg:()=>LMQ,
+  lab:['☀️ لام شمسية','🌙 لام قمرية'],hint:'اللام التي لا تُنطق، وبعدها حرف عليه شدّة',tq:'اضغط على اللام التي لا تُنطق',no:'هذه لام قمرية تُنطق 🌙',yes:'انظر جيدًا: بعد اللام شدّة ☀️',
+  vr:w=>{const t=toks(w);if(t[1]&&t[2]){t[1].m='ْ';t[2].m=t[2].m.replace('ّ','')}return rebuild(t)},
+  cmp:c=>{const q=LQ[LSN.indexOf(c)]||'ق';return[['ال'+c+'َّ','الْ'+q+'َ','☀️ '+c+' شمسي: اللام لا تُنطق','🌙 '+q+' قمري: اللام تُنطق',1,1]]},letters:LSN},
+ ns:{n:'النون الساكنة',ic:'نْ',sm:'نون عليها سكون',rule:'النون الساكنة نون عليها سكون (نْ). لها أحكام: الإظهار والإدغام والإقلاب والإخفاء، نتعلّمها مع المعلّم',
+  idx:mk(x=>x.c==='ن'&&x.m.includes('ْ')),pos:()=>NSW,neg:()=>LEX,
+  lab:['✅ فيها نون ساكنة','❌ لا توجد نون ساكنة'],hint:'ابحث عن النون التي فوقها سكون ◌ْ',tq:'اضغط على النون الساكنة',
+  vr:w=>{const t=toks(w),i=RULES.ns.idx(w)[0];if(i!==undefined)t[i].m=t[i].m.replace('ْ','َ');return rebuild(t)},
+  cmp:c=>[[c+'َنَ',c+'َنْ','نون متحركة','نون ساكنة',1,1]],letters:null}};
 const RP={};
 function rpool(k){if(RP[k])return RP[k];const R=RULES[k],pos=R.pos().filter(([w])=>R.idx(w).length),neg=R.neg().filter(([w])=>!R.idx(w).length&&(k!=='ql'||true));
  RP[k]={pos:pos.map(([w,e])=>({w,e,n:R.idx(w).length})),neg:neg.map(([w,e])=>({w,e}))};return RP[k]}
@@ -805,12 +821,12 @@ function rSort(el){const k=N3.ch,R=RULES[k],need=6,pl=rpool(k);
  const row=aDiv('row');row.style.gap='10px';
  [[R.lab[0],true],[R.lab[1],false]].forEach(([t,v])=>{const b=aBtn(t,()=>{if(N3.busy)return;
    if(v===q.m){N3.busy=true;w.innerHTML=wHr(q.x.w,k,true);speak(q.x.w);setTimeout(()=>{N3.busy=false;nqOk(need)},900)}
-   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast(q.m?'انظر جيدًا، هنا '+R.n:'لا يوجد '+R.n+' هنا');speak(q.x.w)}},'x');b.style.flex='1';row.appendChild(b)});
+   else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast(q.m?(R.yes||'انظر جيدًا، هنا '+R.n):(R.no||'لا يوجد '+R.n+' هنا'));speak(q.x.w)}},'x');b.style.flex='1';row.appendChild(b)});
  el.appendChild(row);rBack(el,()=>speak(q.x.w))}
 function rTap(el){const k=N3.ch,R=RULES[k],need=5,pl=rpool(k);
  if(!N3.q)N3.q={x:mPick(pl.pos.filter(x=>x.n===1))};
  const q=N3.q,ci=R.idx(q.x.w)[0],tw=toks(q.x.w),ok2=new Set([ci]);if(k==='tn'&&tw[ci].m.includes('ً')&&tw[ci+1]&&tw[ci+1].c==='ا')ok2.add(ci+1);nqProg(el,need);
- el.appendChild(aDiv('say',q.x.e+' · اضغط على الحرف الذي فيه '+R.n));
+ el.appendChild(aDiv('say',q.x.e+' · '+(R.tq||'اضغط على الحرف الذي فيه '+R.n)));
  const w=aDiv('mw');w.innerHTML=wHr(q.x.w,k,false);el.appendChild(w);
  w.querySelectorAll('span').forEach(sp=>sp.onclick=()=>{if(N3.busy)return;
   if(ok2.has(+sp.dataset.i)){N3.busy=true;sp.classList.add('md');speak(q.x.w);setTimeout(()=>{N3.busy=false;nqOk(need)},900)}
@@ -1305,7 +1321,7 @@ function dash(sel){
  h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+' · 🏅 تحديات اليوم: '+((d.dc||{}).n||0)+'</div>';
  const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
  h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
- h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من ٣٢</div>';
+ h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من '+((MCH.length+1+Object.keys(RULES).length)*4).toLocaleString('ar-EG')+'</div>';
  h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
  {const wk=Object.entries(d.wk||{}).filter(([c,w])=>w&&w.e>0).sort((a,b)=>b[1].e-a[1].e).slice(0,10);

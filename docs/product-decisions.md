@@ -61,7 +61,10 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Adaptive review: built on 19 Dec 2026; the owner confirmed these choices the same day. Mistakes in building, speaking and Odd One Out (not tracing) bring a letter back
   today; mastered letters return after 1, 3, 7, 14 and 30 days; a review shows up to 5 items (letters first, then story help words),
   each gives 3 XP and 1 coin, and a finished review counts as one daily activity (`rvStart()`).
-- Noorani: noon sakinah rules, lam shamsiyya and qamariyya, short Quranic phrases (need a qualified reviewer).
+- Noorani: the four noon sakinah rules (idhar, idgham, iqlab, ikhfa) and short Quranic phrases (need a qualified reviewer).
+  Built on 19 Dec 2026 without asking, for the owner to check: two new chapters, «اللام الشمسية» (sun and moon lam, 17 + 18 words)
+  and «النون الساكنة» (spotting نْ in 11 words; the lesson only names the four rules and says they are learned with the teacher).
+  All three word lists (`LMS`, `LMQ`, `NSW`) and the rule texts need teacher review before release.
 - Native speech-recognition plugin for the iOS app.
 - "ة becomes ت in the middle" example (قِطَّتِي) was offered, not built.
 - Question to the owner in the report: is a 12-week roadmap with launch last the right timeline?
