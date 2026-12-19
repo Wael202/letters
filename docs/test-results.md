@@ -1,6 +1,6 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 129 checks, 129 pass, 0 fail, 395 s.
+Last full run: 19 Dec 2026, Chromium headless, 129 checks, 129 pass, 0 fail, 396 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
@@ -8,7 +8,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | A01 | N8 | Page loads with no script errors | PASS |  |
 | A02 | N2 | Single file under 250 KB | PASS | 221 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.10s, tap 19 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -97,7 +97,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |

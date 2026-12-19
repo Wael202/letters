@@ -23,7 +23,7 @@ the device has (Majed, Mariam, or none).
 
 ## Status and open points
 
-- Built: the pipeline, playback, cache and checks V01 to V03. No audio has been made yet.
+- Built: the pipeline, playback, cache and checks V01 to V03. All 1,166 files made with voice Kore on 19 Dec 2026 (8.7 MB, about 17 minutes); none flagged too long. Waiting for a teacher listening check.
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may
