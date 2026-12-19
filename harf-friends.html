@@ -484,7 +484,10 @@ function pals(){ov('<div class="top"><h1>أصدقائي<small>'+done.size+' / '+
 /* a level = every practice for one letter; creature unlocks only when all are done */
 const REQ=ch=>['t','r','w','s'].concat(HL.some(h=>h[0]===ch)?['h']:[]);
 const stepOk=(f,k)=>f[k]||(k==='s'&&P.nomic);
-const lvDone=ch=>{const f=P.prog[ch]||{};return REQ(ch).every(k=>stepOk(f,k))};
+/* owner's rule (19 Dec 2026): tracing is always required, plus half of the other steps (rounded up: 2 of 3, or 2 of 4 with harakat) */
+const lvNeed=ch=>Math.ceil((REQ(ch).length-1)/2);
+const lvMet=(ch,ok)=>ok('t')&&REQ(ch).filter(k=>k!=='t'&&ok(k)).length>=lvNeed(ch);
+const lvDone=ch=>{const f=P.prog[ch]||{};return lvMet(ch,k=>stepOk(f,k))};
 function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const nw=!f[k];f[k]=1;
  const i=LET.findIndex(l=>l.ch===ch),lv=!done.has(i)&&lvDone(ch);if(lv){done.add(i);rvLearned(ch)}
  reward(lv?30:nw?10:3,lv?ch:false);paintPicker()}
@@ -492,7 +495,7 @@ function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<h
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
  if(!done.has(cur)&&lvDone(ch)){done.add(cur);rvLearned(ch);save();reward(30,ch);paintPicker();return}
  const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
- $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('');
+ $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('')+'<div class="say" style="flex-basis:100%;text-align:center;margin:2px 0 0">✍️ ارسم مطلوب، ثم '+lvNeed(ch)+' من الباقي</div>';
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
 function goStep(k){const ch=LET[cur].ch;
  if(k==='t'||k==='s'){tab(1);mode(1);if(k==='s')toast('🎤 اضغط انطق وقل اسم الحرف')}
@@ -519,10 +522,12 @@ function chainsOld(G,st,S){
  fx.forEach(c=>{const p=m[m.length-1];if(p&&Math.hypot(c[0].x-p[p.length-1].x,c[0].y-p[p.length-1].y)<lim*.9)m[m.length-1]=p.concat(c);else m.push(c)});
  return m}
 /* Arabic loops (و ه ف ق ص ض ع ...) are written counter-clockwise: if a closed loop was traced clockwise, reverse it */
-/* per-letter teaching rules: ه starts at the top and circles counter-clockwise (from the left); أ = body first (top to bottom), then the hamza */
+/* per-letter teaching rules: ه starts at the top and goes round to the right first (hand-set in WP); أ = body first (top to bottom), then the hamza */
 /* stroke extraction v2: body first, start at top-right, loops counter-clockwise, stray spurs dropped */
 /* ع غ: stroke 1 = small top half circle (start top right, go down and round); stroke 2 = big half circle from the right of the lower arm, going left */
 const WP={'\u0639':[[[.48,0],[.25,.02],[.05,.12],[.19,.27]],[[.82,.22],[.42,.36],[0,.6],[.2,.88],[.55,1],[1,.9]]]};WP['\u063a']=WP['\u0639'];
+/* ه (owner, 19 Dec 2026): start at the top, go down the right side, along the bottom to the left, then up the left side back to the top */
+WP['\u0647']=[[[.5,0],[1,.45],[.6,1],[0,.55],[.2,.04],[.45,0]]];
 /* hand-set stroke route (snapped onto the real centre line): start at the top, half circle, then down and round */
 function wpPath(G,g,wp,lim){
  const xs=g.map(i=>G[i].x),ys=g.map(i=>G[i].y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -1206,7 +1211,7 @@ function streakOf(d){let n=0,miss=0;for(let i=0;i<400;i++){if(((d.days||{})[dk(i
 function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return i;return -1}
 const STEPN={t:'ارسم',r:'صفوف',w:'كلمة',h:'حركات',s:'انطق'};
 const stepD=(d,f,k)=>f[k]||(k==='s'&&d.nomic);
-function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||n===rq.length}}
+function letSt(d,ch){const f=(d.prog||{})[ch]||{},rq=REQ(ch),n=rq.filter(k=>stepD(d,f,k)).length;return{f,rq,n,done:(d.letters||[]).includes(ch)||lvMet(ch,k=>stepD(d,f,k))}}
 /* parent gate: a PIN when the parent set one, otherwise a multiplication; 3 wrong answers lock it for a minute;
    "forgot PIN" asks a two-digit multiplication and removes the PIN */
 const GKEY='harf-gate',PINK='harf-pin',GMAX=3,GLOCK=60000;

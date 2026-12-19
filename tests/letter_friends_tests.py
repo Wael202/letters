@@ -297,23 +297,34 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B12', 'F7.1', 'A letter needs all required steps; harakat only where the letter has them')
+        @check('B12', 'F7.1', 'Letter steps: trace, rows, word, speaking, and harakat only where the letter has them; trace plus half of the rest are needed')
         def _():
-            a = ev(pg, "[REQ('ب'),REQ('ء')]")
-            return 'h' in a[0] and set(['t', 'r', 'w', 's']) <= set(a[0]), a
+            a = ev(pg, "[REQ('ب'),REQ('ء'),lvNeed('ب'),lvNeed('ء')]")
+            return 'h' in a[0] and set(['t', 'r', 'w', 's']) <= set(a[0]) and 'h' not in a[1] and a[2] == 2 and a[3] == 2, a
 
-        @check('B13', 'F7.1', 'Letter is not mastered with a step missing')
+        @check('B13', 'F7.1', 'Not mastered without tracing, or with tracing and only one other step')
         def _():
             ev(pg, "P.prog={};done.clear();P.nomic=false")
-            ev(pg, "for(const k of ['t','r','w'])flag(k,'ب')")
-            return ev(pg, "lvDone('ب')") is False
+            ev(pg, "for(const k of ['r','w','s','h'])flag(k,'ب')")
+            no_trace = ev(pg, "lvDone('ب')") is False
+            ev(pg, "P.prog={};done.clear();for(const k of ['t','r'])flag(k,'ب')")
+            one = ev(pg, "lvDone('ب')") is False
+            return no_trace and one, [no_trace, one]
 
-        @check('B14', 'F7.2', 'Finishing the last step masters the letter, adds a friend and a bonus')
+        @check('B14', 'F7.2', 'Tracing plus two other steps masters the letter, adds a friend and a bonus')
         def _():
-            ev(pg, "P.prog={};done.clear();P.xp=0")
-            ev(pg, "for(const k of REQ('ب'))flag(k,'ب')")
-            d = ev(pg, "[done.size,P.xp]")
-            return d[0] == 1 and d[1] >= 30, d
+            ev(pg, "document.getElementById('ov').hidden=true;P.prog={};done.clear();P.xp=0")
+            ev(pg, "for(const k of ['t','w','s'])flag(k,'ب')")
+            d = ev(pg, "[done.size,P.xp,letSt(P,'ب').done]")
+            return d[0] == 1 and d[1] >= 30 and d[2] is True, d
+
+        @check('B15', 'F1.2', 'ه starts at the top and goes round to the right first, then along the bottom and up the left side')
+        def _():
+            r = ev(pg, """()=>{cur=letI('ه');setup();if(!AR)AR=post(chains(G,startFor(G,st),S));const c=AR[0],n=c.length,
+               ys=G.map(p=>p.y),xs=G.map(p=>p.x),y0=Math.min(...ys),y1=Math.max(...ys),x0=Math.min(...xs),x1=Math.max(...xs),cx=(x0+x1)/2,cy=(y0+y1)/2;
+               const right=c.findIndex(p=>p.x>x1-(x1-x0)*.15),bottom=c.findIndex(p=>p.y>y1-(y1-y0)*.15),left=c.findIndex(p=>p.x<x0+(x1-x0)*.15);
+               cur=0;setup();return [AR.length,c[0].y<y0+(y1-y0)*.15,right>0&&right<bottom&&bottom<left]}""")
+            return r == [1, True, True], r
 
         # ------------------------------------------------------------------ C: build, harakat, speech, recording
         pg = new_page(b)

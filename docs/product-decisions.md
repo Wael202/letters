@@ -18,10 +18,14 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 ## Tracing (decided by the owner)
 
-- Every practice is required to finish a letter level: trace, 12 rows, word, speaking, and harakat where it applies.
+- Letter level (changed 19 Dec 2026): tracing the big letter is required, plus half of the other steps (rows, word, speaking, and harakat
+  where it applies), rounded up: 2 of 3, or 2 of 4. Before, every step was required. `lvMet()`
 - Dots must be touched; a letter is not marked done before its dots.
 - A line drawn outside the letter clears the pad and the child starts again; the owner judged the current tolerance "good enough".
-- ه starts at the top and circles to the left; أ shows its hamza.
+- ه (changed 19 Dec 2026): starts at the top, goes down the right side, along the bottom to the left, then up the left side back to the top
+  (hand-set `WP` waypoints). Before, it circled to the left first. أ shows its hamza.
+- Confirmed again on 19 Dec 2026: dots must be touched; a line outside the letter clears the pad (tolerance stays); ع and غ start at
+  the top of the small upper half circle; trace colour can be changed and arrows hidden.
 - ع and غ: number 1 at the top of the small upper half circle on the right, go down to finish it, then from the lower right go left for the big half circle (hand-set `WP` waypoints).
 - Trace colour can be changed; arrows can be hidden.
 

@@ -17,7 +17,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
 | F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
 | F6 | Recording the child's or parent's voice | recording sheet | clips in IndexedDB |
-| F7 | Letter level rules: every step required | Level 1 | list of mastered letters |
+| F7 | Letter level rules: tracing plus half of the other steps | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
 | F9 | Level 2 illustrated stories, 40 words or fewer | Level 2 | stories read, help words |
 | F10 | Six words per letter: 2 start, 2 middle, 2 end | Level 1, اقرأ | none |
@@ -59,7 +59,7 @@ There are 84 requirements, each with an acceptance criterion that a test can che
 | F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
-| F7.1 | A letter is mastered only when all required steps are done | trace, rows, word, speaking, plus harakat where it applies |
+| F7.1 | A letter is mastered when it is traced and half of its other steps are done (rows, word, speaking, plus harakat where it applies) | trace plus 2 of 3, or 2 of 4 |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
@@ -207,7 +207,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 115 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 116 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -224,7 +224,7 @@ Every requirement in section 2 maps to at least one automated check, 115 in tota
 | Group | Checks | Requirements covered | What is exercised |
 | --- | --- | --- | --- |
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
-| B Letters | B01 to B14 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
+| B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | C Build, harakat, speech, recording | C01 to C11 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone |
 | D Advanced, stories, words | D01 to D12 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN | E01 to E19 | F11 to F13, F19 to F21 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
@@ -254,7 +254,7 @@ Every requirement in section 2 maps to at least one automated check, 115 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 
