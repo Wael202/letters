@@ -25,11 +25,11 @@ Android apps follow the same page.
 
 | Item | Status | If you publish today |
 | --- | --- | --- |
-| Contact line in both privacy policies | needs your name and email | the page shows the bracketed placeholder |
-| Privacy policy marked "draft" (no lawyer review yet) | the page shows a red "draft" banner | fine for a private pilot; remove "(draft)" from both titles after review |
+| Contact line in both privacy policies | Wael, wael@elaayn.com (owner, 20 Dec 2026) | done |
+| Privacy policy "draft" label | removed by the owner on 20 Dec 2026; no banner on `/privacy` | a lawyer review is still advised before a wider launch |
 | 169 remade or new voice files (159 + 10 spoken menu labels) | waiting for the teacher (`voice-samples/review-remade.html`) | they play; any the teacher rejects is remade in an update |
 | New Arabic labels (bottom bar, letter page, leave question, menu, About) | waiting for teacher review | used as is |
-| Contact line in «عن التطبيق» | needs your name and email (`CONTACT` in harf-friends.html) | shows «يُضاف عنوان التواصل قبل النشر» |
+| Contact line in «عن التطبيق» | Wael · wael@elaayn.com (`CONTACT` in harf-friends.html) | done |
 | Spoken forms of 104 words and sentences (`VSAY`), Noorani word lists, ة→ت examples | waiting for teacher review | content is used as is |
 | Quranic content | needs a qualified reviewer | none is shown in this release |
 

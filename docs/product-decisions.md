@@ -71,6 +71,8 @@ The owner's decisions made while building the prototype, so future work keeps th
   all six games are built (shape memory, switch the rule, what comes next, wait then tap, shadow match, bubble breath); 2 coins per finished break; at most 2 breaks a day;
   no 15-minute mid-session offer (confirmed by the owner on 19 Dec 2026); spoken colour and shape names are on the roadmap (I19). Plan: `docs/brain-break-plan.md`.
 - New Arabic labels for this feature (أُكْمِلُ التَّعَلُّمَ، اِسْتِرَاحَةٌ ذَكِيَّةٌ، أَرْتَاحُ، نَرَاكَ غَدًا، خُذْ نَفَسًا، أَخْرِجِ الهَوَاءَ and the game names) need teacher review.
+- Privacy policy label (20 Dec 2026): the owner removed "(draft)" from both versions, so `/privacy` shows no draft banner.
+  A lawyer review is still advised. Contact (owner, 20 Dec 2026): Wael, wael@elaayn.com, in both policies and in «عن التطبيق».
 
 ## Deferred or open (not started)
 

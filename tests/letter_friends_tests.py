@@ -1300,7 +1300,7 @@ def main():
                pgOk=Date.now();menu();document.getElementById(id).click();o.pages[k]=g+':'+vis();document.getElementById('ov').hidden=true});
               pgOk=0;gOpen=false;menu();document.getElementById('mpv').click();o.pvGate=!!document.getElementById('gin');
               pgOk=Date.now();menu();document.getElementById('mpv').click();o.pv=document.getElementById('ovc').innerText.includes('الميكروفون');
-              pgOk=0;gOpen=false;menu();document.getElementById('mab').click();const t=document.getElementById('ovc').innerText;o.about=t.includes(APPV)&&t.includes('Kore')&&!document.getElementById('gin');
+              pgOk=0;gOpen=false;menu();document.getElementById('mab').click();const t=document.getElementById('ovc').innerText;o.about=t.includes(APPV)&&t.includes('Kore')&&t.includes(CONTACT)&&!!CONTACT&&!document.getElementById('gin');
               pgOk=Date.now();dash(0,'p');document.querySelector('#dpgs button[data-pg=b]').click();o.tab=vis();document.getElementById('ov').hidden=true;return o})()""")
             ok = (r['pages'] == {'p': 'true:pp', 'w': 'true:w', 's': 'true:ss', 'b': 'true:bb'} and r['pvGate'] and r['pv'] and r['about'] and r['tab'] == 'bb')
             return ok, r

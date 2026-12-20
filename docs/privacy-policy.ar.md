@@ -1,6 +1,6 @@
-# أصدقاء الحروف (Letter Friends): سياسة الخصوصية (مسودة)
+# أصدقاء الحروف (Letter Friends): سياسة الخصوصية
 
-<!-- Arabic version of docs/privacy-policy.md, draft of 19 Dec 2026. Keep both in step. Not legal advice: a lawyer and an
+<!-- Arabic version of docs/privacy-policy.md, text of 19 Dec 2026; the owner removed the draft label on 20 Dec 2026. Keep both in step. Not legal advice: a lawyer and an
 Arabic reviewer should check it before publication. Written for parents, so it does not carry full vowel marks
 (the full-marks rule is for the children's content). -->
 
@@ -9,7 +9,7 @@ Arabic reviewer should check it before publication. Written for parents, so it d
 ## من نحن
 
 أصدقاء الحروف تطبيق مجاني لتعليم الحروف العربية للأطفال من عمر 4 إلى 8 سنوات تقريبًا، على آيفون وأندرويد والويب.
-للتواصل: [اسم المالك وبريده الإلكتروني].
+للتواصل: وائل، wael@elaayn.com.
 
 ## باختصار
 

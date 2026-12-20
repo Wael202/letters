@@ -43,7 +43,7 @@ Headers set by `vercel.json`:
   a business, even for free, check Vercel's current terms; the Pro plan may be required.
 - **Traffic**: a first visit downloads the page (about 1 MB) and the voice files (about 8 KB each, roughly 10 MB when
   all 1,166 exist). Check the plan's monthly bandwidth against the expected number of families.
-- **Legal review**: both policy versions are drafts; a lawyer should review them, and an Arabic reviewer the Arabic text.
+- **Legal review**: the owner removed the draft label on 20 Dec 2026; a lawyer should still review both versions, and an Arabic reviewer the Arabic text.
 - **Server logs**: Vercel keeps standard request logs (IP address, browser, time). The policy says so; check Vercel's
   privacy policy and data-processing terms, and that their retention matches what the policy says.
 

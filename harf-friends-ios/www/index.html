@@ -743,14 +743,14 @@ function menu(){
  $('mdb').onclick=()=>gate(()=>dash(0,'p'));$('mwg').onclick=()=>gate(()=>dash(0,'w'));$('mst').onclick=()=>gate(()=>dash(0,'s'));$('mbk').onclick=()=>gate(()=>dash(0,'b'));
  $('mpv').onclick=()=>gate(()=>privacy(menu));$('mws').onclick=()=>gate(menuWrite);$('mab').onclick=about}
 /* about the app: version, voice, short help, contact (the owner's contact is added before publishing) */
-const CONTACT='';
+const CONTACT='Wael · wael@elaayn.com';
 function about(){
  ov(MTOP('ℹ️ عن التطبيق')+'<div class="say" style="text-align:start;line-height:1.9"><b>أصدقاء الحروف · <span dir="ltr">Letter Friends '+APPV+'</span></b><br>'
   +'تطبيق لتعليم الحروف العربية للأطفال من ٤ إلى ٧ سنوات: رسم الحروف وتركيب الكلمات والحركات والقراءة والقصص والنورانية والألعاب.<br>'
   +'يعمل دون إنترنت، بلا إعلانات ولا حسابات، ولا يجمع أي بيانات؛ يبقى التقدّم على هذا الجهاز فقط.</div>'
   +'<div class="dh">🔊 الصوت</div><div class="say" style="text-align:start">صوت عربي مولَّد بالحاسوب (Google Gemini، صوت Kore)، مسجَّل مسبقًا داخل التطبيق ويعمل دون إنترنت. إن لم يوجد تسجيل لكلمة، يقرؤها صوت الجهاز.</div>'
   +'<div class="dh">💡 مساعدة</div><div class="say" style="text-align:start;line-height:1.9">• ابدأ من «الحروف»: اختر حرفًا، ثم اضغط «اُرْسُمْ» وارسمه بإصبعك.<br>• تظهر ✓ على كل نشاط مكتمل، و⭐ على الحرف المتقن.<br>• الإعدادات في ☰؛ أقسام الأهل تُفتح بسؤال حساب أو برمز الأهل.<br>• اضغط على أي زر في الشريط السفلي لتسمع اسمه.</div>'
-  +'<div class="dh">✉️ التواصل</div><div class="say" style="text-align:start">'+(CONTACT?esc(CONTACT):'يُضاف عنوان التواصل قبل النشر.')+'</div>'
+  +'<div class="dh">✉️ التواصل</div><div class="say" style="text-align:start">'+(CONTACT?'<span dir="ltr">'+esc(CONTACT)+'</span>':'يُضاف عنوان التواصل قبل النشر.')+'</div>'
   +'<div class="row"><button class="btn alt" id="abpv">🔒 سياسة الخصوصية</button><button class="btn" id="abok">تَمَّ ✓</button></div>');
  $('abok').onclick=()=>{$('ov').hidden=true};$('abpv').onclick=()=>gate(()=>privacy(about))}
 function menuPens(){

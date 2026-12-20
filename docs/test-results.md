@@ -1,6 +1,6 @@
 # Automated test results
 
-Last full run: 20 Dec 2026, Chromium headless, 140 checks, 140 pass, 0 fail, 399 s.
+Last full run: 20 Dec 2026, Chromium headless, 140 checks, 140 pass, 0 fail, 398 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
@@ -8,7 +8,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | A01 | N8 | Page loads with no script errors | PASS |  |
 | A02 | N2 | Single file under 250 KB | PASS | 245 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.10s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -102,7 +102,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |
-| G07 | F15.3 | Falling Letters: tapping the needed letter fills the word and a level can be finished | PASS | 24 |
+| G07 | F15.3 | Falling Letters: tapping the needed letter fills the word and a level can be finished | PASS | 20 |
 | G08 | F15.3 | Falling Letters: letters are tappable while frozen | PASS |  |
 | G09 | F15.3 | Falling Letters: letters that reach the ground disappear and the game never stalls | PASS |  |
 | G10 | F15.4 | Odd One Out: every level builds one odd cell and a level can be finished | PASS | [] |

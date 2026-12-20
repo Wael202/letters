@@ -1,6 +1,6 @@
-# Letter Friends (أصدقاء الحروف): privacy policy (draft)
+# Letter Friends (أصدقاء الحروف): privacy policy
 
-<!-- Draft of 19 Dec 2026. Not legal advice. Before the app is published, a lawyer should review this text against
+<!-- Text of 19 Dec 2026; the owner removed the draft label on 20 Dec 2026. Not legal advice. A lawyer should still review this text against
 COPPA (United States), GDPR and the UK Age Appropriate Design Code, and any law where the app is offered. The owner must
 fill in the bracketed parts. The Arabic version is docs/privacy-policy.ar.md; keep both in step. scripts/build.py turns
 both into harf-friends-pwa/privacy.html, which is published with the web app (docs/hosting-plan.md).
@@ -11,7 +11,7 @@ Last updated: 20 December 2026
 ## Who we are
 
 Letter Friends is a free Arabic learning app for children aged about 4 to 8, for iPhone, Android and the web.
-Contact: [owner name and email address].
+Contact: Wael, wael@elaayn.com.
 
 ## The short version
 
