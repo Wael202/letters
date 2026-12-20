@@ -28,6 +28,15 @@ the device has (Majed, Mariam, or none).
   grouped into letter names, syllables, words and sentences, with ✓ good / ✗ remake and a note. The teacher saves
   `voice-review.json`; `python3 scripts/voice_review.py --apply voice-review.json` marks the good files `ok` and deletes
   the ones to remake (note kept under `redo`), then `scripts/voice.py` makes those again and `scripts/build.py` ships them.
+  A remade file gets 3 takes; `python3 scripts/voice_review.py --remade` shows only the files not yet approved, with the
+  takes and the earlier note, and the chosen take becomes the app's file on `--apply`.
+- First review (20 Dec 2026): 1,024 of 1,166 good, 142 to remake. Most common note (72 files): a short syllable with
+  tanween (بً) lost its noon. Changes made:
+  - `spoken()` in `scripts/voice.py` sends a reading spelling to the service, never to the app: بً → بَنْ, جَمِيلَةً → جَمِيلَتَنْ,
+    a sentence ends in the pause form (كَبِيرٌ → كَبِيرْ, سَعِيدَةْ → سَعِيدَهْ), and an al- fragment starts clearly (السَّ → أَسَّ).
+  - 103 words and sentences were spoken without vowel marks (letter words `WG`, sentence builder `SEN`), so the voice guessed
+    (قرد, ظرف). The app now speaks them from a fully marked form (`VSAY`, `sayOf()`), flagged for teacher review.
+  - Short vowels read long, a heavy shadda or ظ read as z are left to the 3 takes.
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may

@@ -19,7 +19,7 @@ Headers set by `vercel.json`:
 - `no-cache` on `/`, `index.html`, `sw.js`, the manifest and `/privacy`, so an update reaches phones on the next visit.
 - One-year caching on `voice/*`: each file's address carries a fingerprint of its content (`?v=…`), so a remade file
   gets a new address and unchanged files are never downloaded twice.
-- `no-referrer`, `nosniff`, HSTS, microphone allowed only for the app itself, camera and location blocked.
+- `no-referrer`, `nosniff`, HSTS, microphone, camera and location blocked (the first release does not use the microphone).
 
 ## Steps for the owner
 

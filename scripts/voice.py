@@ -7,8 +7,9 @@ for any text without a file. Run this after changing words, stories or rules, th
 Usage:
   python3 scripts/voice.py --list                 count the texts and characters, write voice/lines.tsv
   python3 scripts/voice.py --samples              a few lines in each candidate voice -> voice-samples/index.html
-  python3 scripts/voice.py [--voice NAME] [--rate 0.85] [--limit N] [--force]
-                                                  make the missing files in voice/ and update voice/manifest.json
+  python3 scripts/voice.py [--voice NAME] [--rate 0.85] [--limit N] [--force] [--takes 3]
+                                                  make the missing files in voice/ and update voice/manifest.json;
+                                                  a file the teacher asked to remake gets 3 takes to choose from
 
 Service: Gemini speech models (generativelanguage.googleapis.com, voice names such as Kore), the default;
 or Google Cloud Text-to-Speech (texttospeech.googleapis.com, voice names starting with "ar-"), which needs a key
@@ -23,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'harf-friends.html')
 VDIR = os.path.join(ROOT, 'voice')
 MAN = os.path.join(VDIR, 'manifest.json')
+TAKES = os.path.join(ROOT, 'voice-samples', 'takes')  # extra takes of remade files, for the teacher to choose
 API = 'https://texttospeech.googleapis.com/v1/text:synthesize'
 GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent'
 GEMINI_MODEL = 'gemini-3.8-flash-tts'
@@ -45,6 +47,44 @@ def lines():
         keys = pg.evaluate('(ts)=>ts.map(vKey)', SAMPLE_TEXTS)
         b.close()
     return out, dict(zip(SAMPLE_TEXTS, keys))
+
+
+FATHA, DAMMA, KASRA, SUKUN = '\u064e', '\u064f', '\u0650', '\u0652'
+TANWEEN = {'\u064b': FATHA, '\u064c': DAMMA, '\u064d': KASRA}
+HARAKAT = '\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652'
+
+
+def spoken(t):
+    """The spelling sent to the speech service, so that it reads the text the way a teacher would.
+    The app and the file key keep the real text; only the audio request changes (teacher review, 20 Dec 2026):
+    - a short syllable with tanween is read with a clear noon: بً -> بَنْ, جًا -> جَنْ
+    - a single word ending in tanween keeps its noon: جَمِيلَةً -> جَمِيلَتَنْ
+    - a sentence ends in the pause form: كَبِيرٌ -> كَبِيرْ, قِطَّةٌ -> قِطَّهْ, سَعِيدَةْ -> سَعِيدَهْ
+    - a fragment that starts with al- starts with a clear a: السَّ -> أَسَّ, الْحَ -> أَلْحَ"""
+    t = t.strip()
+    words = t.split(' ')
+    if len(words) == 1:
+        w = t
+        if w.startswith('ال') and len(w.rstrip(HARAKAT)) <= 4 and not any(c in w for c in '\u064f\u0650') and not w.endswith(('ٌ', 'ٍ')):
+            # sun letter (shadda after al-): the lam is silent, so leave it out: السَّ -> أَسَّ
+            w = 'أَ' + (w[2:] if '\u0651' in w[3:5] else w[1:])
+        core = w[:-1] if w.endswith('ا') and len(w) > 1 and w[-2] == '\u064b' else w
+        if core and core[-1] in TANWEEN:
+            base = core[:-1]
+            if base.endswith('ة'):
+                base = base[:-1] + 'ت'
+            w = base + TANWEEN[core[-1]] + 'نْ'
+        elif w.endswith('ةْ'):
+            w = w[:-2] + 'هْ'
+        return w
+    last = words[-1]
+    if last.endswith('\u064bا'):
+        last = last[:-2] + FATHA + 'ا'
+    elif last[-1] in TANWEEN or last[-1] in (DAMMA, KASRA):
+        last = last[:-1] + SUKUN
+    if last.endswith('ة' + SUKUN):
+        last = last[:-2] + 'هْ'
+    return ' '.join(words[:-1] + [last])
 
 
 class DailyLimit(Exception):
@@ -151,7 +191,7 @@ def main():
             '<p>Tap to listen. Pick one voice for the app. Gemini speech model: '+GEMINI_MODEL+'.</p><table dir="rtl">%s</table>' % ''.join(rows))
         print('samples in voice-samples/index.html')
         return
-    voice = arg('--voice', DEFAULT_VOICE); limit = int(arg('--limit', '0')) or None
+    voice = arg('--voice', DEFAULT_VOICE); limit = int(arg('--limit', '0')) or None; takes = int(arg('--takes', '3'))
     man = json.load(open(MAN, encoding='utf8')) if os.path.exists(MAN) else {'voice': voice, 'rate': rate, 'files': {}}
     if man.get('voice') != voice or man.get('rate') != rate:
         if '--force' not in sys.argv and man['files']:
@@ -164,13 +204,26 @@ def main():
     made = 0
     for i, x in enumerate(todo, 1):
         try:
-            data, dur = synth(x['t'], voice, rate)
+            data, dur = synth(spoken(x['t']), voice, rate)
         except DailyLimit as e:
             stopped = str(e); break
         open(os.path.join(VDIR, x['k'] + '.mp3'), 'wb').write(data)
         # a reading far longer than the text suggests extra words were spoken: flag it for the listening check
         long_ = dur > 1.5 + 0.22 * len(x['t'])
+        prev = man['files'].get(x['k'], {})
         man['files'][x['k']] = {'t': x['t'], 'sha1': hashlib.sha1(data).hexdigest()[:12], 'ok': False, 's': round(dur, 2)}
+        if spoken(x['t']) != x['t']:
+            man['files'][x['k']]['say'] = spoken(x['t'])
+        if prev.get('redo'):
+            # a remake for the teacher: keep the note, and make extra takes to choose from
+            man['files'][x['k']]['redo'] = prev['redo']
+            os.makedirs(TAKES, exist_ok=True)
+            open(os.path.join(TAKES, '%s-1.mp3' % x['k']), 'wb').write(data)
+            for n in range(2, takes + 1):
+                try:
+                    open(os.path.join(TAKES, '%s-%d.mp3' % (x['k'], n)), 'wb').write(synth(spoken(x['t']), voice, rate)[0])
+                except DailyLimit as e:
+                    stopped = str(e); break
         if long_:
             man['files'][x['k']]['check'] = 'too long'
         made += 1

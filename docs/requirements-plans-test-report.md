@@ -15,7 +15,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F2 | 12 practice rows per letter | Level 1, ارسم, صفوف التدريب | steps done per letter |
 | F3 | Word building from tiles | Level 1, ركّب | steps done per letter |
 | F4 | Harakat, sukoon and shadda | Level 1, حركات | vowel bits per letter |
-| F5 | Spoken Arabic and pronunciation check | all screens | no audio stored |
+| F5 | Spoken Arabic; pronunciation check later (off in the first release, `MIC_ON`) | all screens | no audio stored |
 | F6 | Recording the child's or parent's voice (later release, not in the first release; switch `REC_ON`) | recording sheet | clips in IndexedDB |
 | F7 | Letter level rules: tracing plus half of the other steps | Level 1 | list of mastered letters |
 | F8 | Advanced forms, madd, tanween, sentences | Level 1, متقدم | none |
@@ -58,7 +58,8 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F4.3 | A challenge mode asks the child to pick the heard mark | correct pick awards XP; wrong pick replays the sound |
 | F5.1 | Letter, word, syllable and sentence audio plays on tap | speech starts on tap when an Arabic voice exists |
 | F5.2 | If no Arabic voice exists the child is told and is never blocked | message shown; steps still completable |
-| F5.3 | Pronunciation check compares what was said with the target after normalising marks | match flags step s; no microphone marks it done |
+| F5.3 | Pronunciation check compares what was said with the target after normalising marks (later release) | match flags step s; no microphone marks it done |
+| F5.4 | The first release does not use the microphone (owner, 20 Dec 2026) | no 🎤 button, no «انطق» step, no permission prompt; a level needs the trace plus half of the other steps |
 | F6.1 | A parent can record any letter, word, syllable or sentence | clip saved to IndexedDB and replaces the voice |
 | F6.2 | Recording errors explain the cause | blocked microphone, unsupported browser and silence give separate messages |
 | F6.3 | Recording is not in the first release (owner, 19 Dec 2026) | no 🎙️ button or «سجّل صوتك» sheet in the page; saved clips are not played; the code stays in an inactive template for a later release (I20) |
@@ -136,6 +137,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F23.1 | Every text the app speaks has a voice-file key (`voiceLines()`) | no text spoken on the main screens is missing from the list |
 | F23.2 | A text with a file plays it; otherwise, or if the file fails, the device voice speaks | no request leaves the device; the child is never stuck |
 | F23.3 | The build lists the files in the page and the service worker keeps them in their own cache | an app update does not download the voice again |
+| F23.4 | Every spoken word and sentence carries vowel marks; words shown without marks (letter words, sentence builder) are spoken from a fully marked form (`VSAY`, teacher review) | no bare text in `voiceLines()` apart from letter names |
 | F22.3 | The dashboard gives a calendar file (.ics) with a daily event and alarm at a chosen time | file has a daily rule and an alarm; no network or notification permission is used |
 | F18.13 | Bubble breath: 5 slow breaths with a growing and shrinking bubble | starts only on tap; with reduced motion the bubble changes colour, not size |
 
@@ -175,7 +177,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | --- | --- | --- | --- | --- | --- |
 | I1 | Test speech and tracing on a real iPhone | Learning | High | Low | 1 |
 | I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
-| I3 | Native speech recognition inside the iOS app | Learning | High | Medium | 1 |
+| I3 | Pronunciation check (off in the first release): native speech recognition inside the iOS app, then switch `MIC_ON` on | Learning | High | Medium | after release |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
 | I5 | Adaptive review that brings back weak letters and words (built: spaced review of letters and story help words) | Learning | High | Medium | 2 |
 | I6 | Daily challenge: one set puzzle a day with a bigger prize (built: Odd One Out boards, 20 coins and a medal) | Habit | High | Low | 2 |
@@ -205,7 +207,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F2 Practice rows | Twelve small canvases reuse the same scoring with a lower coverage bar. | 1. Make coverage thresholds data per row. 2. Add a replay animation of the correct stroke. | Small cells are hard for small fingers |
 | F3 Word building | Tiles are placed in order from the word list. | 1. Add syllable tiles for long words. 2. Show the word's picture first. | Words in the list are not teacher-reviewed |
 | F4 Harakat | A table of letters with each mark drives the syllable and the challenge. | 1. Add a sukoon and shadda practice board. 2. Record real syllable audio, not synthetic speech. | Synthetic voices mispronounce some marks |
-| F5 Speech | The browser reads text aloud and listens for the answer. Normalisation removes marks before comparing. | 1. Add the native speech plugin on iOS. 2. Keep the skip path so no step ever blocks. 3. Log per-letter recognition failures on the device. | iOS web views have no speech recognition |
+| F5 Speech | The browser reads text aloud; listening for the answer is off in the first release (`MIC_ON=false`). Normalisation removes marks before comparing. | 1. Add the native speech plugin on iOS. 2. Keep the skip path so no step ever blocks. 3. Log per-letter recognition failures on the device. | iOS web views have no speech recognition |
 | F6 Recording | Not in the first release (`REC_ON=false`, the UI sits in an inactive template); when on, the recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Test on real iPhones and Android phones, then switch it on (I20). 2. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
 | F7 Level rules | The required steps are a function of the letter. A letter is mastered when all are flagged. | 1. Move the rules into one table that the dashboard also reads. 2. Add a parent override to mark a letter mastered. | Hidden rules confuse parents |
 | F8 Advanced | Forms use joining characters. Ladders and sentences are data lists. | 1. Add more sentences by theme. 2. Add reading of a word in all four forms. | Shaping differs by font |
@@ -224,7 +226,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 129 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 131 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -272,7 +274,7 @@ Every requirement in section 2 maps to at least one automated check, 129 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; with recording taken out of the page (C12 updated), Vercel hosting and the two-language privacy page, 129 of 129 again, plus 5 of 5 web-host checks; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; with recording taken out of the page (C12 updated), Vercel hosting and the two-language privacy page, 129 of 129 again, plus 5 of 5 web-host checks; on 20 Dec with the spoken forms (V04) and no microphone (C13) 131 of 131; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

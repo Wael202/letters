@@ -18,7 +18,7 @@ that cannot be supplied here.
 
 - Build `harf-friends-ios/` in Xcode and upload to TestFlight (needs an Apple Developer account).
 - I18 Android: add the Capacitor Android platform (`npx cap add android`), build in Android Studio and publish on Google Play.
-- I3: add a native speech-recognition plugin; iOS web views have no speech recognition, so the app skips those steps today.
+- I3 (later release): the pronunciation check is off in the first release (`MIC_ON=false`, owner 20 Dec 2026). Before switching it on, add a native speech-recognition plugin; iOS web views have no speech recognition.
 - Check on a real iPhone: VoiceOver reading of the new labels, the fish speed in «انتظر ثم المس», drag feel in «ظلّ الشكل»,
   the share sheet for backups and the calendar reminder file.
 
@@ -31,7 +31,8 @@ no 15-minute break offer; spoken colour and shape names added to the roadmap (I1
 - Store texts and screenshots.
 - Web hosting on Vercel: ready in the repository (`vercel.json`, `/privacy` in Arabic and English); the owner
   creates the Vercel project, fills in the policy's contact details and checks Vercel's plan terms (`docs/hosting-plan.md`).
-- I21 app voice: all 1,166 files made with voice Kore on 19 Dec 2026 (8.7 MB, about 17 minutes of audio) after the owner
+- I21 app voice: first teacher review on 20 Dec 2026 approved 1,024 files; the rest are remade with 3 takes each for a second
+  listen (`scripts/voice_review.py --remade`). Before that: all 1,166 files made with voice Kore on 19 Dec 2026 (8.7 MB, about 17 minutes of audio) after the owner
   raised Google's limit. Next a teacher listens to them on the review page (`scripts/voice_review.py`) and marks any to remake (`docs/voice-plan.md`).
 - I20 (later release): voice recording is out of the first release; its code waits in an inactive template. Test it on real phones before switching `REC_ON` on.
 - I19: the Arabic colour and shape names to use (then it can be built).

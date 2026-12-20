@@ -25,12 +25,12 @@ App Privacy questions in App Store Connect. Status: ✅ met in the app, ⚠️ n
 | --- | --- | --- |
 | Privacy policy at a public web address | 👤 | draft in `docs/privacy-policy.md`; needs legal review and hosting |
 | Privacy policy reachable in the app | ✅ | Arabic summary in the parent dashboard |
-| App Privacy answers ("data not collected") | ⚠️ | the app collects nothing, but speech recognition may send audio to Apple; answer with Apple's guidance on system services |
-| Microphone permission text (iOS `NSMicrophoneUsageDescription`) | 👤 | add an Arabic and English reason in the Xcode project |
+| App Privacy answers ("data not collected") | ⚠️ | the app collects nothing and, in the first release, does not use the microphone or speech recognition; answer with Apple's guidance on system services |
+| Microphone permission text (iOS `NSMicrophoneUsageDescription`) | ✅ | not needed in the first release: the app does not use the microphone (owner, 20 Dec 2026); add it only when `MIC_ON` returns |
 | Speech recognition permission text (`NSSpeechRecognitionUsageDescription`) | 👤 | needed when the native speech plugin is added (roadmap I3) |
 | No data sent to the developer | ✅ | no server |
 | Data deletion | ✅ | delete a child in profiles; remove the app to delete everything |
-| COPPA, GDPR-K and UK Children's Code review | 👤 | lawyer to confirm, especially for speech recognition |
+| COPPA, GDPR-K and UK Children's Code review | 👤 | lawyer to confirm |
 
 ## Product
 

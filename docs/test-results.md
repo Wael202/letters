@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 19 Dec 2026, Chromium headless, 129 checks, 129 pass, 0 fail, 396 s.
+Last full run: 20 Dec 2026, Chromium headless, 131 checks, 131 pass, 0 fail, 395 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 221 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 224 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.10s, tap 19 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -32,7 +32,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | B09 | F2.1 | Practice rows: 12 cells in 3 rows with the right guides | PASS | 12 cells |
 | B10 | F2.2 | All 12 practice cells can be completed and flag the rows step | PASS | cells done 12, flag 1 |
 | B11 | F2.3 | The clear button of a practice cell removes its ink | PASS |  |
-| B12 | F7.1 | Letter steps: trace, rows, word, speaking, and harakat only where the letter has them; trace plus half of the rest are needed | PASS | [['t', 'r', 'w', 's', 'h'], ['t', 'r', 'w', 's'], 2, 2] |
+| B12 | F7.1 | Letter steps: trace, rows, word, and harakat only where the letter has them (speaking only with MIC_ON); trace plus half of the rest are needed | PASS | [[['t', 'r', 'w', 'h'], ['t', 'r', 'w'], 2, 1], [['t', 'r', 'w', 's', 'h'], 2, 2]] |
 | B13 | F7.1 | Not mastered without tracing, or with tracing and only one other step | PASS | [True, True] |
 | B14 | F7.2 | Tracing plus two other steps masters the letter, adds a friend and a bonus | PASS | [1, 50, True] |
 | B15 | F1.2 | ه starts at the top and goes round to the right first, then along the bottom and up the left side | PASS | [1, True, True] |
@@ -45,6 +45,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | C07 | F5.3 | Pronunciation: a wrong answer shows what was heard and does not flag | PASS |  |
 | C08 | F5.2 | Microphone refused: step is skipped, never blocks | PASS | [True, True] |
 | C09 | F5.2 | No speech engine: app shows a message and keeps working | PASS |  |
+| C13 | F5.4 | No microphone in the first release: no 🎤 on the letter, word and word-reading screens, no «انطق» step, listen() never starts | PASS | {'MIC_ON': False, 'seen': [], 'sr': 0, 'req': False} |
 | C12 | F6.3 | Voice recording is not in the first release: no 🎙️ button or «سجّل صوتك» sheet in the page or its text, saved clips are not played | PASS | {'REC_ON': False, 'aud': False, 'sheet': False, 'words': False, 'tts': True} |
 | C10 | F6.1 | Kept for later (switch on): a parent can record a clip and it replaces the synthetic voice | PASS | 1 clip(s) saved |
 | C11 | F6.2 | Blocked microphone gives a clear message instead of failing silently | PASS | إذن الميكروفون مرفوض. اسمح بالميكروفون من إعدادات المتصفح له |
@@ -59,7 +60,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | D13 | F10.5 | ة in the middle: the reading screen shows ة written as ت (قِطَّةٌ ← قِطَّتِي) with a listen button | PASS | {'n': 3, 'pair': True, 'note': True, 'btn': True, 'hl': True, 'ok': True} |
 | D09 | F10.2 | Every listed word really has the letter in the listed position | PASS | [] |
 | D10 | F10.3 | Madd letters never count as the consonant (alif, waw, yaa) | PASS | [] |
-| D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 39 buttons |
+| D11 | F10.4 | Words tab renders the six words and each word can be heard | PASS | 37 buttons |
 | D12 | F10.1 | Content list: hamza word set, zero words missing an emoji | PASS | 0 without emoji, 235 words |
 | E01 | F11.1 | Up to 3 profiles; the add button disappears at 3 | PASS |  |
 | E02 | F11.2 | Each profile has separate progress | PASS |  |
@@ -83,7 +84,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E20 | F22.1 | Weekly goal: counts days with the mission done in the last 7; reaching it gives 15 coins once in a week | PASS | [True, [4, 20], False, True] |
 | E21 | F22.2 | The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page | PASS | [7, 3, True] |
 | E22 | F22.3 | Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time | PASS | [True, '18:30'] |
-| E23 | N4 | Privacy summary: reachable only from the parent dashboard; it names local storage, the speech service and how to delete | PASS | [True, True, True] |
+| E23 | N4 | Privacy summary: reachable only from the parent dashboard; it names local storage, that the microphone is not used, and how to delete | PASS | [True, True, True] |
 | F01 | F14.2 | Madd detection follows the vowel marks | PASS | ['ا', 'و', 'ي', '', '', 'ي', ''] |
 | F02 | F14.1 | Four madd chapters, each with a lesson and three games, can all be finished | PASS | [] |
 | F03 | F14.1 | Hold-the-sound game: long press accepted for madd, quick tap for short | PASS | n after long=1, short=2, wrong short=2 |
@@ -97,7 +98,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |
@@ -121,16 +122,17 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G24 | F18.12 | Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break | PASS | [[], True, True, [1, 2]] |
 | G25 | F18.13 | Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size | PASS | [True, True, 'none', []] |
 | G26 | F15.9 | Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out | PASS | [True, True, True, 5, 5] |
-| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [0, 6, 1, 7, 0]] |
+| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [6, 8, 1, 0, 3]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
 | H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
 | V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 551, 'tts': 0}, []] |
 | V02 | F23.2 | App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks | PASS | [{'a': ['voice/ecaec748d0c9fbe6.mp3'], 't1': 0, 't2': True, 't3': True, 'k': True}, []] |
-| V03 | F23.3 | The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache | PASS | [1166, True] |
-| I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=60 |
+| V03 | F23.3 | The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache | PASS | [1085, True] |
+| V04 | F23.4 | Every spoken word and sentence carries vowel marks (letter names aside): a word shown bare, such as قرد, is spoken as قِرْد | PASS | {'bare': [], 'spoken': ['قِرْد', 'الْفِيلُ كَبِيرٌ'], 'miss': []} |
+| I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=50 |
 | I02 | E2E | Journey 2: reward loop - daily mission, chest, coins, shop, new avatar in the profile | PASS | chest=True own=['🐲'] |
-| I03 | E2E | Journey 3: play every game, return to the hub, then see all of it on the parent dashboard | PASS | لوحة الأهل 👨‍👩‍👧 Parent dashboard ✕ إغلاق 🐲 طفل ١ 1/30 حروف متقنة 🔥 1 أيام متتالية ⭐ 150 نقاط 📖 0 قصص 🟢 لعب اليوم · هذا الأسبوع: 1 أيام لعب، 1 منها حقق الهدف اليومي 🧱 بلوكات الكلمات: المستوى 2 · 2 كلم |
-| I04 | E2E | Journey 4: switching profile keeps data apart and returns with the right data | PASS | p1 150 p2 0 |
+| I03 | E2E | Journey 3: play every game, return to the hub, then see all of it on the parent dashboard | PASS | لوحة الأهل 👨‍👩‍👧 Parent dashboard ✕ إغلاق 🐲 طفل ١ 1/30 حروف متقنة 🔥 1 أيام متتالية ⭐ 140 نقاط 📖 0 قصص 🟢 لعب اليوم · هذا الأسبوع: 1 أيام لعب، 1 منها حقق الهدف اليومي 🧱 بلوكات الكلمات: المستوى 2 · 2 كلم |
+| I04 | E2E | Journey 4: switching profile keeps data apart and returns with the right data | PASS | p1 140 p2 0 |
 | I05 | E2E | Journey 5: no script errors across the whole run | PASS |  |

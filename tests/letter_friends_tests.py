@@ -299,10 +299,12 @@ def main():
             pg.locator('#rgrid .x').first.click(); pg.wait_for_timeout(100)
             return had
 
-        @check('B12', 'F7.1', 'Letter steps: trace, rows, word, speaking, and harakat only where the letter has them; trace plus half of the rest are needed')
+        @check('B12', 'F7.1', 'Letter steps: trace, rows, word, and harakat only where the letter has them (speaking only with MIC_ON); trace plus half of the rest are needed')
         def _():
             a = ev(pg, "[REQ('ب'),REQ('ء'),lvNeed('ب'),lvNeed('ء')]")
-            return 'h' in a[0] and set(['t', 'r', 'w', 's']) <= set(a[0]) and 'h' not in a[1] and a[2] == 2 and a[3] == 2, a
+            m = ev(pg, "(()=>{MIC_ON=true;const r=[REQ('ب'),lvNeed('ب'),lvNeed('ء')];MIC_ON=false;return r})()")
+            return (sorted(a[0]) == ['h', 'r', 't', 'w'] and sorted(a[1]) == ['r', 't', 'w'] and a[2] == 2 and a[3] == 1
+                    and 's' in m[0] and m[1] == 2 and m[2] == 2), [a, m]
 
         @check('B13', 'F7.1', 'Not mastered without tracing, or with tracing and only one other step')
         def _():
@@ -316,7 +318,7 @@ def main():
         @check('B14', 'F7.2', 'Tracing plus two other steps masters the letter, adds a friend and a bonus')
         def _():
             ev(pg, "document.getElementById('ov').hidden=true;P.prog={};done.clear();P.xp=0")
-            ev(pg, "for(const k of ['t','w','s'])flag(k,'ب')")
+            ev(pg, "for(const k of ['t','w','r'])flag(k,'ب')")
             d = ev(pg, "[done.size,P.xp,letSt(P,'ب').done]")
             return d[0] == 1 and d[1] >= 30 and d[2] is True, d
 
@@ -373,7 +375,7 @@ def main():
 
         @check('C06', 'F5.3', 'Pronunciation: saying the right name flags the speaking step')
         def _():
-            ev(pg, "P.prog={};P.nomic=false;cur=0;window.__heard=LET[0].name")
+            ev(pg, "MIC_ON=true;micUi();P.prog={};P.nomic=false;cur=0;window.__heard=LET[0].name")
             pg.click('#mic'); pg.wait_for_timeout(300)
             return ev(pg, "(P.prog['أ']||{}).s") == 1
 
@@ -388,15 +390,30 @@ def main():
             ev(pg, "P.prog={};window.__heard=null")
             pg.click('#mic'); pg.wait_for_timeout(300)
             r = ev(pg, "[P.nomic,stepOk({},'s')]")
-            ev(pg, "window.__heard='';P.nomic=false")
+            ev(pg, "window.__heard='';P.nomic=false;MIC_ON=false;micUi()")
             return r[0] is True and r[1] is True, r
 
         @check('C09', 'F5.2', 'No speech engine: app shows a message and keeps working')
         def _():
             pn = new_page(b)
-            ev(pn, "delete window.SpeechRecognition;delete window.webkitSpeechRecognition;P.nomic=false")
+            ev(pn, "MIC_ON=true;micUi();delete window.SpeechRecognition;delete window.webkitSpeechRecognition;P.nomic=false")
             pn.click('#mic'); pn.wait_for_timeout(200)
             return ev(pn, "P.nomic") is True and len(pn.__errs) == 0
+
+        @check('C13', 'F5.4', 'No microphone in the first release: no 🎤 on the letter, word and word-reading screens, no «انطق» step, listen() never starts')
+        def _():
+            pm = new_page(b)
+            r = ev(pm, """(()=>{let sr=0;window.SpeechRecognition=window.webkitSpeechRecognition=function(){sr++;return {start(){},stop(){},abort(){}}};
+              const vis=id=>{const e=document.getElementById(id);return !!e&&!e.hidden&&e.offsetWidth>0};const seen=[];
+              tab(1);if(vis('mic'))seen.push('mic');const st=document.querySelector('.steps');if(st&&/🎤|انطق/.test(st.innerText))seen.push('steps');
+              tab(2);if(vis('say2'))seen.push('say2');
+              listen(['باء'],document.getElementById('say'),()=>{});
+              let wr='';try{const d=wrCard({w:'بَاب',e:'🚪'},'ب');wr=d.textContent}catch(e){wr='err:'+e}
+              if(/🎤/.test(wr))seen.push('wr');
+              return {MIC_ON,seen,sr,req:REQ('ب').includes('s')}})()""")
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            pm.context.close()
+            return r == {'MIC_ON': False, 'seen': [], 'sr': 0, 'req': False}, r
 
         @check('C12', 'F6.3', 'Voice recording is not in the first release: no 🎙️ button or «سجّل صوتك» sheet in the page or its text, saved clips are not played')
         def _():
@@ -585,8 +602,9 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true;P.wk={};tab(1)")
             ev(pg, "(()=>{wi=0;placed=[];const need=[...WORDS[0].w][0];place(need==='ب'?'ت':'ب',document.createElement('button'))})()")
             build = ev(pg, "(()=>{const c=nz([...WORDS[0].w][0]);return (P.wk[c]||{}).e})()") == 1
-            ev(pg, "cur=letI('ب');window.__heard='كلمة خاطئة تماما';document.getElementById('mic').click()"); pg.wait_for_timeout(200)
+            ev(pg, "MIC_ON=true;micUi();cur=letI('ب');window.__heard='كلمة خاطئة تماما';document.getElementById('mic').click()"); pg.wait_for_timeout(200)
             speak_ = ev(pg, "(P.wk['ب']||{}).e") == 1
+            ev(pg, "MIC_ON=false;micUi()")
             ev(pg, "P.od={lv:1,w:0};odStart();OD.q=Object.assign(odMake(1),{type:'L',nm:'س'});odDraw();document.querySelectorAll('#gmc .odc')[(OD.q.odd+1)%OD.q.cells.length].click()")
             odd = ev(pg, "(P.wk['س']||{}).e") == 1
             ev(pg, "OD=null;cur=letI('ب');offTrack()")
@@ -748,12 +766,12 @@ def main():
             ev(pg, "document.getElementById('ov').hidden=true")
             return ok and bad == '18:30', [ok, bad]
 
-        @check('E23', 'N4', 'Privacy summary: reachable only from the parent dashboard; it names local storage, the speech service and how to delete')
+        @check('E23', 'N4', 'Privacy summary: reachable only from the parent dashboard; it names local storage, that the microphone is not used, and how to delete')
         def _():
             ev(pg, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
             pg.click('#dpv')
             t = ev(pg, "document.getElementById('ovc').innerText")
-            ok = all(x in t for x in ('هذا الجهاز', 'التعرّف على الكلام', 'لحذف'))
+            ok = all(x in t for x in ('هذا الجهاز', 'لا يستخدم الميكروفون', 'لحذف'))
             pg.click('#pvx'); back = 'لوحة الأهل' in ev(pg, "document.getElementById('ovc').innerText")
             only = html_text.count("privacy(()=>") == 1  # opened only from the dashboard
             ev(pg, "document.getElementById('ov').hidden=true")
@@ -1224,6 +1242,11 @@ def main():
             n = ev(pg, "voiceLines().length")
             return "''/*VKEYS*/" in src and 'VCACHE' in sw and n > 1000, [n, 'VCACHE' in sw]
 
+        @check('V04', 'F23.4', 'Every spoken word and sentence carries vowel marks (letter names aside): a word shown bare, such as قرد, is spoken as قِرْد')
+        def _():
+            r = ev(pg, "(()=>{const M=/[\\u064B-\\u0652]/,names=new Set(LET.map(l=>l.name));const bare=voiceLines().map(x=>x.t).filter(t=>!M.test(t)&&!names.has(t));window.__spoken.length=0;speak('قرد');speak('الفيل كبير');return {bare,spoken:window.__spoken.slice(),miss:WORDS.concat(SEN.map(x=>({say:x[0]}))).filter(w=>!M.test(sayOf(w.say))).map(w=>w.say)}})()")
+            return r['bare'] == [] and r['miss'] == [] and r['spoken'] == ['قِرْد', 'الْفِيلُ كَبِيرٌ'], r
+
         # ------------------------------------------------------------------ I: end to end journeys
         pg = new_page(b)
 
@@ -1254,8 +1277,8 @@ def main():
             pg.wait_for_timeout(800)
             wl = ev(pg, "WORDS[wi].l")
             if wl != 'أ': ev(pg, "flag('w','أ')")
-            # speaking
-            ev(pg, "tab(1);cur=0;window.__heard=LET[0].name"); pg.click('#mic'); pg.wait_for_timeout(300)
+            # no speaking step in the first release: rows complete the level
+            ev(pg, "tab(1);cur=0;if(!lvDone('أ'))flag('r','أ')"); pg.wait_for_timeout(300)
             ev(pg, "document.getElementById('ov').hidden=true")
             return ev(pg, "done.has(0)") and ev(pg, "P.xp") > 0 and t == 1, 'trace=%s done=%s xp=%s' % (t, ev(pg, "done.has(0)"), ev(pg, "P.xp"))
 

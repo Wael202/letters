@@ -6,7 +6,7 @@ fill in the bracketed parts. The Arabic version is docs/privacy-policy.ar.md; ke
 both into harf-friends-pwa/privacy.html, which is published with the web app (docs/hosting-plan.md).
 The app shows a short Arabic summary of this policy in the parent dashboard. -->
 
-Last updated: [date of publication]
+Last updated: 20 December 2026
 
 ## Who we are
 
@@ -52,10 +52,7 @@ need and do not download the app from the web. See Vercel's privacy policy for i
 
 ## Microphone and speech
 
-- The microphone is used only after a tap: to check that a letter or word was said. Nothing is recorded or kept.
-- The app does not keep audio from the pronunciation check.
-- Speech recognition is provided by the device or browser. Some devices use online recognition. See the privacy
-  policy of Apple, Google or the browser maker.
+- The app does not use the microphone. It never asks for microphone permission and never records or sends a voice.
 - The reading voice is a set of audio files that come with the app. We made them once with a text-to-speech service;
   no child data was involved and the app does not contact that service. If a sound has no file, the device's own
   voice reads it instead.
@@ -72,4 +69,4 @@ Areas for adults (dashboard, profile editing, backup, settings) are behind a par
 
 ## Changes
 
-If this policy changes, the new version will be published at [policy address] with its date.
+If this policy changes, the new version will be published at this same address with its date.

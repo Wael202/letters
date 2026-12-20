@@ -201,7 +201,7 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </head>
 <body>
 <div class="app">
-<div class="top" id="apptop"><h1>أصدقاء الحروف<small>Letter Friends · prototype</small></h1></div>
+<div class="top" id="apptop"><h1>أصدقاء الحروف<small>Letter Friends</small></h1></div>
 <div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px">🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <button class="goal rvb" id="rvb" hidden></button>
@@ -354,6 +354,10 @@ const WG={
  'ي':[['يد','✋','hand'],['يوم','📅','day']],
  'ء':[['ماء','💧','water'],['سماء','🌌','sky']]
 };
+/* ---- SPOKEN FORMS: words and sentences shown without vowel marks are spoken from a fully marked form, so the
+   app voice and the device voice read them right. Vowelling flagged for teacher review (19 Dec 2026). ---- */
+const VSAY=new Map(Object.entries({'عين':'عَيْن','أذن':'أُذُن','أرنب':'أَرْنَب','أسد':'أَسَد','باب':'بَاب','بحر':'بَحْر','بطة':'بَطَّة','بقرة':'بَقَرَة','بيت':'بَيْت','تاج':'تَاج','تمر':'تَمْر','توت':'تُوت','تين':'تِين','ثعلب':'ثَعْلَب','ثلج':'ثَلْج','ثوب':'ثَوْب','جبل':'جَبَل','جزر':'جَزَر','جمل':'جَمَل','حصان':'حِصَان','حليب':'حَلِيب','حوت':'حُوت','خبز':'خُبْز','خروف':'خَرُوف','خيمة':'خَيْمَة','دار':'دَار','دب':'دُبّ','ديك':'دِيك','ذئب':'ذِئْب','ذرة':'ذُرَة','ذهب':'ذَهَب','رقم':'رَقْم','رمل':'رَمْل','ريح':'رِيح','زر':'زِرّ','زهرة':'زَهْرَة','زيت':'زَيْت','ساعة':'سَاعَة','سلة':'سَلَّة','سماء':'سَمَاء','سمك':'سَمَك','سمكة':'سَمَكَة','شاي':'شَاي','شجرة':'شَجَرَة','شمس':'شَمْس','صقر':'صَقْر','صوت':'صَوْت','صورة':'صُورَة','ضرس':'ضِرْس','ضفدع':'ضِفْدَع','ضوء':'ضَوْء','طاسة':'طَاسَة','طبل':'طَبْل','طير':'طَيْر','ظبي':'ظَبْي','ظرف':'ظَرْف','ظل':'ظِلّ','عسل':'عَسَل','عنب':'عِنَب','غابة':'غَابَة','غزال':'غَزَال','غيمة':'غَيْمَة','فأر':'فَأْر','فم':'فَم','فيل':'فِيل','قرد':'قِرْد','قطة':'قِطَّة','قلم':'قَلَم','قمر':'قَمَر','كأس':'كَأْس','كتاب':'كِتَاب','كرة':'كُرَة','كلب':'كَلْب','لبن':'لَبَن','لسان':'لِسَان','لعبة':'لُعْبَة','ماء':'مَاء','مطر':'مَطَر','موز':'مَوْز','نجم':'نَجْم','نحل':'نَحْل','نمر':'نَمِر','نمل':'نَمْل','نملة':'نَمْلَة','هاتف':'هَاتِف','هدية':'هَدِيَّة','هلال':'هِلَال','وجه':'وَجْه','وردة':'وَرْدَة','ورقة':'وَرَقَة','يد':'يَد','يوم':'يَوْم','هذه قطة':'هَذِهِ قِطَّةٌ','هذا كلب':'هَذَا كَلْبٌ','القمر جميل':'الْقَمَرُ جَمِيلٌ','الشمس حارة':'الشَّمْسُ حَارَّةٌ','الماء بارد':'الْمَاءُ بَارِدٌ','التمر لذيذ':'التَّمْرُ لَذِيذٌ','البطة تسبح':'الْبَطَّةُ تَسْبَحُ','الأسد قوي':'الْأَسَدُ قَوِيٌّ','الفيل كبير':'الْفِيلُ كَبِيرٌ','السمك في الماء':'السَّمَكُ فِي الْمَاءِ','الطائر في السماء':'الطَّائِرُ فِي السَّمَاءِ','القطة تشرب اللبن':'الْقِطَّةُ تَشْرَبُ اللَّبَنَ'}));
+function sayOf(t){const s=String(t).trim();return VSAY.get(s)||t}
 const WORDS=[];Object.entries(WG).forEach(([l,a])=>a.forEach(([w,e,en])=>WORDS.push({w,e,say:w,en,l})));
 const $=id=>document.getElementById(id);
 let VOX=[],curSR=null,ttsU=null,noArT=0;
@@ -376,7 +380,7 @@ function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x010001
  return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
 let vMiss=new Set();
 /* every text the app can speak, for scripts/voice.py and the coverage check */
-function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String(t).trim().normalize('NFC');o.set(vKey(t),t)}};
+function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String(sayOf(t)).trim().normalize('NFC');o.set(vKey(t),t)}};
  const hs=HL.map(h=>h[0]);
  LET.forEach(l=>add(l.name));
  hs.forEach(c=>{[0,1,2].forEach(v=>{add(c+HV[v].m);add(c+'\u0651'+HV[v].m)});add('أَ'+c+'\u0652');
@@ -396,7 +400,7 @@ function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);ret
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';
 function speak(t){
  if(curA){try{curA.pause()}catch(e){}curA=null}
- const c=REC_ON&&clips.get(t);if(!c){if(vPlay(t))return;return tts(t)}
+ const c=REC_ON&&clips.get(t),u=sayOf(t);if(!c){if(vPlay(u))return;return tts(u)}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
  curA=new Audio(c.url);curA.play().catch(()=>tts(t))}
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('harf-clips',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
@@ -407,6 +411,9 @@ function delClip(k){clips.delete(k);try{if(db)db.transaction('c','readwrite').ob
 /* Voice recording is off for the first release (owner, 19 Dec 2026): it could not be tested on the web.
    REC_ON=true shows the 🎙️ button again and lets saved clips replace the synthetic voice. Roadmap I20. */
 let REC_ON=false;
+/* MICROPHONE (owner, 20 Dec 2026): the first release does not use the microphone at all. No 🎤 button, no «انطق»
+   step, no permission prompt. MIC_ON=true brings back the pronunciation check (listen()) for a later release. */
+let MIC_ON=false;
 function recUi(){
  if(!REC_ON){const s=$('sheet'),a=$('aud');if(s)s.hidden=true;if(a)a.hidden=true;return}
  if(!$('sheet')){const t=$('rectpl').content.cloneNode(true),a=t.querySelector('#aud');a.hidden=false;$('apptop').appendChild(a);document.body.insertBefore(t,$('fx'));recWire();if(!clips.size)loadClips()}
@@ -528,9 +535,10 @@ function pals(){ov('<div class="top"><h1>أصدقائي<small>'+done.size+' / '+
  +'<div class="pals">'+LET.map((l,i)=>done.has(i)?'<div class="pal" style="background:'+COL[i%6]+'">'+l.ch+'</div>':'<div class="pal lock">💤</div>').join('')+'</div>'
  +(P.stk.length?'<div class="say" style="margin-top:14px">ملصقاتي</div><div class="big" style="font-size:36px;line-height:1.5">'+P.stk.join(' ')+'</div>':''))}
 /* a level = every practice for one letter; creature unlocks only when all are done */
-const REQ=ch=>['t','r','w','s'].concat(HL.some(h=>h[0]===ch)?['h']:[]);
+const REQ=ch=>['t','r','w'].concat(MIC_ON?['s']:[]).concat(HL.some(h=>h[0]===ch)?['h']:[]);
 const stepOk=(f,k)=>f[k]||(k==='s'&&P.nomic);
-/* owner's rule (19 Dec 2026): tracing is always required, plus half of the other steps (rounded up: 2 of 3, or 2 of 4 with harakat) */
+/* owner's rule (19 Dec 2026): tracing is always required, plus half of the other steps, rounded up. Without the microphone (first
+   release) the others are صفوف and كلمة (1 of 2), or with harakat 2 of 3; with MIC_ON the «انطق» step joins them. */
 const lvNeed=ch=>Math.ceil((REQ(ch).length-1)/2);
 const lvMet=(ch,ok)=>ok('t')&&REQ(ch).filter(k=>k!=='t'&&ok(k)).length>=lvNeed(ch);
 const lvDone=ch=>{const f=P.prog[ch]||{};return lvMet(ch,k=>stepOk(f,k))};
@@ -1255,7 +1263,7 @@ function privacy(back){
  +'<div class="say" style="text-align:start;line-height:1.8">'
  +'• لا حساب، ولا إعلانات، ولا تحليلات، ولا روابط خارجية، ولا مشتريات.<br>'
  +'• كل ما يحفظه التطبيق يبقى على هذا الجهاز: اسم الطفل وصورته الرمزية، وتقدّمه، والإعدادات. لا يصلنا منه شيء.<br>'
- +'• عند الضغط على «انطق» يستمع ميكروفون الجهاز عبر خدمة التعرّف على الكلام في الهاتف أو المتصفح، وقد تعالج هذه الخدمة الصوت على خوادم الشركة المزوّدة (مثل Apple أو Google). النطق اختياري.<br>'
+ +'• التطبيق لا يستخدم الميكروفون ولا يسجّل أي صوت.<br>'
  +'• صوت القراءة ملفات صوتية مدمجة في التطبيق، تعمل دون إنترنت.<br>'
  +'• لا يخرج شيء إلا إذا اخترتم ذلك: مشاركة التقرير، أو حفظ نسخة احتياطية، أو ملف التذكير.<br>'
  +'• لحذف بيانات طفل: الأطفال ← ✏️ ← حذف. لحذف كل شيء: احذفوا التطبيق أو بيانات الموقع من إعدادات المتصفح.'
@@ -1806,7 +1814,7 @@ function wrCard(o,ch){
   const r=rw(ch),all=[...r.i,...r.m,...r.f];P.wrd=P.wrd||{};
   if(all.every(x=>P.wr[x.w])&&!P.wrd[ch]){P.wrd[ch]=1;save();toast('⭐ '+ch);reward(12)}wrDraw()};
  mk('🔊','var(--ink)',()=>speak(o.w));
- mk('🎤','var(--ink)',()=>listen([strip(o.w)],$('wrmsg'),mark));
+ if(MIC_ON)mk('🎤','var(--ink)',()=>listen([strip(o.w)],$('wrmsg'),mark));
  mk(P.wr[o.w]?'✅':'☐','var(--c2)',()=>{if(P.wr[o.w]){delete P.wr[o.w];save();wrDraw()}else mark()});
  return d}
 function wrDraw(){
@@ -1914,6 +1922,7 @@ function hat(i,btn){
 /* ---------- PRONUNCIATION CHECK ---------- */
 function norm(s){return s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'')}
 function listen(targets,out,onOk,onNo){
+ if(!MIC_ON)return;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){P.nomic=true;save();lvl();out.textContent='هذا المتصفح لا يدعم التعرف على الصوت';return}
  try{speechSynthesis.cancel()}catch(e){}
@@ -1927,6 +1936,7 @@ function listen(targets,out,onOk,onNo){
  r.onend=()=>{if(!got)out.textContent='لم أسمع شيئًا، اضغط وتكلّم'};
  try{r.start()}catch(e){out.textContent='تعذّر تشغيل الميكروفون'}
 }
+function micUi(){$('mic').hidden=!MIC_ON;$('say2').hidden=!MIC_ON}micUi();
 $('mic').onclick=()=>listen([LET[cur].name],$('say'),()=>{
  $('blob').className='blob awake';$('say').textContent='سمعتك! أحسنت 🎉';P.nomic=false;flag('s')},()=>weak(LET[cur].ch));
 $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
