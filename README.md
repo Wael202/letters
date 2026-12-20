@@ -32,6 +32,7 @@ served over https (or the iOS app).
 ## Ship
 
 - Web app: upload everything in `harf-friends-pwa/` to any https static host.
+- Vercel: `vercel.json` serves `harf-friends-pwa/` as the site root (no build step on Vercel). Run `python3 scripts/build.py` and commit before pushing, since Vercel serves the committed files.
 - iPhone (TestFlight): follow `harf-friends-ios/README.txt` on a Mac with Xcode.
 
 ## Before any release
