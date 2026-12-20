@@ -96,6 +96,20 @@ build and harakat; vowelled child labels and icon level tabs; selected-tab contr
 top shows on the first screen), and the first screen has 49 buttons instead of 56. The bottom bar and the letter page
 (below) are what bring the whole canvas up and the count down to about 20.
 
+## Done: bottom bar and release-test fixes (20 Dec 2026)
+
+The four sections moved to a bottom bar fixed at the foot of the screen (icons with vowelled labels, 58 px tall,
+selected section in the dark purple, `aria-current` for screen readers). The counters moved into the top bar beside ☰,
+and the level steps became labelled circles with a count, so the tracing area starts at 519 px at 360, 390 and 430 px
+wide, with no sideways scroll. Checked by H06.
+
+The earlier release test (report of 20 Dec 2026, on an older public build) raised five points that still applied:
+repeating a finished step farmed the daily mission and coins (now stars only, H07); the parent area stayed open for
+10 minutes after closing it (now it locks again on close, E04); madd lesson examples did not match the chosen letter
+(now only words where that letter carries the madd, otherwise a short note, H09); pen colour buttons had no names (now
+named, H08); and there was no version number (1.0.0 in the menu, the dashboard and the backup, H08). Its other points
+(English support, numbers game, stickers page) belonged to a different build and do not apply.
+
 ## Plan
 
 ### Quick wins (under an hour each)

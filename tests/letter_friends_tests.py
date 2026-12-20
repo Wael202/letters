@@ -559,7 +559,9 @@ def main():
             pg.fill('#gin', str(m)); pg.click('#gok'); pg.wait_for_timeout(200)
             opened = ev(pg, "document.getElementById('ovc').innerText.includes('لوحة الأهل')")
             again = ev(pg, "(()=>{let r=false;gate(()=>{r=true});return r})()")
-            return opened and again
+            ev(pg, "document.getElementById('ovx').click()")
+            relock = ev(pg, "(()=>{let r=false;gate(()=>{r=true});const g=!!document.getElementById('gin');document.getElementById('ov').hidden=true;return !r&&g})()")
+            return opened and again and relock, 'opened=%s again=%s relock=%s' % (opened, again, relock)
 
         @check('E05', 'F13.2', 'Dashboard numbers equal stored data for each child')
         def _():
@@ -1191,7 +1193,7 @@ def main():
             r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;tab(1);mode(1);const out={};
               const vis=id=>{const e=document.getElementById(id);return !!e&&!!e.offsetParent};
               out.hidden=['pens','arr','ordb','csnd','cp'].filter(vis);
-              out.rule=document.body.innerText.includes('من الباقي');out.dots=document.querySelectorAll('#lvl .pdots i').length;
+              out.rule=document.body.innerText.includes('من الباقي');out.dots=document.querySelectorAll('#lvl .stp').length;
               out.pad=Math.round(document.getElementById('pad').getBoundingClientRect().top)<844;
               level(2);out.lock=[...document.querySelectorAll('#rdc button')].some(x=>x.textContent.includes('شرط'));tab(1);
               pgOk=0;document.getElementById('menu').click();out.items=document.querySelectorAll('#ovc .mlist button').length;
@@ -1207,6 +1209,49 @@ def main():
                   and r['pens'] == 6 and r['gate'] and r['arr'] and r['lockT'] and not errs_)
             pa.context.close()
             return ok, r
+
+        @check('H06', 'F17.6', 'Bottom bar: four section buttons stay fixed at the bottom, each at least 44 px; counters share the top bar; steps are labelled circles with a count')
+        def _():
+            pa = new_page(b, 360)
+            r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;tab(1);const n=document.getElementById('lvs'),o={};
+              o.fixed=getComputedStyle(n).position==='fixed';const bs=[...n.querySelectorAll('button')];o.n=bs.length;
+              o.h=Math.min(...bs.map(x=>x.getBoundingClientRect().height));o.bottom=Math.round(n.getBoundingClientRect().bottom)<=innerHeight;
+              o.hud=!!document.querySelector('#apptop .hud');o.stp=[...document.querySelectorAll('#lvl .stp')].every(x=>x.getAttribute('aria-label'));
+              o.stc=!!document.querySelector('#lvl .stc');o.wide=document.documentElement.scrollWidth<=innerWidth;
+              bs[1].click();o.sel=bs[1].getAttribute('aria-selected')==='true'||bs[1].classList.contains('on')||bs[1].getAttribute('aria-current')!==null;bs[0].click();return o})()""")
+            errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
+            pa.context.close()
+            ok = r['fixed'] and r['n'] == 4 and r['h'] >= 44 and r['bottom'] and r['hud'] and r['stp'] and r['stc'] and r['wide'] and not errs_
+            return ok, r
+
+        @check('H07', 'F12.4', 'Repeating a finished step the same day gives stars only: no mission count and no coins')
+        def _():
+            r = ev(pg, """(()=>{P.rpt=null;const ch=LET[cur].ch;P.prog[ch]=P.prog[ch]||{};P.prog[ch].w=1;
+              const d0=()=>[P.days[today()]||0,P.coins||0];flag('w');const a=d0();flag('w');const b=d0();flag('w');const c=d0();
+              return {a,b,c}})()""")
+            ok = r['b'] == r['c'] and r['a'] == r['b']
+            return ok, r
+
+        @check('H08', 'F17.7', 'Pen colours have spoken names; the version number shows in the menu, the dashboard and the backup')
+        def _():
+            r = ev(pg, """(()=>{const o={};o.names=PENS.every(p=>p[2]);pgOk=0;document.getElementById('menu').click();
+              o.menu=document.getElementById('ovc').innerText.includes(APPV);document.getElementById('mpn').click();
+              o.lab=[...document.querySelectorAll('#mpens button')].every(x=>/لون القلم: ./.test(x.getAttribute('aria-label')||''));
+              pgOk=Date.now();dash();o.dash=document.getElementById('ovc').innerText.includes(APPV);document.getElementById('ov').hidden=true;
+              o.v=APPV;return o})()""")
+            src = open(HTML, encoding='utf-8').read()
+            ok = r['names'] and r['menu'] and r['lab'] and r['dash'] and 'appv:APPV' in src
+            return ok, r
+
+        @check('H09', 'F14.7', 'Madd lesson: every example word has the chosen letter carrying that madd; a letter with no such word shows a note, never unrelated words')
+        def _():
+            r = ev(pg, """(()=>{const bad=[],empty=[];HL.forEach(h=>['ا','و','ي'].forEach(t=>{const L=mFor(h[0],t);if(!L.length)empty.push(h[0]+t);
+              L.forEach(x=>{const k=toks(x.w),m=maddIdx(x.w);if(!Object.keys(m).some(i=>m[i]===t&&k[i-1].c===h[0]))bad.push(x.w)})}));
+              N3.ch='و';N3.c='ب';N3.v='lesson';N3.g='l';const el=document.createElement('div');nqLesson(el);
+              const ws=[...el.querySelectorAll('.mw')].map(b=>b.textContent);const okB=ws.length>0&&ws.every(w=>w.includes('ب'));
+              N3.c='ك';const e2=document.createElement('div');nqLesson(e2);const note=e2.innerText.includes('لا توجد كلمات')&&!e2.querySelector('.mw');
+              return {bad,empty:empty.length,ws,okB,note}})()""")
+            return not r['bad'] and r['okB'] and r['note'], r
 
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():

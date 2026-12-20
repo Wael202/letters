@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE when you change any file so phones pick up the update.
-const CACHE='harf-friends-v49';
+const CACHE='harf-friends-v50';
 const FILES=['./','./index.html','./privacy','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 // App voice files (scripts/voice.py) live in their own cache, renamed only when the voice files change.
 const VCACHE='harf-voice-2c0b5337';

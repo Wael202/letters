@@ -1,12 +1,12 @@
 # Automated test results
 
-Last full run: 20 Dec 2026, Chromium headless, 132 checks, 132 pass, 0 fail, 395 s.
+Last full run: 20 Dec 2026, Chromium headless, 136 checks, 136 pass, 0 fail, 396 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 230 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 233 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
 | A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
@@ -65,7 +65,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | E01 | F11.1 | Up to 3 profiles; the add button disappears at 3 | PASS |  |
 | E02 | F11.2 | Each profile has separate progress | PASS |  |
 | E03 | F11.3 | Editing a profile asks the parent question first; wrong answer keeps it closed | PASS |  |
-| E04 | F13.1 | Dashboard opens only after the correct answer and stays open for the session window | PASS |  |
+| E04 | F13.1 | Dashboard opens only after the correct answer and stays open for the session window | PASS | opened=True again=True relock=True |
 | E05 | F13.2 | Dashboard numbers equal stored data for each child | PASS | p1 ok=True p2 has 500=True |
 | E06 | F13.3 | Dashboard chart bars match the stored day counts | PASS | 0,0,0,0,0,0,0,0,0,0,0,0,2,7 |
 | E07 | F13.4 | Report text can be built for sharing | PASS |  |
@@ -98,7 +98,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | F09 | F14.1 | Stars are counted per chapter and shown on the home screen | PASS |  |
 | G01 | F15.1 | Rewards add coins and the top bar shows them | PASS |  |
 | G02 | F15.8 | Daily coin bonus is offered once per day | PASS |  |
-| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 41] |
+| G03 | F15.2 | Word Blocks: a level can be finished, tiles pop, stars and coins are given | PASS | [{'lv': 2, 'w': 2}, 45] |
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |
@@ -126,9 +126,13 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
-| H05 | F17.5 | Menu: ☰ holds the settings; child items open directly, parent items ask the gate; no settings, rule text or story lock on the child screens; tracing starts on the first screen | PASS | {'hidden': [], 'rule': False, 'dots': 2, 'pad': True, 'lock': False, 'items': 7, 'pens': 6, 'gate': True, 'arr': True, 'lockT': True} |
+| H05 | F17.5 | Menu: ☰ holds the settings; child items open directly, parent items ask the gate; no settings, rule text or story lock on the child screens; tracing starts on the first screen | PASS | {'hidden': [], 'rule': False, 'dots': 3, 'pad': True, 'lock': False, 'items': 7, 'pens': 6, 'gate': True, 'arr': True, 'lockT': True} |
+| H06 | F17.6 | Bottom bar: four section buttons stay fixed at the bottom, each at least 44 px; counters share the top bar; steps are labelled circles with a count | PASS | {'fixed': True, 'n': 4, 'h': 66, 'bottom': True, 'hud': True, 'stp': True, 'stc': True, 'wide': True, 'sel': True} |
+| H07 | F12.4 | Repeating a finished step the same day gives stars only: no mission count and no coins | PASS | {'a': [11, 36], 'b': [11, 36], 'c': [11, 36]} |
+| H08 | F17.7 | Pen colours have spoken names; the version number shows in the menu, the dashboard and the backup | PASS | {'names': True, 'menu': True, 'lab': True, 'dash': True, 'v': '1.0.0'} |
+| H09 | F14.7 | Madd lesson: every example word has the chosen letter carrying that madd; a letter with no such word shows a note, never unrelated words | PASS | {'bad': [], 'empty': 33, 'ws': ['صَابُون'], 'okB': True, 'note': True} |
 | H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
-| V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 551, 'tts': 0}, []] |
+| V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 545, 'tts': 0}, []] |
 | V02 | F23.2 | App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks | PASS | [{'a': ['voice/ecaec748d0c9fbe6.mp3'], 't1': 0, 't2': True, 't3': True, 'k': True}, []] |
 | V03 | F23.3 | The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache | PASS | [1085, True] |
 | V04 | F23.4 | Every spoken word and sentence carries vowel marks (letter names aside): a word shown bare, such as قرد, is spoken as قِرْد | PASS | {'bare': [], 'spoken': ['قِرْد', 'الْفِيلُ كَبِيرٌ'], 'miss': []} |
