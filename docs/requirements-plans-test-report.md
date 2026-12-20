@@ -110,6 +110,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F17.2 | Dark theme follows the phone setting | colours switch with the setting |
 | F17.3 | Screen readers get spoken labels for icon buttons, counters and drawing areas; pop-ups are dialogs; short messages are announced | no unlabelled icon-only button on the main screens |
 | F17.4 | Parents can turn on larger text and less motion for the device | text grows without sideways scroll at 360 px; animations and confetti stop |
+| F17.5 | A ☰ menu holds the settings (UX review, 20 Dec 2026): child items (who is playing, friends, shop, pen colours, sound check) open directly; parent items (dashboard, writing and stories settings) pass the gate. The letter screens show a one-row letter strip and progress dots, so tracing starts on the first screen | no pen colours, arrows, letter order, sound check, rule text or story lock on the child screens |
 | F18.1 | Reaching the daily goal shows the choice: keep learning, brain break, rest | three buttons after the chest; closing equals keep learning |
 | F18.2 | Tapping the finished goal bar reopens the choice | choice shown only when the day's count is at least 5 |
 | F18.3 | A brain break is locked until the daily goal is met | games-tab card shows a lock before, opens after |
@@ -226,7 +227,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 
 ## 6. Test strategy and test cases
 
-Every requirement in section 2 maps to at least one automated check, 131 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
+Every requirement in section 2 maps to at least one automated check, 132 in total, in one script that anyone can re-run after a change. The script is `tests/letter_friends_tests.py`; it writes `results.json` and `results.md`.
 
 **Levels of testing**
 
@@ -249,7 +250,7 @@ Every requirement in section 2 maps to at least one automated check, 131 in tota
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G27 | F15, F18 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
-| H Layout, theme, accessibility | H01 to H04 | F17 | widths, dark theme |
+| H Layout, theme, accessibility, menu | H01 to H05 | F17 | widths, dark theme |
 | V App voice | V01 to V03 | F23 | every spoken text has a file key, file playback with fallback, build and cache |
 | I End-to-end | I01 to I05 | all | journeys below |
 
@@ -274,7 +275,7 @@ Every requirement in section 2 maps to at least one automated check, 131 in tota
 
 ## 7. Test results
 
-Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; with recording taken out of the page (C12 updated), Vercel hosting and the two-language privacy page, 129 of 129 again, plus 5 of 5 web-host checks; on 20 Dec with the spoken forms (V04) and no microphone (C13) 131 of 131; G22 found the brain-break close button 40 px wide (fixed, D-2).
+Update 18 Dec 2026: with the brain-break feature (F18, checks G16 to G25) all 104 checks pass, in 312 seconds; with the daily challenge (G26, G27) 106 of 106 pass; on 19 Dec with adaptive review (E11 to E14) 110 of 110 pass; with backup (E15 to E17) 113 of 113; with the parent PIN (E18, E19) 115 of 115; with the owner's tracing changes (B12 to B15) 116 of 116; with the weekly goal and reminder (E20 to E22) 119 of 119; with the accessibility pass (H03, H04) 121 of 121; with the privacy summary (E23) 122 of 122; with the sun lam and noon sakinah chapters (F10, F11) 124 of 124; with the ة-to-ت example (D13) 125 of 125; with recording hidden (C12) 126 of 126; with the app-voice pipeline (V01 to V03) 129 of 129; with recording taken out of the page (C12 updated), Vercel hosting and the two-language privacy page, 129 of 129 again, plus 5 of 5 web-host checks; on 20 Dec with the spoken forms (V04) and no microphone (C13) 131 of 131; with the UX quick wins (H05) 132 of 132; G22 found the brain-break close button 40 px wide (fixed, D-2).
 
 All 94 checks pass on the final build, including the 5 end-to-end journeys, in 293 seconds. The first run had 5 failures and 1 warning; after fixing the test script and one real accessibility defect, the last two full runs passed 94 of 94. Per-check results: [test-results.md](test-results.md).
 

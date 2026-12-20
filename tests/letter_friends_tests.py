@@ -1185,6 +1185,29 @@ def main():
             ok = all(len(x) > 2 for x in r1) and cells == 12 and sem == ['dialog', 'polite', 'ar', 'rtl'] and not bad and not errs
             return ok, [r1, cells, sem, sorted(set(bad))[:6], errs[:2]]
 
+        @check('H05', 'F17.5', 'Menu: ☰ holds the settings; child items open directly, parent items ask the gate; no settings, rule text or story lock on the child screens; tracing starts on the first screen')
+        def _():
+            pa = new_page(b, 390)
+            r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;tab(1);mode(1);const out={};
+              const vis=id=>{const e=document.getElementById(id);return !!e&&!!e.offsetParent};
+              out.hidden=['pens','arr','ordb','csnd','cp'].filter(vis);
+              out.rule=document.body.innerText.includes('من الباقي');out.dots=document.querySelectorAll('#lvl .pdots i').length;
+              out.pad=Math.round(document.getElementById('pad').getBoundingClientRect().top)<844;
+              level(2);out.lock=[...document.querySelectorAll('#rdc button')].some(x=>x.textContent.includes('شرط'));tab(1);
+              pgOk=0;document.getElementById('menu').click();out.items=document.querySelectorAll('#ovc .mlist button').length;
+              document.getElementById('mpn').click();out.pens=document.querySelectorAll('#mpens button').length;
+              document.getElementById('ov').hidden=true;document.getElementById('menu').click();document.getElementById('mws').click();
+              out.gate=!!document.getElementById('gin');
+              document.getElementById('ov').hidden=true;pgOk=Date.now();document.getElementById('menu').click();document.getElementById('mws').click();
+              const a0=P.arr!==false;document.getElementById('mwa').click();out.arr=(P.arr!==false)!==a0;document.getElementById('mwa').click();
+              const l0=!!P.lockOn;document.getElementById('mwl').click();out.lockT=!!P.lockOn!==l0;document.getElementById('mwl').click();
+              document.getElementById('ov').hidden=true;return out})()""")
+            errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = (r['hidden'] == [] and not r['rule'] and r['dots'] >= 2 and r['pad'] and not r['lock'] and r['items'] == 7
+                  and r['pens'] == 6 and r['gate'] and r['arr'] and r['lockT'] and not errs_)
+            pa.context.close()
+            return ok, r
+
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():
             pa = new_page(b, 360)

@@ -86,6 +86,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - "ة becomes ت in the middle" (built 19 Dec 2026 at the owner's request): in the word-reading screen for ة, the middle section
   shows قِطَّةٌ ← قِطَّتِي, كُرَةٌ ← كُرَتِي, سَمَكَةٌ ← سَمَكَتِي with a listen button (`wrTaa()`). Not scored. Needs teacher review.
 
+- UX quick wins (owner, 20 Dec 2026, from `docs/ux-review.md`): a ☰ menu holds the settings; the child's screens keep
+  only the activity. The new vowelled labels and menu labels need teacher review.
 - No microphone in the first release (owner, 20 Dec 2026): every 🎤 button and the «انطق» step are gone, along with the
   earlier-removed recording. The code stays behind `MIC_ON=false` for a later release. A letter level now needs the trace
   plus half of the other steps: 1 of صفوف and كلمة, or 2 of 3 with حركات. Privacy texts say the app does not use the microphone.

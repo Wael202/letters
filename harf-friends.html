@@ -96,8 +96,18 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 @keyframes sq{50%{transform:scale(1.18,.78)}}
 .blob.dbl{animation:sq .3s ease 4}
 .btn.alt.on{background:var(--c3);border-color:var(--c3);color:#fff}
-.tabs button[aria-selected=true]{background:var(--c3);border-color:var(--c3);color:#fff}
+.tabs button[aria-selected=true]{background:#6446e6;border-color:#6446e6;color:#fff}
 .picker{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+/* quick win (UX review 20 Dec 2026): one scrolling row of letters, so the activity starts on the first screen */
+#letters,#hl,#wl{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px 4px 8px;scrollbar-width:none}#letters::-webkit-scrollbar,#hl::-webkit-scrollbar,#wl::-webkit-scrollbar{display:none}
+#letters button,#hl button,#wl button{flex:none}
+.hud .chip{min-height:44px}
+.mnb{width:48px;height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;flex:none;margin-inline-end:10px}
+#apptop{justify-content:flex-start}
+.pdots{display:flex;gap:8px;justify-content:center;flex-basis:100%;margin:6px 0 0}.pdots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.pdots i.on{background:var(--c2)}
+.mlist{display:flex;flex-direction:column;gap:8px}.mlist button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:18px;text-align:start}
+.mlist button span{font-size:26px;width:34px;text-align:center}.mhd{font-size:14px;color:var(--soft);margin:14px 4px 2px;font-weight:700}
+.dempty{text-align:center;padding:18px 8px;border:2px dashed var(--line);border-radius:16px}
 .picker button{width:48px;height:48px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:30px;position:relative;line-height:1}
 .picker button.sel{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}
 .picker button.done::after{content:"★";position:absolute;top:-6px;left:-4px;font-size:18px;color:var(--c4);font-family:system-ui}
@@ -163,12 +173,12 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 .bbrow{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:12px 0}.bbq{font-size:32px;font-weight:800;width:36px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.dtabs{display:flex;gap:6px}.dtabs button{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtabs .sel{border-color:#7b5cff;box-shadow:0 0 0 2px #7b5cff inset;font-weight:800}
+.dtabs{display:flex;gap:6px}.dtabs button{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtabs .sel{border-color:#7b5cff;box-shadow:0 0 0 2px #7b5cff inset;font-weight:800}
 .dtile{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}.dtile b{display:block;font-size:22px}.dtile small{opacity:.7;font-size:12px}
-.dgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:rtl}.dgrid button{font:inherit;font-family:Amiri,serif;font-size:24px;border:2px solid var(--line);border-radius:12px;padding:4px 0;background:var(--card);color:var(--ink);line-height:1.2}.dgrid button small{display:block;font:11px system-ui;opacity:.75}
+.dgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:rtl}.dgrid button{min-height:44px;font:inherit;font-family:Amiri,serif;font-size:24px;border:2px solid var(--line);border-radius:12px;padding:4px 0;background:var(--card);color:var(--ink);line-height:1.2}.dgrid button small{display:block;font:11px system-ui;opacity:.75}
 .dgrid .dn{background:#3bb6a5;border-color:#3bb6a5;color:#fff}.dgrid .dp{background:#ffe9a8;border-color:#ffbf3c;color:#5a4300}.dgrid .dsel{outline:3px solid #7b5cff}
 .dbars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:2px solid var(--line);position:relative;padding:0 2px}.dbars i{flex:1;border-radius:6px 6px 0 0;background:#c9d4dc;min-height:3px}.dbars i.g{background:#3bb6a5}.dbars .gl{position:absolute;left:0;right:0;border-top:2px dashed #ff7a59;opacity:.7}
-.dlab{display:flex;gap:4px;font-size:10px;opacity:.7;text-align:center}.dlab span{flex:1}
+.dlab{display:flex;gap:4px;font-size:13px;opacity:.7;text-align:center}.dlab span{flex:1}
 .dh{font-weight:800;margin:16px 0 6px;font-size:16px}.dchip{display:inline-block;font-family:Amiri,serif;font-size:20px;background:var(--card);border:2px solid #ffbf3c;border-radius:12px;padding:2px 10px;margin:3px}
 
 .md{color:#ff7a59;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.mw{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:60px;line-height:1.6;text-align:center;touch-action:manipulation}.mw span{cursor:pointer}
@@ -201,27 +211,27 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </head>
 <body>
 <div class="app">
-<div class="top" id="apptop"><h1>أصدقاء الحروف<small>Letter Friends</small></h1></div>
-<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp"></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px">🔊</button></div>
+<div class="top" id="apptop"><button class="mnb" id="menu" aria-label="القائمة" aria-haspopup="dialog">☰</button><h1>أصدقاء الحروف<small>Letter Friends</small></h1></div>
+<div class="hud"><button class="chip" id="cpr" style="flex:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></button><button class="chip" id="cx"></button><button class="chip" id="cs"></button><button class="chip" id="cp" hidden></button><button class="chip" id="csnd" aria-label="فحص الصوت" style="flex:0 0 52px" hidden>🔊</button></div>
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <button class="goal rvb" id="rvb" hidden></button>
-<div class="tabs" id="lvs"><button id="lv1" aria-selected="true">١ · الحروف</button><button id="lv2" aria-selected="false">٢ · القصص</button><button id="lv3" aria-selected="false">٣ · النورانية</button><button id="lv4" aria-selected="false">🎮 ألعاب</button></div>
+<div class="tabs" id="lvs"><button id="lv1" aria-selected="true">🔤 الْحُرُوفُ</button><button id="lv2" aria-selected="false">📖 الْقِصَصُ</button><button id="lv3" aria-selected="false">🎵 النُّورَانِيَّةُ</button><button id="lv4" aria-selected="false">🎮 الْأَلْعَابُ</button></div>
 <div class="tabs" role="tablist">
-<button role="tab" id="t1" aria-selected="true">✍️ ارسم</button>
-<button role="tab" id="t2" aria-selected="false">🧩 ركّب</button>
-<button role="tab" id="t3" aria-selected="false">🎩 حركات</button>
-<button role="tab" id="t4" aria-selected="false">🚀 متقدم</button>
+<button role="tab" id="t1" aria-selected="true">✍️ اُرْسُمْ</button>
+<button role="tab" id="t2" aria-selected="false">🧩 رَكِّبْ</button>
+<button role="tab" id="t3" aria-selected="false">🎩 حَرَكَاتٌ</button>
+<button role="tab" id="t4" aria-selected="false">🚀 مُتَقَدِّمٌ</button>
 <button role="tab" id="t5" aria-selected="false" hidden>📖 قراءة</button>
-<button role="tab" id="t6" aria-selected="false">👁 اقرأ</button>
+<button role="tab" id="t6" aria-selected="false">👁 اِقْرَأْ</button>
 </div>
 
 <section id="trace">
 <div class="picker" id="letters"></div>
-<button class="step" id="ordb" style="display:block;margin:0 auto 8px"></button>
+<button class="step" id="ordb" hidden></button>
 <div class="steps" id="lvl"></div>
-<div class="pens" id="pens"></div>
-<button class="step" id="arr" style="display:block;margin:0 auto 10px"></button>
-<div class="tabs"><button id="m1" aria-selected="true">حرف كبير</button><button id="m2" aria-selected="false">صفوف التدريب</button></div>
+<div class="pens" id="pens" hidden></div>
+<button class="step" id="arr" hidden></button>
+<div class="tabs"><button id="m1" aria-selected="true">حَرْفٌ كَبِيرٌ</button><button id="m2" aria-selected="false">صُفُوفُ التَّدْرِيبِ</button></div>
 <div class="stage" id="big">
 <div class="creature"><div class="blob sleep" id="blob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
 <div class="say" id="say">ارسم الحرف بإصبعك لتوقظ صديقك</div>
@@ -548,8 +558,9 @@ function flag(k,ch){ch=ch||LET[cur].ch;const f=P.prog[ch]=P.prog[ch]||{};const n
 function vow(){const ch=HL[hl][0],f=P.prog[ch]=P.prog[ch]||{};f.m=(f.m||0)|(1<<hv);if((f.m&7)===7&&!f.h)flag('h',ch)}
 function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
  if(!done.has(cur)&&lvDone(ch)){done.add(cur);rvLearned(ch);save();reward(30,ch);paintPicker();return}
- const it=[['t','✍️','ارسم'],['r','🔁','صفوف'],['w','🧩','كلمة'],['h','🎩','حركات'],['s','🎤','انطق']].filter(a=>REQ(ch).includes(a[0]));
- $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('')+'<div class="say" style="flex-basis:100%;text-align:center;margin:2px 0 0">✍️ ارسم مطلوب، ثم '+lvNeed(ch)+' من الباقي</div>';
+ const it=[['t','✍️','اُرْسُمْ'],['r','🔁','صُفُوفٌ'],['w','🧩','كَلِمَةٌ'],['h','🎩','حَرَكَاتٌ'],['s','🎤','اِنْطِقْ']].filter(a=>REQ(ch).includes(a[0]));
+ const need=lvNeed(ch),got=(stepOk(f,'t')?1:0)+Math.min(need,REQ(ch).filter(k=>k!=='t'&&stepOk(f,k)).length);
+ $('lvl').innerHTML=it.map(a=>'<button class="step'+(stepOk(f,a[0])?' ok':'')+'" data-k="'+a[0]+'">'+(stepOk(f,a[0])?'✅':a[1])+' '+a[2]+'</button>').join('')+'<div class="pdots" role="img" aria-label="'+got+' من '+(need+1)+'">'+Array.from({length:need+1},(x,i)=>'<i'+(i<got?' class="on"':'')+'></i>').join('')+'</div>';
  $('lvl').querySelectorAll('.step').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
 function goStep(k){const ch=LET[cur].ch;
  if(k==='t'||k==='s'){tab(1);mode(1);if(k==='s')toast('🎤 اضغط انطق وقل اسم الحرف')}
@@ -675,6 +686,32 @@ function sndTest(){
  +'<div class="row"><button class="btn alt" id="ovr">🔁 أعد الفحص</button><button class="btn" id="ovx">حسنًا</button></div>');
  const r=$('ovr');if(r)r.onclick=sndTest}
 $('csnd').onclick=sndTest;
+/* ---------- MENU (UX review quick wins, 20 Dec 2026): settings leave the child's screen.
+   Child items open directly; parent items pass gate() first. Child-facing labels carry full vowel marks (teacher review). ---------- */
+const MTOP=t=>'<div class="top"><h1>'+t+'</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px;min-width:44px" aria-label="إغلاق">✕</button></div>';
+function menu(){
+ const it=(id,ic,t)=>'<button id="'+id+'"><span aria-hidden="true">'+ic+'</span>'+t+'</button>';
+ ov(MTOP('☰ الْقَائِمَةُ')+'<div class="mlist">'
+  +'<div class="mhd">لِلطِّفْلِ</div>'+it('mpr','👤','مَنْ يَلْعَبُ؟')+it('mpl','🐾','أَصْدِقَائِي · '+done.size+' / '+LET.length)+it('msh','🛍️','الْمَتْجَرُ')+it('mpn','🖍️','أَلْوَانُ الْقَلَمِ')+it('msn','🔊','فَحْصُ الصَّوْتِ')
+  +'<div class="mhd">للأهل 🔒</div>'+it('mdb','📊','لوحة الأهل: التقدم والتقرير والإعدادات')+it('mws','✍️','إعدادات الكتابة والقصص')+'</div>');
+ $('mpr').onclick=profiles;$('mpl').onclick=pals;$('msh').onclick=shop;$('mpn').onclick=menuPens;$('msn').onclick=sndTest;
+ $('mdb').onclick=()=>gate(()=>dash());$('mws').onclick=()=>gate(menuWrite)}
+function menuPens(){
+ ov(MTOP('🖍️ أَلْوَانُ الْقَلَمِ')+'<div class="pens" id="mpens"></div><div class="row"><button class="btn" id="mpok">تَمَّ ✓</button></div>');
+ const draw=()=>{const el=$('mpens');el.innerHTML='';PENS.forEach(([v,bg])=>{const b=document.createElement('button');b.className='sw'+(P.pen===v?' on':'');b.style.background=bg;b.setAttribute('aria-label','لون القلم');b.setAttribute('aria-pressed',P.pen===v);
+  b.onclick=()=>{P.pen=v;save();paintPens();draw()};el.appendChild(b)})};draw();$('mpok').onclick=()=>{$('ov').hidden=true}}
+function menuWrite(){
+ const t=(id,on,a,b)=>'<button class="btn alt'+(on?' on':'')+'" id="'+id+'" aria-pressed="'+!!on+'">'+(on?a:b)+'</button>';
+ ov(MTOP('✍️ إعدادات الكتابة والقصص')
+  +'<div class="dh">أسهم اتجاه الكتابة</div><div class="say">تظهر على الحرف الكبير وصفوف التدريب.</div><div class="row">'+t('mwa',P.arr!==false,'➡️ الأسهم ظاهرة ✓','➡️ الأسهم مخفية')+'</div>'
+  +'<div class="dh">ترتيب الحروف</div><div class="say">مسار القراءة يبدأ بالحروف الأسهل؛ الأبجدي من أ إلى ي.</div><div class="row">'+t('mwo',P.order!=='abc','📖 مسار القراءة ✓','🔤 أبجدي ✓')+'</div>'
+  +'<div class="dh">شرط الحروف في القصص</div><div class="say">عند التفعيل تُفتح القصة بعد إتقان حروفها.</div><div class="row">'+t('mwl',P.lockOn,'🔒 الشرط مفعّل ✓','🔓 الشرط متوقف')+'</div>'
+  +'<div class="row"><button class="btn" id="mwok">تم</button></div>');
+ $('mwa').onclick=()=>{$('arr').click();menuWrite()};
+ $('mwo').onclick=()=>{$('ordb').click();menuWrite()};
+ $('mwl').onclick=()=>{P.lockOn=!P.lockOn;save();if(!$('rd').hidden&&typeof rdDraw==='function')rdDraw();menuWrite()};
+ $('mwok').onclick=()=>{$('ov').hidden=true}}
+$('menu').onclick=menu;
 function paintProfile(){const a=PR.list.find(x=>x.id===PR.active)||PR.list[0];$('cpr').textContent=a.av+' '+a.name}
 function profiles(){
  ov('<div class="top"><h1>من يلعب الآن؟<small>Who is playing?</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="prl"></div>');
@@ -1365,7 +1402,7 @@ function dash(sel){
  const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
  h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من '+((MCH.length+1+Object.keys(RULES).length)*4).toLocaleString('ar-EG')+'</div>';
- h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
+ if(!wk.some(x=>x[1]))h+='<div class="dh">آخر ١٤ يومًا</div><div class="say dempty">🌱 لا يوجد لعب بعد. سيظهر هنا تقدّم كل يوم بعد أول نشاط.</div>';else h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
  {const wk=Object.entries(d.wk||{}).filter(([c,w])=>w&&w.e>0).sort((a,b)=>b[1].e-a[1].e).slice(0,10);
   if(wk.length)h+='<div class="dh">حروف تحتاج مراجعة 🔁 <small style="font-weight:400;opacity:.7">(عدد الأخطاء)</small></div><div>'+wk.map(([c,w])=>'<span class="dchip">'+esc(c)+' ×'+w.e+'</span>').join('')+'</div>'}
@@ -1507,12 +1544,14 @@ function drawGuide(){
 }
 $('clear').onclick=setup;
 $('hear').onclick=()=>speak(LET[cur].name);
+/* keep the chosen letter in view in a one-row letter strip, without moving the page */
+function stripSel(el){const b=el&&el.querySelector('.sel');if(!b||el.hidden||!el.offsetParent)return;const r=el.getBoundingClientRect(),q=b.getBoundingClientRect();el.scrollLeft+=(q.left+q.width/2)-(r.left+r.width/2)}
 function paintPicker(){
  const el=$('letters');el.innerHTML='';
  const nextI=ordIdx().find(k=>!done.has(k));ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+' '+l.hint);
   b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nextI?' next':'');
   b.onclick=()=>{cur=i;paintPicker();setup()};el.appendChild(b)});
- lvl();
+ stripSel(el);lvl();
 }
 
 /* ---------- PRACTICE ROWS ---------- */
@@ -1755,7 +1794,7 @@ function rdDraw(){
    b.onclick=()=>{if(lock){cur=LET.findIndex(l=>l.ch===miss[0]);tab(1);mode(1);paintPicker();setup();toast('تعلّم الحرف '+miss[0]+' لتفتح القصة')}
     else{rs=i;rp=0;rt=new Set();rh=new Set();rshow=false;rdDraw()}};
    el.appendChild(b)})});
- el.appendChild(aDiv('row')).appendChild(aBtn(P.lockOn?'🔓 إلغاء شرط الحروف':'🔒 تفعيل شرط الحروف',()=>{P.lockOn=!P.lockOn;save();rdDraw()}))}
+ }
 function rdPage(el){
  const st=STORIES[rs],last=rp===st.p.length-1,txt=st.p[rp],words=txt.split(' ');
  el.appendChild(aDiv('say',st.t+' · '+(rp+1)+' / '+st.p.length));
@@ -1835,7 +1874,7 @@ function wrDraw(){
 function paintWords(){
  const gl=$('wl');gl.innerHTML='';
  Object.keys(WG).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).forEach(l=>{const b=document.createElement('button');b.textContent=l;b.className=l===WORDS[wi].l?'sel':'';
-  b.onclick=()=>{wi=WORDS.findIndex(x=>x.l===l);paintWords();startWord()};gl.appendChild(b)});
+  b.onclick=()=>{wi=WORDS.findIndex(x=>x.l===l);paintWords();startWord()};gl.appendChild(b)});stripSel(gl);
  const el=$('words');el.innerHTML='';
  WORDS.forEach((w,i)=>{if(w.l!==WORDS[wi].l)return;const b=document.createElement('button');b.textContent=w.e;b.style.fontSize='34px';
   b.setAttribute('aria-label',w.en);b.className=i===wi?'sel':'';b.onclick=()=>{wi=i;paintWords();startWord()};el.appendChild(b)});
@@ -1897,6 +1936,7 @@ function hPick(){
  const el=$('hl');el.innerHTML='';
  HL.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l[0];b.className=i===hl?'sel':'';
   b.onclick=()=>{chal=null;hl=i;hPick();hDraw()};el.appendChild(b)});
+ stripSel(el);
 }
 function hDraw(){
  const b=$('hblob'),show=$('hshow');show.innerHTML='';$('hdbl').classList.toggle('on',dbl&&!chal);

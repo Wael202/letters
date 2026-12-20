@@ -86,6 +86,16 @@ The parent dashboard then becomes these short pages instead of one long scroll.
 - Consistent navigation in the same place on every screen (the bottom bar).
 - Friendly empty states («اِبْدَأْ أَوَّلَ حَرْفٍ الْيَوْمَ!») instead of blank charts.
 
+## Done: quick wins (20 Dec 2026)
+
+Built and checked (H05, 132 of 132 checks pass): the ☰ menu (child items open directly; the dashboard and the new
+«إعدادات الكتابة والقصص» page pass the gate); pen colours, arrows, letter order, sound check, the friends counter and the
+stories letter lock left the child's screens; progress dots replace the rule line; one-row letter strips on trace,
+build and harakat; vowelled child labels and icon level tabs; selected-tab contrast 5.9:1; dashboard labels 13 px and
+44 px targets; an empty state for the 14-day chart. The tracing area now starts at 647 px instead of 1,036 px (its
+top shows on the first screen), and the first screen has 49 buttons instead of 56. The bottom bar and the letter page
+(below) are what bring the whole canvas up and the count down to about 20.
+
 ## Plan
 
 ### Quick wins (under an hour each)
