@@ -428,9 +428,16 @@ function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String
   (R.letters?[...R.letters]:hs).forEach(c=>R.cmp(c).forEach(x=>{add(x[0]);add(x[1])}))});
  TAA.forEach(([e,a,b])=>add(a+'، '+b));
  return [...o].map(([k,t])=>({k,t}))}
+/* where a host limits the number of files (the Claude link), the build packs the clips into 16 bundles
+   (voice/p0.json to pf.json, key → base64 mp3); they load in the background and play from memory */
+const VPACK=false/*VPACK*/,VBL=new Map(),VPK={};
+function vPack(c){return VPK[c]||(VPK[c]=fetch('voice/p'+c+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{for(const k in o){const b=atob(o[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);VBL.set(k,URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})))}}).catch(()=>{delete VPK[c]}))}
+if(VPACK)addEventListener('load',()=>{let i=0;const nx=()=>{if(i<16)vPack((i++).toString(16)).then(()=>setTimeout(nx,50))};setTimeout(nx,300)});
+function vAudio(src,t){const a=new Audio(src);curA=a;a.play().catch(()=>{if(curA===a)tts(t)})}
 function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);return false}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- const a=new Audio('voice/'+k+'.mp3'+(VVER.get(k)?'?v='+VVER.get(k):''));curA=a;a.play().catch(()=>{if(curA===a)tts(t)});return true}
+ if(VPACK){const u=VBL.get(k);if(u)vAudio(u,t);else{curA=null;vPack(k[0]).then(()=>{const v=VBL.get(k);if(v)vAudio(v,t);else tts(t)})}return true}
+ vAudio('voice/'+k+'.mp3'+(VVER.get(k)?'?v='+VVER.get(k):''),t);return true}
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
 const clips=new Map();let db=null,curA=null,rec=null,sw='l';

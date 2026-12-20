@@ -46,3 +46,12 @@ the device has (Majed, Mariam, or none).
 - A teacher listens to every file (`voice/lines.tsv` from `--list`), above all single syllables and vowel marks;
   `manifest.json` has an `ok` flag per file for that review.
 - Later: replace the files with a teacher's recordings using the same keys; nothing else changes.
+
+## Voice on the Claude link (20 Dec 2026)
+
+The Claude link allows at most 512 files in one version, and the app has 1,085 clips. `python3 scripts/build.py --artifact`
+writes `dist/artifact/`: the page with `VPACK` on and the clips packed into 16 bundles (`voice/p0.json` to `pf.json`,
+key → base64 MP3). The page loads the bundles in the background after start and plays each clip from memory; a clip
+whose bundle has not arrived yet loads its bundle first, and the device voice speaks only if that fails. Vercel and
+the iPhone app keep one file per clip (`VPACK` off). Until 20 Dec the Claude link carried the unbuilt source page, whose
+voice list is empty, so it always used the device voice.

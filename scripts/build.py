@@ -9,6 +9,8 @@ Usage: python3 scripts/build.py [--zip]
   (Arabic first, then English), published with the web app (docs/hosting-plan.md)
 - app voice: lists the files in voice/manifest.json in the page (VKEYS), copies voice/*.mp3 to both apps
   and gives them their own service-worker cache, so an app update does not download them again
+- with --artifact, also writes dist/artifact/: the page with VPACK on and the clips packed into 16 bundles
+  (voice/p0.json to pf.json), for hosts that limit the number of files (the Claude link)
 - with --zip, also writes dist/harf-friends-pwa.zip and dist/harf-friends-ios.zip
 """
 import os, re, sys, shutil, json, hashlib
@@ -130,6 +132,17 @@ def main():
     shutil.copyfile(os.path.join(PWA, 'index.html'), os.path.join(IOS, 'www', 'index.html'))
     copy_voice(keys, os.path.join(IOS, 'www'))
     print('built; service-worker cache harf-friends-v%d; %d voice files' % (n, len(keys)))
+    if '--artifact' in sys.argv:
+        d = os.path.join(ROOT, 'dist', 'artifact'); shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'voice'))
+        assert src.count('VPACK=false/*VPACK*/') == 1, 'VPACK marker missing in harf-friends.html'
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(src.replace('VPACK=false/*VPACK*/', 'VPACK=true/*VPACK*/'))
+        import base64
+        packs = {}
+        for k in keys:
+            packs.setdefault(k[0], {})[k] = base64.b64encode(open(os.path.join(VDIR, k + '.mp3'), 'rb').read()).decode()
+        for c, o in packs.items():
+            json.dump(o, open(os.path.join(d, 'voice', 'p%s.json' % c), 'w'), separators=(',', ':'))
+        print('artifact build in dist/artifact/: %d bundles' % len(packs))
     if '--zip' in sys.argv:
         d = os.path.join(ROOT, 'dist'); os.makedirs(d, exist_ok=True)
         shutil.make_archive(os.path.join(d, 'harf-friends-pwa'), 'zip', PWA)
