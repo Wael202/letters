@@ -110,6 +110,17 @@ repeating a finished step farmed the daily mission and coins (now stars only, H0
 named, H08); and there was no version number (1.0.0 in the menu, the dashboard and the backup, H08). Its other points
 (English support, numbers game, stickers page) belonged to a different build and do not apply.
 
+## Done: letter page (20 Dec 2026)
+
+The Letters section now opens on a letter page: the big letter (tap to hear it), previous and next arrows, «كُلُّ الْحُرُوفِ»
+for the 30-letter grid (60 px cells, a star on mastered letters, a ring on the next one), a star count for the level rule,
+and large cards (96 px): اُرْسُمْ، صُفُوفٌ، رَكِّبْ، حَرَكَاتٌ (where it applies), اِقْرَأْ، مُتَقَدِّمٌ, each ticked when done. A card
+opens the activity with a back button «↩ letter»; the sub-tab row is gone. The first screen has 18 buttons instead of
+49 (56 before the review). Checked by H10. New labels «اِخْتَرْ حَرْفًا» and «كُلُّ الْحُرُوفِ» need teacher review.
+
+Still open: one combined coins and streak chip, 60 px for the strip and step circles inside activities, asking before
+leaving a half-finished trace, spoken labels for icons, the parent area as short pages, and the pilot test.
+
 ## Plan
 
 ### Quick wins (under an hour each)

@@ -106,6 +106,18 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #apptop{align-items:center;margin-bottom:10px}#apptop .hud{flex:1;margin:0}
 .app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+.lpbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lpbar .btn{min-height:48px;padding:8px 16px;font-size:18px}
+.lphead{display:flex;align-items:center;justify-content:space-between;gap:8px}.lphead .btn{min-height:48px;padding:8px 14px}
+.lpbig{display:block;margin:4px auto 0;min-width:150px;min-height:150px;border-radius:32px;border:3px solid var(--c3);background:var(--card);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:96px;line-height:1.3}
+.lpname{text-align:center;font-size:20px;font-weight:700;margin:6px 0 2px}.lpcnt{text-align:center;color:var(--soft);font-size:16px;margin-bottom:10px}
+.lpcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lpcard{min-height:96px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;cursor:pointer}
+.lpcard span{font-size:34px;line-height:1}.lpcard.must{border-color:var(--c1)}
+.lpcard.ok{border-color:#2e9d57}.lpcard.ok::after{content:"✓";position:absolute;top:6px;left:8px;width:26px;height:26px;border-radius:50%;background:#2e9d57;color:#fff;font-size:16px;line-height:26px;text-align:center}
+.lpgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lpgrid button{min-height:60px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:32px;position:relative;line-height:1}
+.lpgrid button.sel{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}.lpgrid button.next{box-shadow:0 0 0 3px var(--c2)}
+.lpgrid button.done::after{content:"⭐";position:absolute;top:-6px;left:-4px;font-size:15px}.lpgrid button.part::after{content:"◐";position:absolute;top:-6px;left:-4px;font-size:16px;color:var(--c1);font-family:system-ui}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:4px;margin:0 auto;max-width:480px;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px);background:var(--card);border-top:2px solid var(--line);box-shadow:0 -4px 14px #2b235014}
 .bnav button{flex:1;min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;color:var(--soft);font:inherit;font-weight:800;font-size:13px;white-space:nowrap}
 .bnav button span{font-size:24px;line-height:1}.bnav button[aria-selected=true]{background:#6446e6;color:#fff}
@@ -226,7 +238,9 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 <button class="goal" id="mission"><i id="gbar"></i><span id="gtxt"></span></button>
 <button class="goal rvb" id="rvb" hidden></button>
 <nav class="bnav" id="lvs" aria-label="الأقسام"><button id="lv1" aria-selected="true"><span aria-hidden="true">🔤</span>الْحُرُوفُ</button><button id="lv2" aria-selected="false"><span aria-hidden="true">📖</span>الْقِصَصُ</button><button id="lv3" aria-selected="false"><span aria-hidden="true">🎵</span>النُّورَانِيَّةُ</button><button id="lv4" aria-selected="false"><span aria-hidden="true">🎮</span>الْأَلْعَابُ</button></nav>
-<div class="tabs" role="tablist">
+<div class="lpbar" id="lpbar" hidden><button class="btn alt" id="lpback">↩ <span id="lpbl"></span></button></div>
+<section id="lp" hidden><div class="stage" id="lpc"></div></section>
+<div class="tabs" role="tablist" hidden>
 <button role="tab" id="t1" aria-selected="true">✍️ اُرْسُمْ</button>
 <button role="tab" id="t2" aria-selected="false">🧩 رَكِّبْ</button>
 <button role="tab" id="t3" aria-selected="false">🎩 حَرَكَاتٌ</button>
@@ -1456,17 +1470,44 @@ $('rvb').onclick=rvStart;
 $('mission').onclick=()=>goalMet()?nextStep():goLearn();
 
 /* tabs */
-function tab(n){document.querySelector('.tabs[role=tablist]').hidden=false;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
+function tab(n){document.querySelector('.tabs[role=tablist]').hidden=true;$('lp').hidden=true;$('lpbar').hidden=false;$('lpbl').textContent=LET[cur].ch;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===4)advDraw();if(n===5)rdDraw();if(n===6)wrDraw();
  [1,2,3,4,5,6].forEach(i=>$('t'+i).setAttribute('aria-selected',n===i));}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t4').onclick=()=>tab(4);$('t5').onclick=()=>tab(5);$('t6').onclick=()=>tab(6);
 /* two levels: 1 = letters, 2 = short stories */
-function level(n){if(n===1)return tab(1);if(n===3)return level3();if(n===4)return level4();$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);
+function level(n){if(n===1)return lpShow();$('lp').hidden=true;$('lpbar').hidden=true;if(n===3)return level3();if(n===4)return level4();$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);
  document.querySelector('.tabs[role=tablist]').hidden=true;$('lv1').setAttribute('aria-selected',false);$('lv2').setAttribute('aria-selected',true);
  ['trace','build','harakat','adv','wr'].forEach(id=>{$(id).hidden=true});$('rd').hidden=false;rdDraw()}
-function level3(){document.querySelector('.tabs[role=tablist]').hidden=true;$('lv1').setAttribute('aria-selected',false);$('lv2').setAttribute('aria-selected',false);$('lv3').setAttribute('aria-selected',true);$('lv4').setAttribute('aria-selected',false);
+function level3(){$('lp').hidden=true;$('lpbar').hidden=true;document.querySelector('.tabs[role=tablist]').hidden=true;$('lv1').setAttribute('aria-selected',false);$('lv2').setAttribute('aria-selected',false);$('lv3').setAttribute('aria-selected',true);$('lv4').setAttribute('aria-selected',false);
  ['trace','build','harakat','adv','wr','rd','gm'].forEach(id=>{$(id).hidden=true});$('nq').hidden=false;N3.v='home';nqDraw()}
-function level4(){document.querySelector('.tabs[role=tablist]').hidden=true;['lv1','lv2','lv3'].forEach(i=>$(i).setAttribute('aria-selected',false));$('lv4').setAttribute('aria-selected',true);
+function level4(){$('lp').hidden=true;$('lpbar').hidden=true;document.querySelector('.tabs[role=tablist]').hidden=true;['lv1','lv2','lv3'].forEach(i=>$(i).setAttribute('aria-selected',false));$('lv4').setAttribute('aria-selected',true);
  ['trace','build','harakat','adv','wr','rd','nq'].forEach(id=>{$(id).hidden=true});$('gm').hidden=false;gmDraw()}
+/* letter page: choose a letter, see its activities, open one full screen */
+let LP='page';
+function lpShow(){document.querySelector('.tabs[role=tablist]').hidden=true;$('lpbar').hidden=true;
+ ['trace','build','harakat','adv','rd','wr','nq','gm'].forEach(id=>{$(id).hidden=true});$('lp').hidden=false;
+ ['lv1','lv2','lv3','lv4'].forEach((id,i)=>$(id).setAttribute('aria-selected',i===0));lpDraw()}
+function lpDraw(){const el=$('lpc');el.innerHTML='';const L=LET[cur],ch=L.ch,f=P.prog[ch]||{};
+ if(LP==='grid'){el.appendChild(aDiv('say','اِخْتَرْ حَرْفًا'));const g=aDiv('lpgrid'),nx=ordIdx().find(k=>!done.has(k));
+  ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+(done.has(i)?' ✓':''));
+   b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nx?' next':'');
+   b.onclick=()=>{cur=i;LP='page';paintPicker();setup();lpDraw();speak(l.name)};g.appendChild(b)});el.appendChild(g);return}
+ const o=ordIdx(),k=o.indexOf(cur),hd=aDiv('lphead'),mv=d=>()=>{cur=o[(k+d+o.length)%o.length];paintPicker();setup();lpDraw()};
+ hd.appendChild(aBtn('▶',mv(-1)));hd.lastChild.setAttribute('aria-label','الحرف السابق');
+ hd.appendChild(aBtn('🔤 كُلُّ الْحُرُوفِ',()=>{LP='grid';lpDraw()}));
+ hd.appendChild(aBtn('◀',mv(1)));hd.lastChild.setAttribute('aria-label','الحرف التالي');el.appendChild(hd);
+ const big=document.createElement('button');big.className='lpbig';big.textContent=ch;big.setAttribute('aria-label','🔊 '+L.name);big.onclick=()=>speak(L.name);el.appendChild(big);
+ el.appendChild(aDiv('lpname','🔊 '+L.name+(done.has(cur)?' ⭐':'')));
+ const need=lvNeed(ch),got=(stepOk(f,'t')?1:0)+Math.min(need,REQ(ch).filter(x=>x!=='t'&&stepOk(f,x)).length);
+ const cn=aDiv('lpcnt','⭐ '+got+' / '+(need+1));cn.setAttribute('aria-label',got+' من '+(need+1));el.appendChild(cn);
+ const go=(fn)=>()=>{fn();$('lpbl').textContent=LET[cur].ch;try{scrollTo(0,0)}catch(e){}};
+ const cards=[['t','✍️','اُرْسُمْ',()=>{goStep('t');setup()}],['r','🔁','صُفُوفٌ',()=>goStep('r')]];
+ if(WORDS.some(x=>x.l===ch))cards.push(['w','🧩','رَكِّبْ',()=>goStep('w')]);
+ if(HL.some(h=>h[0]===ch))cards.push(['h','🎩','حَرَكَاتٌ',()=>goStep('h')]);
+ cards.push(['','👁','اِقْرَأْ',()=>{wl=cur;tab(6)}],['','🚀','مُتَقَدِّمٌ',()=>tab(4)]);
+ const g=aDiv('lpcards');cards.forEach(([s,ic,t,fn])=>{const b=document.createElement('button');const ok=s&&stepOk(f,s);
+  b.className='lpcard'+(s==='t'?' must':'')+(ok?' ok':'');b.dataset.k=s||(ic==='👁'?'read':'adv');b.innerHTML='<span aria-hidden="true">'+ic+'</span>'+t;
+  b.setAttribute('aria-label',t+(ok?' ✓':''));b.onclick=go(fn);g.appendChild(b)});el.appendChild(g)}
+$('lpback').onclick=()=>{LP='page';lpShow()};
 $('lv1').onclick=()=>level(1);$('lv2').onclick=()=>level(2);$('lv3').onclick=()=>level(3);$('lv4').onclick=()=>level(4);
 
 /* draw a letter scaled to fill ~76% of the box and centred on its real outline */
@@ -1573,7 +1614,7 @@ function paintPicker(){
  const nextI=ordIdx().find(k=>!done.has(k));ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+' '+l.hint);
   b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nextI?' next':'');
   b.onclick=()=>{cur=i;paintPicker();setup()};el.appendChild(b)});
- stripSel(el);lvl();
+ stripSel(el);lvl();if($('lpbl'))$('lpbl').textContent=LET[cur].ch;
 }
 
 /* ---------- PRACTICE ROWS ---------- */
@@ -2006,7 +2047,7 @@ $('say2').onclick=()=>listen([WORDS[wi].w],$('form'),()=>{
 
 /* init */
 loadP();paintProfile();paintPens();paintArr();paintOrd();paintPicker();paintWords();hInit();recUi();if(REC_ON)loadClips();
-const go=()=>{setup();startWord()};
+const go=()=>{setup();startWord()};lpShow();
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
 addEventListener('resize',()=>{if(!ok)setup()});
 </script>

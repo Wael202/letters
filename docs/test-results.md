@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 20 Dec 2026, Chromium headless, 136 checks, 136 pass, 0 fail, 396 s.
+Last full run: 20 Dec 2026, Chromium headless, 137 checks, 137 pass, 0 fail, 398 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 233 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 238 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 18 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -131,6 +131,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | H07 | F12.4 | Repeating a finished step the same day gives stars only: no mission count and no coins | PASS | {'a': [11, 36], 'b': [11, 36], 'c': [11, 36]} |
 | H08 | F17.7 | Pen colours have spoken names; the version number shows in the menu, the dashboard and the backup | PASS | {'names': True, 'menu': True, 'lab': True, 'dash': True, 'v': '1.0.0'} |
 | H09 | F14.7 | Madd lesson: every example word has the chosen letter carrying that madd; a letter with no such word shows a note, never unrelated words | PASS | {'bad': [], 'empty': 33, 'ws': ['صَابُون'], 'okB': True, 'note': True} |
+| H10 | F17.8 | Letter page: the Letters section opens on the chosen letter with big activity cards; a card opens the activity with a back button; the grid picks a letter; at most 20 buttons on the first screen | PASS | {'page': True, 'n': 18, 'cards': 't,r,w,read,adv', 'minh': 96, 'trace': True, 'padw': True, 'back': True, 'grid': 30, 'pick': True, 'gm': True} |
 | H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
 | V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 545, 'tts': 0}, []] |
 | V02 | F23.2 | App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks | PASS | [{'a': ['voice/ecaec748d0c9fbe6.mp3'], 't1': 0, 't2': True, 't3': True, 'k': True}, []] |

@@ -12,12 +12,12 @@ Android apps follow the same page.
 - Parent dashboard behind a maths question or PIN: progress, weekly goal, reminder file, backup and restore, privacy summary.
 - Built-in Arabic voice (Kore): 1,085 audio files, offline. The device voice reads anything without a file.
 - No microphone and no voice recording (owner, 19 and 20 Dec 2026): no 🎤 button, no «انطق» step, no permission prompt.
-- Navigation: a ☰ menu for settings (parent items behind the gate) and a bottom bar for the four sections. Version 1.0.0 shows in the menu, the dashboard and the backup.
+- Navigation: a ☰ menu for settings (parent items behind the gate) and a bottom bar for the four sections; the Letters section opens on a letter page with large activity cards. Version 1.0.0 shows in the menu, the dashboard and the backup.
 - No account, ads, analytics, tracking or links out. Works offline after the first visit.
 
 ## Checks
 
-- `python3 tests/letter_friends_tests.py harf-friends.html`: 136 of 136 pass.
+- `python3 tests/letter_friends_tests.py harf-friends.html`: 137 of 137 pass.
 - `python3 tests/web_host_check.py`: 5 of 5 pass (Vercel headers, `/privacy` in both languages, offline app and voice).
 
 ## Before you publish: the owner's call

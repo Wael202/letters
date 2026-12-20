@@ -122,8 +122,8 @@ def main():
         @check('A04', 'N1', 'Ready in under 2 s and a tap responds in under 100 ms')
         def _():
             pg2 = new_page(b)
-            t = time.time(); pg2.goto(URL); pg2.wait_for_selector('#letters button'); load = time.time() - t
-            tap = ev(pg2, "(()=>{const t=performance.now();document.querySelectorAll('#letters button')[3].click();return performance.now()-t})()")
+            t = time.time(); pg2.goto(URL); pg2.wait_for_selector('.lpcard'); load = time.time() - t
+            tap = ev(pg2, "(()=>{const t=performance.now();document.querySelector('.lphead .btn:nth-child(3)').click();return performance.now()-t})()")
             return ('PASS' if load < 2 and tap < 100 else 'FAIL', 'load %.2fs, tap %.0f ms' % (load, tap))
 
         @check('A05', 'N5', 'No links to external sites or forms in the page')
@@ -228,7 +228,7 @@ def main():
 
         @check('B05', 'F1.4', 'A line far outside the letter clears the pad and shows a message')
         def _():
-            ev(pg, "cur=0;setup()")
+            ev(pg, "cur=0;tab(1);mode(1);setup()")
             pg.evaluate("window.scrollTo(0,0)")
             ev(pg, "document.getElementById('pad').scrollIntoView()")
             bx = pg.locator('#pad').bounding_box()
@@ -241,7 +241,7 @@ def main():
 
         @check('B06', 'F1.4', 'A small wobble beside the letter does not reset it')
         def _():
-            ev(pg, "cur=0;setup()")
+            ev(pg, "cur=0;tab(1);mode(1);setup()")
             bx = pg.locator('#pad').bounding_box()
             pt = ev(pg, "(()=>{for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(mask[(y*S+x)*4+3]>100)return[x,y]})()")
             pg.mouse.move(bx['x'] + pt[0], bx['y'] + pt[1] + 4); pg.mouse.down(); pg.mouse.move(bx['x'] + pt[0] + 14, bx['y'] + pt[1] + 30, steps=5)
@@ -396,7 +396,7 @@ def main():
         @check('C09', 'F5.2', 'No speech engine: app shows a message and keeps working')
         def _():
             pn = new_page(b)
-            ev(pn, "MIC_ON=true;micUi();delete window.SpeechRecognition;delete window.webkitSpeechRecognition;P.nomic=false")
+            ev(pn, "tab(1);MIC_ON=true;micUi();delete window.SpeechRecognition;delete window.webkitSpeechRecognition;P.nomic=false")
             pn.click('#mic'); pn.wait_for_timeout(200)
             return ev(pn, "P.nomic") is True and len(pn.__errs) == 0
 
@@ -1253,6 +1253,26 @@ def main():
               return {bad,empty:empty.length,ws,okB,note}})()""")
             return not r['bad'] and r['okB'] and r['note'], r
 
+        @check('H10', 'F17.8', 'Letter page: the Letters section opens on the chosen letter with big activity cards; a card opens the activity with a back button; the grid picks a letter; at most 20 buttons on the first screen')
+        def _():
+            pa = new_page(b, 390)
+            r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;level(1);const o={};
+              o.page=!document.getElementById('lp').hidden&&document.getElementById('trace').hidden;
+              const vis=[...document.querySelectorAll('button')].filter(b=>{const r=b.getBoundingClientRect();return b.offsetParent&&r.top<844&&r.bottom>0});
+              o.n=vis.length;o.cards=[...document.querySelectorAll('.lpcard')].map(x=>x.dataset.k).join(',');
+              o.minh=Math.min(...[...document.querySelectorAll('.lpcard')].map(x=>x.getBoundingClientRect().height));
+              document.querySelector('.lpcard[data-k=t]').click();o.trace=!document.getElementById('trace').hidden&&!document.getElementById('lpbar').hidden;
+              o.padw=pad.width===Math.round(pad.getBoundingClientRect().width*devicePixelRatio);
+              document.getElementById('lpback').click();o.back=!document.getElementById('lp').hidden;
+              document.querySelector('.lphead .btn:nth-child(2)').click();const g=[...document.querySelectorAll('.lpgrid button')];o.grid=g.length;
+              g[3].click();o.pick=LET[cur].ch===g[3].textContent&&!!document.querySelector('.lpbig');
+              const done=[...document.querySelectorAll('.lpcard.ok')].length;level(4);o.gm=document.getElementById('lp').hidden;level(1);return o})()""")
+            errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
+            pa.context.close()
+            ok = (r['page'] and r['n'] <= 20 and r['cards'].startswith('t,r') and r['minh'] >= 60 and r['trace'] and r['padw']
+                  and r['back'] and r['grid'] == 30 and r['pick'] and r['gm'] and not errs_)
+            return ok, r
+
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():
             pa = new_page(b, 360)
@@ -1324,7 +1344,9 @@ def main():
             ev(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
             ev(pg, "document.getElementById('ov').hidden=true")
             # trace
-            pg.locator('#letters button').nth(0).click(); pg.wait_for_timeout(200)
+            # letter page: all letters → the first letter → the trace card
+            pg.click('.lphead .btn:nth-child(2)'); pg.locator('.lpgrid button').nth(0).click(); pg.wait_for_timeout(200)
+            pg.click('.lpcard[data-k=t]'); pg.wait_for_timeout(200)
             ev(pg, "document.getElementById('pad').scrollIntoView()")
             chains = ev(pg, "(()=>{if(!AR)AR=post(chains(G,startFor(G,st),S));return AR.map(c=>c.map(p=>[p.x,p.y]))})()")
             bx = pg.locator('#pad').bounding_box(); S = ev(pg, "S")
