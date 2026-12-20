@@ -1,0 +1,6812 @@
+{
+"files": {
+"00ad7a507de400c6": {
+"ok": true,
+"s": 0.72,
+"sha1": "8e7a6306ab36",
+"t": "الرَّ"
+},
+"00dda78f0259ffb1": {
+"ok": true,
+"s": 0.72,
+"sha1": "79f48eb54eac",
+"t": "مُو"
+},
+"0190553e40226c00": {
+"ok": false,
+"s": 0.82,
+"sha1": "72b45d85b81f",
+"t": "نَحْل"
+},
+"0194764aea1b5e60": {
+"ok": true,
+"s": 0.62,
+"sha1": "e85e859bad1a",
+"t": "كَلْب"
+},
+"01a81ab38bbb043c": {
+"ok": false,
+"redo": "thana , no fatha sound",
+"s": 0.74,
+"sha1": "58cb05f9483c",
+"t": "ذَنَ"
+},
+"0269a38e8f8d0296": {
+"ok": true,
+"s": 0.86,
+"sha1": "b22825ee5e30",
+"t": "صاد"
+},
+"02bed6972156439b": {
+"ok": true,
+"s": 1.03,
+"sha1": "480f243d8584",
+"t": "شُبَّاك"
+},
+"02db807f7e64e71e": {
+"ok": true,
+"s": 1.13,
+"sha1": "36c077ad3543",
+"t": "مِفْتَاح"
+},
+"0334da22be28a83f": {
+"ok": true,
+"s": 1.3,
+"sha1": "a608a12771b8",
+"t": "سَمَكَةً"
+},
+"0348ead4dc0d868b": {
+"ok": true,
+"s": 0.67,
+"sha1": "8a59bb49e909",
+"t": "دَيْ"
+},
+"039fdeabd482f635": {
+"ok": true,
+"s": 0.94,
+"sha1": "96d29a853b78",
+"t": "خَلِيَّةَ"
+},
+"03b830d6d7c2b87a": {
+"ok": true,
+"s": 0.43,
+"sha1": "5fde8cba6f68",
+"t": "دُّ"
+},
+"04926b64c3f93a4f": {
+"ok": true,
+"s": 0.96,
+"sha1": "194d15df910e",
+"t": "حَلِيب"
+},
+"049f1dd7d4c1bd4a": {
+"ok": true,
+"s": 1.22,
+"sha1": "1c2e5d027504",
+"t": "الطَّرِيقَ"
+},
+"04b7fc7fd27dec28": {
+"ok": true,
+"s": 0.77,
+"sha1": "b0ca90e29d20",
+"t": "أَجْمَلَ"
+},
+"04bf48cb235fe407": {
+"ok": false,
+"redo": "sound like sad not seen",
+"s": 0.86,
+"sha1": "48eb0822e4b7",
+"t": "سَيْف"
+},
+"051866fab42e13c0": {
+"ok": true,
+"s": 0.7,
+"sha1": "00314be1041c",
+"t": "كَنْز"
+},
+"05b72b89afac325e": {
+"ok": true,
+"s": 0.74,
+"sha1": "f1dc99b5bae0",
+"t": "ذَوْ"
+},
+"05fb3ba7860973c4": {
+"ok": true,
+"s": 0.79,
+"sha1": "780ce345062e",
+"t": "هَذِهِ"
+},
+"062b96ebee46c1ba": {
+"ok": true,
+"s": 0.6,
+"sha1": "04afdd160e9b",
+"t": "بَابَا"
+},
+"063862de1e41310f": {
+"ok": true,
+"s": 0.91,
+"sha1": "35fbf84b17c0",
+"t": "بَابًا"
+},
+"069f8eeda33580a6": {
+"ok": true,
+"s": 1.15,
+"sha1": "2df0009170ef",
+"t": "الطَّائِرُ"
+},
+"06e9093fd166f1e4": {
+"ok": true,
+"s": 1.15,
+"sha1": "3307ef1a2b85",
+"t": "سَائِق"
+},
+"073ddf6b1d4740c5": {
+"ok": true,
+"s": 0.55,
+"sha1": "d68ae0821b76",
+"t": "ظُّ"
+},
+"078b746ad892f4f8": {
+"ok": true,
+"s": 0.6,
+"sha1": "3d91a711f64a",
+"t": "تَا"
+},
+"0798b30a7a252648": {
+"ok": true,
+"s": 0.86,
+"sha1": "7cd2c8c6866f",
+"t": "شَيْء"
+},
+"07d1623b39a551b4": {
+"ok": true,
+"s": 0.72,
+"sha1": "087bc11ccae4",
+"t": "زَوْ"
+},
+"08284cafdf0760c4": {
+"ok": true,
+"s": 0.86,
+"sha1": "b7e75fa45743",
+"t": "إِبْرِيق"
+},
+"08d33b77e4445529": {
+"ok": true,
+"s": 0.6,
+"sha1": "a7c76df594c9",
+"t": "كُرَة"
+},
+"0902c87789d9c378": {
+"ok": true,
+"s": 0.65,
+"sha1": "aeb526904284",
+"t": "شَنَ"
+},
+"092cce7a8b425ba4": {
+"ok": true,
+"s": 0.94,
+"sha1": "438b8858e3d3",
+"t": "زَهْرَة"
+},
+"0989413f51d9e6b6": {
+"ok": true,
+"s": 0.55,
+"sha1": "ee32c3bb81ae",
+"t": "كُرَةْ"
+},
+"09dfc6b16b1d4791": {
+"ok": true,
+"s": 2.23,
+"sha1": "83e5118dd36a",
+"t": "أُحِبُّ الشَّمْسَ وَالْقَمَرْ"
+},
+"09ef52affae94620": {
+"ok": true,
+"s": 0.65,
+"sha1": "6b8b9b6b836f",
+"t": "نَوْ"
+},
+"0a34e0b4c58cdf69": {
+"ok": true,
+"s": 1.03,
+"sha1": "1327e0aaa512",
+"t": "رَأَيْتُ"
+},
+"0a39549bc3e9dd94": {
+"ok": true,
+"s": 1.49,
+"sha1": "54de99b44ef9",
+"t": "شَجَرَةٌ"
+},
+"0b039a2876ff50ff": {
+"ok": true,
+"s": 1.3,
+"sha1": "3ac98b5128f4",
+"t": "الْحِصَانُ"
+},
+"0b071b91d8049a93": {
+"ok": false,
+"redo": "no e at the beginning , just than",
+"s": 0.7,
+"say": "ذَنْ",
+"sha1": "84f59bf1deca",
+"t": "ذًا"
+},
+"0b267177ad07641c": {
+"ok": true,
+"s": 1.25,
+"sha1": "f60deda4d5be",
+"t": "الْحَدِيقَةِ"
+},
+"0ce51670c69bab20": {
+"ok": true,
+"s": 0.79,
+"sha1": "ddbd993d6650",
+"t": "فاء"
+},
+"0d02cec385d9bd2c": {
+"ok": true,
+"s": 0.67,
+"sha1": "88314f0e629f",
+"t": "شَنْ"
+},
+"0d10466e703f48e7": {
+"ok": true,
+"s": 2.45,
+"sha1": "6d72514cff25",
+"t": "الْقِطَّةُ تُحِبُّ اللَّبَنَ"
+},
+"0d242fa054d736cd": {
+"ok": true,
+"s": 1.08,
+"sha1": "1e5b99cf38ca",
+"t": "الصَّغِيرُ"
+},
+"0d55b6dab29ecf5a": {
+"ok": true,
+"s": 2.98,
+"sha1": "812322cebdc8",
+"t": "قَفَزَ الْأَرْنَبُ وَأَخَذَ الْجَزَرَةَ"
+},
+"0d6a0453e581ab49": {
+"ok": true,
+"s": 0.58,
+"sha1": "df7b5c86418d",
+"t": "ضًا"
+},
+"0d71a3936a739593": {
+"ok": true,
+"s": 0.58,
+"sha1": "3d1340ae035d",
+"t": "نِي"
+},
+"0d76d046658dadbc": {
+"ok": true,
+"s": 0.62,
+"sha1": "8c9c2b8a76fa",
+"t": "ضَا"
+},
+"0d855f3ed6866842": {
+"ok": true,
+"s": 0.77,
+"sha1": "4ba716c3e800",
+"t": "نُو"
+},
+"0d993c697a7a1515": {
+"ok": true,
+"s": 0.7,
+"sha1": "e469ccd58fd9",
+"t": "حَّ"
+},
+"0e3dea70164735c0": {
+"ok": true,
+"s": 0.89,
+"sha1": "aa80ffac4eda",
+"t": "ظُو"
+},
+"0e461ac7f580db6f": {
+"ok": true,
+"s": 0.74,
+"sha1": "ba3c6c965a47",
+"t": "نَهْر"
+},
+"0e947dbac411d46c": {
+"ok": true,
+"s": 0.89,
+"sha1": "36be1b040180",
+"t": "جَوْرَب"
+},
+"0eaa91219fe985c9": {
+"ok": true,
+"s": 0.62,
+"sha1": "d7f42c4c4efe",
+"t": "النَّ"
+},
+"102da5c0449f752f": {
+"ok": true,
+"s": 0.86,
+"sha1": "4ad449fa37f3",
+"t": "أَزْ"
+},
+"1057ec7da44c8eb5": {
+"ok": true,
+"s": 0.77,
+"sha1": "226211147417",
+"t": "لَبَن"
+},
+"10a3639596c9c5a9": {
+"ok": true,
+"s": 0.86,
+"sha1": "86c525a5267b",
+"t": "شَجَرَة"
+},
+"10b91b61201aa616": {
+"ok": true,
+"s": 1.3,
+"sha1": "77873510de79",
+"t": "الْعُصْفُورُ"
+},
+"10f2ec6e6b0c5f72": {
+"ok": true,
+"s": 0.89,
+"sha1": "e39e75f5cfa3",
+"t": "طَائِرٌ"
+},
+"11259e1bf18433be": {
+"ok": true,
+"s": 1.01,
+"sha1": "2b3763311619",
+"t": "ثُعْبَان"
+},
+"11541dc3ef153f58": {
+"ok": false,
+"redo": "amm, has a short o vowel",
+"s": 0.58,
+"sha1": "7d80e9125b2a",
+"t": "أَمْ"
+},
+"11890ce584cfa65a": {
+"ok": true,
+"s": 3.14,
+"sha1": "61b0fbd53ad8",
+"t": "ثُمَّ فَتَحَ جَنَاحَيْهِ وَطَارَ"
+},
+"1195354cc2767904": {
+"ok": true,
+"s": 0.41,
+"sha1": "c4a297ed5902",
+"t": "حُّ"
+},
+"11a8b2da5ff3c28d": {
+"ok": false,
+"redo": "add damma at the end laymono",
+"s": 0.98,
+"sha1": "86177bc0dd65",
+"t": "اللَّيْمُونُ"
+},
+"11c60beede547d10": {
+"ok": true,
+"s": 0.86,
+"sha1": "63fb2ed66c8c",
+"t": "شَمْعَة"
+},
+"11d5c761fb02de06": {
+"ok": true,
+"s": 0.86,
+"sha1": "9cbf6d795d75",
+"t": "نَنْ"
+},
+"11daf8a87a0a31c7": {
+"ok": true,
+"s": 0.65,
+"sha1": "f438ca54088b",
+"t": "سَيْ"
+},
+"122002e2c2942bfe": {
+"ok": true,
+"s": 0.79,
+"sha1": "f5262a4f481d",
+"t": "ثاء"
+},
+"127ae58ea4921e52": {
+"ok": false,
+"redo": "mad not sukoon waw , should be more like Doo",
+"s": 0.6,
+"sha1": "17227e262175",
+"t": "ضُو"
+},
+"12836b2435d86383": {
+"ok": true,
+"s": 0.91,
+"sha1": "1f5a678a5233",
+"t": "ثَنْ"
+},
+"12a1ced45e81e1c7": {
+"ok": true,
+"s": 0.94,
+"sha1": "1051f9fdb84d",
+"t": "بَاب"
+},
+"12f4c8be447467db": {
+"ok": true,
+"s": 2.14,
+"sha1": "597eac567fe7",
+"t": "نَامَ الْأَرْنَبُ سَعِيدًا"
+},
+"1309970555831fc1": {
+"ok": true,
+"s": 0.62,
+"sha1": "f23d7650c3cb",
+"t": "سِّ"
+},
+"136365d5a3d260c1": {
+"ok": true,
+"s": 0.65,
+"sha1": "8b82ec350b74",
+"t": "شَهْر"
+},
+"1378c76c4d4a46bb": {
+"ok": true,
+"s": 0.6,
+"sha1": "81b3a5609a65",
+"t": "كَنْ"
+},
+"137de8529d52df7d": {
+"ok": true,
+"s": 0.6,
+"sha1": "3c4ea70adc52",
+"t": "كَوْ"
+},
+"13974b653e7e6482": {
+"ok": true,
+"s": 0.6,
+"sha1": "8a06f78ae8e2",
+"t": "قَنْ"
+},
+"13be26418b7d5045": {
+"ok": true,
+"s": 0.53,
+"sha1": "3cf98f8cc853",
+"t": "دِّ"
+},
+"13e31e773b3d39e0": {
+"ok": true,
+"s": 0.94,
+"sha1": "deaac7763eb5",
+"t": "بِنْتٌ"
+},
+"14e683fa6eeab37c": {
+"ok": true,
+"s": 1.2,
+"sha1": "b5ebc9ad7414",
+"t": "وَالْقَمَرْ"
+},
+"1507b3fbdac59cd7": {
+"ok": true,
+"s": 0.67,
+"sha1": "13ebbbd2f237",
+"t": "خَوْخ"
+},
+"152888e2d7ef5190": {
+"ok": true,
+"s": 0.7,
+"sha1": "844a3706665f",
+"t": "قَلَم"
+},
+"1538741f5ca4cfa5": {
+"ok": true,
+"s": 0.96,
+"sha1": "4950a47b3bd5",
+"t": "ضاد"
+},
+"159e508b77ab9e64": {
+"ok": true,
+"s": 0.86,
+"sha1": "4c922ab05d15",
+"t": "ذَيْ"
+},
+"15c8f738e6fed83e": {
+"ok": true,
+"s": 0.77,
+"sha1": "0b2cb256c3a1",
+"t": "بَصَل"
+},
+"15cad7a03c8898ef": {
+"ok": true,
+"s": 0.79,
+"sha1": "1afc1a7ae89a",
+"t": "عَوْ"
+},
+"161615395b8c8054": {
+"ok": true,
+"s": 0.74,
+"sha1": "8268b410a3ad",
+"t": "دِيك"
+},
+"1683717021d84407": {
+"ok": false,
+"redo": "tha , not sa",
+"s": 0.82,
+"sha1": "8e4f6859ab80",
+"t": "ثَنَ"
+},
+"16856d69bd8640e7": {
+"ok": true,
+"s": 0.62,
+"sha1": "93606b153861",
+"t": "نُّ"
+},
+"17594418ddc578cc": {
+"ok": true,
+"s": 0.98,
+"sha1": "1a70c2884b6a",
+"t": "بَبَّغَاء"
+},
+"176949cc2d13625b": {
+"ok": true,
+"s": 0.55,
+"sha1": "eb0de054d92a",
+"t": "أَنْ"
+},
+"176db8cec8cf57a7": {
+"ok": true,
+"s": 0.98,
+"sha1": "733f7e39659f",
+"t": "غُرَاب"
+},
+"1782e1b2fd02019d": {
+"ok": true,
+"s": 0.55,
+"sha1": "11f5c38d0bab",
+"t": "أَوْ"
+},
+"178feced26993645": {
+"ok": true,
+"s": 0.89,
+"sha1": "57051b5a2192",
+"t": "صَقْر"
+},
+"17b677878576d878": {
+"ok": true,
+"s": 0.77,
+"sha1": "0c38aab82e6e",
+"t": "مَرِيض"
+},
+"17cec2a3fb45ffc2": {
+"ok": true,
+"s": 1.06,
+"sha1": "8bb9ca3a0ffc",
+"t": "أَثَاث"
+},
+"181cd8fc2c90090b": {
+"ok": true,
+"s": 0.67,
+"sha1": "aa7be5a61060",
+"t": "أَضْ"
+},
+"183670e23c96aa0d": {
+"ok": true,
+"s": 0.48,
+"sha1": "e1b0eb39b552",
+"t": "أَظْ"
+},
+"18da6391f46a12f0": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "مَنْ",
+"sha1": "f9b1c6221c83",
+"t": "مً"
+},
+"191246629519253d": {
+"ok": false,
+"redo": "farehaat, not farehti",
+"s": 1.08,
+"sha1": "b258f4c336bb",
+"t": "فَرِحَتِ"
+},
+"1955c9717a09da29": {
+"ok": true,
+"s": 1.25,
+"sha1": "d79121713143",
+"t": "سِنْجَابٌ"
+},
+"199a107074cd5e15": {
+"ok": true,
+"s": 1.08,
+"sha1": "a8a5581cc2a0",
+"t": "حَدِيقَة"
+},
+"19b93da3391c51ad": {
+"ok": true,
+"s": 0.72,
+"sha1": "e25ee0a44953",
+"t": "باء"
+},
+"19d11480db605839": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.67,
+"say": "جَنْ",
+"sha1": "d25477afe1bf",
+"t": "جً"
+},
+"19d19aeb7d65ebc9": {
+"ok": true,
+"s": 0.82,
+"sha1": "48d082c3fc03",
+"t": "الرَّمْلِ"
+},
+"19da6524f96a1acf": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.62,
+"say": "مُنْ",
+"sha1": "b8dc0c3cc1fb",
+"t": "مٌ"
+},
+"19e9ab80d95aa213": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.86,
+"say": "فُنْ",
+"sha1": "be1f74c0edfd",
+"t": "فٌ"
+},
+"19eaac6613a3625b": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.65,
+"say": "ضَنْ",
+"sha1": "45792929cf16",
+"t": "ضً"
+},
+"19f7b42b3394f9f6": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.53,
+"say": "سَنْ",
+"sha1": "0d2dae8d7b68",
+"t": "سً"
+},
+"1a0c1d6ecd20a770": {
+"ok": true,
+"s": 0.79,
+"sha1": "514fbbffdb48",
+"t": "مَطَر"
+},
+"1a13db33a05c5cbc": {
+"ok": true,
+"s": 0.91,
+"sha1": "9fc899cfdd6b",
+"t": "ظَيْ"
+},
+"1a4b969f369aae04": {
+"ok": true,
+"s": 0.53,
+"sha1": "95d599c87ac1",
+"t": "أَعْ"
+},
+"1a641e25cc7ce1c2": {
+"ok": true,
+"s": 0.84,
+"sha1": "1dff8b84e6c9",
+"t": "جَوْ"
+},
+"1a81664c85836e56": {
+"ok": true,
+"s": 0.55,
+"sha1": "412aa7da15e8",
+"t": "نَّ"
+},
+"1ab8acb119c688b6": {
+"ok": true,
+"s": 0.72,
+"sha1": "8b964e6bc6da",
+"t": "تَيْ"
+},
+"1ada66b7fa6a1c62": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.82,
+"say": "مِنْ",
+"sha1": "11f562e31008",
+"t": "مٍ"
+},
+"1ae563d8d6653295": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "قِنْ",
+"sha1": "dfc12b04968e",
+"t": "قٍ"
+},
+"1ae9ad13da5aa3a6": {
+"ok": true,
+"s": 0.65,
+"sha1": "8eb164adbc15",
+"t": "فٍ"
+},
+"1b1cb8516cee079a": {
+"ok": false,
+"redo": "wrong haraka at the end, or wrong reading , kasra must have e sound",
+"s": 1.08,
+"sha1": "76ecfb39080d",
+"t": "الْمَاءِ"
+},
+"1b1f4d71cf805841": {
+"ok": true,
+"s": 0.74,
+"sha1": "a476b142c20d",
+"t": "ثَوْر"
+},
+"1b379a61a1722d72": {
+"ok": true,
+"s": 1.01,
+"sha1": "ceaee431b75a",
+"t": "أَنْفٌ"
+},
+"1bda684af76a17a9": {
+"ok": true,
+"s": 0.5,
+"sha1": "b7e03fae7e9d",
+"t": "مَ"
+},
+"1bdf641984be8431": {
+"ok": true,
+"s": 0.77,
+"sha1": "16d70aeb2a40",
+"t": "غين"
+},
+"1be5656bd7653428": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.58,
+"say": "قُنْ",
+"sha1": "97d9ce7eab08",
+"t": "قٌ"
+},
+"1be9aea6d75a9eed": {
+"ok": true,
+"s": 0.5,
+"sha1": "b21a4d3b323a",
+"t": "فَ"
+},
+"1beaaf8c15a36581": {
+"ok": true,
+"s": 0.79,
+"sha1": "c28724a343ce",
+"t": "ضٍ"
+},
+"1bf970ce812e24a8": {
+"ok": true,
+"s": 0.67,
+"sha1": "ca9e28aa3571",
+"t": "رَأَى"
+},
+"1c0d03adb8580201": {
+"ok": true,
+"s": 1.34,
+"sha1": "593d68811449",
+"t": "كَبِيرَةً"
+},
+"1c41d92cfe2a633a": {
+"ok": true,
+"s": 0.86,
+"sha1": "54e134969edf",
+"t": "جَمَل"
+},
+"1cda69ddf86a193c": {
+"ok": true,
+"s": 0.53,
+"sha1": "c13671d9c8e4",
+"t": "مُ"
+},
+"1ce566fed86535bb": {
+"ok": true,
+"s": 0.36,
+"sha1": "caeeb53c689a",
+"t": "قُ"
+},
+"1ce9b039d85aa080": {
+"ok": true,
+"s": 0.7,
+"sha1": "394abee3518d",
+"t": "فُ"
+},
+"1ceab11f16a36714": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "ضُنْ",
+"sha1": "539b129ded79",
+"t": "ضٌ"
+},
+"1cf7b8e43694feaf": {
+"ok": true,
+"s": 0.48,
+"sha1": "7769a21a4412",
+"t": "سَ"
+},
+"1d855c4986b8660d": {
+"ok": true,
+"s": 0.84,
+"sha1": "cb839947f37f",
+"t": "حِفْظ"
+},
+"1da846c76fbad828": {
+"ok": true,
+"s": 0.77,
+"sha1": "3e67bc3ff134",
+"t": "ذَنْ"
+},
+"1dd11accd76051ed": {
+"ok": true,
+"s": 0.43,
+"sha1": "c052a0299f12",
+"t": "جُ"
+},
+"1dda6b70dd69eebb": {
+"ok": true,
+"s": 0.58,
+"sha1": "801cd9d97579",
+"t": "مِ"
+},
+"1de56891d965374e": {
+"ok": true,
+"s": 0.38,
+"sha1": "d3d9cb9b4bed",
+"t": "قَ"
+},
+"1deab2b217a368a7": {
+"ok": true,
+"s": 0.58,
+"sha1": "0eab52c3b6d0",
+"t": "ضُ"
+},
+"1df46b6a2c568164": {
+"ok": true,
+"s": 0.62,
+"sha1": "a5fec42055fb",
+"t": "الدَّ"
+},
+"1df7ba7737950042": {
+"ok": false,
+"redo": "more of sukoon sound , should be so",
+"s": 0.77,
+"sha1": "b2b1121203f5",
+"t": "سُ"
+},
+"1e02b7981789d0c1": {
+"ok": true,
+"s": 0.62,
+"sha1": "da0346724ac6",
+"t": "ظُ"
+},
+"1e1da665786f249c": {
+"ok": false,
+"s": 1.9,
+"sha1": "59e0683582a6",
+"t": "النُّورَانِيَّةُ"
+},
+"1e6225faab687c5a": {
+"ok": true,
+"s": 0.67,
+"sha1": "29dd7a75da25",
+"t": "ذُرَة"
+},
+"1ed11c5fd8605380": {
+"ok": true,
+"s": 0.58,
+"sha1": "90bb3e44ea8b",
+"t": "جَ"
+},
+"1ed45c256d886dec": {
+"ok": true,
+"s": 2.42,
+"sha1": "85f20fe01b48",
+"t": "الْوَرْدَةُ فِي الْحَدِيقَةِ"
+},
+"1eeab44518a36a3a": {
+"ok": true,
+"s": 0.53,
+"sha1": "d0b15637fd41",
+"t": "ضَ"
+},
+"1eeefd801c9d944b": {
+"ok": true,
+"s": 0.58,
+"sha1": "903e7dc4f8a2",
+"t": "صِ"
+},
+"1ef7bc0a3494fb89": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "سُنْ",
+"sha1": "aac646b25487",
+"t": "سٌ"
+},
+"1f02b92b1889d254": {
+"ok": true,
+"s": 0.58,
+"sha1": "0368fac6014c",
+"t": "ظَ"
+},
+"1f118af240f2e4f0": {
+"ok": true,
+"s": 0.74,
+"sha1": "9ea226f4a3aa",
+"t": "يَد"
+},
+"1f6d0d832f64bbcd": {
+"ok": true,
+"s": 0.74,
+"sha1": "3cbb5813b410",
+"t": "ثُمَّ"
+},
+"1f8963e13bd9c414": {
+"ok": true,
+"s": 0.98,
+"sha1": "0925bd43eeb7",
+"t": "كُرَةٌ"
+},
+"1fd11df2d9605513": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "جِنْ",
+"sha1": "9330edbff050",
+"t": "جٍ"
+},
+"1fd9caf3f7042473": {
+"ok": true,
+"s": 0.6,
+"sha1": "ab8b1eb38e33",
+"t": "مِّ"
+},
+"1ff7bd9d3594fd1c": {
+"ok": false,
+"redo": "noot seen , sen is enogh, long vowel",
+"s": 0.74,
+"say": "سِنْ",
+"sha1": "35406ab4c06b",
+"t": "سٍ"
+},
+"2002babe1989d3e7": {
+"ok": true,
+"s": 0.79,
+"sha1": "b353ef709a53",
+"t": "ظٍ"
+},
+"201eeae128b86f94": {
+"ok": true,
+"s": 1.18,
+"sha1": "585d76cc9a1a",
+"t": "يَلْعَبُ"
+},
+"206ea218f4c0a9f7": {
+"ok": true,
+"s": 0.5,
+"sha1": "67e350dab242",
+"t": "أَتْ"
+},
+"2089657438d9bf5b": {
+"ok": true,
+"s": 0.89,
+"sha1": "da1f420b7720",
+"t": "كُرَةً"
+},
+"20c417185a99506a": {
+"ok": true,
+"s": 0.77,
+"sha1": "22a922749cf3",
+"t": "أُذُن"
+},
+"20d11f85da6056a6": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "جُنْ",
+"sha1": "d28d0030baed",
+"t": "جٌ"
+},
+"20d9bb7392b6fcd5": {
+"ok": true,
+"s": 1.32,
+"sha1": "9f30db91b4fe",
+"t": "جَمِيلَةٌ"
+},
+"20e56d4adc653c07": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.55,
+"say": "قَنْ",
+"sha1": "1705f494dae5",
+"t": "قً"
+},
+"20e6ea638eb57db4": {
+"ok": true,
+"s": 0.82,
+"sha1": "2cd0a29584cb",
+"t": "قِطَّتِي"
+},
+"20e9b685dc5aa6cc": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.79,
+"say": "فَنْ",
+"sha1": "fdaa9192cdf9",
+"t": "فً"
+},
+"2102bc511a89d57a": {
+"ok": false,
+"redo": "give it a short o sound",
+"s": 0.67,
+"say": "ظُنْ",
+"sha1": "4c05e2812895",
+"t": "ظٌ"
+},
+"211c8240b2f0bf10": {
+"ok": true,
+"s": 0.53,
+"sha1": "89ac356692f7",
+"t": "بُو"
+},
+"212fc0a25c96b33e": {
+"ok": true,
+"s": 1.37,
+"sha1": "97b90d499559",
+"t": "أُحِبُّ السَّمَكَةَ"
+},
+"2132ddb7dbfb8d3b": {
+"ok": true,
+"s": 0.74,
+"sha1": "d2813c20a52d",
+"t": "مِشْط"
+},
+"21767124129ac18e": {
+"ok": true,
+"s": 0.89,
+"sha1": "f14c857fd47a",
+"t": "نَغَم"
+},
+"21942ce424c51abd": {
+"ok": true,
+"s": 2.09,
+"sha1": "beefca502f97",
+"t": "أَقْرَأُ كِتَابًا جَمِيلًا"
+},
+"21c236026116b2e7": {
+"ok": true,
+"s": 3.58,
+"sha1": "443f74d50cd5",
+"t": "فَرِحَتِ النَّحْلَةُ وَقَالَتْ: شُكْرًا يَا وَرْدَةُ"
+},
+"2201718c7e586de7": {
+"ok": true,
+"s": 1.01,
+"sha1": "2e83bac1db33",
+"t": "وَجَدَ"
+},
+"2202bde41389ca75": {
+"ok": true,
+"s": 0.74,
+"sha1": "ca64e540cbdc",
+"t": "ظً"
+},
+"221f5876e8807f9c": {
+"ok": false,
+"s": 0.89,
+"sha1": "917029a668cb",
+"t": "ثَوْب"
+},
+"22320b510693daa2": {
+"ok": true,
+"s": 0.6,
+"sha1": "a090b44b1b56",
+"t": "أَطْ"
+},
+"22869f279d7526e6": {
+"ok": true,
+"s": 1.78,
+"sha1": "fc5cff93c68a",
+"t": "أُمِّي فِي الْبَيْتِ"
+},
+"22a0717c58bfbefd": {
+"ok": true,
+"s": 0.67,
+"sha1": "516df1b533f1",
+"t": "بَطَّة"
+},
+"22f7c2561894cf75": {
+"ok": false,
+"redo": "more of sukoon sound , hussing , should be cee",
+"s": 0.36,
+"sha1": "a403ea1d9e92",
+"t": "سِ"
+},
+"2324aa0c70da2da2": {
+"ok": true,
+"s": 0.77,
+"sha1": "b3dfd9a626c8",
+"t": "سَمَك"
+},
+"23d66779376e89d2": {
+"ok": true,
+"s": 0.55,
+"sha1": "b54b36567b16",
+"t": "لِ"
+},
+"23e19d6e82e829fd": {
+"ok": true,
+"s": 1.01,
+"sha1": "2eafa65e8d0b",
+"t": "شَاي"
+},
+"23f7e9d3b73b9451": {
+"ok": true,
+"s": 0.77,
+"sha1": "72273500a155",
+"t": "كُرْسِي"
+},
+"24067b0ae9a76bc9": {
+"ok": true,
+"s": 1.01,
+"sha1": "a5bdb199ac5b",
+"t": "يَوْمٌ"
+},
+"2470c5f1e95a03df": {
+"ok": true,
+"s": 2.86,
+"sha1": "65e46d2f638c",
+"t": "رَأَيْتُ وَرْدَةً جَمِيلَةً"
+},
+"250654c3bc15490b": {
+"ok": true,
+"s": 0.94,
+"sha1": "65b5f090a7aa",
+"t": "حَاوَلَ"
+},
+"252bd2cd75b0c5ba": {
+"ok": false,
+"redo": "sujoon not clear, sound more like mad",
+"s": 0.55,
+"sha1": "60cc17037149",
+"t": "شَوْ"
+},
+"255d32c6eadeb04f": {
+"ok": true,
+"s": 0.91,
+"sha1": "c6c7909f6b8f",
+"t": "سُؤَال"
+},
+"259b9aa444052b9c": {
+"ok": true,
+"s": 1.01,
+"sha1": "29c62daf682a",
+"t": "دَرَّاجَة"
+},
+"25d9c35299b707da": {
+"ok": false,
+"redo": "jameelaton , wrong , this is tanween fatha , jameelatan",
+"s": 1.22,
+"say": "جَمِيلَتَنْ",
+"sha1": "a6e4889b0658",
+"t": "جَمِيلَةً"
+},
+"260cdfcca000afaa": {
+"ok": true,
+"s": 0.89,
+"sha1": "1d30e12212ee",
+"t": "أَبْيَض"
+},
+"2671caee7173a098": {
+"ok": true,
+"s": 0.48,
+"sha1": "335d07985e3a",
+"t": "نِّ"
+},
+"2684e432429ebfd1": {
+"ok": true,
+"s": 0.82,
+"sha1": "53ce1f4f3a7b",
+"t": "تَاج"
+},
+"2711978a38f2d858": {
+"ok": true,
+"s": 0.53,
+"sha1": "efd3986baf59",
+"t": "يَا"
+},
+"275fe2c79be3e0ee": {
+"ok": true,
+"s": 0.91,
+"sha1": "c0bbc71b3909",
+"t": "حَقِيبَة"
+},
+"2778e6e8694a72cf": {
+"ok": true,
+"s": 0.7,
+"sha1": "e925643ea24f",
+"t": "كَنَ"
+},
+"278ab986c77cbdaa": {
+"ok": true,
+"s": 0.65,
+"sha1": "685fba11e531",
+"t": "طاء"
+},
+"27976ae1227e386e": {
+"ok": true,
+"s": 0.55,
+"sha1": "283bf019f5e0",
+"t": "قَنَ"
+},
+"27da7bab2a9320b1": {
+"ok": true,
+"s": 2.47,
+"sha1": "d4e01b8a8a65",
+"t": "الْأَرْنَبُ شَبْعَانُ وَسَعِيدٌ"
+},
+"27e5784ff365603c": {
+"ok": true,
+"s": 0.36,
+"sha1": "fce1634b540f",
+"t": "قِ"
+},
+"2809b81470834a42": {
+"ok": true,
+"s": 0.67,
+"sha1": "8c333b4683a4",
+"t": "سِي"
+},
+"2835acff2b240ed7": {
+"ok": true,
+"s": 1.03,
+"sha1": "909c5c886559",
+"t": "مَلْجَأ"
+},
+"285f68543cb041f3": {
+"ok": true,
+"s": 0.55,
+"sha1": "23cf62047329",
+"t": "أَخْ"
+},
+"28b7cd77aada00a0": {
+"ok": true,
+"s": 1.39,
+"sha1": "156a0f819003",
+"t": "الْمِفْتَاحُ"
+},
+"28c29d7d37631d37": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "لَنْ",
+"sha1": "ddb457de014d",
+"t": "لًا"
+},
+"28d9cb302e34db63": {
+"ok": true,
+"s": 1.1,
+"sha1": "56ac6e8385c2",
+"t": "سَعِيدًا"
+},
+"28db8fa78cfecc1a": {
+"ok": true,
+"s": 1.06,
+"sha1": "238f37779d01",
+"t": "فَرَاشَة"
+},
+"28f7fb5f82625f70": {
+"ok": true,
+"s": 0.82,
+"sha1": "80b8f5b405ac",
+"t": "لَيْ"
+},
+"28fa0a5ff298a10c": {
+"ok": false,
+"redo": "shadda sound , should be short ze",
+"s": 0.58,
+"sha1": "adbb8a7815bd",
+"t": "زِ"
+},
+"29591fe0326059cc": {
+"ok": true,
+"s": 0.72,
+"sha1": "9d929fc3cdbe",
+"t": "طًا"
+},
+"29651ce7071ff27c": {
+"ok": true,
+"s": 0.7,
+"sha1": "6b5e3d1578df",
+"t": "أَفْ"
+},
+"29e57b75f5656362": {
+"ok": true,
+"s": 0.38,
+"sha1": "4c7366d37523",
+"t": "قْ"
+},
+"2a41588dae75bfa8": {
+"ok": true,
+"s": 3.67,
+"sha1": "d337314b190b",
+"t": "الْعُصْفُورُ الصَّغِيرُ يُرِيدُ أَنْ يَطِيرَ"
+},
+"2a6743161c7ea5eb": {
+"ok": true,
+"s": 2.57,
+"sha1": "c4c6cef5b48f",
+"t": "أَكَلَ الْأَرْنَبُ الْجَزَرَةَ"
+},
+"2a955ca7b9766ad9": {
+"ok": true,
+"s": 0.74,
+"sha1": "5cb8c1288327",
+"t": "حُو"
+},
+"2ad62a5f322cc504": {
+"ok": false,
+"s": 0.67,
+"sha1": "5e0bddbd9329",
+"t": "طَاسَة"
+},
+"2adbbc9f2c692e60": {
+"ok": true,
+"s": 0.48,
+"sha1": "7594df196f1f",
+"t": "بْ"
+},
+"2b56a5899dde22c4": {
+"ok": true,
+"s": 0.94,
+"sha1": "bfcff2cc2c1e",
+"t": "شَرِيط"
+},
+"2b87c01777c1e6ec": {
+"ok": true,
+"s": 1.06,
+"sha1": "4f0da99564f7",
+"t": "هِلَال"
+},
+"2bc71cbcb8f967fa": {
+"ok": true,
+"s": 0.72,
+"sha1": "948fc35b9efa",
+"t": "سَهْم"
+},
+"2bc77ec51fbbf0fc": {
+"ok": true,
+"s": 0.77,
+"sha1": "af255e779780",
+"t": "نَار"
+},
+"2bf1b97a44d69054": {
+"ok": true,
+"s": 1.01,
+"sha1": "a106759ebe12",
+"t": "سين"
+},
+"2c17337d109b3573": {
+"ok": true,
+"s": 0.34,
+"sha1": "c0c4d1753352",
+"t": "قُّ"
+},
+"2cdbbfc52e693186": {
+"ok": true,
+"s": 0.53,
+"sha1": "1a67e821b36e",
+"t": "بِ"
+},
+"2ce51c1d5aed5239": {
+"ok": true,
+"s": 0.72,
+"sha1": "3611724fd9d9",
+"t": "بِي"
+},
+"2d02cf352e89f4f6": {
+"ok": true,
+"s": 0.6,
+"sha1": "9de8dadf528c",
+"t": "ظِ"
+},
+"2d5cd29c42d8d232": {
+"ok": true,
+"s": 2.21,
+"sha1": "b7ecd7f8b0f6",
+"t": "سَمَكَةٌ، سَمَكَتِي"
+},
+"2d73e11c2a6109ca": {
+"ok": true,
+"s": 2.18,
+"sha1": "698b351ddf58",
+"t": "كُرَةٌ، كُرَتِي"
+},
+"2d79ca5d44e46455": {
+"ok": true,
+"s": 0.74,
+"sha1": "d0d14af34dbb",
+"t": "التَّ"
+},
+"2d82f1b2aa62de94": {
+"ok": true,
+"s": 0.31,
+"sha1": "ef57ee3bc9c7",
+"t": "تِّ"
+},
+"2e93ebd04b88463c": {
+"ok": true,
+"s": 0.91,
+"sha1": "d45281492a4d",
+"t": "وَطَارَ"
+},
+"2edb461b0885fab5": {
+"ok": true,
+"s": 1.27,
+"sha1": "32c71e48589e",
+"t": "يَقُولُ"
+},
+"2f013428b280f89f": {
+"ok": true,
+"s": 1.08,
+"sha1": "0718298432e4",
+"t": "فِرَاش"
+},
+"2f3d7dbdb350c7f5": {
+"ok": true,
+"s": 0.74,
+"sha1": "93f3f3647484",
+"t": "رَقْم"
+},
+"2f4da45560845c04": {
+"ok": true,
+"s": 2.11,
+"sha1": "28efe020c948",
+"t": "رَأَى جَزَرَةً كَبِيرَةً"
+},
+"30188c74b005dcee": {
+"ok": true,
+"s": 0.5,
+"sha1": "710a70e5c622",
+"t": "بَا"
+},
+"30af3c80e7dc0bb6": {
+"ok": true,
+"s": 0.86,
+"sha1": "b9af5b5654e3",
+"t": "حَرْف"
+},
+"30ead09b2aa38690": {
+"ok": false,
+"redo": "needs e vowel",
+"s": 0.65,
+"sha1": "3730b2ead020",
+"t": "ضِ"
+},
+"315c5e16c1afa269": {
+"ok": true,
+"s": 1.01,
+"sha1": "70db09177567",
+"t": "حِصَان"
+},
+"318bb6886e924e1a": {
+"ok": true,
+"s": 0.36,
+"sha1": "41d7a2be2d33",
+"t": "تَّ"
+},
+"31e523fc65ed638a": {
+"ok": true,
+"s": 0.53,
+"sha1": "9a8cc7d6b22a",
+"t": "بِّ"
+},
+"3279b95b0239660f": {
+"ok": true,
+"s": 0.77,
+"sha1": "2e6f1f291b96",
+"t": "غَيْظ"
+},
+"32d13bdbe4606664": {
+"ok": true,
+"s": 0.48,
+"sha1": "1e5adbdcb7ff",
+"t": "جْ"
+},
+"33173e82199b439e": {
+"ok": true,
+"s": 0.41,
+"sha1": "4cc8f8c257e8",
+"t": "قُو"
+},
+"3374d8a4356549ae": {
+"ok": true,
+"s": 1.08,
+"sha1": "93589cf65c6f",
+"t": "وَمَرَّتَيْنِ"
+},
+"33c4b4f904e34d26": {
+"ok": true,
+"s": 1.63,
+"sha1": "74082eb7fdaf",
+"t": "سُنْبُلَةٌ"
+},
+"3412fb8dad039f81": {
+"ok": true,
+"s": 0.82,
+"sha1": "8369497fa192",
+"t": "جَرَس"
+},
+"343d1920b0616fa4": {
+"ok": true,
+"s": 1.06,
+"sha1": "479814c46636",
+"t": "حَمَّام"
+},
+"3458bd1ffb83d2d2": {
+"ok": true,
+"s": 0.82,
+"sha1": "a2598ec0371a",
+"t": "صُورَة"
+},
+"34bef9563fd8dfdb": {
+"ok": true,
+"s": 1.08,
+"sha1": "8cae5a15ea4d",
+"t": "جَمِيلًا"
+},
+"34d13f01e660698a": {
+"ok": true,
+"s": 0.38,
+"sha1": "fb4549e77804",
+"t": "جِ"
+},
+"357323bc6cd9976e": {
+"ok": false,
+"s": 2.83,
+"sha1": "a042dad7fc87",
+"t": "الْقِطَّةُ تَشْرَبُ اللَّبَنَ"
+},
+"35e9d794e55ab4f7": {
+"ok": true,
+"s": 0.41,
+"sha1": "1cb4bdc1008c",
+"t": "فِ"
+},
+"3602c57d24102a29": {
+"ok": true,
+"s": 0.86,
+"sha1": "f22d0e5d1f81",
+"t": "غَيْمَة"
+},
+"36281c9792a4fc75": {
+"ok": true,
+"s": 0.6,
+"sha1": "9d962e0f2473",
+"t": "قًا"
+},
+"366e0e74da124083": {
+"ok": false,
+"s": 1.3,
+"say": "هَذِهِ قِطَّهْ",
+"sha1": "24d734454fc2",
+"t": "هَذِهِ قِطَّةٌ"
+},
+"36706819c99d2d74": {
+"ok": true,
+"s": 0.98,
+"sha1": "44bae158c868",
+"t": "بَطِيء"
+},
+"36fffca4e4a725c7": {
+"ok": true,
+"s": 0.43,
+"sha1": "b907911233e6",
+"t": "رِ"
+},
+"37ff653723458c14": {
+"ok": true,
+"s": 0.67,
+"sha1": "0b747e2cb119",
+"t": "يِ"
+},
+"38004d23029ae363": {
+"ok": true,
+"s": 0.58,
+"sha1": "b9d0122fd83d",
+"t": "رَا"
+},
+"382cd5da1600c20c": {
+"ok": true,
+"s": 0.67,
+"sha1": "8b3d31ed1915",
+"t": "لَهْو"
+},
+"387457b12fa03133": {
+"ok": true,
+"s": 0.84,
+"sha1": "9d673fa7ac5d",
+"t": "كَبِيرْ"
+},
+"38ccdebab79aebd7": {
+"ok": true,
+"s": 1.22,
+"sha1": "2c86765429c5",
+"t": "مَسْؤُول"
+},
+"38cf9f773a6cbbda": {
+"ok": true,
+"s": 0.67,
+"sha1": "78df216c6c13",
+"t": "قُبَّعَة"
+},
+"38d688883c6e91b1": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.79,
+"say": "لَنْ",
+"sha1": "167cd021457b",
+"t": "لً"
+},
+"38d9f24efe042f78": {
+"ok": true,
+"s": 0.65,
+"sha1": "b215180ab97e",
+"t": "مِي"
+},
+"38e667e422634267": {
+"ok": true,
+"s": 0.6,
+"sha1": "83fd4eab657a",
+"t": "دْ"
+},
+"3945ac3f1e26485d": {
+"ok": true,
+"s": 0.89,
+"sha1": "b8194f64dcd1",
+"t": "جَاءَ"
+},
+"394c6d1db2673b59": {
+"ok": true,
+"s": 0.53,
+"sha1": "c1f42a18897d",
+"t": "طَا"
+},
+"39ef2801139d8620": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "صَنْ",
+"sha1": "5dd8c7b04851",
+"t": "صً"
+},
+"3a1ca99b99f097b5": {
+"ok": true,
+"s": 0.58,
+"sha1": "cd627687dd91",
+"t": "بُّ"
+},
+"3ae66b0a20633f41": {
+"ok": true,
+"s": 0.55,
+"sha1": "9e5df2e222bb",
+"t": "دِ"
+},
+"3aef2994189d8dff": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "صُنْ",
+"sha1": "3e5f08112918",
+"t": "صٌ"
+},
+"3aff69f03645a9fd": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.62,
+"say": "يِنْ",
+"sha1": "7eec65bea376",
+"t": "يٍ"
+},
+"3b0002f0f8a74543": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.67,
+"say": "رُنْ",
+"sha1": "39558095d745",
+"t": "رٌ"
+},
+"3b369acea4051391": {
+"ok": true,
+"s": 0.62,
+"sha1": "1f2289f077ad",
+"t": "دَوْ"
+},
+"3b8a989d26eade63": {
+"ok": false,
+"redo": "make it clearer al ha",
+"s": 0.82,
+"say": "أَلْهَ",
+"sha1": "04ae1ba1cb45",
+"t": "الْهَ"
+},
+"3b9b71f906db65a7": {
+"ok": true,
+"s": 0.7,
+"sha1": "cd4f370246c0",
+"t": "الْكَ"
+},
+"3bef2b27199d8f92": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "صِنْ",
+"sha1": "63020b6f9683",
+"t": "صٍ"
+},
+"3bfa2848f598a5c5": {
+"ok": true,
+"s": 0.65,
+"sha1": "6e3cbf0d39f5",
+"t": "زٍ"
+},
+"3bff6b833745ab90": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.65,
+"say": "يُنْ",
+"sha1": "682385086d68",
+"t": "يٌ"
+},
+"3c000483f9a746d6": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.82,
+"say": "رِنْ",
+"sha1": "23fdcc087fe3",
+"t": "رٍ"
+},
+"3cb1188999cd5732": {
+"ok": false,
+"s": 0.86,
+"sha1": "4e2f918c3f90",
+"t": "اُرْسُمْ"
+},
+"3cd68ed4386e8b65": {
+"ok": true,
+"s": 0.53,
+"sha1": "9dae94130fdf",
+"t": "لُ"
+},
+"3cdd1fb157372e4b": {
+"ok": true,
+"s": 2.52,
+"sha1": "946463f899e7",
+"t": "أَحْمَدُ وَلَدٌ صَغِيرٌ"
+},
+"3ce66e30366361e3": {
+"ok": true,
+"s": 0.5,
+"sha1": "4df89bee29e6",
+"t": "دَ"
+},
+"3cef2cba169d8ad9": {
+"ok": true,
+"s": 0.5,
+"sha1": "1dfabd20a392",
+"t": "صَ"
+},
+"3cfa29dbf698a758": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "زُنْ",
+"sha1": "3d4f5bc96adb",
+"t": "زٌ"
+},
+"3cff6d163845ad23": {
+"ok": true,
+"s": 0.43,
+"sha1": "41787dfc4d8d",
+"t": "يُ"
+},
+"3d000616f6a7421d": {
+"ok": false,
+"redo": "should be fast ra not rrrra",
+"s": 0.43,
+"sha1": "c7e9ceffcca6",
+"t": "رَ"
+},
+"3dd69067396e8cf8": {
+"ok": true,
+"s": 0.84,
+"sha1": "7b3ab0d350e4",
+"t": "لَ"
+},
+"3ddbda8837693fb1": {
+"ok": true,
+"s": 0.46,
+"sha1": "3b7696159da3",
+"t": "بُ"
+},
+"3de66fc337636376": {
+"ok": true,
+"s": 0.72,
+"sha1": "aaa2ac1b14c3",
+"t": "دُ"
+},
+"3def2e4d179d8c6c": {
+"ok": true,
+"s": 0.5,
+"sha1": "c24148551fc2",
+"t": "صُ"
+},
+"3dfa2b6ef798a8eb": {
+"ok": false,
+"redo": "not zoo, zo only is enough",
+"s": 0.5,
+"sha1": "d623bb57c8d5",
+"t": "زُ"
+},
+"3dff6ea93945aeb6": {
+"ok": true,
+"s": 0.48,
+"sha1": "dac45bba1801",
+"t": "يَ"
+},
+"3e0007a9f7a743b0": {
+"ok": true,
+"s": 0.46,
+"sha1": "c8d7f9e8fd77",
+"t": "رُ"
+},
+"3e18a27e62056224": {
+"ok": true,
+"s": 0.58,
+"sha1": "3c520cd0019a",
+"t": "بَّ"
+},
+"3e965c350153451c": {
+"ok": true,
+"s": 1.13,
+"sha1": "a281e5eba89f",
+"t": "فُسْتَان"
+},
+"3ed691fa3a6e8e8b": {
+"ok": true,
+"s": 0.67,
+"sha1": "0dc0e0af60cc",
+"t": "لٍ"
+},
+"3ed9eaadb0b72c0f": {
+"ok": false,
+"redo": "no tanween at th eend , so you either add tanween damma or have a silent end",
+"s": 0.96,
+"say": "جَمِيلَهْ",
+"sha1": "47924ab0b7d8",
+"t": "جَمِيلَةْ"
+},
+"3edbdc1b38694144": {
+"ok": true,
+"s": 0.46,
+"sha1": "6223c24f3f2a",
+"t": "بَ"
+},
+"3ee6715634635ebd": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.91,
+"say": "دُنْ",
+"sha1": "9cbf9d675bbb",
+"t": "دٌ"
+},
+"3efa2d01f898aa7e": {
+"ok": true,
+"s": 0.5,
+"sha1": "57c265b98248",
+"t": "زَ"
+},
+"3f08f164b9595d86": {
+"ok": true,
+"s": 0.91,
+"sha1": "d9e3ae32b702",
+"t": "السَّمَكَ"
+},
+"3f2ab94e46c182ed": {
+"ok": true,
+"s": 0.94,
+"sha1": "598e6e461de0",
+"t": "أَجْمَلَكَ"
+},
+"3f63086c697378fa": {
+"ok": true,
+"s": 0.55,
+"sha1": "8b6346cd9198",
+"t": "ظِّ"
+},
+"3fb650b3cfc6b94b": {
+"ok": true,
+"s": 0.41,
+"sha1": "be6b8266e989",
+"t": "دَّ"
+},
+"3fd6938d3b6e901e": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "لُنْ",
+"sha1": "32afb8da51be",
+"t": "لٌ"
+},
+"3fdbddae396942d7": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "بِنْ",
+"sha1": "0feac378dde2",
+"t": "بٍ"
+},
+"3fe672e935636050": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.6,
+"say": "دِنْ",
+"sha1": "81ad68d601a1",
+"t": "دٍ"
+},
+"4048b17967a6da3e": {
+"ok": true,
+"s": 0.82,
+"sha1": "f25864f91878",
+"t": "طَرِيق"
+},
+"40cac094e9fb661c": {
+"ok": true,
+"s": 1.06,
+"sha1": "34166ed360b4",
+"t": "مَرَّةً"
+},
+"40dbdf413a69446a": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "بُنْ",
+"sha1": "42e07f6b9605",
+"t": "بٌ"
+},
+"40ff73623c45b36f": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.84,
+"say": "يَنْ",
+"sha1": "c9ece76d00f9",
+"t": "يً"
+},
+"41dbe0d433693965": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.65,
+"say": "بَنْ",
+"sha1": "19edad1fd95e",
+"t": "بً"
+},
+"41e6760f3b6369c2": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.84,
+"say": "دَنْ",
+"sha1": "73622c280b52",
+"t": "دً"
+},
+"41fa31bafb98af37": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.74,
+"say": "زَنْ",
+"sha1": "035ffbf370e2",
+"t": "زً"
+},
+"42000df5fba749fc": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "رَنْ",
+"sha1": "212f3c1c3aee",
+"t": "رً"
+},
+"425ac288e11ab1bb": {
+"ok": true,
+"s": 1.08,
+"sha1": "ec5cfbb6c07f",
+"t": "بُنْدُقٌ"
+},
+"426b59dd64eda22f": {
+"ok": true,
+"s": 0.72,
+"sha1": "a1d93d44bb13",
+"t": "تَنَامْ"
+},
+"430ba6233f8d0487": {
+"ok": true,
+"s": 1.46,
+"sha1": "a820f48d5fb4",
+"t": "هَذِهِ قِطَّتِي"
+},
+"43a1e808dd1a9b10": {
+"ok": true,
+"s": 1.01,
+"sha1": "676c36ff8784",
+"t": "تَطِيرُ"
+},
+"44073346c1dfcd74": {
+"ok": true,
+"s": 0.67,
+"sha1": "6f315561c6f2",
+"t": "شُكْرًا"
+},
+"448315e7c36305ef": {
+"ok": true,
+"s": 0.48,
+"sha1": "9225f415aa57",
+"t": "تِي"
+},
+"44d67dedba16b000": {
+"ok": true,
+"s": 0.72,
+"sha1": "56e1ebf57feb",
+"t": "قَمِيص"
+},
+"4500b68d045a37b1": {
+"ok": true,
+"s": 0.84,
+"sha1": "80731dbf87f3",
+"t": "أَرْنَب"
+},
+"4503910a5dc4028b": {
+"ok": true,
+"s": 0.98,
+"sha1": "d5c01a7cad71",
+"t": "دَوَاء"
+},
+"452fdb1ac85f7e13": {
+"ok": true,
+"s": 1.03,
+"sha1": "6a5082a00a52",
+"t": "حِذَاء"
+},
+"45dbd59789441e9f": {
+"ok": true,
+"s": 0.62,
+"sha1": "931037342d5d",
+"t": "مَا"
+},
+"45ff71c54a71cac1": {
+"ok": false,
+"s": 1.18,
+"sha1": "66876fdceee5",
+"t": "الْقِصَصُ"
+},
+"46ec16c429dfdb76": {
+"ok": true,
+"s": 0.79,
+"sha1": "83668d3cb932",
+"t": "قِرْش"
+},
+"470fc6faf52f5b55": {
+"ok": true,
+"s": 0.96,
+"sha1": "39e644f31eaf",
+"t": "الْبَابُ"
+},
+"472545886a4b8c3a": {
+"ok": true,
+"s": 0.84,
+"sha1": "f38cac9a2001",
+"t": "عِنَب"
+},
+"472ab51c51c86772": {
+"ok": true,
+"s": 2.5,
+"sha1": "db6ab4ba89ad",
+"t": "وَجَدَ خَلِيَّةَ نَحْلٍ"
+},
+"473b8ba2b1c3f632": {
+"ok": true,
+"s": 1.13,
+"sha1": "1687180f93ad",
+"t": "الْكُرَةَ"
+},
+"47d14b61c74cd6dd": {
+"ok": true,
+"s": 0.72,
+"sha1": "541fa3e9732c",
+"t": "ميم"
+},
+"483b8d35b0c3f49f": {
+"ok": true,
+"s": 1.22,
+"sha1": "38cd2eb00667",
+"t": "الْكُرَةُ"
+},
+"484fa4610b840d64": {
+"ok": true,
+"s": 1.7,
+"sha1": "09f2478726ed",
+"t": "قِطَّتِي تَنَامْ"
+},
+"4872752ab98b65c8": {
+"ok": true,
+"s": 1.8,
+"sha1": "0fe1aae14ceb",
+"t": "طَارَتْ إِلَى الْوَرْدَةِ"
+},
+"489a318482c98ec3": {
+"ok": false,
+"s": 1.3,
+"sha1": "7dcbd7ff2691",
+"t": "الْأَلْعَابُ"
+},
+"48a26cfa2db84a5a": {
+"ok": true,
+"s": 1.32,
+"sha1": "9b1a346683ea",
+"t": "سَيَّارَة"
+},
+"490b233e14e7c584": {
+"ok": true,
+"s": 0.6,
+"sha1": "1e8cf83ac477",
+"t": "خَا"
+},
+"494205a87e4fb2ce": {
+"ok": true,
+"s": 0.84,
+"sha1": "8556f0fe5403",
+"t": "لَفْظ"
+},
+"494bfb4fe151fb3a": {
+"ok": true,
+"s": 1.73,
+"sha1": "e8ec9bcd56bf",
+"t": "عِنْدَ أَحْمَدَ كُرَةْ"
+},
+"4978f1bf967aca8f": {
+"ok": true,
+"s": 0.84,
+"sha1": "9c61dbdb95ed",
+"t": "نون"
+},
+"49ca9fdcc989ba52": {
+"ok": true,
+"s": 0.67,
+"sha1": "b771a2871a8a",
+"t": "الصَّ"
+},
+"49d1ecd230a1cc30": {
+"ok": true,
+"s": 0.67,
+"sha1": "1ae69e01a1d0",
+"t": "زَا"
+},
+"4a31ceb68e513b17": {
+"ok": true,
+"s": 0.84,
+"sha1": "8f5d79802e82",
+"t": "دُخَان"
+},
+"4ab8e95f8952c4f1": {
+"ok": true,
+"s": 0.6,
+"sha1": "d3c06cad6df7",
+"t": "لُّ"
+},
+"4b205ce5f5fea54f": {
+"ok": false,
+"redo": "wrong , should be more like jan",
+"s": 0.67,
+"say": "جَنْ",
+"sha1": "e0699f3422cb",
+"t": "جًا"
+},
+"4b30379e0cbf7e34": {
+"ok": true,
+"s": 0.82,
+"sha1": "b51a4896db4c",
+"t": "جَزَر"
+},
+"4b536d0e25433ff4": {
+"ok": true,
+"s": 0.48,
+"sha1": "fefab892a456",
+"t": "ظَّ"
+},
+"4c6b9620dd2feda6": {
+"ok": true,
+"s": 0.65,
+"sha1": "010e2b7a09c7",
+"t": "بِئْر"
+},
+"4c71ce3a457fd723": {
+"ok": true,
+"s": 0.98,
+"sha1": "c1e179c4734e",
+"t": "الْبَطَّةُ"
+},
+"4c9d821bf64c7155": {
+"ok": true,
+"s": 0.91,
+"sha1": "178dbe740d40",
+"t": "نَظَّارَة"
+},
+"4d1152a686bbaf61": {
+"ok": true,
+"s": 0.94,
+"sha1": "d77432ef7ea4",
+"t": "حَنَ"
+},
+"4d15e0c586f7608b": {
+"ok": true,
+"s": 0.6,
+"sha1": "0af50941cc05",
+"t": "يُّ"
+},
+"4d3881d41bfce83d": {
+"ok": false,
+"s": 1.73,
+"say": "الْفِيلُ كَبِيرْ",
+"sha1": "e53dd5956df7",
+"t": "الْفِيلُ كَبِيرٌ"
+},
+"4d4d93f99337212b": {
+"ok": true,
+"s": 0.82,
+"sha1": "763a9b1f4356",
+"t": "ظًا"
+},
+"4d9edb9ccd249b6d": {
+"ok": false,
+"s": 1.22,
+"sha1": "b3ab80fe11e6",
+"t": "الْحُرُوفُ"
+},
+"4dc10ef18a01ab0d": {
+"ok": true,
+"s": 1.03,
+"sha1": "43b7a341e256",
+"t": "يُحِبُّ"
+},
+"4e006fc5149affb9": {
+"ok": false,
+"redo": "a lot of stress on the shadda , reduce it",
+"s": 0.58,
+"sha1": "20ba3a4c68f6",
+"t": "رَّ"
+},
+"4e617eefb6a07687": {
+"ok": true,
+"s": 0.77,
+"sha1": "c4414c5095e5",
+"t": "ظَرْف"
+},
+"4f0136ef69ce73ef": {
+"ok": true,
+"s": 0.65,
+"sha1": "68432b49e56b",
+"t": "سَّ"
+},
+"4f12ee4a20b36d09": {
+"ok": true,
+"s": 1.18,
+"sha1": "e3e9517c1384",
+"t": "وَلَدٌ"
+},
+"4f588cc6f5113b61": {
+"ok": true,
+"s": 0.43,
+"sha1": "379b19824b8d",
+"t": "أَلْ"
+},
+"4f614b504522ce7f": {
+"ok": true,
+"s": 0.53,
+"sha1": "19f95f415d22",
+"t": "أَقْ"
+},
+"4fcaa8fdd4fa2c46": {
+"ok": true,
+"s": 0.82,
+"sha1": "159ce10d5bcb",
+"t": "مَامَا"
+},
+"5012efdd21b36e9c": {
+"ok": true,
+"s": 1.08,
+"sha1": "209fa663e201",
+"t": "وَلَدٍ"
+},
+"50254bf6f4a71211": {
+"ok": true,
+"s": 0.6,
+"sha1": "a3fee7d78a39",
+"t": "أَشْ"
+},
+"514dd84a0b37cd11": {
+"ok": true,
+"s": 0.98,
+"sha1": "ed7b9527af7a",
+"t": "طَمَاطِم"
+},
+"51c258cd34311c22": {
+"ok": true,
+"s": 0.94,
+"sha1": "8cd7b2342ccd",
+"t": "عِنْدَ"
+},
+"51ec28150edfb0f5": {
+"ok": true,
+"s": 0.58,
+"sha1": "7b0cc635c83d",
+"t": "قِرْد"
+},
+"522141b32ea52ec8": {
+"ok": true,
+"s": 0.65,
+"sha1": "ecc97291e9b7",
+"t": "أَصْ"
+},
+"525b9d0936b445ea": {
+"ok": true,
+"s": 0.55,
+"sha1": "58b97a6c846d",
+"t": "أَدْ"
+},
+"5261e15a25e7f895": {
+"ok": true,
+"s": 0.72,
+"sha1": "70cac0b47a06",
+"t": "ثَوْ"
+},
+"5273f1a37fd943c8": {
+"ok": true,
+"s": 0.82,
+"sha1": "d5732661c738",
+"t": "أَكَلَ"
+},
+"528bd6ba266aa696": {
+"ok": true,
+"s": 1.85,
+"sha1": "816da4b09ced",
+"t": "الْكَلْبُ يُحِبُّ اللَّبَنَ"
+},
+"52fd2fd211e30bfe": {
+"ok": true,
+"s": 0.48,
+"sha1": "a123e3ffea5c",
+"t": "سُّ"
+},
+"537b8799386950ce": {
+"ok": true,
+"s": 0.67,
+"sha1": "55ae51eb26c9",
+"t": "خَنْ"
+},
+"53b1529b104bd91b": {
+"ok": true,
+"s": 0.74,
+"sha1": "fdb0b3b406df",
+"t": "عِنْدِي"
+},
+"53c7631886ba8dd9": {
+"ok": true,
+"s": 0.94,
+"sha1": "339ef85b4411",
+"t": "يَرْكُضْ"
+},
+"53f74f237258e150": {
+"ok": true,
+"s": 1.85,
+"sha1": "9d54133e6c04",
+"t": "لَعِبْتُ عَلَى الرَّمْلِ"
+},
+"5422003589955e65": {
+"ok": true,
+"s": 0.91,
+"sha1": "48f122a2d346",
+"t": "ضِرْس"
+},
+"544aed2c99507df3": {
+"ok": true,
+"s": 1.2,
+"sha1": "47883387c2ce",
+"t": "الْفِيلُ"
+},
+"54adf16187c043d5": {
+"ok": true,
+"s": 1.13,
+"sha1": "177de3b865ad",
+"t": "ذَهَبْنَا"
+},
+"54deba0504717f75": {
+"ok": true,
+"s": 0.98,
+"sha1": "8f7e28ba3ed2",
+"t": "الْبَيْتُ"
+},
+"54f1a97cd32670fa": {
+"ok": true,
+"s": 1.1,
+"sha1": "082416cbf764",
+"t": "جَنَاحَيْهِ"
+},
+"55122298435d37a1": {
+"ok": true,
+"s": 0.96,
+"sha1": "fdfa6362a363",
+"t": "قَمَرٍ"
+},
+"551b092f3dae9ec0": {
+"ok": true,
+"s": 0.79,
+"sha1": "3cafbec75e0c",
+"t": "شَيْ"
+},
+"554c3d265c9f3e59": {
+"ok": true,
+"s": 0.77,
+"sha1": "85e1b06c0fbc",
+"t": "هَوْ"
+},
+"5561c7a653101208": {
+"ok": true,
+"s": 1.03,
+"sha1": "0f90925eccdd",
+"t": "هَدَأ"
+},
+"55ee1b44e454d478": {
+"ok": true,
+"s": 1.06,
+"sha1": "44a1dd205991",
+"t": "قَلَمًا"
+},
+"5612242b445d3934": {
+"ok": true,
+"s": 0.86,
+"sha1": "9fc96ef75458",
+"t": "قَمَرٌ"
+},
+"56c25487547d3848": {
+"ok": true,
+"s": 0.94,
+"sha1": "7eda8067f861",
+"t": "زَرَافَة"
+},
+"571225be455d3ac7": {
+"ok": true,
+"s": 0.74,
+"sha1": "ad1b2b2b6329",
+"t": "قَمَرُ"
+},
+"5712e4b9dc458eed": {
+"ok": true,
+"s": 0.38,
+"sha1": "a2df2af04d82",
+"t": "طِّ"
+},
+"5721b01785bc94d3": {
+"ok": true,
+"s": 0.74,
+"sha1": "863411d532f5",
+"t": "مَلِك"
+},
+"573956dd3e29d4aa": {
+"ok": true,
+"s": 0.86,
+"sha1": "089840b1208f",
+"t": "ضَيْ"
+},
+"57868d952b230f96": {
+"ok": true,
+"s": 1.2,
+"sha1": "d2b6afbab0d4",
+"t": "نَحْلَةٌ"
+},
+"582483306f25a63a": {
+"ok": false,
+"s": 1.25,
+"say": "مُتَقَدِّمُنْ",
+"sha1": "77f203c1405f",
+"t": "مُتَقَدِّمٌ"
+},
+"582ea9a7ee40fad7": {
+"ok": true,
+"s": 0.96,
+"sha1": "aae3cbea1952",
+"t": "ثَعْلَب"
+},
+"585de5123cb9007d": {
+"ok": true,
+"s": 0.46,
+"sha1": "cfaf4024e54f",
+"t": "أَبْ"
+},
+"585e031405389bce": {
+"ok": true,
+"s": 0.43,
+"sha1": "d121dbb3856a",
+"t": "وَا"
+},
+"587f35c6a6451f4f": {
+"ok": true,
+"s": 0.89,
+"sha1": "7ea174a75a7b",
+"t": "تَنْبِيه"
+},
+"58f1feab5a5c3224": {
+"ok": true,
+"s": 0.72,
+"sha1": "378e6733782c",
+"t": "وَنَ"
+},
+"5913d2942a0e0e5e": {
+"ok": true,
+"s": 0.79,
+"sha1": "a935f4f84a46",
+"t": "الْغَ"
+},
+"592380d629e5301c": {
+"ok": true,
+"s": 0.77,
+"sha1": "e9b0dfedb886",
+"t": "الْبَ"
+},
+"592d6a7a29f60978": {
+"ok": true,
+"s": 1.08,
+"sha1": "cf33cf7e7ed2",
+"t": "الْجَ"
+},
+"5933344ea8681265": {
+"ok": true,
+"s": 0.98,
+"sha1": "2342667d4872",
+"t": "غَزَال"
+},
+"5970d5cb7e62167b": {
+"ok": true,
+"s": 0.5,
+"sha1": "def1d1df66fa",
+"t": "حِّ"
+},
+"59767da53f0da276": {
+"ok": true,
+"s": 0.48,
+"sha1": "25fbcc278c2d",
+"t": "أَكْ"
+},
+"5985a5d2673b071a": {
+"ok": true,
+"s": 0.89,
+"sha1": "c97d6461ec7b",
+"t": "صًا"
+},
+"59de45331353e46e": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.79,
+"say": "ثَنْ",
+"sha1": "db8b87a5fede",
+"t": "ثً"
+},
+"59eb4cf8dba13b61": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "شَنْ",
+"sha1": "193c525f69c3",
+"t": "شً"
+},
+"5a1cccfc60733b82": {
+"ok": true,
+"s": 1.2,
+"sha1": "d68425a22101",
+"t": "الذِّئْبُ"
+},
+"5a2a0cd5fea31466": {
+"ok": true,
+"s": 0.86,
+"sha1": "6039fdc44a99",
+"t": "أَسْ"
+},
+"5a31e64d15c6c276": {
+"ok": true,
+"s": 2.78,
+"sha1": "b674bd162c60",
+"t": "ابْتَسَمَ الْقَمَرُ وَأَضَاءَ الطَّرِيقَ"
+},
+"5a6332ed7e739a09": {
+"ok": true,
+"s": 0.65,
+"sha1": "9ee11749a0e6",
+"t": "ظِي"
+},
+"5acaa4af35c2153d": {
+"ok": true,
+"s": 0.62,
+"sha1": "0d9bbfc13b92",
+"t": "غًا"
+},
+"5b6c4dd5507a4ff2": {
+"ok": true,
+"s": 0.5,
+"sha1": "f433514d5626",
+"t": "خَيْ"
+},
+"5b7458f95f0ec2f6": {
+"ok": true,
+"s": 1.22,
+"sha1": "ccf56fd17ec6",
+"t": "غَنَ"
+},
+"5b80925132a76216": {
+"ok": true,
+"s": 0.91,
+"sha1": "1ef3cec33057",
+"t": "يَيْ"
+},
+"5b8c99cfe6e3f1d1": {
+"ok": true,
+"s": 0.53,
+"sha1": "e569e29f577c",
+"t": "الْمَ"
+},
+"5bc41bcfaabd5c03": {
+"ok": true,
+"s": 0.62,
+"sha1": "fb92251c1fb0",
+"t": "الذَّ"
+},
+"5bd8fe38177264db": {
+"ok": true,
+"s": 0.36,
+"sha1": "cd3549adc562",
+"t": "هَ"
+},
+"5c142e60d57853ad": {
+"ok": true,
+"s": 0.77,
+"sha1": "f0412fab80e5",
+"t": "غٍ"
+},
+"5c244f749a847203": {
+"ok": false,
+"redo": "kathoran , wrong o vowel, should be katheeran",
+"s": 1.06,
+"say": "كَثِيرَنْ",
+"sha1": "caf048904fe1",
+"t": "كَثِيرًا"
+},
+"5c738fd01409ed32": {
+"ok": true,
+"s": 0.74,
+"sha1": "9eb84051d734",
+"t": "شَا"
+},
+"5ca80410c4da5c39": {
+"ok": true,
+"s": 0.79,
+"sha1": "8e8ae7022e05",
+"t": "تُوت"
+},
+"5cb69d12b22c26d3": {
+"ok": true,
+"s": 2.59,
+"sha1": "40d826852870",
+"t": "الْكُرَةُ فَوْقَ الشَّجَرَةِ"
+},
+"5cb8bcf10ec30f0f": {
+"ok": true,
+"s": 0.74,
+"sha1": "1157c8aec6eb",
+"t": "دُب"
+},
+"5cd4228a39c4ebad": {
+"ok": true,
+"s": 0.72,
+"sha1": "dcbfe710bdee",
+"t": "قَالَ:"
+},
+"5cd8ffcb1872666e": {
+"ok": true,
+"s": 0.43,
+"sha1": "a72da31912c8",
+"t": "هُ"
+},
+"5cde49ec1653e927": {
+"ok": true,
+"s": 0.43,
+"sha1": "7f371dc2ea90",
+"t": "ثَ"
+},
+"5d014cf9f3cdba2d": {
+"ok": true,
+"s": 0.7,
+"sha1": "7f08fc00c930",
+"t": "سَا"
+},
+"5d142ff3d6785540": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "غُنْ",
+"sha1": "9fbcddc788cd",
+"t": "غٌ"
+},
+"5d8778660fbdec00": {
+"ok": false,
+"s": 1.3,
+"say": "التَّمْرُ لَذِيذْ",
+"sha1": "fd1b48f7069b",
+"t": "التَّمْرُ لَذِيذٌ"
+},
+"5dd9015e157261b5": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.5,
+"say": "هُنْ",
+"sha1": "e63b3fa6359f",
+"t": "هٌ"
+},
+"5dde4b7f1753eaba": {
+"ok": true,
+"s": 0.48,
+"sha1": "11ba81f39cff",
+"t": "ثُ"
+},
+"5deb5344d7a13515": {
+"ok": false,
+"redo": "long oo vowel , sho only",
+"s": 0.46,
+"sha1": "d24e223b897b",
+"t": "شُ"
+},
+"5dfc2ca0d791eeb9": {
+"ok": true,
+"s": 0.65,
+"sha1": "e2a4c3094cf7",
+"t": "ذُ"
+},
+"5e143186d77856d3": {
+"ok": true,
+"s": 0.67,
+"sha1": "d091e62849c3",
+"t": "غُ"
+},
+"5e73adb203103c73": {
+"ok": true,
+"s": 1.18,
+"sha1": "cb8b29712c9f",
+"t": "بَيْتٍ"
+},
+"5eb40013f497150a": {
+"ok": true,
+"s": 3.12,
+"sha1": "6b009ce09321",
+"t": "جَاءَ أَبُوهُ وَأَخَذَ الْكُرَةَ"
+},
+"5ed902f116726348": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.58,
+"say": "هِنْ",
+"sha1": "80df2b0bf08a",
+"t": "هٍ"
+},
+"5ede4d121453e601": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.94,
+"say": "ثُنْ",
+"sha1": "3477da012beb",
+"t": "ثٌ"
+},
+"5eeb54d7d8a136a8": {
+"ok": true,
+"s": 0.43,
+"sha1": "9e2001261a65",
+"t": "شَ"
+},
+"5efc2e33d891f04c": {
+"ok": true,
+"s": 0.46,
+"sha1": "70c311cf3a2c",
+"t": "ذَ"
+},
+"5f143319d8785866": {
+"ok": true,
+"s": 0.58,
+"sha1": "ea3c58e9d760",
+"t": "غَ"
+},
+"5f43bb0a2c5efbc0": {
+"ok": true,
+"s": 0.86,
+"sha1": "358e552029ef",
+"t": "جَمِيلْ"
+},
+"5f4b81035b1e6aec": {
+"ok": true,
+"s": 0.7,
+"sha1": "dc23471de423",
+"t": "غَوْ"
+},
+"5f73af4504103e06": {
+"ok": true,
+"s": 0.94,
+"sha1": "a91fca961aca",
+"t": "بَيْتٌ"
+},
+"5f8184383508e197": {
+"ok": true,
+"s": 0.38,
+"sha1": "21febd72bf6e",
+"t": "أَيْ"
+},
+"5f99bd7ff07aced7": {
+"ok": true,
+"s": 0.6,
+"sha1": "d14565334a55",
+"t": "حَا"
+},
+"5fde4ea51553e794": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.82,
+"say": "ثِنْ",
+"sha1": "2a6f777864ca",
+"t": "ثٍ"
+},
+"5fe6bea083c2dc57": {
+"ok": true,
+"s": 0.82,
+"sha1": "eb808a85f442",
+"t": "شَارِع"
+},
+"5feb566ad9a1383b": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.74,
+"say": "شِنْ",
+"sha1": "e970c0a45d81",
+"t": "شٍ"
+},
+"5fecf4f298703b9d": {
+"ok": true,
+"s": 0.89,
+"sha1": "b1368be394b8",
+"t": "رَيْ"
+},
+"5ffc2fc6d991f1df": {
+"ok": false,
+"redo": "theeen very long ee vowel\\",
+"s": 0.74,
+"say": "ذِنْ",
+"sha1": "1cb544c1bd07",
+"t": "ذٍ"
+},
+"604e4368f4980787": {
+"ok": true,
+"s": 0.55,
+"sha1": "7270eea43878",
+"t": "أَغْ"
+},
+"6066484e04a7cef9": {
+"ok": true,
+"s": 0.72,
+"sha1": "7552e5984d9c",
+"t": "أَجْ"
+},
+"60b38f02ab16fdfd": {
+"ok": true,
+"s": 0.79,
+"sha1": "b5c25c982a04",
+"t": "قَفَزَ"
+},
+"60cda673ca7a99dc": {
+"ok": true,
+"s": 0.74,
+"sha1": "d193e521ae24",
+"t": "لَنْ"
+},
+"60d906171c726cba": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.86,
+"say": "هَنْ",
+"sha1": "bfc74bdaee91",
+"t": "هً"
+},
+"60e299731a60f738": {
+"ok": false,
+"redo": "kasra must be clearer khi",
+"s": 0.48,
+"sha1": "87ccb6434e90",
+"t": "خِ"
+},
+"60eb57fddaa139ce": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.74,
+"say": "شُنْ",
+"sha1": "f554758bbb54",
+"t": "شٌ"
+},
+"60fc3159da91f372": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.62,
+"say": "ذُنْ",
+"sha1": "77d27eefb550",
+"t": "ذٌ"
+},
+"61224b7e92b36ba1": {
+"ok": true,
+"s": 0.67,
+"sha1": "bd71fec507ea",
+"t": "حَيْ"
+},
+"6143be303a5f11ca": {
+"ok": true,
+"s": 1.25,
+"sha1": "41661904f286",
+"t": "جَمِيلٌ"
+},
+"6165b0e1071733f2": {
+"ok": true,
+"s": 0.58,
+"sha1": "dff6f2c54c0d",
+"t": "أَهْ"
+},
+"61b90d948252b9ec": {
+"ok": true,
+"s": 0.58,
+"sha1": "784110105529",
+"t": "لُو"
+},
+"61e84e0619618ea5": {
+"ok": true,
+"s": 0.29,
+"sha1": "565799a1d29f",
+"t": "كِ"
+},
+"61fc32ecd391e86d": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.79,
+"say": "ذَنْ",
+"sha1": "4fb9b0594db3",
+"t": "ذً"
+},
+"6210f5b6b3e2aa54": {
+"ok": true,
+"s": 0.82,
+"sha1": "aefe4d7d7214",
+"t": "ثَلْج"
+},
+"621437d2db785d1f": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.58,
+"say": "غَنْ",
+"sha1": "2f4dcacabd81",
+"t": "غً"
+},
+"6231fe1dde828e9f": {
+"ok": true,
+"s": 0.82,
+"sha1": "9d67cb07050a",
+"t": "غُرْفَة"
+},
+"62623e0bfeabd2f0": {
+"ok": true,
+"s": 0.29,
+"sha1": "a7c3e53739ae",
+"t": "أَحْ"
+},
+"6270e3f695623ab0": {
+"ok": true,
+"s": 0.62,
+"sha1": "86b8dfb8dfec",
+"t": "حِي"
+},
+"62f34ca9a5759ede": {
+"ok": true,
+"s": 1.08,
+"sha1": "81c4e388b51b",
+"t": "لِسَان"
+},
+"63765ae202134307": {
+"ok": true,
+"s": 0.84,
+"sha1": "aefb9e0a7d21",
+"t": "أَذْهَبُ"
+},
+"63772efc3acd2b57": {
+"ok": true,
+"s": 1.92,
+"sha1": "e554fa0b7407",
+"t": "الْأَرْنَبُ فِي الْحَدِيقَةِ"
+},
+"64123a355a5d5bd6": {
+"ok": true,
+"s": 0.7,
+"sha1": "45ad31c20511",
+"t": "قَمَرْ"
+},
+"641604fa7ff75586": {
+"ok": true,
+"s": 0.5,
+"sha1": "45d26d75be6a",
+"t": "يُو"
+},
+"646bcfc8b9f755bd": {
+"ok": true,
+"s": 1.01,
+"sha1": "1dff1b4ed413",
+"t": "الدِّيكُ"
+},
+"64b79fde83c0aa5a": {
+"ok": true,
+"s": 1.42,
+"sha1": "ca51eaf9a266",
+"t": "الْكَلْبُ"
+},
+"64e8edcd860a0af9": {
+"ok": true,
+"s": 1.03,
+"sha1": "0ab26c907e61",
+"t": "مَطْبَخ"
+},
+"64eb5e49f6a165e2": {
+"ok": true,
+"s": 0.53,
+"sha1": "a63f74c1a816",
+"t": "شِ"
+},
+"64f2118f4e5c1f40": {
+"ok": true,
+"s": 0.84,
+"sha1": "afb5ca5d1d1c",
+"t": "وَنْ"
+},
+"653b4e4acc681368": {
+"ok": true,
+"s": 0.74,
+"sha1": "c472deef743a",
+"t": "نَجْم"
+},
+"655c04985cb8d63f": {
+"ok": true,
+"s": 0.53,
+"sha1": "e534da549afd",
+"t": "هَنْ"
+},
+"6566bdef085a2174": {
+"ok": true,
+"s": 3.1,
+"sha1": "65e4bae0f399",
+"t": "قَالَ: مَا أَجْمَلَكَ يَا قَمَرُ"
+},
+"65ded4c82371b042": {
+"ok": true,
+"s": 1.06,
+"sha1": "213f9e2bdac2",
+"t": "الْبَيْتِ"
+},
+"662049e38c6ea52b": {
+"ok": true,
+"s": 1.61,
+"sha1": "31c737d1b53d",
+"t": "أَنَا فِي الْبَيْتِ"
+},
+"6655dbdb647edd5d": {
+"ok": true,
+"s": 0.7,
+"sha1": "dc83cf55036a",
+"t": "لام"
+},
+"670737ec348c3cff": {
+"ok": true,
+"s": 0.74,
+"sha1": "8aa0227a9f5b",
+"t": "عِ"
+},
+"674cb66710d0c359": {
+"ok": false,
+"s": 1.85,
+"sha1": "b4bc5ed1fb9b",
+"t": "الْأَسَدُ قَوِيٌّ"
+},
+"67c83af78ed11103": {
+"ok": true,
+"s": 0.6,
+"sha1": "6e9ef3e49b21",
+"t": "أَنْف"
+},
+"6834b81aecb192d5": {
+"ok": true,
+"s": 0.62,
+"sha1": "0017f5aad392",
+"t": "أَذْ"
+},
+"6889a474970b2a3a": {
+"ok": true,
+"s": 0.82,
+"sha1": "dd65234fe661",
+"t": "كَعْك"
+},
+"68eda32c32a5d1bf": {
+"ok": true,
+"s": 0.36,
+"sha1": "f7cb11503857",
+"t": "طْ"
+},
+"69117eba9abbcedd": {
+"ok": true,
+"s": 0.7,
+"sha1": "877e6c5b32f8",
+"t": "حَنْ"
+},
+"692bc536ced5a9e3": {
+"ok": false,
+"redo": "written as sae'da not saeedaton",
+"s": 1.66,
+"say": "الْقِطَّةُ سَعِيدَهْ",
+"sha1": "3606040a1af6",
+"t": "الْقِطَّةُ سَعِيدَةْ"
+},
+"69b54f40ad1984fc": {
+"ok": true,
+"s": 1.1,
+"sha1": "b4f78e28340b",
+"t": "الْعِنَبُ"
+},
+"69c6722df3055923": {
+"ok": true,
+"s": 0.72,
+"sha1": "e3579b5bb583",
+"t": "دال"
+},
+"69d9144231728dc9": {
+"ok": true,
+"s": 0.43,
+"sha1": "0fb3282f3039",
+"t": "هِ"
+},
+"6a30add7469b6aec": {
+"ok": true,
+"s": 0.72,
+"sha1": "fd2659818061",
+"t": "أَرْ"
+},
+"6a6b092d2eaa4fae": {
+"ok": true,
+"s": 0.5,
+"sha1": "7c565e2e64c4",
+"t": "أَثْ"
+},
+"6a798afd3cbba051": {
+"ok": true,
+"s": 0.82,
+"sha1": "7d74a6b807aa",
+"t": "عَسَل"
+},
+"6aeda65230a5ce99": {
+"ok": true,
+"s": 0.46,
+"sha1": "f7f58d10301d",
+"t": "طِ"
+},
+"6b173343f6e5c0ef": {
+"ok": true,
+"s": 0.84,
+"sha1": "589b6e02ead9",
+"t": "نَمْلَة"
+},
+"6b4d401f83006308": {
+"ok": true,
+"s": 1.2,
+"sha1": "210dbea29fdd",
+"t": "تِلْفَاز"
+},
+"6b4d665f2c05791e": {
+"ok": true,
+"s": 2.59,
+"sha1": "eeb9b37845e7",
+"t": "أَحْمَدُ يَقُولُ شُكْرًا يَا أَبِي"
+},
+"6b6ca2d738785b58": {
+"ok": true,
+"s": 0.7,
+"sha1": "10e5bf4f85af",
+"t": "خَوْ"
+},
+"6bb6eb9054883277": {
+"ok": true,
+"s": 2.38,
+"sha1": "008ccb98d659",
+"t": "أُحِبُّ الْبَحْرَ كَثِيرًا"
+},
+"6bd4a5a5ce4f90a8": {
+"ok": true,
+"s": 1.27,
+"sha1": "d2d1b1a2e228",
+"t": "بُنِّي"
+},
+"6bed0ee5ef564f66": {
+"ok": false,
+"redo": "sounds like fatha , should have soft e ",
+"s": 0.5,
+"sha1": "0a72f9a33392",
+"t": "وِ"
+},
+"6bfd572d08e2fdd3": {
+"ok": true,
+"s": 0.58,
+"sha1": "c651f3f436c9",
+"t": "سُو"
+},
+"6c1305c8e745a03e": {
+"ok": true,
+"s": 0.46,
+"sha1": "d3bc4efcc2ec",
+"t": "طِي"
+},
+"6c66dd0d841df147": {
+"ok": true,
+"s": 0.65,
+"sha1": "bc27f318d156",
+"t": "شًا"
+},
+"6c71115d06a608f6": {
+"ok": true,
+"s": 1.15,
+"sha1": "b299fdaecb6a",
+"t": "صُنْدُوق"
+},
+"6c9a7a8951074f4a": {
+"ok": true,
+"s": 0.74,
+"sha1": "8e3f410248b7",
+"t": "كِتَاب"
+},
+"6ca9cfa462d50c52": {
+"ok": true,
+"s": 0.46,
+"sha1": "a67d224ce506",
+"t": "كِي"
+},
+"6cd3cd414e75b726": {
+"ok": true,
+"s": 0.96,
+"sha1": "a6258765be20",
+"t": "وَوْ"
+},
+"6d8e8f6566964eeb": {
+"ok": true,
+"s": 0.31,
+"sha1": "92ed6342be36",
+"t": "تُّ"
+},
+"6d919abc6ff287a2": {
+"ok": true,
+"s": 0.91,
+"sha1": "35413aa239fc",
+"t": "الْقَمَرَ"
+},
+"6dbe28fcea741deb": {
+"ok": true,
+"s": 1.06,
+"sha1": "92d520a92b47",
+"t": "وَقَالَ:"
+},
+"6e919c4f6ef2860f": {
+"ok": true,
+"s": 0.91,
+"sha1": "efbbf871e5c5",
+"t": "الْقَمَرُ"
+},
+"6ec731bd0d9c8158": {
+"ok": true,
+"s": 0.74,
+"sha1": "c5054c17bda0",
+"t": "سُوق"
+},
+"6ecf5bb8ec759593": {
+"ok": true,
+"s": 0.67,
+"sha1": "f1fea18134a6",
+"t": "حِ"
+},
+"6ed9e882f33ab5f0": {
+"ok": true,
+"s": 0.84,
+"sha1": "dd2c920a89df",
+"t": "وَلَد"
+},
+"6f7bb3ad54697ce2": {
+"ok": true,
+"s": 0.67,
+"sha1": "8967d364a422",
+"t": "خَنَ"
+},
+"6f82b51c6b667dea": {
+"ok": true,
+"s": 1.25,
+"sha1": "e3cff5b40d9b",
+"t": "الْوَرَقَةِ"
+},
+"6fd0aa5ba4a913fc": {
+"ok": true,
+"s": 1.27,
+"sha1": "20c38ebc249b",
+"t": "الْأَوْلَادَ"
+},
+"6fd5104beb6fe100": {
+"ok": true,
+"s": 0.48,
+"sha1": "721e0d540ba3",
+"t": "نِ"
+},
+"6fe85d29a5dcfee6": {
+"ok": true,
+"s": 1.34,
+"sha1": "5dbec8dafb0e",
+"t": "سُلَحْفَاة"
+},
+"6fef525e21a560d4": {
+"ok": true,
+"s": 1.18,
+"sha1": "d7424aeb23fd",
+"t": "الْجَزَرَةَ"
+},
+"705d3111e91a6755": {
+"ok": true,
+"s": 0.89,
+"sha1": "a1c4b8565a95",
+"t": "جِي"
+},
+"706518708fc497df": {
+"ok": true,
+"s": 1.15,
+"sha1": "7649a0cb761e",
+"t": "ثُوم"
+},
+"70b8e3246d805698": {
+"ok": true,
+"s": 0.74,
+"sha1": "2f31dd3ba50c",
+"t": "دُنْيَا"
+},
+"70c21d84824e611c": {
+"ok": true,
+"s": 0.53,
+"sha1": "dbea0a79ddfb",
+"t": "حاء"
+},
+"70ff9fdd3ad8dac3": {
+"ok": true,
+"s": 0.55,
+"sha1": "73a0ac9ac060",
+"t": "كُو"
+},
+"7113b3fca0fd8563": {
+"ok": true,
+"s": 0.5,
+"sha1": "5cf5568d3e86",
+"t": "طَيْ"
+},
+"715c177c60b8dc8b": {
+"ok": true,
+"s": 0.62,
+"sha1": "d52ed2fe3840",
+"t": "هَنَ"
+},
+"71d443134ce90213": {
+"ok": true,
+"s": 0.6,
+"sha1": "5bd710bbb02f",
+"t": "فَا"
+},
+"71e10f064cf5ce06": {
+"ok": true,
+"s": 0.74,
+"sha1": "35fcf7abc4bd",
+"t": "فًا"
+},
+"71eec81475c85e48": {
+"ok": true,
+"s": 0.55,
+"sha1": "aae6e0710199",
+"t": "كًا"
+},
+"72de6c8e2854057d": {
+"ok": true,
+"s": 0.67,
+"sha1": "932e7056b99b",
+"t": "ثِ"
+},
+"73d22ef006a18a12": {
+"ok": true,
+"s": 0.6,
+"sha1": "591ef291245e",
+"t": "زَّ"
+},
+"73e69b2295076095": {
+"ok": true,
+"s": 2.14,
+"sha1": "b1f38d1738b7",
+"t": "أَنَا أُحِبُّ قِطَّتِي"
+},
+"742fe3cc30f474d4": {
+"ok": true,
+"s": 0.77,
+"sha1": "c10531441eeb",
+"t": "جُو"
+},
+"74a101f003d5dba3": {
+"ok": true,
+"s": 0.67,
+"sha1": "7d30d294173c",
+"t": "فَوْقَ"
+},
+"755d38f0041a91d6": {
+"ok": true,
+"s": 0.7,
+"sha1": "d85a2ca4d1ee",
+"t": "جِّ"
+},
+"75ca70b0986e78ee": {
+"ok": true,
+"s": 0.94,
+"sha1": "3d2a12cfec38",
+"t": "شَبْعَانُ"
+},
+"75d12605059d043f": {
+"ok": true,
+"s": 0.77,
+"sha1": "df2a8fa129d3",
+"t": "نَامَ"
+},
+"76920f85c9c7651e": {
+"ok": false,
+"s": 1.49,
+"say": "الشَّمْسُ حَارَّهْ",
+"sha1": "9049ebefff75",
+"t": "الشَّمْسُ حَارَّةٌ"
+},
+"76b08bca8d7f7139": {
+"ok": true,
+"s": 1.13,
+"sha1": "3fd3910713c2",
+"t": "مُعَلِّمَتِي"
+},
+"76b16d1949fe0d66": {
+"ok": true,
+"s": 0.86,
+"sha1": "0a58e0d103a1",
+"t": "سَاعَة"
+},
+"76b5892ca59498ac": {
+"ok": true,
+"s": 1.22,
+"sha1": "3a62584a9eaa",
+"t": "الْوَرْدَةُ"
+},
+"76c03d83e08bbf83": {
+"ok": false,
+"s": 0.82,
+"sha1": "3eff069a8ebe",
+"t": "ذِئْب"
+},
+"76f649117aeae07f": {
+"ok": true,
+"s": 0.55,
+"sha1": "41aa58560066",
+"t": "خُّ"
+},
+"770a9712e6c174c4": {
+"ok": true,
+"s": 0.86,
+"sha1": "96639e768396",
+"t": "بَرْق"
+},
+"7774850d4b0ea37a": {
+"ok": true,
+"s": 0.67,
+"sha1": "652b378d0859",
+"t": "غَنْ"
+},
+"7774b970779a694a": {
+"ok": true,
+"s": 0.96,
+"sha1": "88e8ae82a265",
+"t": "النَّمِرُ"
+},
+"7786487f48a0ad0d": {
+"ok": true,
+"s": 0.36,
+"sha1": "c95490faeb07",
+"t": "تًا"
+},
+"779aff196f5c7875": {
+"ok": true,
+"s": 0.79,
+"sha1": "d9e6cca18126",
+"t": "ألف"
+},
+"77a9e0f567d51431": {
+"ok": true,
+"s": 0.34,
+"sha1": "31e37661f65f",
+"t": "كِّ"
+},
+"77b58abfa4949719": {
+"ok": true,
+"s": 1.18,
+"sha1": "9c31cadd8d6a",
+"t": "الْوَرْدَةَ"
+},
+"77c9761f08e5af93": {
+"ok": true,
+"s": 0.72,
+"sha1": "08864a387000",
+"t": "هَذَا"
+},
+"77ffaae223d8b68e": {
+"ok": false,
+"redo": "needs o sound ko",
+"s": 0.36,
+"sha1": "e64bc32e2c00",
+"t": "كُّ"
+},
+"78275e0a4419cc16": {
+"ok": true,
+"s": 0.74,
+"sha1": "9ebce038410e",
+"t": "كاف"
+},
+"787d3574833d06a2": {
+"ok": true,
+"s": 0.94,
+"sha1": "086e448a7bfb",
+"t": "صَابُون"
+},
+"78d51e76f46fef2b": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.67,
+"say": "نَنْ",
+"sha1": "8541d08eb04f",
+"t": "نً"
+},
+"78e8723b146186c6": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.65,
+"say": "كَنْ",
+"sha1": "eb8d8cd997b1",
+"t": "كً"
+},
+"78f39897e25158b4": {
+"ok": true,
+"s": 0.29,
+"sha1": "41740e677e5b",
+"t": "تِ"
+},
+"78f6aa7dba51a26a": {
+"ok": true,
+"s": 0.62,
+"sha1": "18b03f4c63f7",
+"t": "لَوْ"
+},
+"79145c07e2786824": {
+"ok": true,
+"s": 0.6,
+"sha1": "38c1eb4942db",
+"t": "غِ"
+},
+"793267e220c4a88d": {
+"ok": true,
+"s": 0.94,
+"sha1": "f1b24fa689b2",
+"t": "فَيْ"
+},
+"79368a94d955052f": {
+"ok": true,
+"s": 1.97,
+"sha1": "4e98152aaaf9",
+"t": "أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ"
+},
+"797e2e4408f949ee": {
+"ok": true,
+"s": 0.65,
+"sha1": "747ba7a6b19e",
+"t": "الْيَ"
+},
+"79cf6d09f375a098": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "حَنْ",
+"sha1": "4a2b5b87383b",
+"t": "حً"
+},
+"79e2c0ce1360ec33": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "خَنْ",
+"sha1": "17f8919f8b18",
+"t": "خً"
+},
+"79e58c27a09ca045": {
+"ok": true,
+"s": 0.58,
+"sha1": "9c2380488863",
+"t": "زًا"
+},
+"7a1fa5ec7759836e": {
+"ok": true,
+"s": 0.98,
+"sha1": "a15aff891dc5",
+"t": "ضِفْدَع"
+},
+"7acf6e9cf875a877": {
+"ok": true,
+"s": 0.65,
+"sha1": "69f9f7614f28",
+"t": "حٌ"
+},
+"7ad5219cf66ff251": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.7,
+"say": "نِنْ",
+"sha1": "13ac1e87ac58",
+"t": "نٍ"
+},
+"7b02f533539da17d": {
+"ok": true,
+"s": 0.6,
+"sha1": "fadd341ccdc1",
+"t": "رُو"
+},
+"7b075768388c434b": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.86,
+"say": "عُنْ",
+"sha1": "422f9168b2e2",
+"t": "عٌ"
+},
+"7b299297e7f19429": {
+"ok": false,
+"redo": "make it longer ha",
+"s": 0.77,
+"say": "أَلْحَ",
+"sha1": "0dca65f55b58",
+"t": "الْحَ"
+},
+"7b5270d9c7c88387": {
+"ok": false,
+"redo": "silent hamza at the end , should be al aa",
+"s": 0.65,
+"say": "أَلْأَ",
+"sha1": "681a4bca7b80",
+"t": "الْأَ"
+},
+"7b57e673bd293f20": {
+"ok": true,
+"s": 0.7,
+"sha1": "05b763a89144",
+"t": "تِين"
+},
+"7b766e8759a451c8": {
+"ok": true,
+"s": 1.06,
+"sha1": "462d0b95f213",
+"t": "بُرْتُقَال"
+},
+"7b96de0b601cb13b": {
+"ok": true,
+"s": 0.5,
+"sha1": "c64f8afc74f9",
+"t": "عَا"
+},
+"7b9c128bc6ec1615": {
+"ok": true,
+"s": 0.89,
+"sha1": "6745d6dca8a7",
+"t": "الْفَ"
+},
+"7bcf702ff975aa0a": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.77,
+"say": "حِنْ",
+"sha1": "ce8a9e99b1b0",
+"t": "حٍ"
+},
+"7bd5232ff76ff3e4": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.79,
+"say": "نُنْ",
+"sha1": "5b1c6adc524c",
+"t": "نٌ"
+},
+"7be2c3f41560ef59": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.82,
+"say": "خِنْ",
+"sha1": "a2d30de5d0bf",
+"t": "خٍ"
+},
+"7be876f417618b7f": {
+"ok": true,
+"s": 0.38,
+"sha1": "c391f5dc6eb8",
+"t": "كَ"
+},
+"7bf39d50f551769d": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.48,
+"say": "تِنْ",
+"sha1": "8ec5d5119312",
+"t": "تٍ"
+},
+"7c0758fb398c44de": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.91,
+"say": "عِنْ",
+"sha1": "50d4bb5fd24d",
+"t": "عٍ"
+},
+"7c0fc72c1b092017": {
+"ok": false,
+"s": 0.94,
+"sha1": "8e4e55d0b63b",
+"t": "اِقْرَأْ"
+},
+"7c365efe8c5753a8": {
+"ok": true,
+"s": 0.62,
+"sha1": "a607d421e114",
+"t": "صِي"
+},
+"7ccdd287ae7a6dc8": {
+"ok": true,
+"s": 0.7,
+"sha1": "85bcaefb49d7",
+"t": "لَنَ"
+},
+"7ccf71c2f675a551": {
+"ok": true,
+"s": 0.67,
+"sha1": "09287f412f89",
+"t": "حَ"
+},
+"7cd524c2f86ff577": {
+"ok": true,
+"s": 0.58,
+"sha1": "2dc3fe222737",
+"t": "نُ"
+},
+"7ce2c5871660f0ec": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.74,
+"say": "خُنْ",
+"sha1": "dd7c249289ff",
+"t": "خٌ"
+},
+"7ce3c2bbaeff7f21": {
+"ok": true,
+"s": 0.94,
+"sha1": "c1cb9be2f686",
+"t": "جُزْء"
+},
+"7ce8788718618d12": {
+"ok": false,
+"redo": "needs o sound ko",
+"s": 0.34,
+"sha1": "be20292d2b63",
+"t": "كُ"
+},
+"7ced29a8f8565d91": {
+"ok": true,
+"s": 0.89,
+"sha1": "26faaf429233",
+"t": "وُ"
+},
+"7cedc2a836a5d80b": {
+"ok": true,
+"s": 0.43,
+"sha1": "0fe78e746f97",
+"t": "طَ"
+},
+"7cf39ee3f6517830": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "تُنْ",
+"sha1": "78272abbc6d5",
+"t": "تٌ"
+},
+"7cfc5d6dde91f9be": {
+"ok": true,
+"s": 0.53,
+"sha1": "46c048eaeadf",
+"t": "ذِ"
+},
+"7d075a8e368c4025": {
+"ok": true,
+"s": 0.6,
+"sha1": "2e3a506e73e4",
+"t": "عَ"
+},
+"7d772c43f2a5733b": {
+"ok": true,
+"s": 2.38,
+"sha1": "463d3456c78b",
+"t": "قَفَزَتِ السَّمَكَةُ وَهَرَبَتْ"
+},
+"7dcf7355f775a6e4": {
+"ok": true,
+"s": 0.5,
+"sha1": "82ebe458bed6",
+"t": "حُ"
+},
+"7dd52655f96ff70a": {
+"ok": false,
+"redo": "sounds like shadda , only na smoothly",
+"s": 0.55,
+"sha1": "f3e1e5f20ded",
+"t": "نَ"
+},
+"7de1105e473b7dd1": {
+"ok": true,
+"s": 1.01,
+"sha1": "f8327bf6c4d8",
+"t": "خَرُوف"
+},
+"7de2c71a1760f27f": {
+"ok": true,
+"s": 0.43,
+"sha1": "94a80d1915eb",
+"t": "خُ"
+},
+"7de87a1a15618859": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "كُنْ",
+"sha1": "aae3144488df",
+"t": "كٌ"
+},
+"7ded2b3bf9565f24": {
+"ok": true,
+"s": 0.6,
+"sha1": "608d09c072ef",
+"t": "وَ"
+},
+"7dedc43b37a5d99e": {
+"ok": false,
+"redo": "should be to",
+"s": 0.41,
+"sha1": "0c0a7d782af6",
+"t": "طُ"
+},
+"7df3a076f75179c3": {
+"ok": true,
+"s": 0.5,
+"sha1": "61cd9cb19d0d",
+"t": "تُ"
+},
+"7df6541683eaeeaa": {
+"ok": true,
+"s": 0.89,
+"sha1": "069e1ea553f1",
+"t": "خُو"
+},
+"7dfe1bd2546856fc": {
+"ok": true,
+"s": 0.72,
+"sha1": "4ecfc3de080b",
+"t": "الطَّ"
+},
+"7e075c21378c41b8": {
+"ok": true,
+"s": 0.41,
+"sha1": "3dce220488c4",
+"t": "عُ"
+},
+"7e27d7468fdeb034": {
+"ok": true,
+"s": 0.79,
+"sha1": "52934df896b9",
+"t": "وَجْه"
+},
+"7e7101facc1a1080": {
+"ok": true,
+"s": 1.2,
+"sha1": "508d2602966d",
+"t": "هَذَا بَابْ"
+},
+"7ee2c8ad1860f412": {
+"ok": true,
+"s": 0.5,
+"sha1": "5e0eb7f4097d",
+"t": "خَ"
+},
+"7ee87bad166189ec": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.65,
+"say": "كِنْ",
+"sha1": "14cef890d7c8",
+"t": "كٍ"
+},
+"7eed2ccefa5660b7": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.74,
+"say": "وِنْ",
+"sha1": "a4eae4296693",
+"t": "وٍ"
+},
+"7eedc5ce34a5d4e5": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.72,
+"say": "طُنْ",
+"sha1": "62b6e0ab5666",
+"t": "طٌ"
+},
+"7ef3a209f8517b56": {
+"ok": true,
+"s": 0.41,
+"sha1": "4fbd8fa58a52",
+"t": "تَ"
+},
+"7f7a2fe4bcc98e31": {
+"ok": true,
+"s": 1.27,
+"sha1": "38ddea893f7d",
+"t": "الزَّرَافَةُ"
+},
+"7f9c9f670358a330": {
+"ok": true,
+"s": 1.08,
+"sha1": "a88c25977259",
+"t": "حَارِس"
+},
+"7fa9b07b2d59111d": {
+"ok": false,
+"redo": "yateero , damma at the end not fatha , so should read yateera",
+"s": 1.18,
+"sha1": "196a40823360",
+"t": "يَطِيرَ"
+},
+"7fd2b4b905fb71a3": {
+"ok": false,
+"s": 2.04,
+"say": "الْبَطَّةُ تَسْبَحْ",
+"sha1": "82512f58f4a5",
+"t": "الْبَطَّةُ تَسْبَحُ"
+},
+"7fed2e61fb56624a": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.86,
+"say": "وُنْ",
+"sha1": "90ac6f6d03e5",
+"t": "وٌ"
+},
+"7fedc76135a5d678": {
+"ok": true,
+"s": 0.77,
+"sha1": "c7fe5f7714f7",
+"t": "طٍ"
+},
+"80ed2ff4f4565745": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.55,
+"say": "وَنْ",
+"sha1": "391eecfb090c",
+"t": "وً"
+},
+"8170246389e10260": {
+"ok": true,
+"s": 1.1,
+"sha1": "4a9e17c62380",
+"t": "فِنْجَان"
+},
+"8186b47a36a5c00f": {
+"ok": true,
+"s": 0.72,
+"sha1": "cb6bd674bf28",
+"t": "يَمَام"
+},
+"818a5fa5fe58351c": {
+"ok": true,
+"s": 1.22,
+"sha1": "a56c0bfbf35d",
+"t": "عُصْفُور"
+},
+"81edca873ba5dfea": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.89,
+"say": "طَنْ",
+"sha1": "98ecdbec8dac",
+"t": "طً"
+},
+"81f3a6c2fb51800f": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.6,
+"say": "تَنْ",
+"sha1": "e2825cd8a30f",
+"t": "تً"
+},
+"8207626d3b8c4804": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.62,
+"say": "عَنْ",
+"sha1": "72c9b7893fbb",
+"t": "عً"
+},
+"82ac597234564959": {
+"ok": true,
+"s": 0.86,
+"sha1": "338f56eb04eb",
+"t": "كَلْبٌ"
+},
+"82eac558ce3d9ef5": {
+"ok": false,
+"s": 0.89,
+"sha1": "b162a00829b3",
+"t": "سَلَّة"
+},
+"82f804aaff67730c": {
+"ok": true,
+"s": 0.58,
+"sha1": "c74c75a60931",
+"t": "رِي"
+},
+"83366a03a5577b03": {
+"ok": false,
+"redo": "needs e sound , ",
+"s": 0.41,
+"sha1": "e46bcf91444f",
+"t": "صِّ"
+},
+"833ebc92e417d4be": {
+"ok": true,
+"s": 1.54,
+"sha1": "15623870ef56",
+"t": "أُحِبُّ الْوَرْدَةَ"
+},
+"8358dbed7a3e1c45": {
+"ok": true,
+"s": 0.62,
+"sha1": "972466eb9127",
+"t": "إِلَى"
+},
+"83ac5b0535564aec": {
+"ok": true,
+"s": 0.82,
+"sha1": "9ee806db1a75",
+"t": "كَلْبٍ"
+},
+"83f647a14f6c927c": {
+"ok": true,
+"s": 1.08,
+"sha1": "b3c44838044c",
+"t": "الْكِتَابُ"
+},
+"847bffdfd04af2c1": {
+"ok": true,
+"s": 0.65,
+"sha1": "3db195afd9f8",
+"t": "صُو"
+},
+"848eb39a5f9643e6": {
+"ok": true,
+"s": 0.94,
+"sha1": "67683c79909a",
+"t": "تُو"
+},
+"8538526f820c12a3": {
+"ok": true,
+"s": 0.89,
+"sha1": "ac1323f8220e",
+"t": "عَظْم"
+},
+"855912c69a20611a": {
+"ok": true,
+"s": 0.55,
+"sha1": "e11ed2d66c9d",
+"t": "قِطَّةْ"
+},
+"8589cfb37351776f": {
+"ok": true,
+"s": 0.79,
+"sha1": "360fa72dd113",
+"t": "وَرَقَة"
+},
+"85eafa6074a04ac6": {
+"ok": true,
+"s": 0.7,
+"sha1": "4ac0c7de497e",
+"t": "إِصْبَع"
+},
+"861a047e06abd515": {
+"ok": true,
+"s": 1.22,
+"sha1": "f06153a80ce4",
+"t": "مُثَلَّث"
+},
+"8640db648dc49286": {
+"ok": true,
+"s": 0.77,
+"sha1": "9b9933bb17fa",
+"t": "سَلْمَى"
+},
+"8646b0ea04f4893e": {
+"ok": true,
+"s": 1.01,
+"sha1": "a538863db942",
+"t": "طَارَتْ"
+},
+"86c5deccf63d8d6a": {
+"ok": true,
+"s": 0.98,
+"sha1": "5b1396c76b0c",
+"t": "مَنْزِل"
+},
+"8739de3f062940b0": {
+"ok": true,
+"s": 0.91,
+"sha1": "ec0b1638fb05",
+"t": "ضَوْ"
+},
+"8762e6b6fb05fa24": {
+"ok": true,
+"s": 0.98,
+"sha1": "dc73700a10b5",
+"t": "مَلِكَة"
+},
+"877c1f4f2ce6d76f": {
+"ok": true,
+"s": 0.77,
+"sha1": "9f35ffa7a170",
+"t": "بَقَرَة"
+},
+"87c543ae17f0a230": {
+"ok": true,
+"s": 0.84,
+"sha1": "5607fb90beca",
+"t": "أُحِبُّ"
+},
+"87e9416649db8de2": {
+"ok": true,
+"s": 1.08,
+"sha1": "b2c799fb4dfd",
+"t": "الثَّعْلَبُ"
+},
+"880282f44f82f4af": {
+"ok": true,
+"s": 1.03,
+"sha1": "dbb7674c7e71",
+"t": "فُرْشَاة"
+},
+"8844c0a2cbb1bf47": {
+"ok": true,
+"s": 0.96,
+"sha1": "23a89a00fa7c",
+"t": "أَحْمَدُ"
+},
+"88754783577659f9": {
+"ok": true,
+"s": 0.72,
+"sha1": "b5fee5e31e3b",
+"t": "نًا"
+},
+"88821376578325ec": {
+"ok": true,
+"s": 0.89,
+"sha1": "51723ad23bc7",
+"t": "نَا"
+},
+"890f446a44da5191": {
+"ok": true,
+"s": 1.08,
+"sha1": "9e69c5b4261a",
+"t": "زُجَاجَة"
+},
+"8910b78a935e1952": {
+"ok": true,
+"s": 1.58,
+"sha1": "524a1e4856e9",
+"t": "الشَّمْسُ جَمِيلَةٌ"
+},
+"8944c235ccb1c0da": {
+"ok": true,
+"s": 0.82,
+"sha1": "13e6165c27b1",
+"t": "أَحْمَدَ"
+},
+"89625da0483d12b0": {
+"ok": false,
+"redo": "very long oo",
+"s": 0.65,
+"sha1": "ef82af3be46f",
+"t": "وُو"
+},
+"89801527174f6fef": {
+"ok": true,
+"s": 0.65,
+"sha1": "7064071d38e9",
+"t": "صَا"
+},
+"89aef5dcc8ea95ba": {
+"ok": true,
+"s": 1.01,
+"sha1": "10b153a6b063",
+"t": "الْعَسَلَ"
+},
+"89f80faf08678137": {
+"ok": true,
+"s": 0.53,
+"sha1": "926b58070039",
+"t": "رِّ"
+},
+"8a4e105c31143148": {
+"ok": true,
+"s": 0.79,
+"sha1": "50cb1550c418",
+"t": "كَلْبًا"
+},
+"8a758eb84cdbeb3c": {
+"ok": true,
+"s": 1.18,
+"sha1": "b623864dee0d",
+"t": "الْجَمَلُ"
+},
+"8a89ee8982d5865c": {
+"ok": true,
+"s": 1.25,
+"sha1": "909ce7512ec6",
+"t": "خَاتَم"
+},
+"8a9864d7c100c2e9": {
+"ok": true,
+"s": 0.94,
+"sha1": "d84bd8702c99",
+"t": "قَمَرًا"
+},
+"8b10bab0955e1c78": {
+"ok": true,
+"s": 1.49,
+"sha1": "7811180a227f",
+"t": "الشَّمْسُ جَمِيلَةْ"
+},
+"8b39a0b4bee35d56": {
+"ok": true,
+"s": 1.66,
+"sha1": "0968e9c454f3",
+"t": "ذَهَبْنَا إِلَى الْبَحْرِ"
+},
+"8b82acb37aa6049c": {
+"ok": true,
+"s": 0.55,
+"sha1": "29494193a3fb",
+"t": "يَوْ"
+},
+"8bf3a91f6be3d893": {
+"ok": true,
+"s": 0.77,
+"sha1": "4b5e8345370d",
+"t": "جَبَل"
+},
+"8c0bf8a514916632": {
+"ok": true,
+"s": 0.91,
+"sha1": "c2867a50372c",
+"t": "الدُّبُّ"
+},
+"8ca82eddc62d6073": {
+"ok": true,
+"s": 0.53,
+"sha1": "061b3bbe478e",
+"t": "تاء"
+},
+"8ce3987c3557b500": {
+"ok": true,
+"s": 0.62,
+"sha1": "9893e4556e9f",
+"t": "ثًا"
+},
+"8d0979924ac326b4": {
+"ok": false,
+"redo": "very long",
+"s": 0.55,
+"sha1": "e8f37fc1c34a",
+"t": "يِّ"
+},
+"8d0aa82a3ad02dbc": {
+"ok": true,
+"s": 3.82,
+"sha1": "53446ab031ec",
+"t": "نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ"
+},
+"8d1cb762f400e0c0": {
+"ok": true,
+"s": 0.65,
+"sha1": "8484b144d744",
+"t": "جيم"
+},
+"8d300b2747f49909": {
+"ok": true,
+"s": 0.74,
+"sha1": "3bf9f312dada",
+"t": "جُّ"
+},
+"8db5ad61aa94a08b": {
+"ok": true,
+"s": 1.34,
+"sha1": "a44b78d12ede",
+"t": "الْوَرْدَةِ"
+},
+"8dc2ac5ee17adb14": {
+"ok": true,
+"s": 0.94,
+"sha1": "c7ecdde58ab2",
+"t": "نَوْم"
+},
+"8ece7702914ec420": {
+"ok": true,
+"s": 0.72,
+"sha1": "85889bd99974",
+"t": "لَّ"
+},
+"8f21e5f106414596": {
+"ok": true,
+"s": 0.72,
+"sha1": "54035835a563",
+"t": "ضَنْ"
+},
+"8f283710fc80b9da": {
+"ok": true,
+"s": 0.58,
+"sha1": "c7200183ea55",
+"t": "إِبْرَة"
+},
+"8fa0fa0ac299f37c": {
+"ok": false,
+"redo": "long shadda make it shorter , no need to over stress",
+"s": 0.65,
+"sha1": "72a4da5791f6",
+"t": "زِّ"
+},
+"8fe19b017143651f": {
+"ok": false,
+"redo": "add damma sound at the end",
+"s": 1.03,
+"sha1": "e8287ff0c0be",
+"t": "الضِّفْدَعُ"
+},
+"900e0673a512664d": {
+"ok": true,
+"s": 0.94,
+"sha1": "d5b2cf923221",
+"t": "بَلُّون"
+},
+"903afe4aa4716348": {
+"ok": true,
+"s": 2.76,
+"sha1": "80d9cec1329f",
+"t": "مُعَلِّمَتِي تُحِبُّ الْأَوْلَادَ"
+},
+"90eb66e58ea33510": {
+"ok": true,
+"s": 1.03,
+"sha1": "6c5fc11e9e77",
+"t": "لَيْمُون"
+},
+"91123e688ef35fba": {
+"ok": true,
+"s": 0.55,
+"sha1": "7b4d3446e671",
+"t": "يَّ"
+},
+"912c040aeff19418": {
+"ok": true,
+"s": 0.48,
+"sha1": "a16d5ab3475a",
+"t": "جَّ"
+},
+"91af12c243d02adf": {
+"ok": true,
+"s": 0.89,
+"sha1": "9f823adab9b7",
+"t": "مِظَلَّة"
+},
+"91d9d340fc3392f0": {
+"ok": true,
+"s": 0.7,
+"sha1": "65fd57f19240",
+"t": "راء"
+},
+"920319683c9d7d48": {
+"ok": true,
+"s": 0.74,
+"sha1": "63cdafd77853",
+"t": "رُّ"
+},
+"9213d92f5d6aaac3": {
+"ok": false,
+"s": 1.56,
+"say": "حَرَكَاتُنْ",
+"sha1": "8e96378f41d0",
+"t": "حَرَكَاتٌ"
+},
+"927af1f84556674e": {
+"ok": true,
+"s": 0.58,
+"sha1": "c94cc4c2f3f8",
+"t": "لِّ"
+},
+"92facda39d4ba317": {
+"ok": true,
+"s": 0.74,
+"sha1": "93c95434e002",
+"t": "سَعِيدَةْ"
+},
+"932b87269477b406": {
+"ok": false,
+"s": 1.03,
+"say": "صُفُوفُنْ",
+"sha1": "992d1096d1c0",
+"t": "صُفُوفٌ"
+},
+"94ac75c83a5652cb": {
+"ok": true,
+"s": 0.7,
+"sha1": "2af7016c297c",
+"t": "كَلْبْ"
+},
+"94b321426ba0f7b0": {
+"ok": true,
+"s": 0.74,
+"sha1": "881a08966cc8",
+"t": "يَوْم"
+},
+"94bd117407ba773e": {
+"ok": true,
+"s": 0.94,
+"sha1": "3375e0eb9b10",
+"t": "عَيْن"
+},
+"94e64386df73903d": {
+"ok": true,
+"s": 1.01,
+"sha1": "01a7016882ca",
+"t": "صَعِدَ"
+},
+"9524ab7d701fac59": {
+"ok": true,
+"s": 0.48,
+"sha1": "584eca2744fd",
+"t": "وِي"
+},
+"959a1374e1aeedf7": {
+"ok": true,
+"s": 1.08,
+"sha1": "62fb323e1ee0",
+"t": "عِنْدِي كَلْبْ"
+},
+"961d8bf767b7fe9e": {
+"ok": true,
+"s": 0.89,
+"sha1": "881a2abcd030",
+"t": "حُوت"
+},
+"96a1050fab99cf47": {
+"ok": true,
+"s": 0.62,
+"sha1": "04e1c563dde4",
+"t": "زِي"
+},
+"96cdc9e01a523b0f": {
+"ok": false,
+"s": 0.65,
+"sha1": "bc2b0c2694a7",
+"t": "دُبّ"
+},
+"96d67a0315a9784c": {
+"ok": true,
+"s": 0.5,
+"sha1": "f7db426f1b5a",
+"t": "بَيْ"
+},
+"97259b9fa906dc6d": {
+"ok": true,
+"s": 0.65,
+"sha1": "12d5c0170a88",
+"t": "يًا"
+},
+"977e9bff0daa8eb0": {
+"ok": true,
+"s": 1.13,
+"sha1": "33691f6031ab",
+"t": "ضَحِكَتِ"
+},
+"97c2a00690664561": {
+"ok": true,
+"s": 0.74,
+"sha1": "37f5ecefd778",
+"t": "رَنْ"
+},
+"97fd16a5734decf1": {
+"ok": true,
+"s": 0.86,
+"sha1": "8e0b815e647b",
+"t": "اللَّبَنَ"
+},
+"9822128c328b8baa": {
+"ok": true,
+"s": 0.77,
+"sha1": "2232ec7ac2af",
+"t": "ثِي"
+},
+"98ce86c0c74f1922": {
+"ok": true,
+"s": 0.5,
+"sha1": "dceb3cdc2e5e",
+"t": "لَا"
+},
+"9925b468e9e48f8a": {
+"ok": true,
+"s": 0.72,
+"sha1": "82a137d40349",
+"t": "الْخَ"
+},
+"993fc7ebd553ea3f": {
+"ok": false,
+"redo": "make it clearer , al laa",
+"s": 0.65,
+"say": "أَلَّ",
+"sha1": "94b63f95f4e3",
+"t": "اللَّ"
+},
+"99637181f41ce8f1": {
+"ok": true,
+"s": 0.72,
+"sha1": "32e10ea321b5",
+"t": "لَيْل"
+},
+"99802f76e8f748bc": {
+"ok": true,
+"s": 0.65,
+"sha1": "ad40e359887f",
+"t": "الْوَ"
+},
+"999e805ce8df43d6": {
+"ok": true,
+"s": 0.7,
+"sha1": "1b00c86aaed0",
+"t": "الْقَ"
+},
+"99f751597bb7018d": {
+"ok": true,
+"s": 0.79,
+"sha1": "6d9b7b02626d",
+"t": "صَحْن"
+},
+"9a24b35c7b1fbdaa": {
+"ok": true,
+"s": 0.5,
+"sha1": "463243099dd7",
+"t": "وِّ"
+},
+"9ad2df3af2fb53ba": {
+"ok": true,
+"s": 1.78,
+"sha1": "f02970973f7f",
+"t": "الْبَطَّةُ تَسْبَحْ"
+},
+"9af3177cd8116686": {
+"ok": true,
+"s": 0.7,
+"sha1": "c847b6292ca9",
+"t": "ذَا"
+},
+"9b11fbe32809c1fd": {
+"ok": true,
+"s": 0.62,
+"sha1": "3d2834bc8ffb",
+"t": "الْعَ"
+},
+"9b21f8d5f241261a": {
+"ok": true,
+"s": 0.7,
+"sha1": "6a5ecee8ee73",
+"t": "ضَنَ"
+},
+"9b257b6f22c66c4f": {
+"ok": true,
+"s": 0.67,
+"sha1": "e133a576ac93",
+"t": "قَلْعَة"
+},
+"9b7c2414e94b1a1c": {
+"ok": true,
+"s": 0.62,
+"sha1": "669adf82f80d",
+"t": "صُّ"
+},
+"9bd04e9e6f802a4c": {
+"ok": true,
+"s": 0.96,
+"sha1": "a96ee9d05056",
+"t": "مِسْطَرَة"
+},
+"9bd3aa52258ec9e0": {
+"ok": true,
+"s": 0.48,
+"sha1": "fdabcd3b2ef9",
+"t": "أَبِي"
+},
+"9ca5748bff1c76a7": {
+"ok": true,
+"s": 0.84,
+"sha1": "038167e3f726",
+"t": "بَيْت"
+},
+"9cdaa0a3966e0dac": {
+"ok": true,
+"s": 1.08,
+"sha1": "dba596d2126f",
+"t": "وَيْ"
+},
+"9d4adfac14876bd3": {
+"ok": true,
+"s": 0.65,
+"sha1": "8c4d227c2ea9",
+"t": "هَيْ"
+},
+"9d5fa661b740c769": {
+"ok": true,
+"s": 0.7,
+"sha1": "2266e00d923d",
+"t": "ظَبْي"
+},
+"9d7b03495a56885d": {
+"ok": true,
+"s": 0.67,
+"sha1": "25586df6ada2",
+"t": "لِي"
+},
+"9dbbb178e1ca77a7": {
+"ok": true,
+"s": 1.22,
+"sha1": "e81c4e8f7bf4",
+"t": "الْخَرُوفُ"
+},
+"9e38cc28462fa010": {
+"ok": true,
+"s": 1.18,
+"sha1": "6ad332667f67",
+"t": "وَأَضَاءَ"
+},
+"9e54dea4dec08975": {
+"ok": true,
+"s": 1.44,
+"sha1": "ccec15d03117",
+"t": "هَذِهِ سَلْمَى"
+},
+"9e593a21b120854f": {
+"ok": true,
+"s": 0.96,
+"sha1": "d00964513801",
+"t": "قِطَّةً"
+},
+"9ec1d33ed2f91338": {
+"ok": true,
+"s": 1.22,
+"sha1": "b1516c5adb54",
+"t": "مِبْلَغ"
+},
+"9f593bb4ac207d70": {
+"ok": true,
+"s": 0.91,
+"sha1": "cd505abef394",
+"t": "قِطَّةٌ"
+},
+"9f926abfdbc14ce7": {
+"ok": true,
+"s": 0.74,
+"sha1": "effe51bdc00c",
+"t": "شَوْكَة"
+},
+"9f94f42fd573a884": {
+"ok": true,
+"s": 2.66,
+"sha1": "c2a152e6aba7",
+"t": "أَحْمَدُ يَلْعَبُ فِي الْحَدِيقَةِ"
+},
+"a003216b97daeb40": {
+"ok": true,
+"s": 0.89,
+"sha1": "619a53f93aa0",
+"t": "رَأَتْ"
+},
+"a00dd28eca265c56": {
+"ok": true,
+"s": 1.58,
+"sha1": "6c54a99a254a",
+"t": "أُحِبُّ الْمَدْرَسَةَ"
+},
+"a02c9089aff910fb": {
+"ok": true,
+"s": 0.6,
+"sha1": "ef0c9bb96c9e",
+"t": "بًا"
+},
+"a0650fa6eb449459": {
+"ok": true,
+"s": 0.58,
+"sha1": "4d35c8299828",
+"t": "صَيْ"
+},
+"a1191518c852c76f": {
+"ok": true,
+"s": 0.77,
+"sha1": "8184fd72ec55",
+"t": "اسْمِي"
+},
+"a13ccd4acfcce448": {
+"ok": true,
+"s": 2.42,
+"sha1": "9e6aa0e27d5f",
+"t": "صَعِدَ الشَّجَرَةَ الْعَالِيَةَ"
+},
+"a1b9719233075c3b": {
+"ok": true,
+"s": 0.94,
+"sha1": "491d4377b71c",
+"t": "فَضَاء"
+},
+"a1e5206163703c0b": {
+"ok": true,
+"s": 4.03,
+"sha1": "45898f4d5245",
+"t": "ضَحِكَتِ الْقِطَّةُ وَقَالَتْ: يَوْمٌ جَمِيلٌ"
+},
+"a26284fb2f3ceb55": {
+"ok": true,
+"s": 0.53,
+"sha1": "1bfd2f62270b",
+"t": "وُّ"
+},
+"a27335dddd425471": {
+"ok": true,
+"s": 1.51,
+"sha1": "7f41e28d1caf",
+"t": "هَذِهِ سَمَكَةْ"
+},
+"a295fcb6398a9c5a": {
+"ok": true,
+"s": 0.79,
+"sha1": "36ab2ca9b7fe",
+"t": "هاء"
+},
+"a34d13fbe06783c3": {
+"ok": true,
+"s": 0.43,
+"sha1": "4a67eeae2506",
+"t": "طَّ"
+},
+"a353145c0af01f89": {
+"ok": true,
+"s": 0.84,
+"sha1": "99dee89958d9",
+"t": "سَرِير"
+},
+"a3abb0bd6a7d0d2a": {
+"ok": true,
+"s": 0.82,
+"sha1": "3416677f630d",
+"t": "يَنْ"
+},
+"a4099dc763c34e0f": {
+"ok": true,
+"s": 0.62,
+"sha1": "43d7d12803bb",
+"t": "يِي"
+},
+"a415391f3311b767": {
+"ok": true,
+"s": 0.65,
+"sha1": "76f8a44efd0e",
+"t": "فِّ"
+},
+"a43ec522127c345b": {
+"ok": true,
+"s": 1.08,
+"sha1": "8e0ff07ee707",
+"t": "الْقِطَّةُ"
+},
+"a5002e75ad0e7376": {
+"ok": true,
+"s": 0.7,
+"sha1": "2d986cb1535a",
+"t": "أُمّ"
+},
+"a508a82535d5622f": {
+"ok": true,
+"s": 0.96,
+"sha1": "f3782bdbc1c7",
+"t": "بَيْتًا"
+},
+"a53eb2ec4d14ca3b": {
+"ok": false,
+"redo": "tana , not tan",
+"s": 0.65,
+"sha1": "6504067d55a7",
+"t": "طَنَ"
+},
+"a53ec6b5137c35ee": {
+"ok": true,
+"s": 1.13,
+"sha1": "cf5c01155a18",
+"t": "الْقِطَّةَ"
+},
+"a59b4b90e468513c": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.58,
+"say": "هَنْ",
+"sha1": "3b12236f9927",
+"t": "هًا"
+},
+"a61ba186907b4b73": {
+"ok": true,
+"s": 1.08,
+"sha1": "264c60d4ad35",
+"t": "هُدُوء"
+},
+"a65e7dde77394f44": {
+"ok": true,
+"s": 0.5,
+"sha1": "b9524e002ed2",
+"t": "وَّ"
+},
+"a68c30a9f565e0e1": {
+"ok": true,
+"s": 0.82,
+"sha1": "856652bdab07",
+"t": "زَيْت"
+},
+"a6c082866ee68460": {
+"ok": true,
+"s": 0.48,
+"sha1": "6334a3f37080",
+"t": "خِّ"
+},
+"a72e7b6b775a29be": {
+"ok": true,
+"s": 1.06,
+"sha1": "17ef14a50ff3",
+"t": "مِزْمَار"
+},
+"a7490cdee869cef2": {
+"ok": true,
+"s": 0.26,
+"sha1": "4694b1c46ddb",
+"t": "طُّ"
+},
+"a75120e1f9cfed59": {
+"ok": true,
+"s": 0.77,
+"sha1": "86e595325a9b",
+"t": "لَوْن"
+},
+"a7852ab538c24750": {
+"ok": false,
+"redo": "draw the ta marboota as a letter also ",
+"s": 1.42,
+"sha1": "9913186f6ab7",
+"t": "تاء مربوطة"
+},
+"a7abb7095e7cfa46": {
+"ok": false,
+"redo": "should be more like yana",
+"s": 0.67,
+"sha1": "71876f0d7794",
+"t": "يَنَ"
+},
+"a7eb9778d05deb97": {
+"ok": true,
+"s": 0.86,
+"sha1": "cd35e6ea2a09",
+"t": "رَوْ"
+},
+"a866446219046db4": {
+"ok": true,
+"s": 0.67,
+"sha1": "20a0069b26f7",
+"t": "كَأْس"
+},
+"a8b76298d99c1b4e": {
+"ok": true,
+"s": 0.48,
+"sha1": "0b1fb94e3fcb",
+"t": "هِي"
+},
+"a90f0602d067e5cb": {
+"ok": true,
+"s": 0.89,
+"sha1": "e8708b4ac5b7",
+"t": "مِقَصّ"
+},
+"a915daf668fcf169": {
+"ok": true,
+"s": 0.55,
+"sha1": "adcd7cf26e7e",
+"t": "طَوْ"
+},
+"a91aa204cab3ff9b": {
+"ok": true,
+"s": 0.58,
+"sha1": "97c615ce2977",
+"t": "حَوْ"
+},
+"a973d180482c88e7": {
+"ok": true,
+"s": 1.06,
+"sha1": "2673cd4b8b2b",
+"t": "مَنْزِلٌ"
+},
+"a98a4328294a82a8": {
+"ok": true,
+"s": 0.77,
+"sha1": "23dee6ab7679",
+"t": "واو"
+},
+"aa035f81a0ff7946": {
+"ok": true,
+"s": 1.03,
+"sha1": "dc7a6457eaee",
+"t": "السَّمَاءَ"
+},
+"aa32dcdc03677dd2": {
+"ok": true,
+"s": 0.96,
+"sha1": "6368bfa5308c",
+"t": "رَأْس"
+},
+"aa989ff0322ca05d": {
+"ok": true,
+"s": 1.01,
+"sha1": "bd3481e6368c",
+"t": "جَزَرَةً"
+},
+"aac7fc3d516d17b1": {
+"ok": true,
+"s": 0.74,
+"sha1": "0e6b05cc955f",
+"t": "سَرْو"
+},
+"aac9b179e11c0ebe": {
+"ok": false,
+"s": 1.54,
+"say": "الْمَاءُ بَارِدْ",
+"sha1": "de59ab45f9df",
+"t": "الْمَاءُ بَارِدٌ"
+},
+"ab6ce488d0947dbb": {
+"ok": false,
+"redo": "draw the hamza",
+"s": 0.72,
+"sha1": "6337d4456544",
+"t": "همزة"
+},
+"ab94efd4da3ef182": {
+"ok": true,
+"s": 1.39,
+"sha1": "282ddb740c13",
+"t": "صَغِيرَةٌ"
+},
+"ac90c9392157d7e7": {
+"ok": true,
+"s": 0.62,
+"sha1": "50346b0122dd",
+"t": "هُو"
+},
+"accfba41501de0ef": {
+"ok": true,
+"s": 1.44,
+"sha1": "210d95a09d3b",
+"t": "مِنْطَادٌ"
+},
+"acd401bda6018d93": {
+"ok": true,
+"s": 0.48,
+"sha1": "7e038d59536d",
+"t": "ياء"
+},
+"ad1af0aaccd4fdad": {
+"ok": true,
+"s": 0.7,
+"sha1": "1de785723cc3",
+"t": "فَنَ"
+},
+"aed21b1997880710": {
+"ok": true,
+"s": 0.84,
+"sha1": "7ac25c63822d",
+"t": "أَقْرَأُ"
+},
+"aed77d5b36ab4d2f": {
+"ok": false,
+"redo": "shaa",
+"s": 0.65,
+"say": "أَشَّ",
+"sha1": "19de679b66f1",
+"t": "الشَّ"
+},
+"aef8e8b8201dbcc2": {
+"ok": false,
+"s": 1.58,
+"say": "الْقَمَرُ جَمِيلْ",
+"sha1": "089a6295fcde",
+"t": "الْقَمَرُ جَمِيلٌ"
+},
+"af0e4782537d6f2f": {
+"ok": true,
+"s": 0.67,
+"sha1": "dfbae645da1e",
+"t": "مَاء"
+},
+"af335dd3c73409a3": {
+"ok": true,
+"s": 0.79,
+"sha1": "881e5398c0fd",
+"t": "بَحْر"
+},
+"af4b4cc1d863c455": {
+"ok": true,
+"s": 0.58,
+"sha1": "e2921b62eddf",
+"t": "قَوِي"
+},
+"af63602113261466": {
+"ok": true,
+"s": 0.7,
+"sha1": "6120c3261344",
+"t": "غَيْ"
+},
+"afba95235718d022": {
+"ok": true,
+"s": 0.82,
+"sha1": "37411d03bdb8",
+"t": "قِنَاع"
+},
+"b0491b09ef69d9f7": {
+"ok": true,
+"s": 0.38,
+"sha1": "7a7c84262391",
+"t": "طُو"
+},
+"b09b9d6ae41a3792": {
+"ok": true,
+"s": 0.72,
+"sha1": "618c3e8b3b68",
+"t": "بَطَّةْ"
+},
+"b0ae2a256e2d226d": {
+"ok": true,
+"s": 0.7,
+"sha1": "9754845af715",
+"t": "الزَّ"
+},
+"b11af6f6d8d51091": {
+"ok": true,
+"s": 0.65,
+"sha1": "fd4cb3baf59f",
+"t": "فَنْ"
+},
+"b1331692b7d38f30": {
+"ok": true,
+"s": 1.25,
+"sha1": "396b72a227b7",
+"t": "الشَّجَرَةُ"
+},
+"b18dc0c33d1cc1b3": {
+"ok": true,
+"s": 0.86,
+"sha1": "22f7e817d835",
+"t": "نَمِر"
+},
+"b197330dd21d64b1": {
+"ok": true,
+"s": 0.38,
+"sha1": "9951c9907b37",
+"t": "عَّ"
+},
+"b20bb71acf921654": {
+"ok": true,
+"s": 0.79,
+"sha1": "1f489df52004",
+"t": "ذَهَب"
+},
+"b2331825b6d38d9d": {
+"ok": true,
+"s": 1.1,
+"sha1": "d834d49a17c7",
+"t": "الشَّجَرَةَ"
+},
+"b26c204048b90afa": {
+"ok": true,
+"s": 0.89,
+"sha1": "c25e53c75bbc",
+"t": "مَسْجِد"
+},
+"b306c516a155e089": {
+"ok": true,
+"s": 0.77,
+"sha1": "836bbfb20001",
+"t": "مَيْ"
+},
+"b3223d0d278b7a59": {
+"ok": true,
+"s": 0.53,
+"sha1": "26f48a9d2aeb",
+"t": "ثِّ"
+},
+"b36bfa85b027df08": {
+"ok": false,
+"s": 0.82,
+"sha1": "4764d3d7cf28",
+"t": "رِيح"
+},
+"b3b773e9ee9c3c5d": {
+"ok": true,
+"s": 0.6,
+"sha1": "f57c5564a998",
+"t": "هِّ"
+},
+"b3c2cc1aa46664dd": {
+"ok": true,
+"s": 0.74,
+"sha1": "c070e23d4a4b",
+"t": "رَنَ"
+},
+"b3d2acd18db6eb1e": {
+"ok": false,
+"redo": "zana , not zan",
+"s": 0.82,
+"sha1": "247a55ec5311",
+"t": "زَنَ"
+},
+"b3e953bf7bdbbb7f": {
+"ok": true,
+"s": 0.34,
+"sha1": "1556bafbab4d",
+"t": "كَّ"
+},
+"b46a4896c7400b34": {
+"ok": true,
+"s": 0.82,
+"sha1": "4c09e244c5b1",
+"t": "نَخْلَة"
+},
+"b4723aaa97b17551": {
+"ok": true,
+"s": 1.15,
+"sha1": "331c7455b085",
+"t": "هَذِهِ بَطَّةْ"
+},
+"b5633600fa5dab18": {
+"ok": true,
+"s": 0.91,
+"sha1": "53c3041e63a1",
+"t": "تُعْطِي"
+},
+"b5819d3ba592652f": {
+"ok": true,
+"s": 1.03,
+"sha1": "4f57c70f41ea",
+"t": "التُّفَّاحُ"
+},
+"b5845a330fbd2e7e": {
+"ok": true,
+"s": 1.01,
+"sha1": "42c8fafc3182",
+"t": "لَعِبْتُ"
+},
+"b58e98cd645c4ec9": {
+"ok": true,
+"s": 0.46,
+"sha1": "f65ae7e7f3ca",
+"t": "هَا"
+},
+"b66176a1c45f3a4c": {
+"ok": false,
+"s": 0.77,
+"sha1": "bd1623bcda58",
+"t": "زِرّ"
+},
+"b6d512d2e7a566ae": {
+"ok": true,
+"s": 0.55,
+"sha1": "a78833386d59",
+"t": "زُو"
+},
+"b7271702ac4b9907": {
+"ok": true,
+"s": 1.03,
+"sha1": "32dfdaff1a27",
+"t": "حَدِيث"
+},
+"b7322aa878854239": {
+"ok": true,
+"s": 1.44,
+"sha1": "b4bff50904ad",
+"t": "دَجَاجَة"
+},
+"b73790f97b2d56a7": {
+"ok": true,
+"s": 1.03,
+"sha1": "f3b9acc8075b",
+"t": "خاء"
+},
+"b7b7de647c5dc346": {
+"ok": true,
+"s": 2.83,
+"sha1": "8fe2e71e538a",
+"t": "فِي اللَّيْلِ رَأَى الْأَرْنَبُ الْقَمَرَ"
+},
+"b7bbbcb5475fe580": {
+"ok": true,
+"s": 1.18,
+"sha1": "9a3738dc5f6d",
+"t": "مِصْبَاح"
+},
+"b7ca5c7971ac31ae": {
+"ok": true,
+"s": 0.65,
+"sha1": "e5d155eff8ed",
+"t": "زَيْ"
+},
+"b8129b9682ad31d6": {
+"ok": true,
+"s": 0.72,
+"sha1": "de35c337bdfd",
+"t": "رًا"
+},
+"b93ed2686914f64f": {
+"ok": true,
+"s": 0.62,
+"sha1": "fd8fe929f51a",
+"t": "طَنْ"
+},
+"b98321ffe5ac7b97": {
+"ok": true,
+"s": 0.67,
+"sha1": "86d2c93f0f3e",
+"t": "رَمْل"
+},
+"ba3779b816051968": {
+"ok": true,
+"s": 0.84,
+"sha1": "9dcca861d10c",
+"t": "لُعْبَة"
+},
+"ba430aaa52c1d6bf": {
+"ok": true,
+"s": 1.2,
+"sha1": "d89a907386fb",
+"t": "هَاتِف"
+},
+"ba98553e2f172c52": {
+"ok": true,
+"s": 1.1,
+"sha1": "571384b13472",
+"t": "الْمَوْزُ"
+},
+"bb0bd6b422e7db8e": {
+"ok": true,
+"s": 0.53,
+"sha1": "e1c9a1697bd1",
+"t": "خَّ"
+},
+"bb32688c14c2721a": {
+"ok": true,
+"s": 1.08,
+"sha1": "a8c059a5d825",
+"t": "كِتَابٍ"
+},
+"bb603e82afd66779": {
+"ok": true,
+"s": 0.94,
+"sha1": "9b4383fc7363",
+"t": "كَنْزٌ"
+},
+"bc326a1f13c27087": {
+"ok": true,
+"s": 1.03,
+"sha1": "8f40434a55e0",
+"t": "كِتَابٌ"
+},
+"bca19dd1def0d7f9": {
+"ok": true,
+"s": 0.74,
+"sha1": "0f26103d1348",
+"t": "الضَّ"
+},
+"bcf8fec2021d8d88": {
+"ok": true,
+"s": 1.9,
+"sha1": "6863026b6cec",
+"t": "الْقَمَرُ جَمِيلْ"
+},
+"bd15607a4a11db9c": {
+"ok": true,
+"s": 0.74,
+"sha1": "e6237357f385",
+"t": "فِي"
+},
+"bd62687768088bc8": {
+"ok": true,
+"s": 1.56,
+"sha1": "b991cc8e48d8",
+"t": "الْكَلْبُ يَرْكُضْ"
+},
+"bd9cb2d67e60e0b8": {
+"ok": true,
+"s": 1.03,
+"sha1": "92cb71424df9",
+"t": "وَرَق"
+},
+"bdc0a6bb77e6928b": {
+"ok": true,
+"s": 0.53,
+"sha1": "02132f0d4a57",
+"t": "خِي"
+},
+"bdc43e58ae19c9ff": {
+"ok": true,
+"s": 0.62,
+"sha1": "9a3fe6bcb30b",
+"t": "سَنَ"
+},
+"bddad497175a477f": {
+"ok": true,
+"s": 0.79,
+"sha1": "1544cbb99a1b",
+"t": "عَضَلَة"
+},
+"bde087a801d97735": {
+"ok": true,
+"s": 1.01,
+"sha1": "17c55a902568",
+"t": "نَزِيه"
+},
+"be1914e88e4bb9fc": {
+"ok": true,
+"s": 1.1,
+"sha1": "d59a683c1a4c",
+"t": "السَّمَكَةُ"
+},
+"bef849375fe3035b": {
+"ok": true,
+"s": 0.58,
+"sha1": "491340dab933",
+"t": "الظَّ"
+},
+"bf0ab8bd20b91182": {
+"ok": true,
+"s": 1.27,
+"sha1": "147d306148d7",
+"t": "هَذَا قَمَرْ"
+},
+"bf19167b8d4bb869": {
+"ok": true,
+"s": 0.98,
+"sha1": "0ea73d84cfd6",
+"t": "السَّمَكَةَ"
+},
+"bf76557cb38e2886": {
+"ok": true,
+"s": 0.7,
+"sha1": "48a7451eb675",
+"t": "ضَّ"
+},
+"bfd2bfb589b6e4d2": {
+"ok": false,
+"redo": "zoon , should be zan",
+"s": 0.77,
+"sha1": "103839ecc7f4",
+"t": "زَنْ"
+},
+"bfe3806b3c8f4e83": {
+"ok": true,
+"s": 0.65,
+"sha1": "1f4f7b175367",
+"t": "قَرَأ"
+},
+"c0e9ffeb825ecf50": {
+"ok": true,
+"s": 2.42,
+"sha1": "812b8123628f",
+"t": "الْقِطَّةُ تُحِبُّ السَّمَكَ"
+},
+"c12abe68d8b32207": {
+"ok": true,
+"s": 0.72,
+"sha1": "02681e3c3b7c",
+"t": "فَوْ"
+},
+"c137165a1625096a": {
+"ok": true,
+"s": 3.48,
+"sha1": "dca50d2f8d91",
+"t": "أَكَلَ الْعَسَلَ وَقَالَ: مَا أَحْلَاهُ"
+},
+"c302cce33be146a1": {
+"ok": true,
+"s": 2.83,
+"sha1": "5b03f99b01d6",
+"t": "حَاوَلَ مَرَّةً وَمَرَّتَيْنِ"
+},
+"c390ed6e3a57ff42": {
+"ok": true,
+"s": 0.41,
+"sha1": "e37d9ae94177",
+"t": "هُّ"
+},
+"c433347ba4d37147": {
+"ok": true,
+"s": 1.27,
+"sha1": "dd57ddf060e4",
+"t": "الشَّجَرَةِ"
+},
+"c5fa6bbdd10a056d": {
+"ok": true,
+"s": 0.58,
+"sha1": "1cf10a88ae6c",
+"t": "أَنَا"
+},
+"c60958e018cb20a5": {
+"ok": true,
+"s": 2.59,
+"sha1": "2bfab0b4554e",
+"t": "الدُّبُّ يُحِبُّ الْعَسَلَ"
+},
+"c62d488222974460": {
+"ok": true,
+"s": 0.41,
+"sha1": "40b760b9bd75",
+"t": "قَا"
+},
+"c71603e3eb314153": {
+"ok": true,
+"s": 0.77,
+"sha1": "fbb2caeda748",
+"t": "نَسْر"
+},
+"c723bcd466985874": {
+"ok": false,
+"redo": "la at the end so strong",
+"s": 0.96,
+"sha1": "f337084b3f40",
+"t": "ذال"
+},
+"c72bcab88b559b76": {
+"ok": true,
+"s": 1.2,
+"sha1": "e6ab2e4263f9",
+"t": "النَّحْلَةُ"
+},
+"c81c1e08734beaee": {
+"ok": true,
+"s": 0.82,
+"sha1": "e757caf3c7f2",
+"t": "وَطَن"
+},
+"c8240d931d97965d": {
+"ok": true,
+"s": 0.79,
+"sha1": "6cc419926dec",
+"t": "ظاء"
+},
+"c824846d1185292b": {
+"ok": true,
+"s": 1.08,
+"sha1": "9121a69ff077",
+"t": "السَّيَّارَةُ"
+},
+"c858d729852c995b": {
+"ok": true,
+"s": 0.67,
+"sha1": "b62b21de16c4",
+"t": "وًا"
+},
+"c87312dceea0139f": {
+"ok": true,
+"s": 1.18,
+"sha1": "d4f2355b7332",
+"t": "وَأَخَذَ"
+},
+"c88c16269e0ab238": {
+"ok": false,
+"s": 0.84,
+"sha1": "96f63347a402",
+"t": "نَمْل"
+},
+"c88ff1d3105ce942": {
+"ok": true,
+"s": 0.79,
+"sha1": "86b11b2e74ac",
+"t": "غَابَة"
+},
+"c893c989e1321934": {
+"ok": true,
+"s": 0.86,
+"sha1": "315d4e7e8b65",
+"t": "قَارِب"
+},
+"c8e7f9961f96d28c": {
+"ok": true,
+"s": 0.62,
+"sha1": "c3ce93ed3748",
+"t": "طَبْل"
+},
+"c8ff20cb14daf991": {
+"ok": true,
+"s": 0.7,
+"sha1": "27a0de7b8b47",
+"t": "خًا"
+},
+"c9c4513cb219d04b": {
+"ok": true,
+"s": 0.67,
+"sha1": "a3bd66972e4a",
+"t": "سَنْ"
+},
+"c9dc5622c208d44d": {
+"ok": true,
+"s": 0.53,
+"sha1": "7e5f10d318f3",
+"t": "سَوْ"
+},
+"cab9fd93e1d745bc": {
+"ok": true,
+"s": 0.55,
+"sha1": "10a997d555fe",
+"t": "تَوْ"
+},
+"caf4b9d071091409": {
+"ok": true,
+"s": 1.63,
+"sha1": "f989534de4e1",
+"t": "أَنَا أُحِبُّ أُمِّي"
+},
+"cb1d75bc5613bb6a": {
+"ok": true,
+"s": 2.11,
+"sha1": "01d5f28f4fe2",
+"t": "رَأَتْ وَرْدَةً جَمِيلَةً"
+},
+"cb50e288cb32ef02": {
+"ok": true,
+"s": 1.15,
+"sha1": "f7f57eb9147e",
+"t": "مَدْرَسَة"
+},
+"cb523f534a5e8732": {
+"ok": true,
+"s": 1.34,
+"sha1": "69f3dc067a02",
+"t": "كِتَابًا"
+},
+"cb5e676296ae9960": {
+"ok": true,
+"s": 2.26,
+"sha1": "0b4c6706a1f7",
+"t": "رَأَيْتُ سَمَكَةً جَمِيلَةً"
+},
+"cba7b369266d655e": {
+"ok": true,
+"s": 0.6,
+"sha1": "3a9051a88ac6",
+"t": "قَيْ"
+},
+"cbb01ffe5fae2be8": {
+"ok": false,
+"redo": "very long ee sound",
+"s": 0.77,
+"sha1": "745e585cbd14",
+"t": "ضِّ"
+},
+"cbb073aff9a00a89": {
+"ok": true,
+"s": 1.01,
+"sha1": "dd62440cafdf",
+"t": "شَمْسًا"
+},
+"cbc7d9c511a8d7cb": {
+"ok": true,
+"s": 0.84,
+"sha1": "39a86890a48b",
+"t": "قاف"
+},
+"ccddb7a64ae76d50": {
+"ok": false,
+"redo": "silent seen , should sound fatha",
+"s": 0.72,
+"say": "أَسَّ",
+"sha1": "e3c8645e7102",
+"t": "السَّ"
+},
+"cd7b74c6f4cc9d34": {
+"ok": true,
+"s": 0.79,
+"sha1": "53b22cda3f2a",
+"t": "خَيْط"
+},
+"ce08ffed100fee8d": {
+"ok": true,
+"s": 0.89,
+"sha1": "5a49ac385265",
+"t": "يُرِيدُ"
+},
+"ce93534be11fbae5": {
+"ok": true,
+"s": 1.01,
+"sha1": "3a6d239eabf3",
+"t": "عُو"
+},
+"ced66a921bafc384": {
+"ok": true,
+"s": 1.1,
+"sha1": "5ac7290c1b13",
+"t": "الْبَحْرَ"
+},
+"cf0731b74060362b": {
+"ok": true,
+"s": 0.6,
+"sha1": "a5cb2113f0b8",
+"t": "طَيْر"
+},
+"cfa629cfea4e0efb": {
+"ok": true,
+"s": 1.03,
+"sha1": "465b2aaa9d9a",
+"t": "عَلَم"
+},
+"cfd53a2dfea58ae3": {
+"ok": false,
+"redo": "long shadda , make it shorter , no need to over stress",
+"s": 0.55,
+"sha1": "bdf1ce1e9bc4",
+"t": "زُّ"
+},
+"cfd66c251aafc1f1": {
+"ok": true,
+"s": 1.2,
+"sha1": "13475dba1a70",
+"t": "الْبَحْرُ"
+},
+"d02c8d3feed2bd17": {
+"ok": true,
+"s": 0.7,
+"sha1": "147309f87b52",
+"t": "طِفْل"
+},
+"d02d5840d896cfe2": {
+"ok": true,
+"s": 0.29,
+"sha1": "c02003317f1d",
+"t": "قَّ"
+},
+"d0caa7b0f7250745": {
+"ok": true,
+"s": 1.03,
+"sha1": "9622da567e92",
+"t": "بُسْتَان"
+},
+"d146344c7b4987c5": {
+"ok": false,
+"s": 0.77,
+"sha1": "2b7a25f89f06",
+"t": "دَار"
+},
+"d1698490eef55760": {
+"ok": true,
+"s": 1.49,
+"sha1": "0c93c39dce41",
+"t": "عَنْكَبُوتٌ"
+},
+"d244084811fadbee": {
+"ok": true,
+"s": 1.06,
+"sha1": "00fdcc7ac5e2",
+"t": "تُفَّاح"
+},
+"d26328deba412058": {
+"ok": true,
+"s": 0.86,
+"sha1": "e41ed835b38e",
+"t": "الثَّ"
+},
+"d29128e7f01393ae": {
+"ok": true,
+"s": 1.63,
+"sha1": "0ce0438b3b23",
+"t": "عِنْدَ سَلْمَى قِطَّةْ"
+},
+"d2b02b0378ae5343": {
+"ok": true,
+"s": 0.7,
+"sha1": "326de7445474",
+"t": "ضِي"
+},
+"d2fff28b59921a44": {
+"ok": true,
+"s": 0.67,
+"sha1": "8fdb2feeda23",
+"t": "بَنَ"
+},
+"d34561df1deac7d7": {
+"ok": true,
+"s": 0.58,
+"sha1": "f4fffbcc1e57",
+"t": "قِي"
+},
+"d3a6301bf64e21df": {
+"ok": true,
+"s": 0.72,
+"sha1": "6a595c16bbc6",
+"t": "عَلَى"
+},
+"d3d4dd592ae8cc8d": {
+"ok": true,
+"s": 0.77,
+"sha1": "f1fd4e36afb7",
+"t": "فَم"
+},
+"d4163e0fec5720e4": {
+"ok": true,
+"s": 1.18,
+"sha1": "85051c466892",
+"t": "وَهَرَبَتْ"
+},
+"d492f3b0a862f855": {
+"ok": true,
+"s": 0.74,
+"sha1": "c94dc304accd",
+"t": "قِطَّة"
+},
+"d54a1c50972cb32f": {
+"ok": true,
+"s": 0.89,
+"sha1": "5fb627534b5f",
+"t": "دِمَاغ"
+},
+"d5935e50da1fafe0": {
+"ok": true,
+"s": 0.55,
+"sha1": "1a43beace3cb",
+"t": "عُّ"
+},
+"d5a8f0f4e69b68e0": {
+"ok": true,
+"s": 0.67,
+"sha1": "f2bc64406ee2",
+"t": "زاي"
+},
+"d5ce1d8219494a8a": {
+"ok": false,
+"redo": "wrong tanween , noon at the end isn't clear",
+"s": 0.67,
+"say": "مَنْ",
+"sha1": "e15494aea311",
+"t": "مًا"
+},
+"d6532852ed0ae704": {
+"ok": true,
+"s": 0.62,
+"sha1": "20ebc08cd901",
+"t": "عِي"
+},
+"d676782ed3757468": {
+"ok": true,
+"s": 0.72,
+"sha1": "01ecb0f5e590",
+"t": "عَصَا"
+},
+"d6b390809805c943": {
+"ok": true,
+"s": 1.18,
+"sha1": "12b1d3306f9b",
+"t": "وَقَالَتْ:"
+},
+"d742a7dd026af675": {
+"ok": true,
+"s": 0.91,
+"sha1": "a2d4b24213b5",
+"t": "ذَيْل"
+},
+"d778c4ea5e8e2d38": {
+"ok": true,
+"s": 0.86,
+"sha1": "fc0047e51347",
+"t": "مَوْز"
+},
+"d7808ff1a14eb62d": {
+"ok": true,
+"s": 0.65,
+"sha1": "63bb1aa5b51c",
+"t": "صَّ"
+},
+"d8922c25d0be28d7": {
+"ok": true,
+"s": 0.89,
+"sha1": "f79a347d4ffa",
+"t": "بُرْج"
+},
+"d8d7c3c9ecb3d479": {
+"ok": true,
+"s": 1.99,
+"sha1": "49cf6290da18",
+"t": "مَا أَجْمَلَ السَّمَاءَ"
+},
+"d8e6cf07d36bebc0": {
+"ok": true,
+"s": 1.22,
+"sha1": "8ae95fe1ed9c",
+"t": "الْعَالِيَةَ"
+},
+"da001c4db2f0ef9a": {
+"ok": true,
+"s": 0.62,
+"sha1": "9ca71f85473a",
+"t": "نَيْ"
+},
+"da2713afb5d36f5f": {
+"ok": true,
+"s": 0.79,
+"sha1": "cbbb5f234f72",
+"t": "بَدَأ"
+},
+"daa4172e91e75074": {
+"ok": true,
+"s": 0.67,
+"sha1": "2b2e1ec5b7d2",
+"t": "بَيْضَة"
+},
+"daaeaaf2daca0ba4": {
+"ok": true,
+"s": 0.79,
+"sha1": "b37abc67bc54",
+"t": "بَابْ"
+},
+"db903858553b0cf7": {
+"ok": true,
+"s": 0.7,
+"sha1": "4f2addc053ed",
+"t": "كَيْ"
+},
+"db96b76bee7fb564": {
+"ok": true,
+"s": 0.58,
+"sha1": "d564b5a5eacb",
+"t": "قَوْ"
+},
+"dbb2a420120834d7": {
+"ok": true,
+"s": 1.01,
+"sha1": "8cbf27c1a068",
+"t": "جَمَلٌ"
+},
+"dbdf4b7b2aeb9557": {
+"ok": true,
+"s": 0.79,
+"sha1": "5adbd4d72b59",
+"t": "نَحْلَة"
+},
+"dbf78b38cafc2f78": {
+"ok": true,
+"s": 0.77,
+"sha1": "f6afa33baba6",
+"t": "ذُو"
+},
+"dce3c33271f2399c": {
+"ok": true,
+"s": 0.72,
+"sha1": "d51447b6e68b",
+"t": "فَأْر"
+},
+"dcfb511e77cec36d": {
+"ok": true,
+"s": 0.89,
+"sha1": "3a9cadebbfe0",
+"t": "تِلْمِيذ"
+},
+"dd52bfe49343ed1e": {
+"ok": true,
+"s": 0.7,
+"sha1": "f092c577de9e",
+"t": "ظَا"
+},
+"ddd8cb6ceb404c10": {
+"ok": true,
+"s": 0.89,
+"sha1": "0d9efca7dd96",
+"t": "الصَّقْرُ"
+},
+"df00056f4d920760": {
+"ok": true,
+"s": 0.67,
+"sha1": "dd6a2bc706c2",
+"t": "بَنْ"
+},
+"df3cffcde3511385": {
+"ok": true,
+"s": 0.84,
+"sha1": "bdadc818fd1e",
+"t": "رَقْص"
+},
+"dfcb5445f678bb89": {
+"ok": true,
+"s": 0.72,
+"sha1": "f3a3d5ec78f8",
+"t": "قَمَر"
+},
+"e0d686e811afb3c6": {
+"ok": true,
+"s": 0.96,
+"sha1": "8286ea1ecadf",
+"t": "الْبَحْرِ"
+},
+"e12187286ffac878": {
+"ok": true,
+"s": 0.82,
+"sha1": "263e4307453f",
+"t": "أَحْلَاهُ"
+},
+"e17245ac871b6a19": {
+"ok": true,
+"s": 1.39,
+"sha1": "c2edd6b584e5",
+"t": "الْبَابُ كَبِيرْ"
+},
+"e17b8cb9675a5d8d": {
+"ok": true,
+"s": 0.7,
+"sha1": "df9c32c3e30f",
+"t": "شِي"
+},
+"e1e99c29a5dbfd9d": {
+"ok": true,
+"s": 0.48,
+"sha1": "27a4fb5eae49",
+"t": "كَا"
+},
+"e23e301fd844ebd0": {
+"ok": true,
+"s": 0.79,
+"sha1": "1690abb46288",
+"t": "ظَنْ"
+},
+"e261f72b7c7e32a4": {
+"ok": true,
+"s": 0.82,
+"sha1": "db2bc7fee3d5",
+"t": "جَنْ"
+},
+"e279f51d4a9cb715": {
+"ok": true,
+"s": 0.67,
+"sha1": "3399d7083a16",
+"t": "قَلْب"
+},
+"e2965c536de71bf9": {
+"ok": true,
+"s": 1.99,
+"sha1": "fd289c6837b7",
+"t": "أَكْتُبُ اسْمِي عَلَى الْوَرَقَةِ"
+},
+"e2e3019dd1ae4e4a": {
+"ok": true,
+"s": 0.74,
+"sha1": "6adb1a45522a",
+"t": "تَنْ"
+},
+"e4f79963c1fc214d": {
+"ok": true,
+"s": 0.65,
+"sha1": "18e920c29113",
+"t": "ذُّ"
+},
+"e576e1e44f0e577c": {
+"ok": true,
+"s": 0.62,
+"sha1": "e0a458dc50d6",
+"t": "شُو"
+},
+"e5c2713e3c6f0109": {
+"ok": true,
+"s": 0.72,
+"sha1": "699b9dd6243e",
+"t": "عَنْ"
+},
+"e5c28ef8e1d3a194": {
+"ok": true,
+"s": 0.55,
+"sha1": "3ab14afd3b60",
+"t": "دًا"
+},
+"e6347760a0541941": {
+"ok": true,
+"s": 1.15,
+"sha1": "31e068357cd1",
+"t": "شَمْسٍ"
+},
+"e6aff39af16ab71d": {
+"ok": true,
+"s": 0.86,
+"sha1": "b7e4dcb85844",
+"t": "فِيل"
+},
+"e6e307e9c5ae3b66": {
+"ok": false,
+"redo": "tana",
+"s": 0.38,
+"sha1": "4cbc17044bf2",
+"t": "تَنَ"
+},
+"e6e80d214db05846": {
+"ok": true,
+"s": 0.62,
+"sha1": "21365ca45f91",
+"t": "بَوْ"
+},
+"e6f1a5ce10bf4321": {
+"ok": true,
+"s": 1.27,
+"sha1": "109189ecad16",
+"t": "التِّمْسَاحُ"
+},
+"e70ca61749982ff1": {
+"ok": true,
+"s": 1.39,
+"sha1": "b984d7223fce",
+"t": "الْمَدْرَسَةَ"
+},
+"e73478f3a1541ad4": {
+"ok": true,
+"s": 0.91,
+"sha1": "30ab838465bb",
+"t": "شَمْسٌ"
+},
+"e73e3164b7fc7483": {
+"ok": true,
+"s": 0.62,
+"sha1": "bd0d1237eb42",
+"t": "دَنَ"
+},
+"e767bb535163c48a": {
+"ok": true,
+"s": 0.89,
+"sha1": "2b5d870bf1e7",
+"t": "سَمَاء"
+},
+"e7b717a4b7bf9298": {
+"ok": true,
+"s": 0.96,
+"sha1": "f8bfa1a54ee9",
+"t": "وَلَدًا"
+},
+"e7d3d94a4cb16016": {
+"ok": true,
+"s": 0.6,
+"sha1": "920e1406b275",
+"t": "غُو"
+},
+"e7d4fcd53ee8ec09": {
+"ok": true,
+"s": 0.67,
+"sha1": "f12bb488b20c",
+"t": "فَّ"
+},
+"e80a273770e0533f": {
+"ok": true,
+"s": 0.65,
+"sha1": "3204215702d5",
+"t": "غِي"
+},
+"e82e79c07381087e": {
+"ok": true,
+"s": 0.77,
+"sha1": "662fa75bde90",
+"t": "كَهْف"
+},
+"e8437e65d3206931": {
+"ok": true,
+"s": 0.58,
+"sha1": "dd0d80fc852f",
+"t": "ذِي"
+},
+"e876962ca345f1d3": {
+"ok": true,
+"s": 0.82,
+"sha1": "655deaedb62f",
+"t": "صَوْ"
+},
+"e8902e12d36f1ba5": {
+"ok": true,
+"s": 0.79,
+"sha1": "70bb7a1fb012",
+"t": "صَنْ"
+},
+"e8b56256c3007400": {
+"ok": true,
+"s": 0.94,
+"sha1": "512259f19384",
+"t": "فَرَس"
+},
+"e8f392468a10ebbc": {
+"ok": true,
+"s": 0.62,
+"sha1": "55a228a60c0a",
+"t": "ذَّ"
+},
+"e9335e09c277d34c": {
+"ok": true,
+"s": 0.98,
+"sha1": "d92eb66ac50a",
+"t": "نَحْلٍ"
+},
+"e99a4f400b6a71e7": {
+"ok": true,
+"s": 1.2,
+"sha1": "f84d8845be34",
+"t": "وَرْدَةٌ"
+},
+"e9d977fa9629751d": {
+"ok": true,
+"s": 1.06,
+"sha1": "09a0acf7d610",
+"t": "قُنْفُذٌ"
+},
+"ea1dca7aa3180e14": {
+"ok": true,
+"s": 0.72,
+"sha1": "a339beb7a48d",
+"t": "أَسَد"
+},
+"ea24a4d1d85e83b6": {
+"ok": false,
+"redo": "wrong tha , more like z",
+"s": 0.79,
+"sha1": "c0a3a2754939",
+"t": "ظَوْ"
+},
+"ea52bd67748eff68": {
+"ok": true,
+"s": 0.7,
+"sha1": "9651f2a4c1dc",
+"t": "جَيْ"
+},
+"eacfd09a85c6dc68": {
+"ok": true,
+"s": 0.55,
+"sha1": "c308214024b7",
+"t": "غَا"
+},
+"eb3e37b0a3fc5507": {
+"ok": true,
+"s": 0.74,
+"sha1": "68a2a466c9fa",
+"t": "دَنْ"
+},
+"eb59457848a29e43": {
+"ok": true,
+"s": 0.89,
+"sha1": "0c9fe38048e1",
+"t": "قَفَزَتِ"
+},
+"ebea25b8e6ff1718": {
+"ok": true,
+"s": 0.5,
+"sha1": "c88f742d33be",
+"t": "فُّ"
+},
+"ec45893a14eab9ac": {
+"ok": true,
+"s": 0.31,
+"sha1": "a1fc694e84cf",
+"t": "قِّ"
+},
+"ec651c33aed896a7": {
+"ok": true,
+"s": 1.27,
+"sha1": "6de2f29544af",
+"t": "الْأَرْنَبُ"
+},
+"ec9a53f90a6a7054": {
+"ok": false,
+"redo": "add tanween damma at the end to make the reading right",
+"s": 0.98,
+"sha1": "f7b9b1a07037",
+"t": "وَرْدَةُ"
+},
+"ecaec748d0c9fbe6": {
+"ok": true,
+"s": 0.96,
+"sha1": "7b2a0746de10",
+"t": "بَابٌ"
+},
+"ecbc5cce62c62230": {
+"ok": true,
+"s": 0.77,
+"sha1": "1ba364f443b0",
+"t": "هَرَم"
+},
+"eced48e483d93218": {
+"ok": true,
+"s": 0.55,
+"sha1": "4670d6f8af80",
+"t": "سًا"
+},
+"ed0caf893f982033": {
+"ok": true,
+"s": 1.37,
+"sha1": "9676860e7888",
+"t": "الْمَدْرَسَةِ"
+},
+"ed534c87e60adbff": {
+"ok": false,
+"redo": "give it a weak kasra , e ",
+"s": 0.41,
+"sha1": "ffaeadbaf226",
+"t": "عِّ"
+},
+"ed639ab78319e24b": {
+"ok": true,
+"s": 0.89,
+"sha1": "e0a5a1e6249b",
+"t": "شين"
+},
+"ed87b4d65c9dd12f": {
+"ok": true,
+"s": 0.96,
+"sha1": "c3bbe730b646",
+"t": "فَتَاة"
+},
+"edaec8dbcfc9fa53": {
+"ok": true,
+"s": 1.13,
+"sha1": "ae216a6f665d",
+"t": "بَابٍ"
+},
+"edcc677ae47ff395": {
+"ok": true,
+"s": 0.79,
+"sha1": "5cf672dc96e6",
+"t": "عَيْ"
+},
+"ee620a0f707e1fc0": {
+"ok": true,
+"s": 0.62,
+"sha1": "cbb1beee118d",
+"t": "جَنَ"
+},
+"ee76f00f360e3021": {
+"ok": false,
+"redo": "needs short o vowel. asho",
+"s": 0.5,
+"sha1": "0be5dc6107f1",
+"t": "شُّ"
+},
+"eef786871b6c72d7": {
+"ok": true,
+"s": 0.62,
+"sha1": "98018078b2a7",
+"t": "ثَّ"
+},
+"ef1d599e656d4b29": {
+"ok": true,
+"s": 0.55,
+"sha1": "22e9a3b7d847",
+"t": "مَنَ"
+},
+"ef85b96a807ffac2": {
+"ok": true,
+"s": 0.62,
+"sha1": "cc16c7e32ec6",
+"t": "حًا"
+},
+"efdaf4083b979fa9": {
+"ok": true,
+"s": 0.91,
+"sha1": "0b267235a4a1",
+"t": "فَارِغ"
+},
+"eff9c16d7161dfe9": {
+"ok": true,
+"s": 1.06,
+"sha1": "5be77ead9639",
+"t": "شَمْس"
+},
+"f078af0557a687da": {
+"ok": true,
+"s": 0.98,
+"sha1": "50c4863dfa06",
+"t": "فَتَحَ"
+},
+"f08a56f22d8a6683": {
+"ok": true,
+"s": 0.84,
+"sha1": "6148588b3175",
+"t": "هَوَاء"
+},
+"f09a5a45066a6a08": {
+"ok": true,
+"s": 1.08,
+"sha1": "6f6dab49f8a2",
+"t": "وَرْدَةً"
+},
+"f0c5277d98ee810c": {
+"ok": true,
+"s": 0.82,
+"sha1": "ea31594b0619",
+"t": "هَدِيَّة"
+},
+"f0d3e77533b138bb": {
+"ok": true,
+"s": 0.5,
+"sha1": "8fec2ba9a81e",
+"t": "غُّ"
+},
+"f10a356277e05e44": {
+"ok": true,
+"s": 0.65,
+"sha1": "df4e6e7fb43a",
+"t": "غِّ"
+},
+"f12a997304f7545d": {
+"ok": true,
+"s": 1.06,
+"sha1": "cef962b9ae98",
+"t": "صَغِيرٌ"
+},
+"f1a7be2250bf6ef4": {
+"ok": true,
+"s": 0.94,
+"sha1": "861bb04b626a",
+"t": "ابْتَسَمَ"
+},
+"f1a91cddafd7e325": {
+"ok": true,
+"s": 0.79,
+"sha1": "74d4653e74fa",
+"t": "سَمَكَة"
+},
+"f1b55311454a7a6d": {
+"ok": true,
+"s": 0.89,
+"sha1": "fffe1e9f9c7b",
+"t": "تُحِبُّ"
+},
+"f1c28422206ed4f5": {
+"ok": true,
+"s": 0.7,
+"sha1": "78932c465fae",
+"t": "عَنَ"
+},
+"f2030636eb300903": {
+"ok": false,
+"s": 0.74,
+"sha1": "023af0968346",
+"t": "ظِلّ"
+},
+"f263fd9c1b1d2656": {
+"ok": true,
+"s": 0.89,
+"sha1": "76746ddd334f",
+"t": "لَيْث"
+},
+"f272e8f27e0a9410": {
+"ok": true,
+"s": 0.67,
+"sha1": "77f97dc4ff47",
+"t": "شَّ"
+},
+"f2c4147ab3722692": {
+"ok": true,
+"s": 0.67,
+"sha1": "6d2e8438c7a1",
+"t": "خُبْز"
+},
+"f2dfe4be5dd4908d": {
+"ok": false,
+"s": 1.82,
+"say": "السَّمَكُ فِي الْمَاءْ",
+"sha1": "f5fea0d88532",
+"t": "السَّمَكُ فِي الْمَاءِ"
+},
+"f2f37f6a23687206": {
+"ok": true,
+"s": 0.65,
+"sha1": "1a991f6d9017",
+"t": "ثُّ"
+},
+"f32b07fb57947067": {
+"ok": true,
+"s": 0.82,
+"sha1": "ddd6e36d9dd6",
+"t": "وَرْدِي"
+},
+"f3db5481f344c57d": {
+"ok": true,
+"s": 0.53,
+"sha1": "4263dd743592",
+"t": "مَّ"
+},
+"f3e0b39a795a8cfa": {
+"ok": true,
+"s": 0.82,
+"sha1": "390ee7638071",
+"t": "الْيَدُ"
+},
+"f44dc10965dad74d": {
+"ok": true,
+"s": 0.7,
+"sha1": "19dc666d2ba9",
+"t": "تَمْر"
+},
+"f4cfe0587bc6ccaa": {
+"ok": true,
+"s": 0.65,
+"sha1": "39de6ea35994",
+"t": "غَّ"
+},
+"f4ea33e3ddff08ed": {
+"ok": true,
+"s": 0.67,
+"sha1": "23e35e37de21",
+"t": "فُو"
+},
+"f5b5dc35e1c6d5a1": {
+"ok": true,
+"s": 0.6,
+"sha1": "764202ef384a",
+"t": "دَا"
+},
+"f63e4f9bc444cc54": {
+"ok": false,
+"redo": "has shadda sound , tha's not there ",
+"s": 0.74,
+"sha1": "b60a9ff84f85",
+"t": "ظَنَ"
+},
+"f65374d2de0af134": {
+"ok": false,
+"s": 0.94,
+"sha1": "d5328c153846",
+"t": "رَكِّبْ"
+},
+"f67badc8725a6ede": {
+"ok": false,
+"redo": "needs a little e sound",
+"s": 0.46,
+"sha1": "0bb2c69e50a9",
+"t": "شِّ"
+},
+"f6880c1fcf7205aa": {
+"ok": true,
+"s": 2.83,
+"sha1": "313739b44809",
+"t": "سَلْمَى تُعْطِي الْقِطَّةَ اللَّبَنَ"
+},
+"f6f8c95c13b48a27": {
+"ok": true,
+"s": 0.72,
+"sha1": "d1b9486b46a3",
+"t": "سُكَّر"
+},
+"f79ca68917dba28d": {
+"ok": true,
+"s": 0.79,
+"sha1": "6299849163f9",
+"t": "خَيْمَة"
+},
+"f7d763009df40368": {
+"ok": true,
+"s": 1.3,
+"sha1": "b3f9474a6f41",
+"t": "وَسَعِيدٌ"
+},
+"f7dd9964fb59f4ac": {
+"ok": true,
+"s": 0.53,
+"sha1": "71edc43477a1",
+"t": "مُّ"
+},
+"f85af4559df4155e": {
+"ok": true,
+"s": 2.09,
+"sha1": "b35fed165c93",
+"t": "رَأَتْ سَمَكَةً فِي الْمَاءِ"
+},
+"f87afd8c9a9d986a": {
+"ok": true,
+"s": 0.79,
+"sha1": "f39d9aa78df4",
+"t": "وَرْدَة"
+},
+"f89b64311ba929a5": {
+"ok": true,
+"s": 0.79,
+"sha1": "a6d03010f117",
+"t": "أَبُوهُ"
+},
+"f8a4b9727f6fd910": {
+"ok": true,
+"s": 0.82,
+"sha1": "8f090c9d896e",
+"t": "صَوْت"
+},
+"f8bdfbc0867d4866": {
+"ok": true,
+"s": 0.74,
+"sha1": "497820605f47",
+"t": "دِي"
+},
+"f9847c7534ca567f": {
+"ok": true,
+"s": 0.82,
+"sha1": "92e491521253",
+"t": "رَجُل"
+},
+"f9c393d151a4bbde": {
+"ok": true,
+"s": 0.89,
+"sha1": "71f3f88853ca",
+"t": "تَسْبَحْ"
+},
+"f9c6f1397ef2baa8": {
+"ok": true,
+"s": 0.89,
+"sha1": "21f40b2801d9",
+"t": "أُمِّي"
+},
+"fa244bca675f302e": {
+"ok": true,
+"s": 2.18,
+"sha1": "8f0ea4d07638",
+"t": "قِطَّةٌ، قِطَّتِي"
+},
+"fa5d099ff9e7165f": {
+"ok": true,
+"s": 1.13,
+"sha1": "6c0b38113019",
+"t": "اللَّيْلِ"
+},
+"fa726c007dea51ef": {
+"ok": true,
+"s": 0.72,
+"sha1": "798feef71ba1",
+"t": "ثَيْ"
+},
+"faa30c4aa8086e25": {
+"ok": false,
+"s": 1.15,
+"say": "هَذَا كَلْبْ",
+"sha1": "037cdff5e930",
+"t": "هَذَا كَلْبٌ"
+},
+"fb05679c595d8a03": {
+"ok": false,
+"redo": "meow , should be fatha , maw",
+"s": 0.77,
+"sha1": "e0f3dbed46a9",
+"t": "مَوْ"
+},
+"fb1d6c82496d1f15": {
+"ok": true,
+"s": 0.72,
+"sha1": "c70e6edd2f9b",
+"t": "مَنْ"
+},
+"fb2caae8c5f151fa": {
+"ok": true,
+"s": 0.53,
+"sha1": "9abf1afe33bd",
+"t": "جَا"
+},
+"fb7ac159ab922957": {
+"ok": true,
+"s": 0.72,
+"sha1": "d1d5a05197e5",
+"t": "ضُّ"
+},
+"fb7fee14967895ce": {
+"ok": true,
+"s": 0.79,
+"sha1": "991df9628bbd",
+"t": "بُنْدُق"
+},
+"fba2e07e60297d2e": {
+"ok": true,
+"s": 0.67,
+"sha1": "ed3066c3c3f5",
+"t": "عًا"
+},
+"fbf38d952a687d0b": {
+"ok": true,
+"s": 0.72,
+"sha1": "10bdf4882b57",
+"t": "ثُو"
+},
+"fc0a07ba9cd953d0": {
+"ok": true,
+"s": 1.01,
+"sha1": "8d4bf511b9a5",
+"t": "الشَّمْسُ"
+},
+"fc26104de995645a": {
+"ok": false,
+"redo": "tha sounds like z ",
+"s": 1.06,
+"sha1": "0afd45eba174",
+"t": "لَذِيذ"
+},
+"fc34cf1dc728b66a": {
+"ok": true,
+"s": 0.86,
+"sha1": "7bb2f1ec2d8f",
+"t": "سَمَكَةْ"
+},
+"fc904d8ecf6f1559": {
+"ok": true,
+"s": 0.7,
+"sha1": "c54a01a2256c",
+"t": "صَنَ"
+},
+"fcb825d1eec2dcaf": {
+"ok": true,
+"s": 0.67,
+"sha1": "5a39d0a9c758",
+"t": "دُو"
+},
+"fcd89bea4911cb69": {
+"ok": true,
+"s": 0.84,
+"sha1": "53ec4aa5caf6",
+"t": "قَلَمٌ"
+},
+"fcf79c91a56bb915": {
+"ok": true,
+"s": 0.82,
+"sha1": "6a74783a428d",
+"t": "ثَا"
+},
+"fd0a094d9bd9523d": {
+"ok": true,
+"s": 0.89,
+"sha1": "f86b3149841c",
+"t": "الشَّمْسَ"
+},
+"fd34d0b0b8289ecd": {
+"ok": true,
+"s": 1.3,
+"sha1": "3bebf320b2ec",
+"t": "سَمَكَةٍ"
+},
+"fd439f74ce206152": {
+"ok": true,
+"s": 0.79,
+"sha1": "b1ff7de3d53a",
+"t": "ذِّ"
+},
+"fd904ef23c2265b4": {
+"ok": true,
+"s": 0.84,
+"sha1": "9c3d942b61c8",
+"t": "نَحْو"
+},
+"fdd5a7e50702f0ea": {
+"ok": false,
+"redo": "should have a second na sound , nana",
+"s": 0.7,
+"sha1": "2d9d4e6ca8af",
+"t": "نَنَ"
+},
+"fdd89d7d4a11ccfc": {
+"ok": true,
+"s": 0.91,
+"sha1": "875be2f97da5",
+"t": "قَلَمٍ"
+},
+"fe0f373ac3449258": {
+"ok": true,
+"s": 0.94,
+"sha1": "e8bae831b64f",
+"t": "ضَوْء"
+},
+"fe34d243b928a060": {
+"ok": true,
+"s": 1.32,
+"sha1": "44f7868d4345",
+"t": "سَمَكَةٌ"
+},
+"fe6b53ba6a81f646": {
+"ok": true,
+"s": 1.78,
+"sha1": "33439cfd117b",
+"t": "السَّمَكَةُ فِي الْبَحْرِ"
+},
+"ff16adbe627102ca": {
+"ok": true,
+"s": 1.37,
+"sha1": "debc1420aca4",
+"t": "مِنْشَارٌ"
+},
+"ff20dde85e60ec0f": {
+"ok": true,
+"s": 0.96,
+"sha1": "f19362d3cf51",
+"t": "بُخَار"
+},
+"ff264bcefeda5932": {
+"ok": false,
+"s": 1.73,
+"say": "الطَّائِرُ فِي السَّمَاءْ",
+"sha1": "494dba37e133",
+"t": "الطَّائِرُ فِي السَّمَاءِ"
+},
+"ff75eb4f6e84b71c": {
+"ok": true,
+"s": 0.84,
+"sha1": "956cf4d7bd1e",
+"t": "أَكْتُبُ"
+},
+"ff8f0d4bf25b9b53": {
+"ok": false,
+"redo": "very short not clear",
+"s": 0.34,
+"sha1": "1d471a679663",
+"t": "هَّ"
+}
+},
+"rate": 1.0,
+"voice": "Kore"
+}

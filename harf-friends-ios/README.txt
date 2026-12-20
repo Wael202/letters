@@ -18,8 +18,8 @@ STEPS
      npx @capacitor/assets generate --ios --iconBackgroundColor '#fff4dc'
    (or drag the 1024 icon into ios/App/App/Assets.xcassets/AppIcon in Xcode)
 4. Open ios/App/App/Info.plist and add these keys (the voice features need them):
-     NSMicrophoneUsageDescription   = "To record your child's voice reading."
-     NSSpeechRecognitionUsageDescription = "To check pronunciation."
+     (none for the first release: the app does not use the microphone or speech recognition;
+      add NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription only when MIC_ON returns)
    Also set the display name and keep "Requires full screen" optional.
 5. npx cap sync ios
    npx cap open ios
@@ -41,7 +41,7 @@ UPDATING AFTER CHANGES
 
 KNOWN LIMITS OF THE WRAPPED APP
 - Arabic speech OUTPUT (the voice that reads words) works.
-- Recording your own voice works once the microphone key above is set.
+- Recording and the pronunciation check are off in the first release (REC_ON and MIC_ON are false).
 - The "pronunciation check" uses the browser SpeechRecognition API, which iOS
   does not provide inside a WebView. The app then skips that step (it never
   blocks a child). A native speech plugin (@capacitor-community/speech-recognition)
