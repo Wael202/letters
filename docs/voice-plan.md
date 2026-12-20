@@ -24,6 +24,10 @@ the device has (Majed, Mariam, or none).
 ## Status and open points
 
 - Built: the pipeline, playback, cache and checks V01 to V03. All 1,166 files made with voice Kore on 19 Dec 2026 (8.7 MB, about 17 minutes); none flagged too long. Waiting for a teacher listening check.
+- Listening check: `python3 scripts/voice_review.py` writes `voice-samples/review.html` (one offline file, about 9 MB, not in git),
+  grouped into letter names, syllables, words and sentences, with ✓ good / ✗ remake and a note. The teacher saves
+  `voice-review.json`; `python3 scripts/voice_review.py --apply voice-review.json` marks the good files `ok` and deletes
+  the ones to remake (note kept under `redo`), then `scripts/voice.py` makes those again and `scripts/build.py` ships them.
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may

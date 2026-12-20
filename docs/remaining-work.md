@@ -32,7 +32,7 @@ no 15-minute break offer; spoken colour and shape names added to the roadmap (I1
 - Web hosting on Vercel: ready in the repository (`vercel.json`, `/privacy` in Arabic and English); the owner
   creates the Vercel project, fills in the policy's contact details and checks Vercel's plan terms (`docs/hosting-plan.md`).
 - I21 app voice: all 1,166 files made with voice Kore on 19 Dec 2026 (8.7 MB, about 17 minutes of audio) after the owner
-  raised Google's limit. Next a teacher listens to them and marks any to remake (`docs/voice-plan.md`).
+  raised Google's limit. Next a teacher listens to them on the review page (`scripts/voice_review.py`) and marks any to remake (`docs/voice-plan.md`).
 - I20 (later release): voice recording is out of the first release; its code waits in an inactive template. Test it on real phones before switching `REC_ON` on.
 - I19: the Arabic colour and shape names to use (then it can be built).
 
