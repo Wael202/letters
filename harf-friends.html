@@ -67,6 +67,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .goal span{position:relative;display:block;text-align:center;line-height:36px;font-size:14px;font-weight:800;color:var(--ink)}
 #toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translate(-50%,-90px);background:var(--c3);color:#fff;padding:10px 18px;border-radius:20px;font-weight:800;z-index:40;transition:transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;white-space:nowrap}
 #toast.on{transform:translate(-50%,0)}
+#toast.low{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,120px)}#toast.low.on{transform:translate(-50%,0)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 #ov{z-index:30}
 .pals{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -99,6 +100,8 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .tabs button[aria-selected=true]{background:#6446e6;border-color:#6446e6;color:#fff}
 .picker{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
 /* quick win (UX review 20 Dec 2026): one scrolling row of letters, so the activity starts on the first screen */
+#letters button,#hl button,#wl button{flex:0 0 auto;width:60px;height:60px;font-size:34px}.stp{width:60px!important;height:60px!important;font-size:26px!important}
+.dpgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.dpgs button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:4px}.dpgs button[aria-current=page]{background:#6446e6;border-color:#6446e6;color:#fff}
 #letters,#hl,#wl{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px 4px 8px;scrollbar-width:none}#letters::-webkit-scrollbar,#hl::-webkit-scrollbar,#wl::-webkit-scrollbar{display:none}
 #letters button,#hl button,#wl button{flex:none}
 .hud .chip{min-height:44px}
@@ -414,9 +417,10 @@ function vKey(t){t=String(t).trim().normalize('NFC');let a=0x811c9dc5,b=0x010001
  return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
 let vMiss=new Set();
 /* every text the app can speak, for scripts/voice.py and the coverage check */
+const LVSAY=['الْحُرُوفُ','الْقِصَصُ','النُّورَانِيَّةُ','الْأَلْعَابُ'];
 function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String(sayOf(t)).trim().normalize('NFC');o.set(vKey(t),t)}};
  const hs=HL.map(h=>h[0]);
- LET.forEach(l=>add(l.name));
+ LET.forEach(l=>add(l.name));LVSAY.forEach(add);['اُرْسُمْ','صُفُوفٌ','رَكِّبْ','حَرَكَاتٌ','اِقْرَأْ','مُتَقَدِّمٌ'].forEach(add);
  hs.forEach(c=>{[0,1,2].forEach(v=>{add(c+HV[v].m);add(c+'\u0651'+HV[v].m)});add('أَ'+c+'\u0652');
   Object.values(LADD).forEach(l=>l.forEach(x=>add(c+x[0])));
   MCH.forEach(m=>{add(mSyl(c,m[0],false));add(mSyl(c,m[0],true))})});
@@ -430,11 +434,13 @@ function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String
    (voice/p0.json to pf.json, key → base64 mp3); they load in the background and play from memory */
 const VPACK=false/*VPACK*/,VBL=new Map(),VPK={};
 function vPack(c){return VPK[c]||(VPK[c]=fetch('voice/p'+c+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{for(const k in o){const b=atob(o[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);VBL.set(k,URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})))}}).catch(()=>{delete VPK[c]}))}
-if(VPACK)addEventListener('load',()=>{let i=0;const nx=()=>{if(i<16)vPack((i++).toString(16)).then(()=>setTimeout(nx,50))};setTimeout(nx,300)});
+if(VPACK)addEventListener('load',()=>setTimeout(()=>{try{vPack(vKey(sayOf(LET[cur].name))[0])}catch(e){}},300));
+const VSIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function vAudio(src,t){const a=new Audio(src);curA=a;a.play().catch(()=>{if(curA===a)tts(t)})}
 function vPlay(t){const k=vKey(t);if(!VSET.has(k)){if(VSET.size)vMiss.add(t);return false}
  try{speechSynthesis.cancel()}catch(e){}stopSR();
- if(VPACK){const u=VBL.get(k);if(u)vAudio(u,t);else{curA=null;vPack(k[0]).then(()=>{const v=VBL.get(k);if(v)vAudio(v,t);else tts(t)})}return true}
+ if(VPACK){const u=VBL.get(k);if(u)vAudio(u,t);else{/* start a silent clip inside the tap, so the browser lets the same player go on once the bundle arrives */
+  const a=new Audio(VSIL);curA=a;a.play().catch(()=>{});vPack(k[0]).then(()=>{if(curA!==a)return;const v=VBL.get(k);if(!v)return tts(t);a.src=v;a.play().catch(()=>{if(curA===a)tts(t)})})}return true}
  vAudio('voice/'+k+'.mp3'+(VVER.get(k)?'?v='+VVER.get(k):''),t);return true}
 
 /* ---------- RECORDED VOICE (stored on this device) ---------- */
@@ -543,12 +549,12 @@ const today=()=>new Date().toLocaleDateString('en-CA');
 function streak(){let n=0,miss=0;for(let i=0;i<400;i++){const k=new Date(Date.now()-i*864e5).toLocaleDateString('en-CA');
  if((P.days[k]||0)>=GOAL){n++;miss=0}else if(i>0){if(++miss>1)break}}return n}
 function hud(){const n=P.days[today()]||0;
- $('cx').textContent='🪙 '+(P.coins||0);$('cs').textContent='🔥 '+streak();$('cp').textContent='🐾 '+done.size+' / '+LET.length;
- $('cx').setAttribute('aria-label','العملات '+(P.coins||0)+'، المتجر');$('cs').setAttribute('aria-label','أيام متتالية '+streak());$('cp').setAttribute('aria-label','الأصدقاء '+done.size+' من '+LET.length);
+ $('cx').textContent='🪙 '+(P.coins||0)+' · 🔥 '+streak();$('cs').textContent='🔥 '+streak();$('cs').hidden=true;$('cp').textContent='🐾 '+done.size+' / '+LET.length;
+ $('cx').setAttribute('aria-label','العملات '+(P.coins||0)+'، أيام متتالية '+streak()+'، المتجر');$('cs').setAttribute('aria-label','أيام متتالية '+streak());$('cp').setAttribute('aria-label','الأصدقاء '+done.size+' من '+LET.length);
  $('gbar').style.width=Math.min(100,n/GOAL*100)+'%';
  {const r=$('rvb'),k=rvItems().length;r.hidden=!k;r.textContent='🔁 مراجعة اليوم · '+k}
  $('gtxt').textContent=n>=GOAL?'✅ أنهيت مهمة اليوم! اضغط: تعلّم أو استراحة':'▶ مهمة اليوم '+n+' / '+GOAL}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(t){const e=$('toast');e.classList.toggle('low',!$('ov').hidden);e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function chime(n){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
  (n>1?[523,659,784,1047]:[659,880]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;
   o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);
@@ -597,7 +603,7 @@ function lvl(){const ch=LET[cur].ch,f=P.prog[ch]||{};
  const it=[['t','✍️','اُرْسُمْ'],['r','🔁','صُفُوفٌ'],['w','🧩','كَلِمَةٌ'],['h','🎩','حَرَكَاتٌ'],['s','🎤','اِنْطِقْ']].filter(a=>REQ(ch).includes(a[0]));
  const need=lvNeed(ch),got=(stepOk(f,'t')?1:0)+Math.min(need,REQ(ch).filter(k=>k!=='t'&&stepOk(f,k)).length);
  $('lvl').innerHTML=it.map(a=>'<button class="stp'+(stepOk(f,a[0])?' ok':'')+(a[0]==='t'?' must':'')+'" data-k="'+a[0]+'" aria-label="'+a[2]+(stepOk(f,a[0])?' ✓':'')+'">'+a[1]+'</button>').join('')+'<span class="stc" aria-label="'+got+' من '+(need+1)+'">'+got+' / '+(need+1)+'</span>';
- $('lvl').querySelectorAll('.stp').forEach(b=>b.onclick=()=>goStep(b.dataset.k))}
+ $('lvl').querySelectorAll('.stp').forEach(b=>b.onclick=()=>leaveOk(()=>goStep(b.dataset.k)))}
 function goStep(k){const ch=LET[cur].ch;
  if(k==='t'||k==='s'){tab(1);mode(1);if(k==='s')toast('🎤 اضغط انطق وقل اسم الحرف')}
  else if(k==='r'){tab(1);mode(2)}
@@ -729,9 +735,22 @@ function menu(){
  const it=(id,ic,t)=>'<button id="'+id+'"><span aria-hidden="true">'+ic+'</span>'+t+'</button>';
  ov(MTOP('☰ الْقَائِمَةُ')+'<div class="mlist">'
   +'<div class="mhd">لِلطِّفْلِ</div>'+it('mpr','👤','مَنْ يَلْعَبُ؟')+it('mpl','🐾','أَصْدِقَائِي · '+done.size+' / '+LET.length)+it('msh','🛍️','الْمَتْجَرُ')+it('mpn','🖍️','أَلْوَانُ الْقَلَمِ')+it('msn','🔊','فَحْصُ الصَّوْتِ')
-  +'<div class="mhd">للأهل 🔒</div>'+it('mdb','📊','لوحة الأهل: التقدم والتقرير والإعدادات')+it('mws','✍️','إعدادات الكتابة والقصص')+'</div><div class="say" id="mver" style="text-align:center;margin-top:14px" dir="ltr">Letter Friends '+APPV+'</div>');
+  +'<div class="mhd">للأهل 🔒</div>'+it('mdb','📊','التقدم والتقرير')+it('mwg','🗓️','هدف الأسبوع والتذكير')+it('mst','⚙️','إعدادات الأهل: الخط والحركة والاستراحة والرمز')+it('mws','✍️','إعدادات الكتابة والقصص')+it('mbk','💾','نسخة احتياطية')+it('mpv','🔒','سياسة الخصوصية')
+  +'<div class="mhd">عن التطبيق</div>'+it('mab','ℹ️','عن التطبيق')+'</div><div class="say" id="mver" style="text-align:center;margin-top:14px" dir="ltr">Letter Friends '+APPV+'</div>');
  $('mpr').onclick=profiles;$('mpl').onclick=pals;$('msh').onclick=shop;$('mpn').onclick=menuPens;$('msn').onclick=sndTest;
- $('mdb').onclick=()=>gate(()=>dash());$('mws').onclick=()=>gate(menuWrite)}
+ $('mdb').onclick=()=>gate(()=>dash(0,'p'));$('mwg').onclick=()=>gate(()=>dash(0,'w'));$('mst').onclick=()=>gate(()=>dash(0,'s'));$('mbk').onclick=()=>gate(()=>dash(0,'b'));
+ $('mpv').onclick=()=>gate(()=>privacy(menu));$('mws').onclick=()=>gate(menuWrite);$('mab').onclick=about}
+/* about the app: version, voice, short help, contact (the owner's contact is added before publishing) */
+const CONTACT='';
+function about(){
+ ov(MTOP('ℹ️ عن التطبيق')+'<div class="say" style="text-align:start;line-height:1.9"><b>أصدقاء الحروف · <span dir="ltr">Letter Friends '+APPV+'</span></b><br>'
+  +'تطبيق لتعليم الحروف العربية للأطفال من ٤ إلى ٧ سنوات: رسم الحروف وتركيب الكلمات والحركات والقراءة والقصص والنورانية والألعاب.<br>'
+  +'يعمل دون إنترنت، بلا إعلانات ولا حسابات، ولا يجمع أي بيانات؛ يبقى التقدّم على هذا الجهاز فقط.</div>'
+  +'<div class="dh">🔊 الصوت</div><div class="say" style="text-align:start">صوت عربي مولَّد بالحاسوب (Google Gemini، صوت Kore)، مسجَّل مسبقًا داخل التطبيق ويعمل دون إنترنت. إن لم يوجد تسجيل لكلمة، يقرؤها صوت الجهاز.</div>'
+  +'<div class="dh">💡 مساعدة</div><div class="say" style="text-align:start;line-height:1.9">• ابدأ من «الحروف»: اختر حرفًا، ثم اضغط «اُرْسُمْ» وارسمه بإصبعك.<br>• تظهر ✓ على كل نشاط مكتمل، و⭐ على الحرف المتقن.<br>• الإعدادات في ☰؛ أقسام الأهل تُفتح بسؤال حساب أو برمز الأهل.<br>• اضغط على أي زر في الشريط السفلي لتسمع اسمه.</div>'
+  +'<div class="dh">✉️ التواصل</div><div class="say" style="text-align:start">'+(CONTACT?esc(CONTACT):'يُضاف عنوان التواصل قبل النشر.')+'</div>'
+  +'<div class="row"><button class="btn alt" id="abpv">🔒 سياسة الخصوصية</button><button class="btn" id="abok">تَمَّ ✓</button></div>');
+ $('abok').onclick=()=>{$('ov').hidden=true};$('abpv').onclick=()=>gate(()=>privacy(about))}
 function menuPens(){
  ov(MTOP('🖍️ أَلْوَانُ الْقَلَمِ')+'<div class="pens" id="mpens"></div><div class="row"><button class="btn" id="mpok">تَمَّ ✓</button></div>');
  const draw=()=>{const el=$('mpens');el.innerHTML='';PENS.forEach(([v,bg,nm])=>{const b=document.createElement('button');b.className='sw'+(P.pen===v?' on':'');b.style.background=bg;b.setAttribute('aria-label','لون القلم: '+nm);b.setAttribute('aria-pressed',P.pen===v);
@@ -768,7 +787,7 @@ function profForm(p){const AV=['🦁','🐼','🦊','🐰','🐯','🐸','🦄',
   +'<div class="picker" id="pav" style="margin-top:12px"></div><div class="row"><button class="btn" id="psv">حفظ</button></div>'
   +(p&&PR.list.length>1?'<div class="row"><button class="btn alt" id="pdel" style="color:#e5484d">🗑 حذف هذا الملف</button></div>':''));
  const row=$('pav'),draw=()=>{row.innerHTML='';AV.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a===av?'sel':'';b.onclick=()=>{av=a;draw()};row.appendChild(b)})};draw();
- $('psv').onclick=()=>{const n=$('pname').value.trim()||'طفل';if(p){p.name=n;p.av=av}else PR.list.push({id:'p'+Date.now().toString(36),name:n,av});savePR();paintProfile();profiles()};
+ $('psv').onclick=()=>{const n=$('pname').value.trim();if(!n){toast('✏️ اكتب اسم الطفل أولًا');$('pname').focus();return}if(p){p.name=n;p.av=av}else PR.list.push({id:'p'+Date.now().toString(36),name:n,av});savePR();paintProfile();profiles()};
  const d=$('pdel');if(d){let c=0;d.onclick=()=>{if(!c){c=1;d.textContent='اضغط مرة أخرى للتأكيد — سيُحذف تقدّمه';return}
   try{localStorage.removeItem('harf-v1:'+p.id)}catch(e){}PR.list=PR.list.filter(x=>x.id!==p.id);if(PR.active===p.id)PR.active=PR.list[0].id;savePR();location.reload()}}}
 
@@ -813,8 +832,7 @@ function nqMenu(el){const ch=N3.ch,c=MCH.find(x=>x[0]===ch);
  [['l','📚','الدرس']].concat(Object.entries(RULES[ch]?GNR:GN).map(([k,v])=>[k,v[0],v[1]])).forEach(([k,ic,t])=>{const b=aBtn(ic+' '+t+((P.nq||{})[ch+k]?'  ✅':''),()=>{N3.g=k;N3.n=0;N3.q=null;N3.v=k==='l'?'lesson':'play';nqDraw()},k==='l'?'alt':'x');b.style.width='100%';g.appendChild(b)});
  el.appendChild(g);const r=aDiv('row');r.appendChild(aBtn('↩ رجوع',()=>{N3.v='home';nqDraw()}));el.appendChild(r)}
 function stretch(bar,k){const b=[...bar.children];b.forEach(x=>x.classList.remove('on'));b.slice(0,k).forEach((x,i)=>setTimeout(()=>x.classList.add('on'),i*450))}
-function nqLesson(el){const ch=N3.ch,all=ch==='x',hs=HL.map(h=>h[0]);if(!hs.includes(N3.c))N3.c=hs[0];
- const types=mTypes(ch);
+function nqLesson(el){const ch=N3.ch,all=ch==='x',types=mTypes(ch),h0=HL.map(h=>h[0]),hf=all?h0:h0.filter(c=>types.some(t=>mFor(c,t).length)),hs=hf.length?hf:h0;if(!hs.includes(N3.c))N3.c=hs[0];
  el.appendChild(aDiv('say',all?'ثلاثة مدود: الألف بعد الفتحة، والواو بعد الضمّة، والياء بعد الكسرة. نمدّ كل واحد حركتين.':MCH.find(x=>x[0]===ch)[2]+' = نمدّ الصوت حركتين'));
  if(!all)el.appendChild(aPick(hs,hs.indexOf(N3.c),i=>{N3.c=hs[i];nqDraw()}));
  types.forEach(t=>{const c=all?mPick(hs):N3.c,sh=mSyl(c,t,false),lg=mSyl(c,t,true),row=aDiv('row');row.style.gap='10px';
@@ -915,13 +933,15 @@ const RULES={
 const RP={};
 function rpool(k){if(RP[k])return RP[k];const R=RULES[k],pos=R.pos().filter(([w])=>R.idx(w).length),neg=R.neg().filter(([w])=>!R.idx(w).length&&(k!=='ql'||true));
  RP[k]={pos:pos.map(([w,e])=>({w,e,n:R.idx(w).length})),neg:neg.map(([w,e])=>({w,e}))};return RP[k]}
+/* words where letter c carries rule k (for leen and noon sakinah, c is the letter before و ي ن) */
+function rFor(k,c){const R=RULES[k],pre=k==='ln'||k==='ns';return rpool(k).pos.filter(x=>{const t=toks(x.w);return R.idx(x.w).some(i=>{const j=k==='lm'?i+1:pre?i-1:i;return j>=0&&t[j]&&t[j].c===c})})}
 const wHr=(w,k,hl)=>{const m=new Set(RULES[k].idx(w));return toks(w).map((x,i)=>'<span data-i="'+i+'"'+(hl&&m.has(i)?' class="md"':'')+'>'+x.c+x.m+'</span>').join('')};
-function rLesson(el){const k=N3.ch,R=RULES[k],hs=R.letters?[...R.letters]:HL.map(h=>h[0]);if(!hs.includes(N3.c))N3.c=hs[0];
+function rLesson(el){const k=N3.ch,R=RULES[k],h0=R.letters?[...R.letters]:HL.map(h=>h[0]),hf=(k==='sd'||k==='ln')?h0.filter(c=>rFor(k,c).length):h0,hs=hf.length?hf:h0;if(!hs.includes(N3.c))N3.c=hs[0];
  el.appendChild(aDiv('say',R.rule));el.appendChild(aPick(hs,hs.indexOf(N3.c),i=>{N3.c=hs[i];nqDraw()}));
  R.cmp(N3.c).forEach(r=>{const row=aDiv('row');row.style.gap='10px';
   [[r[0],r[2],r[4],false],[r[1],r[3],r[5],true]].forEach(([t,lab,bt,hl])=>{const b=document.createElement('button');b.className='mcard';b.innerHTML='<b>'+t+'</b><small>'+lab+'</small><div class="mbar">'+'<i></i>'.repeat(bt)+'</div>';b.onclick=()=>{speak(t);stretch(b.querySelector('.mbar'),bt)};row.appendChild(b)});el.appendChild(row)});
  el.appendChild(aDiv('say','اضغط على كل بطاقة لتسمع الفرق 🔊'));
- const ex=rpool(k).pos.filter(x=>x.n===1).sort(()=>Math.random()-.5).slice(0,4),ws=aDiv('row');ws.style.flexWrap='wrap';ws.style.gap='8px';
+ const ex=(rFor(k,N3.c).length?rFor(k,N3.c):rpool(k).pos.filter(x=>x.n===1)).sort(()=>Math.random()-.5).slice(0,4),ws=aDiv('row');ws.style.flexWrap='wrap';ws.style.gap='8px';
  ex.forEach(x=>{const b=document.createElement('button');b.className='mcard';b.style.flex='1 1 40%';b.innerHTML='<b class="mw" style="font-size:36px;display:block">'+wHr(x.w,k,true)+'</b><small>'+x.e+'</small>';b.onclick=()=>speak(x.w);ws.appendChild(b)});el.appendChild(ws);
  const r=aDiv('row');r.appendChild(aBtn('✅ فهمت',()=>{if(!P.nq[k+'l']){P.nq[k+'l']=1;reward(8);toast('⭐ أحسنت')}else save();N3.v='menu';nqDraw()},'x'));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
 function rBack(el,hear){const r=aDiv('row');if(hear)r.appendChild(aBtn('🔊 استمع',hear));r.appendChild(aBtn('↩ رجوع',()=>{N3.v='menu';nqDraw()}));el.appendChild(r)}
@@ -1430,7 +1450,9 @@ function pinForm(back){
   pinSet(a);toast('🔐 حُفظ رمز الأهل');back()}}
 function dReport(p,d){const nd=LET.filter(l=>letSt(d,l.ch).done).length;
  return p.name+' - أصدقاء الحروف\nالحروف المتقنة: '+nd+' / '+LET.length+'\nالسلسلة: '+streakOf(d)+' يوم\nالنقاط: '+(d.xp||0)+'\nالقصص المقروءة: '+Object.keys(d.reads||{}).length+' / '+STORIES.length}
-function dash(sel){
+let DPG='p';
+const DPGS=[['p','📊','التقدم'],['w','🗓️','الهدف'],['s','⚙️','الإعدادات'],['b','💾','النسخة']];
+function dash(sel,pg){if(pg)DPG=pg;
  sel=sel||PR.active;const d=dataOf(sel),pf=PR.list.find(x=>x.id===sel)||PR.list[0];
  const nd=LET.filter(l=>letSt(d,l.ch).done).length,ld=lastDays(d),st=streakOf(d),rd=Object.keys(d.reads||{}).length;
  const wk=[];for(let i=13;i>=0;i--)wk.push([i,(d.days||{})[dk(i)]||0]);
@@ -1439,11 +1461,14 @@ function dash(sel){
  const nxt=LET.find(l=>!letSt(d,l.ch).done);
  let h='<div class="top"><h1>لوحة الأهل 👨‍👩‍👧<small>Parent dashboard</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>';
  h+='<div class="dtabs" id="dtabs">'+PR.list.map(p=>'<button data-id="'+p.id+'" class="'+(p.id===pf.id?'sel':'')+'">'+p.av+' '+esc(p.name)+'</button>').join('')+'</div>';
+ h+='<div class="dpgs" id="dpgs">'+DPGS.map(([k,ic,t])=>'<button data-pg="'+k+'"'+(k===DPG?' aria-current="page"':'')+'>'+ic+' '+t+'</button>').join('')+'</div><div class="dpg" data-pg="p">';
  h+='<div class="row" style="gap:6px;margin-top:10px"><div class="dtile"><b>'+nd+'/'+LET.length+'</b><small>حروف متقنة</small></div><div class="dtile"><b>🔥 '+st+'</b><small>أيام متتالية</small></div><div class="dtile"><b>⭐ '+(d.xp||0)+'</b><small>نقاط</small></div><div class="dtile"><b>📖 '+rd+'</b><small>قصص</small></div></div>';
  h+='<div class="say" style="margin-top:10px">'+(ld<0?'لم يبدأ اللعب بعد':ld===0?'🟢 لعب اليوم':ld===1?'لعب أمس':'⚠️ آخر لعب قبل '+ld+' أيام')+' · هذا الأسبوع: '+act7+' أيام لعب، '+goal7+' منها حقق الهدف اليومي</div>';
  h+='<div class="say">🧱 بلوكات الكلمات: المستوى '+((d.wb||{}).lv||1)+' · '+((d.wb||{}).w||0)+' كلمة · ⬇️ حروف تتساقط: المستوى '+((d.fl||{}).lv||1)+' · 🔍 اكتشف المختلف: المستوى '+((d.od||{}).lv||1)+' · 🪙 '+(d.coins||0)+' · 🏅 تحديات اليوم: '+((d.dc||{}).n||0)+'</div>';
+ h+='</div><div class="dpg" data-pg="s">';
  const bd=Object.assign({on:true,h:{},lv:{}},d.bb||{}),bw=Array.from({length:7},(x,i)=>(bd.h||{})[dk(i)]||0).reduce((a,b)=>a+b,0);
  h+='<div class="say">🧩 استراحات ذكية هذا الأسبوع: '+bw+' · المستويات: '+BBG.filter(k=>k!=='b').map(k=>BBK[k]+' '+((bd.lv||{})[k]||1)).join(' · ')+'</div><div class="row" style="margin-top:0"><button class="btn alt" id="dbb">'+(bd.on?'🧩 الاستراحة الذكية: مفعّلة ✓':'🧩 الاستراحة الذكية: متوقفة')+'</button></div>';
+ h+='</div><div class="dpg" data-pg="p">';
  h+='<div class="say">🎵 النورانية (المستوى ٣): '+Object.keys(d.nq||{}).length+' إنجازات من '+((MCH.length+1+Object.keys(RULES).length)*4).toLocaleString('ar-EG')+'</div>';
  if(!wk.some(x=>x[1]))h+='<div class="dh">آخر ١٤ يومًا</div><div class="say dempty">🌱 لا يوجد لعب بعد. سيظهر هنا تقدّم كل يوم بعد أول نشاط.</div>';else h+='<div class="dh">آخر ١٤ يومًا <small style="font-weight:400;opacity:.7">(الخط المتقطع = الهدف اليومي)</small></div><div class="dbars"><div class="gl" style="bottom:'+(GOAL/mx*100)+'%"></div>'+wk.map(x=>'<i class="'+(x[1]>=GOAL?'g':'')+'" style="height:'+(x[1]/mx*100)+'%" title="'+x[1]+'"></i>').join('')+'</div><div class="dlab">'+wk.map(x=>'<span>'+new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar',{weekday:'narrow'})+'</span>').join('')+'</div>';
  h+='<div class="dh">الحروف <small style="font-weight:400;opacity:.7">أخضر = أتقنه · أصفر = قيد التعلّم</small></div><div class="dgrid" id="dg">'+LET.map((l,i)=>{const x=letSt(d,l.ch);return '<button data-i="'+i+'" class="'+(x.done?'dn':x.n?'dp':'')+'">'+l.ch+'<small>'+(x.done?'✓':x.n?x.n+'/'+x.rq.length:'')+'</small></button>'}).join('')+'</div><div class="say" id="dd" style="min-height:24px">اضغط على حرف لترى التفاصيل</div>';
@@ -1451,15 +1476,19 @@ function dash(sel){
   if(wk.length)h+='<div class="dh">حروف تحتاج مراجعة 🔁 <small style="font-weight:400;opacity:.7">(عدد الأخطاء)</small></div><div>'+wk.map(([c,w])=>'<span class="dchip">'+esc(c)+' ×'+w.e+'</span>').join('')+'</div>'}
  if(help.length)h+='<div class="dh">كلمات تحتاج مراجعة 🔁</div><div>'+help.map(x=>'<span class="dchip">'+esc(x.w)+'</span>').join('')+'</div>';
  h+='<div class="dh">اقتراح لك 💡</div><div class="say" style="text-align:start">'+(nxt?'الحرف التالي: <b style="font-family:Amiri,serif;font-size:22px">'+nxt.ch+'</b> ('+nxt.name+') — ابقَ معه ٥ دقائق وشجّعه بعد كل خطوة.':'🎉 أتقن كل الحروف! جرّب المستوى المتقدّم والقصص.')+(ld>1?'<br>جرّبوا وقتًا ثابتًا يوميًا، حتى ٥ دقائق تكفي لحفظ السلسلة.':'')+'</div>';
- h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button><button class="btn alt" id="dpv">🔒 الخصوصية</button></div><div class="say" style="text-align:center" dir="ltr">Letter Friends '+APPV+'</div>';
+ h+='<div class="row"><button class="btn" id="dsh">📤 شارك التقرير</button></div></div><div class="dpg" data-pg="b"><div class="row"><button class="btn alt" id="dpv">🔒 الخصوصية</button></div><div class="say" style="text-align:center" dir="ltr">Letter Friends '+APPV+'</div></div><div class="dpg" data-pg="w">';
  {const w=wgOf(d);let rm='17:00';try{rm=localStorage.getItem(RMKEY)||rm}catch(e){}
   h+='<div class="dh">🗓️ هدف الأسبوع و📅 التذكير</div><div class="say" id="wgl">'+wgLine(d)+' · مكافأة '+WGBON+' 🪙 عند إكماله</div><div class="row"><button class="btn alt" id="wgm" aria-label="أيام أقل">−</button><b style="align-self:center;font-size:20px;min-width:70px;text-align:center">'+w.n+' أيام</b><button class="btn alt" id="wgp" aria-label="أيام أكثر">+</button></div>'
    +'<div class="say">تذكير يومي في تقويم هاتفك (يعمل دون إنترنت ودون إشعارات من التطبيق):</div><div class="row"><input type="time" id="rmt" value="'+esc(rm)+'" aria-label="وقت التذكير" style="font:inherit;font-size:18px;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px"><button class="btn alt" id="rms">📅 أضف إلى التقويم</button></div>'}
+ h+='</div><div class="dpg" data-pg="s">';
  {const a=a11y();h+='<div class="dh">♿ سهولة الاستخدام <small style="font-weight:400;opacity:.7">(لهذا الجهاز)</small></div><div class="row"><button class="btn alt'+(a.big?' on':'')+'" id="a1b" aria-pressed="'+a.big+'">🔠 خط أكبر'+(a.big?' ✓':'')+'</button><button class="btn alt'+(a.calm?' on':'')+'" id="a1c" aria-pressed="'+a.calm+'">🐢 حركة أقل'+(a.calm?' ✓':'')+'</button></div>'}
  {const pn=!!pinGet();h+='<div class="dh">🔐 رمز الأهل</div><div class="say">'+(pn?'الرمز مفعّل: يُطلب لفتح لوحة الأهل وتعديل الأطفال.':'يُطلب الآن سؤال ضرب. يمكنك وضع رمز من ٤ أرقام بدلًا منه.')+' بعد ٣ أخطاء يُقفل الدخول دقيقة.</div><div class="row"><button class="btn alt" id="pns">'+(pn?'تغيير الرمز':'ضبط رمز')+'</button>'+(pn?'<button class="btn alt" id="pnd">إلغاء الرمز</button>':'')+'</div>'}
+ h+='</div><div class="dpg" data-pg="b">';
  {let la=null;try{la=localStorage.getItem(BKKEY)}catch(e){}
   h+='<div class="dh">💾 نسخة احتياطية <small style="font-weight:400;opacity:.7">(كل الأطفال على هذا الجهاز)</small></div><div class="say" id="bkst">'+(la?'آخر نسخة: '+esc(la):'لم تُحفظ نسخة بعد. احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع.')+' التسجيلات الصوتية لا تُحفظ في النسخة.</div><div class="row"><button class="btn alt" id="bks">💾 احفظ نسخة</button><button class="btn alt" id="bkr">📂 استرجع نسخة</button></div>'}
- ov(h);
+ h+='</div>';ov(h);
+ document.querySelectorAll('#ovc .dpg').forEach(x=>{x.hidden=x.dataset.pg!==DPG});
+ document.querySelectorAll('#dpgs button').forEach(b=>b.onclick=()=>dash(sel,b.dataset.pg));
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>dash(b.dataset.id));
  document.querySelectorAll('#dg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dg button').forEach(x=>x.classList.remove('dsel'));b.classList.add('dsel');
   const l=LET[b.dataset.i],x=letSt(d,l.ch);$('dd').textContent=l.ch+' ('+l.name+'): '+x.rq.map(k=>(stepD(d,x.f,k)?'✅ ':'○ ')+STEPN[k]).join(' · ')});
@@ -1488,6 +1517,11 @@ function level3(){$('lp').hidden=true;$('lpbar').hidden=true;document.querySelec
  ['trace','build','harakat','adv','wr','rd','gm'].forEach(id=>{$(id).hidden=true});$('nq').hidden=false;N3.v='home';nqDraw()}
 function level4(){$('lp').hidden=true;$('lpbar').hidden=true;document.querySelector('.tabs[role=tablist]').hidden=true;['lv1','lv2','lv3'].forEach(i=>$(i).setAttribute('aria-selected',false));$('lv4').setAttribute('aria-selected',true);
  ['trace','build','harakat','adv','wr','rd','nq'].forEach(id=>{$(id).hidden=true});$('gm').hidden=false;gmDraw()}
+/* leaving a half-drawn letter asks first, so a stray tap does not wipe it */
+function inkHas(){try{if(ok||$('trace').hidden||$('big').hidden||!ictx)return false;const d=ictx.getImageData(0,0,S,S).data;for(let i=3;i<d.length;i+=16)if(d[i])return true}catch(e){}return false}
+function leaveOk(fn){if(!inkHas())return fn();
+ ov('<div class="say" style="font-size:22px;margin:10px 0">✍️ لَمْ تُكْمِلِ الرَّسْمَ بَعْدُ. هَلْ تَخْرُجُ؟</div><div class="row"><button class="btn" id="lvk">✍️ أُكْمِلُ الرَّسْمَ</button><button class="btn alt" id="lvq">↩ نَعَمْ، أَخْرُجُ</button></div>');
+ $('lvk').onclick=()=>{$('ov').hidden=true};$('lvq').onclick=()=>{$('ov').hidden=true;fn()}}
 /* letter page: choose a letter, see its activities, open one full screen */
 let LP='page';
 function lpShow(){document.querySelector('.tabs[role=tablist]').hidden=true;$('lpbar').hidden=true;
@@ -1513,9 +1547,10 @@ function lpDraw(){const el=$('lpc');el.innerHTML='';const L=LET[cur],ch=L.ch,f=P
  cards.push(['','👁','اِقْرَأْ',()=>{wl=cur;tab(6)}],['','🚀','مُتَقَدِّمٌ',()=>tab(4)]);
  const g=aDiv('lpcards');cards.forEach(([s,ic,t,fn])=>{const b=document.createElement('button');const ok=s&&stepOk(f,s);
   b.className='lpcard'+(s==='t'?' must':'')+(ok?' ok':'');b.dataset.k=s||(ic==='👁'?'read':'adv');b.innerHTML='<span aria-hidden="true">'+ic+'</span>'+t;
-  b.setAttribute('aria-label',t+(ok?' ✓':''));b.onclick=go(fn);g.appendChild(b)});el.appendChild(g)}
-$('lpback').onclick=()=>{LP='page';lpShow()};
-$('lv1').onclick=()=>level(1);$('lv2').onclick=()=>level(2);$('lv3').onclick=()=>level(3);$('lv4').onclick=()=>level(4);
+  b.setAttribute('aria-label',t+(ok?' ✓':''));const f2=go(fn);b.onclick=()=>{speak(t);f2()};g.appendChild(b)});el.appendChild(g)}
+$('lpback').onclick=()=>leaveOk(()=>{LP='page';lpShow()});
+/* the bottom bar says each section's name on tap, for children who cannot read yet */
+[1,2,3,4].forEach(n=>{$('lv'+n).onclick=()=>leaveOk(()=>{level(n);speak(LVSAY[n-1])})});
 
 /* draw a letter scaled to fill ~76% of the box and centred on its real outline */
 const _gm={};
@@ -1620,7 +1655,7 @@ function paintPicker(){
  const el=$('letters');el.innerHTML='';
  const nextI=ordIdx().find(k=>!done.has(k));ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+' '+l.hint);
   b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nextI?' next':'');
-  b.onclick=()=>{cur=i;paintPicker();setup()};el.appendChild(b)});
+  b.onclick=()=>leaveOk(()=>{cur=i;paintPicker();setup()});el.appendChild(b)});
  stripSel(el);lvl();if($('lpbl'))$('lpbl').textContent=LET[cur].ch;
 }
 

@@ -51,7 +51,12 @@ the device has (Majed, Mariam, or none).
 
 The Claude link allows at most 512 files in one version, and the app has 1,085 clips. `python3 scripts/build.py --artifact`
 writes `dist/artifact/`: the page with `VPACK` on and the clips packed into 16 bundles (`voice/p0.json` to `pf.json`,
-key → base64 MP3). The page loads the bundles in the background after start and plays each clip from memory; a clip
-whose bundle has not arrived yet loads its bundle first, and the device voice speaks only if that fails. Vercel and
+key → base64 MP3). The page loads the bundle of the current letter's name at start and any other bundle only when one of its clips is
+first needed (release test v1.0.0: loading all 8.1 MB at first open was too much on mobile data). A silent clip
+starts inside the tap, so the browser lets the same player go on once the bundle arrives; the device voice speaks only
+if that fails. Vercel and
 the iPhone app keep one file per clip (`VPACK` off). Until 20 Dec the Claude link carried the unbuilt source page, whose
 voice list is empty, so it always used the device voice.
+
+10 more files (20 Dec 2026): the spoken names of the four bottom-bar sections and the six letter-page cards. They
+need the teacher's listening check with the remade files.

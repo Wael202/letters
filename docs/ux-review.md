@@ -118,8 +118,13 @@ and large cards (96 px): اُرْسُمْ، صُفُوفٌ، رَكِّبْ، ح
 opens the activity with a back button «↩ letter»; the sub-tab row is gone. The first screen has 18 buttons instead of
 49 (56 before the review). Checked by H10. New labels «اِخْتَرْ حَرْفًا» and «كُلُّ الْحُرُوفِ» need teacher review.
 
-Still open: one combined coins and streak chip, 60 px for the strip and step circles inside activities, asking before
-leaving a half-finished trace, spoken labels for icons, the parent area as short pages, and the pilot test.
+## Done: remaining items (20 Dec 2026)
+
+One coins-and-streak chip; 60 px letter strip and step circles; a question before leaving a half-drawn letter
+(«لَمْ تُكْمِلِ الرَّسْمَ بَعْدُ. هَلْ تَخْرُجُ؟»); the bottom-bar sections and letter-page cards say their names (10 new voice
+files); the parent area split into pages (progress, goal, settings, backup) with each, plus the privacy summary, as its
+own ☰ item behind the gate; «عن التطبيق» with version, voice, help and contact. Checked by H11 and H12. New Arabic
+labels and the 10 voice files need teacher review. Only the pilot test with the 3 families is left, and it is the owner's.
 
 ## Plan
 

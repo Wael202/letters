@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 20 Dec 2026, Chromium headless, 137 checks, 137 pass, 0 fail, 399 s.
+Last full run: 20 Dec 2026, Chromium headless, 140 checks, 140 pass, 0 fail, 399 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 239 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 245 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.08s, tap 14 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 15 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -125,20 +125,23 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [6, 8, 1, 0, 3]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
-| H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
-| H05 | F17.5 | Menu: ☰ holds the settings; child items open directly, parent items ask the gate; no settings, rule text or story lock on the child screens; tracing starts on the first screen | PASS | {'hidden': [], 'rule': False, 'dots': 3, 'pad': True, 'lock': False, 'items': 7, 'pens': 6, 'gate': True, 'arr': True, 'lockT': True} |
+| H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، أيام متتالية 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
+| H05 | F17.5 | Menu: ☰ holds the settings; child items open directly, parent items ask the gate; no settings, rule text or story lock on the child screens; tracing starts on the first screen | PASS | {'hidden': [], 'rule': False, 'dots': 3, 'pad': True, 'lock': False, 'items': 12, 'pens': 6, 'gate': True, 'arr': True, 'lockT': True} |
 | H06 | F17.6 | Bottom bar: four section buttons stay fixed at the bottom, each at least 44 px; counters share the top bar; steps are labelled circles with a count | PASS | {'fixed': True, 'n': 4, 'h': 66, 'bottom': True, 'hud': True, 'stp': True, 'stc': True, 'wide': True, 'sel': True} |
 | H07 | F12.4 | Repeating a finished step the same day gives stars only: no mission count and no coins | PASS | {'a': [11, 36], 'b': [11, 36], 'c': [11, 36]} |
 | H08 | F17.7 | Pen colours have spoken names; the version number shows in the menu, the dashboard and the backup | PASS | {'names': True, 'menu': True, 'lab': True, 'dash': True, 'v': '1.0.0'} |
-| H09 | F14.7 | Madd lesson: every example word has the chosen letter carrying that madd; a letter with no such word shows a note, never unrelated words | PASS | {'bad': [], 'empty': 33, 'ws': ['صَابُون'], 'okB': True, 'note': True} |
-| H10 | F17.8 | Letter page: the Letters section opens on the chosen letter with big activity cards; a card opens the activity with a back button; the grid picks a letter; at most 20 buttons on the first screen | PASS | {'page': True, 'n': 18, 'cards': 't,r,w,read,adv', 'minh': 96, 'trace': True, 'padw': True, 'back': True, 'grid': 30, 'pick': True, 'gm': True} |
+| H09 | F14.7 | Lesson examples: every example word has the chosen letter carrying the madd (or shadda, leen); a letter with no such word is not offered | PASS | {'bad': [], 'empty': 33, 'ws': ['صَابُون'], 'okB': True, 'note': True, 'rs': {'sd': True, 'ln': True}} |
+| H10 | F17.8 | Letter page: the Letters section opens on the chosen letter with big activity cards; a card opens the activity with a back button; the grid picks a letter; at most 20 buttons on the first screen | PASS | {'page': True, 'n': 17, 'cards': 't,r,w,read,adv', 'minh': 96, 'trace': True, 'padw': True, 'back': True, 'grid': 30, 'pick': True, 'gm': True} |
+| H11 | F17.9 | Child screens: one coins-and-streak chip; letter strip and step circles 60 px; leaving a half-drawn letter asks first; section and card names are spoken from voice files | PASS | {'chip': '🪙 0 · 🔥 0', 'cs': True, 'cell': 60, 'stp': 60, 'clean': True, 'direct': True, 'ask': True, 'stay': True, 'left': True, 'said': 'الْقِصَصُ', 'files': True} |
+| H12 | F17.10 | Parent pages: the menu opens progress, goal, settings, backup and privacy as separate pages behind the gate; About shows version, voice and help without the gate | PASS | {'pages': {'p': 'true:pp', 'w': 'true:w', 's': 'true:ss', 'b': 'true:bb'}, 'pvGate': True, 'pv': True, 'about': True, 'tab': 'bb'} |
+| H13 | F17.11 | A child cannot be saved without a name; messages move to the bottom while a panel is open, so they never cover its title | PASS | {'blank': True, 'low': True} |
 | H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
-| V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 545, 'tts': 0}, []] |
+| V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 538, 'tts': 0}, []] |
 | V02 | F23.2 | App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks | PASS | [{'a': ['voice/ecaec748d0c9fbe6.mp3'], 't1': 0, 't2': True, 't3': True, 'k': True}, []] |
-| V03 | F23.3 | The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache | PASS | [1085, True] |
+| V03 | F23.3 | The source page ships no voice list (build fills it); the service worker keeps voice files in their own cache | PASS | [1095, True] |
 | V04 | F23.4 | Every spoken word and sentence carries vowel marks (letter names aside): a word shown bare, such as قرد, is spoken as قِرْد | PASS | {'bare': [], 'spoken': ['قِرْد', 'الْفِيلُ كَبِيرٌ'], 'miss': []} |
 | I01 | E2E | Journey 1: new child masters a letter through the real UI controls | PASS | trace=1 done=True xp=50 |
 | I02 | E2E | Journey 2: reward loop - daily mission, chest, coins, shop, new avatar in the profile | PASS | chest=True own=['🐲'] |
-| I03 | E2E | Journey 3: play every game, return to the hub, then see all of it on the parent dashboard | PASS | لوحة الأهل 👨‍👩‍👧 Parent dashboard ✕ إغلاق 🐲 طفل ١ 1/30 حروف متقنة 🔥 1 أيام متتالية ⭐ 140 نقاط 📖 0 قصص 🟢 لعب اليوم · هذا الأسبوع: 1 أيام لعب، 1 منها حقق الهدف اليومي 🧱 بلوكات الكلمات: المستوى 2 · 2 كلم |
+| I03 | E2E | Journey 3: play every game, return to the hub, then see all of it on the parent dashboard | PASS | لوحة الأهل 👨‍👩‍👧 Parent dashboard ✕ إغلاق 🐲 طفل ١ 📊 التقدم 🗓️ الهدف ⚙️ الإعدادات 💾 النسخة 1/30 حروف متقنة 🔥 1 أيام متتالية ⭐ 140 نقاط 📖 0 قصص 🟢 لعب اليوم · هذا الأسبوع: 1 أيام لعب، 1 منها حقق الهدف ال |
 | I04 | E2E | Journey 4: switching profile keeps data apart and returns with the right data | PASS | p1 140 p2 0 |
 | I05 | E2E | Journey 5: no script errors across the whole run | PASS |  |

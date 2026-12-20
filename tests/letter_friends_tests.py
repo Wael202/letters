@@ -651,7 +651,7 @@ def main():
         @check('E15', 'F20.1', 'Backup: the dashboard saves one file with every child and their progress, and shows the date')
         def _():
             pb = new_page(b)
-            ev(pb, "P.xp=123;P.coins=45;save();PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();localStorage.setItem('harf-v1:p2',JSON.stringify({xp:9,coins:1}));pgOk=Date.now();dash()")
+            ev(pb, "P.xp=123;P.coins=45;save();PR.list.push({id:'p2',name:'سارة',av:'🐼'});savePR();localStorage.setItem('harf-v1:p2',JSON.stringify({xp:9,coins:1}));pgOk=Date.now();dash(0,'b')")
             with pb.expect_download() as di:
                 pb.click('#bks')
             path = os.path.join(OUT, 'backup-test.json'); di.value.save_as(path)
@@ -667,7 +667,7 @@ def main():
         def _():
             pr = new_page(b)
             path = os.path.join(OUT, 'backup-test.json'); open(path, 'w', encoding='utf8').write(CUR.get('bkfile', '{}'))
-            ev(pr, "P.xp=1;save();pgOk=Date.now();dash()")
+            ev(pr, "P.xp=1;save();pgOk=Date.now();dash(0,'b')")
             with pr.expect_file_chooser() as fc:
                 pr.click('#bkr')
             fc.value.set_files(path); pr.wait_for_timeout(300)
@@ -711,7 +711,7 @@ def main():
         @check('E19', 'F21.2', 'Parent PIN: set in the dashboard, then asked instead of the sum; wrong PIN stays shut; "forgot PIN" removes it after a two-digit sum')
         def _():
             mul = "(()=>{const x=document.getElementById('ovc').innerText.match(/(\\d+) × (\\d+)/);return x?[+x[1],+x[2]]:null})()"
-            ev(pg, "localStorage.removeItem('harf-gate');pgOk=Date.now();dash()")
+            ev(pg, "localStorage.removeItem('harf-gate');pgOk=Date.now();dash(0,'s')")
             pg.click('#pns'); pg.fill('#pn1', '2468'); pg.fill('#pn2', '2469'); pg.click('#pnok')
             mismatch = ev(pg, "localStorage.getItem('harf-pin')") is None
             pg.fill('#pn2', '2468'); pg.click('#pnok')
@@ -745,7 +745,7 @@ def main():
 
         @check('E21', 'F22.2', 'The parent sets the weekly goal between 3 and 7 days; the child sees it in their friends page')
         def _():
-            ev(pg, "P.wg={n:4,r:''};pgOk=Date.now();dash()")
+            ev(pg, "P.wg={n:4,r:''};pgOk=Date.now();dash(0,'w')")
             for _i in range(6): pg.click('#wgp')
             hi = ev(pg, "P.wg.n")
             for _i in range(6): pg.click('#wgm')
@@ -757,7 +757,7 @@ def main():
 
         @check('E22', 'F22.3', 'Reminder: the dashboard gives a calendar file with a daily event and alarm at the chosen time')
         def _():
-            ev(pg, "pgOk=Date.now();dash()")
+            ev(pg, "pgOk=Date.now();dash(0,'w')")
             pg.fill('#rmt', '18:30')
             with pg.expect_download() as di:
                 pg.click('#rms')
@@ -770,7 +770,7 @@ def main():
 
         @check('E23', 'N4', 'Privacy summary: reachable only from the parent dashboard; it names local storage, that the microphone is not used, and how to delete')
         def _():
-            ev(pg, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash()")
+            ev(pg, "document.getElementById('ov').hidden=true;pgOk=Date.now();dash(0,'b')")
             pg.click('#dpv')
             t = ev(pg, "document.getElementById('ovc').innerText")
             ok = all(x in t for x in ('هذا الجهاز', 'لا يستخدم الميكروفون', 'لحذف'))
@@ -1205,7 +1205,7 @@ def main():
               const l0=!!P.lockOn;document.getElementById('mwl').click();out.lockT=!!P.lockOn!==l0;document.getElementById('mwl').click();
               document.getElementById('ov').hidden=true;return out})()""")
             errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
-            ok = (r['hidden'] == [] and not r['rule'] and r['dots'] >= 2 and r['pad'] and not r['lock'] and r['items'] == 7
+            ok = (r['hidden'] == [] and not r['rule'] and r['dots'] >= 2 and r['pad'] and not r['lock'] and r['items'] == 12
                   and r['pens'] == 6 and r['gate'] and r['arr'] and r['lockT'] and not errs_)
             pa.context.close()
             return ok, r
@@ -1237,21 +1237,23 @@ def main():
             r = ev(pg, """(()=>{const o={};o.names=PENS.every(p=>p[2]);pgOk=0;document.getElementById('menu').click();
               o.menu=document.getElementById('ovc').innerText.includes(APPV);document.getElementById('mpn').click();
               o.lab=[...document.querySelectorAll('#mpens button')].every(x=>/لون القلم: ./.test(x.getAttribute('aria-label')||''));
-              pgOk=Date.now();dash();o.dash=document.getElementById('ovc').innerText.includes(APPV);document.getElementById('ov').hidden=true;
+              pgOk=Date.now();dash(0,'b');o.dash=document.getElementById('ovc').innerText.includes(APPV);document.getElementById('ov').hidden=true;
               o.v=APPV;return o})()""")
             src = open(HTML, encoding='utf-8').read()
             ok = r['names'] and r['menu'] and r['lab'] and r['dash'] and 'appv:APPV' in src
             return ok, r
 
-        @check('H09', 'F14.7', 'Madd lesson: every example word has the chosen letter carrying that madd; a letter with no such word shows a note, never unrelated words')
+        @check('H09', 'F14.7', 'Lesson examples: every example word has the chosen letter carrying the madd (or shadda, leen); a letter with no such word is not offered')
         def _():
             r = ev(pg, """(()=>{const bad=[],empty=[];HL.forEach(h=>['ا','و','ي'].forEach(t=>{const L=mFor(h[0],t);if(!L.length)empty.push(h[0]+t);
               L.forEach(x=>{const k=toks(x.w),m=maddIdx(x.w);if(!Object.keys(m).some(i=>m[i]===t&&k[i-1].c===h[0]))bad.push(x.w)})}));
               N3.ch='و';N3.c='ب';N3.v='lesson';N3.g='l';const el=document.createElement('div');nqLesson(el);
               const ws=[...el.querySelectorAll('.mw')].map(b=>b.textContent);const okB=ws.length>0&&ws.every(w=>w.includes('ب'));
-              N3.c='ك';const e2=document.createElement('div');nqLesson(e2);const note=e2.innerText.includes('لا توجد كلمات')&&!e2.querySelector('.mw');
-              return {bad,empty:empty.length,ws,okB,note}})()""")
-            return not r['bad'] and r['okB'] and r['note'], r
+              N3.c='ك';const e2=document.createElement('div');nqLesson(e2);const pk2=[...e2.querySelectorAll('.picker button')].map(x=>x.textContent);const note=!pk2.includes('ك')&&pk2.includes('ب')&&N3.c!=='ك';
+              const rs={};['sd','ln'].forEach(k=>{N3.ch=k;N3.c='';const e3=document.createElement('div');rLesson(e3);const pk=[...e3.querySelectorAll('.picker button,[role=radio]')].map(x=>x.textContent);
+               rs[k]=HL.map(h=>h[0]).filter(c=>!rFor(k,c).length).every(c=>!pk.includes(c))&&[...e3.querySelectorAll('.mw')].every(b=>rFor(k,N3.c).some(x=>x.w===b.textContent))});
+              return {bad,empty:empty.length,ws,okB,note,rs}})()""")
+            return not r['bad'] and r['okB'] and r['note'] and r['rs'] == {'sd': True, 'ln': True}, r
 
         @check('H10', 'F17.8', 'Letter page: the Letters section opens on the chosen letter with big activity cards; a card opens the activity with a back button; the grid picks a letter; at most 20 buttons on the first screen')
         def _():
@@ -1273,10 +1275,47 @@ def main():
                   and r['back'] and r['grid'] == 30 and r['pick'] and r['gm'] and not errs_)
             return ok, r
 
+        @check('H11', 'F17.9', 'Child screens: one coins-and-streak chip; letter strip and step circles 60 px; leaving a half-drawn letter asks first; section and card names are spoken from voice files')
+        def _():
+            pa = new_page(b, 390)
+            r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;const o={};o.chip=document.getElementById('cx').textContent;o.cs=document.getElementById('cs').hidden;
+              tab(1);mode(1);setup();o.cell=Math.min(...[...document.querySelectorAll('#letters button')].slice(0,3).map(x=>x.getBoundingClientRect().height));
+              o.stp=Math.min(...[...document.querySelectorAll('#lvl .stp')].map(x=>x.getBoundingClientRect().height));
+              o.clean=!inkHas();let went=0;leaveOk(()=>{went++});o.direct=went===1;
+              ictx.fillStyle='#000';ictx.fillRect(S/2,S/2,6,6);leaveOk(()=>{went++});o.ask=!!document.getElementById('lvk')&&went===1;
+              document.getElementById('lvk').click();o.stay=went===1&&!document.getElementById('trace').hidden;
+              leaveOk(()=>{went++});document.getElementById('lvq').click();o.left=went===2;
+              ictx.clearRect(0,0,S,S);const said=[];const sp=window.speak;window.speak=t=>said.push(t);document.getElementById('lv2').click();window.speak=sp;o.said=said.join();
+              o.files=LVSAY.concat(['اُرْسُمْ','صُفُوفٌ','رَكِّبْ','حَرَكَاتٌ','اِقْرَأْ','مُتَقَدِّمٌ']).every(t=>!VSET.size||VSET.has(vKey(sayOf(t).normalize('NFC'))));level(1);return o})()""")
+            errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
+            pa.context.close()
+            ok = ('🪙' in r['chip'] and '🔥' in r['chip'] and r['cs'] and r['cell'] >= 60 and r['stp'] >= 60 and r['clean'] and r['direct']
+                  and r['ask'] and r['stay'] and r['left'] and r['said'] == 'الْقِصَصُ' and r['files'] and not errs_)
+            return ok, r
+
+        @check('H12', 'F17.10', 'Parent pages: the menu opens progress, goal, settings, backup and privacy as separate pages behind the gate; About shows version, voice and help without the gate')
+        def _():
+            r = ev(pg, """(()=>{const o={};const vis=()=>[...document.querySelectorAll('#ovc .dpg')].filter(x=>!x.hidden).map(x=>x.dataset.pg).join('');
+              o.pages={};[['mdb','p'],['mwg','w'],['mst','s'],['mbk','b']].forEach(([id,k])=>{pgOk=0;gOpen=false;menu();document.getElementById(id).click();const g=!!document.getElementById('gin');
+               pgOk=Date.now();menu();document.getElementById(id).click();o.pages[k]=g+':'+vis();document.getElementById('ov').hidden=true});
+              pgOk=0;gOpen=false;menu();document.getElementById('mpv').click();o.pvGate=!!document.getElementById('gin');
+              pgOk=Date.now();menu();document.getElementById('mpv').click();o.pv=document.getElementById('ovc').innerText.includes('الميكروفون');
+              pgOk=0;gOpen=false;menu();document.getElementById('mab').click();const t=document.getElementById('ovc').innerText;o.about=t.includes(APPV)&&t.includes('Kore')&&!document.getElementById('gin');
+              pgOk=Date.now();dash(0,'p');document.querySelector('#dpgs button[data-pg=b]').click();o.tab=vis();document.getElementById('ov').hidden=true;return o})()""")
+            ok = (r['pages'] == {'p': 'true:pp', 'w': 'true:w', 's': 'true:ss', 'b': 'true:bb'} and r['pvGate'] and r['pv'] and r['about'] and r['tab'] == 'bb')
+            return ok, r
+
+        @check('H13', 'F17.11', 'A child cannot be saved without a name; messages move to the bottom while a panel is open, so they never cover its title')
+        def _():
+            r = ev(pg, """(()=>{const o={};const n0=PR.list.length;pgOk=Date.now();profForm(null);const nm=document.getElementById('pname');if(nm){nm.value='  ';document.getElementById('psv').click()}o.blank=!!nm&&PR.list.length===n0;
+              toast('x');const tb=document.getElementById('toast').classList.contains('low');document.getElementById('ov').hidden=true;toast('y');
+              o.low=tb&&!document.getElementById('toast').classList.contains('low');return o})()""")
+            return r['blank'] and r['low'], r
+
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():
             pa = new_page(b, 360)
-            ev(pa, "pgOk=Date.now();dash()")
+            ev(pa, "pgOk=Date.now();dash(0,'s')")
             f0 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")
             pa.click('#a1b'); pa.click('#a1c')
             f1 = ev(pa, "parseFloat(getComputedStyle(document.querySelector('#ovc .say')).fontSize)")

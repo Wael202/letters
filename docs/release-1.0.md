@@ -17,7 +17,8 @@ Android apps follow the same page.
 
 ## Checks
 
-- `python3 tests/letter_friends_tests.py harf-friends.html`: 137 of 137 pass.
+- `python3 tests/letter_friends_tests.py harf-friends.html`: 140 of 140 pass.
+- Claude link: `python3 scripts/build.py --artifact`, then publish `dist/artifact/` (index.html and 16 voice bundles).
 - `python3 tests/web_host_check.py`: 5 of 5 pass (Vercel headers, `/privacy` in both languages, offline app and voice).
 
 ## Before you publish: the owner's call
@@ -26,9 +27,19 @@ Android apps follow the same page.
 | --- | --- | --- |
 | Contact line in both privacy policies | needs your name and email | the page shows the bracketed placeholder |
 | Privacy policy marked "draft" (no lawyer review yet) | the page shows a red "draft" banner | fine for a private pilot; remove "(draft)" from both titles after review |
-| 159 remade or new voice files | waiting for the teacher (`voice-samples/review-remade.html`) | they play; any the teacher rejects is remade in an update |
+| 169 remade or new voice files (159 + 10 spoken menu labels) | waiting for the teacher (`voice-samples/review-remade.html`) | they play; any the teacher rejects is remade in an update |
+| New Arabic labels (bottom bar, letter page, leave question, menu, About) | waiting for teacher review | used as is |
+| Contact line in «عن التطبيق» | needs your name and email (`CONTACT` in harf-friends.html) | shows «يُضاف عنوان التواصل قبل النشر» |
 | Spoken forms of 104 words and sentences (`VSAY`), Noorani word lists, ة→ت examples | waiting for teacher review | content is used as is |
 | Quranic content | needs a qualified reviewer | none is shown in this release |
+
+## Release tests
+
+- 20 Dec 2026 (earlier build): mission farming, parent area staying open, pen labels, version number, madd examples: fixed.
+- v1.0.0 (artifact 1797760794-72cc), verdict ready to release. Still open there and fixed since: blank child name (now
+  refused), messages over panel titles (now at the bottom while a panel is open), Noorani letters with no example word
+  (madd, shadda and leen offer only letters that have one), 8.1 MB of voice loaded at first open (now one bundle at
+  start, the rest only when a clip is needed).
 
 ## Publish today
 
