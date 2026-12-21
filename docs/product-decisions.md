@@ -76,6 +76,14 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Privacy policy label (20 Dec 2026): the owner removed "(draft)" from both versions, so `/privacy` shows no draft banner.
   A lawyer review is still advised. Contact (owner, 20 Dec 2026): Wael, wael@elaayn.com, in both policies and in «عن التطبيق».
 
+## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
+The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.
+- A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected; a device that already has children stays Arabic.
+- English mode translates buttons, instructions, parent pages, screen-reader labels and the copied report. Letters, words, story titles and lesson content stay Arabic in every mode.
+- Spoken prompts stay in the app's Arabic voice; a 🔊 next to an instruction reads it in English with the device voice on tap.
+- Parents change it in parent settings (⚙️), behind the parent gate.
+- The English was written by Claude and needs the owner's review; the Noorani rule texts need a teacher's review.
+
 ## Deferred or open (not started)
 
 - Marketing strategy: still deferred by the owner. Pricing is decided: free (see Launch).

@@ -34,6 +34,7 @@ Letter Friends is a single-file Arabic learning app for children aged about 4 to
 | F21 | Parent PIN instead of the sum, and a short lock-out | parent gate, dashboard | PIN hash, wrong-try count |
 | F23 | App voice: generated audio files played offline, device voice as fallback | every 🔊 | voice/ files, list in the page |
 | F22 | Weekly goal and a daily calendar reminder | chest, friends page, dashboard | weekly target, bonus date, reminder time |
+| F24 | Interface language: Arabic, Arabic with English, or English, for families outside the Arab world | first run, parent settings | harf-lang per device |
 
 All progress is stored on the device in the browser's storage. There is no account, no server and no network call by the app after the page loads. The browser's own speech recognition, used by «انطق», may send audio to Apple or Google (see `docs/privacy-policy.md`).
 
@@ -138,6 +139,10 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F19.3 | A right pick moves the letter's next review out (1, 3, 7, 14, 30 days); a mistake brings it back today, and a right pick after a mistake brings it back tomorrow | due dates follow the schedule |
 | F19.4 | Mastering a letter schedules its first review tomorrow; a review counts once toward the daily mission | one activity per finished review |
 | F19.5 | The parent dashboard lists the letters with the most mistakes | letters and counts match stored data |
+| F24.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); a device that already has children keeps Arabic | picker on first run only; current families see no change |
+| F24.2 | Arabic + English shows a small English line under each Arabic label; English shows the interface, labels for screen readers and the copied report in English. Letters, words, story titles and lesson content stay Arabic | no Arabic interface line left in English (L09); lesson content unchanged |
+| F24.3 | In English mode a 🔊 next to each instruction reads it in English on tap (device voice; no autoplay) | nothing plays without a tap |
+| F24.4 | Parents change the language in the parent settings, behind the parent gate | three buttons; the page reloads in the chosen language |
 | F20.1 | The dashboard saves one file with every child's profile and progress | file holds all profiles and their data; the last backup date is shown |
 | F20.2 | Restoring a file asks first, then replaces all children and progress on the device | nothing changes until the parent confirms |
 | F20.3 | Broken, foreign, oversized or unsafe files are refused | a message explains; stored data is unchanged |
@@ -159,7 +164,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | ID | Area | Requirement | How it is measured |
 | --- | --- | --- | --- |
 | N1 | Performance | The page is ready in under 2 seconds and a tap responds in under 100 ms | headless load time; tap to DOM change |
-| N2 | Size | One file under 250 KB | file size |
+| N2 | Size | One file under 320 KB (250 KB until 21 Dec 2026; the English interface text adds about 50 KB; owner to confirm) | file size |
 | N3 | Offline | After one visit every screen works without a network | service worker cache list; no external requests |
 | N4 | Privacy | No account, no analytics, no data leaves the device by the app; parents get a privacy summary | network log shows no outgoing requests; summary in the dashboard (E23) |
 | N5 | Child safety | No ads, links out or chat; adult areas behind a question | search for external links; gate test |
@@ -255,6 +260,7 @@ Every requirement in section 2 maps to at least one automated check, 143 in tota
 | --- | --- | --- | --- |
 | A Non-functional | A01 to A16 | N1 to N12, F16 | load, size, network, widths, tap targets, broken data, reload, offline bundle |
 | B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
+| L Language | L01 to L10 (no L05) | F24 | first-run picker, existing families keep Arabic, both and English layouts at three widths, 🔊 English reading, setting behind the gate, every entry reachable, no Arabic interface line left on any screen in English, composed lines and screen-reader labels |
 | C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording not in the page |
 | D Advanced, stories, words | D01 to D13 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
