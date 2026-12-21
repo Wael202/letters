@@ -1795,6 +1795,47 @@ def main():
                return {bad,t}}""")
             return r['bad'] == [] and all(x and not any('\u0621' <= c <= '\u064a' for c in x) for x in r['t']), r
 
+        @check('L09', 'F20.2', 'English mode: no Arabic interface line is left on any screen (child screens, Noorani lessons and rule pages, games, parent area); lesson letters, words and stories stay Arabic')
+        def _():
+            pl = lang_page('en')
+            r = ev(pl, r"""async ()=>{const SKIP=I18SKIP,left=new Set(),ov=()=>{document.getElementById('ov').hidden=true};
+              const scan=w=>{const t=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+               while(n=t.nextNode()){const p=n.parentElement;if(!p||p.closest(SKIP)||/\u2068/.test(n.nodeValue)||!(p.offsetParent||p.getClientRects().length))continue;
+                const v=n.nodeValue.replace(/\s+/g,' ').trim(),L=(v.match(/[ء-ي]/g)||[]).length,H=(v.match(/[ً-ْ]/g)||[]).length;
+                /* interface lines only: lesson content is vowelled, single bare words are vocabulary, letter names carry their English hint */
+                if(L<=4||H/L>.25||/^[ء-ي]+$/.test(v)||/\([A-Z]|[A-Za-z]\)?$/.test(v)||/Language|English/.test(v))continue;left.add(w+': '+v)}};
+              const q=[],go=(w,f)=>q.push([w,f]);
+              go('home',()=>{});[1,2,3,4,5,6].forEach(i=>go('tab'+i,()=>{level(1);tab(i)}));
+              go('trace start form',()=>{level(1);tab(1);fm='b';sleep()});
+              [2,3,4].forEach(l=>go('level'+l,()=>level(l)));
+              go('noorani path',()=>{level(3);N3.v='path';nqDraw()});
+              LQ.forEach((q,i)=>go('noorani lesson '+(i+1),()=>{level(3);N3.v='nl';N3.li=i;nqDraw()}));
+              ['tn','sd','ln','ql','ا','و','ي','x'].forEach(k=>go('noorani menu '+k,()=>{level(3);N3.ch=k;N3.v='menu';nqDraw()}));
+              go('shop',()=>{level(4);shop()});
+              go('profile form',()=>profForm(null));
+              go('gate',()=>gate(()=>{}));
+              go('dashboard',()=>{pgOk=Date.now();dash(PR.active)});
+              go('pronunciation review',()=>pfxView());
+              go('my voice',()=>{document.getElementById('sheet').hidden=false;sheetDraw()});
+              const lab=[...document.querySelectorAll('[aria-label],[title],[placeholder]')].map(e=>['aria-label','title','placeholder'].map(a=>e.getAttribute(a)||'').join(' ')).filter(v=>/^(المتجر|الأيام|الأصدقاء|فحص|لون القلم|غيّر)/.test(v));
+              for(const[w,f]of q){try{f()}catch(e){left.add(w+': error '+e.message)}await new Promise(r=>setTimeout(r,30));scan(w);if(/shop|profile|gate|dashboard|pronunciation/.test(w))ov();if(w==='my voice')document.getElementById('sheet').hidden=true}
+              return {left:[...left],lab}}""")
+            pl.context.close()
+            return r['left'] == [] and r['lab'] == [], (r['left'][:8], r['lab'][:4])
+
+        @check('L10', 'F20.2', 'English mode: composed lines and labels translate (parent tips, lesson counters, coin lines, dashboard lines, screen-reader labels), and no whole entry is overridden by a pattern')
+        def _():
+            pl = lang_page('en')
+            r = ev(pl, """()=>{const t=['👨‍👩‍👧 للأهل: نصل الكلمة بالتي بعدها في التهجّي.','الدرس 3 من 17','المرحلة 4: السكون','تحتاج 20 🪙 أخرى','6 أسئلة · الجائزة 30 🪙 وملصق',
+               'جمعت 30 🪙 (منها 5 مكافأة)','الرمز غير صحيح، حاول مرة أخرى','🟢 لعب اليوم · هذا الأسبوع: 0 أيام لعب، 0 منها حقق الهدف اليومي','🏅 تحدّي اليوم: 2 مرة · ✅ اليوم',
+               'أين يقع هذا الشكل؟  ✅ متتالية: 3','اضغط الحرف الذي فيه القلقلة في الكلمة. 5 إجابات صحيحة = ⭐','الأصدقاء: 0 من 30','لون القلم: أزرق','قرأتُ تَاج'].map(enOf);
+               const shadow=Object.keys(EN).filter(k=>enOf(k)!==EN[k]);
+               const lab=document.getElementById('cp').getAttribute('aria-label'),rep=dReport(PR.list[0],P);
+               return {t,shadow,lab,rep}}""")
+            pl.context.close()
+            ar = lambda x: x is None or any('\u0621' <= c <= '\u064a' for c in x.replace('تَاج', ''))
+            return not any(ar(x) for x in r['t']) and r['shadow'] == [] and r['lab'].startswith('Friends') and 'Letters mastered' in r['rep'], r
+
         # ------------------------------------------------------------------ P: fixes from the owner's test report (14 Dec 2026)
         pp = new_page(b)
         CUR['page'], CUR['errs'] = pp, pp.__errs

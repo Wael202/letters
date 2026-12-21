@@ -68,6 +68,15 @@ No new Arabic was added. The English translations of the interface (the `EN` tab
 - [ ] Interface labels and instructions (`EN`)
 - [ ] Spoken questions in English mode (`SPQ`)
 
+## English for lines that stayed Arabic (21 Dec 2026)
+No new Arabic. New English, written by Claude, for lines English mode used to miss (the `Object.assign(EN,…)` and `ENP.push(…)` block after `ENP` in `harf-friends.html`). The Noorani texts are religious-teaching content and need a qualified teacher:
+- [ ] Lesson 1 tip: "The child reads each letter by its name (spelling it), not by its sound. The heavy letters (خ ص ض غ ط ق ظ) are said full; the child learns them by listening and repeating"
+- [ ] Lesson 4 tip: "What we don't say, we don't spell: the alif after fathatan is silent when we read on without stopping"
+- [ ] Lesson 12 tip: "Shadda is spelled as two letters: a silent one, then a voweled one"
+- [ ] Lesson 15 text and tip (moon lam), lesson 16 text (hamzat al-wasl)
+- [ ] Tanween rule: "A silent noon that is said but not written"
+- [ ] Other new lines (coins, stories list, dashboard, parent gate and code, screen-reader labels): owner review
+
 ## Earlier content still waiting for review
 
 - [ ] The word list `LEX` (about 240 words) and the six words per letter

@@ -185,6 +185,7 @@ The owner wants the app usable by children in the US and Canada and by parents w
 - In English mode the three spoken challenge questions (what did you hear, which vowel, where is this form) are said by an English device voice; the Arabic sound to judge still follows in Arabic. Every instruction line gets a 🔊 button that reads it in English on tap (no autoplay).
 - Parents change it in the dashboard (🌐 Language), behind the parent gate.
 - The English wording was written by Claude and is listed for the owner's review in `docs/teacher-review.md`.
+- Audit of 21 Dec 2026: lines the app builds from parts, screen-reader labels and placeholders, and the copied parent report are now English in English mode. New English for the Noorani lesson texts (lessons 1, 4, 12, 15, 16) needs teacher review.
 
 ## Numbers: «عُدّ معي» no longer cuts long numbers (14 Dec 2026)
 The owner found that 99 (تِسْعَةٌ وَتِسْعُونَ) was not said to the end. Counting moved on every 1.5 seconds, so the next number cut off long ones. Each number now waits until the voice has finished, then a short pause; opening another group of ten stops the counting.
