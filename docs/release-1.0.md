@@ -17,7 +17,7 @@ Android apps follow the same page.
 
 ## Checks
 
-- `python3 tests/letter_friends_tests.py harf-friends.html`: 140 of 140 pass.
+- `python3 tests/letter_friends_tests.py harf-friends.html`: 142 of 142 pass.
 - Claude link: `python3 scripts/build.py --artifact`, then publish `dist/artifact/` (index.html and 16 voice bundles).
 - `python3 tests/web_host_check.py`: 5 of 5 pass (Vercel headers, `/privacy` in both languages, offline app and voice).
 
@@ -40,6 +40,11 @@ Android apps follow the same page.
   refused), messages over panel titles (now at the bottom while a panel is open), Noorani letters with no example word
   (madd, shadda and leen offer only letters that have one), 8.1 MB of voice loaded at first open (now one bundle at
   start, the rest only when a clip is needed).
+- Live test, 21 Dec 2026: Odd One Out hint charged on every tap and hard to see, madd underline read as a kasra,
+  highlight colour spread to the joined letter in لَبَن, dashboard showed 2/4 where the child saw 2/3, an error and a
+  stuck 4/5 counter at the end of the daily challenge, lost fast taps in Word Blocks; also Advanced and the harakat
+  challenge ignoring the chosen letter, no feedback on a wrong story answer, the shadda button moving the row below,
+  off-centre reward text and a 3 s pause before the Word Blocks trophy. All fixed (checks H14, H15).
 
 ## Publish today
 

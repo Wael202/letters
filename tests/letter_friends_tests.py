@@ -1312,6 +1312,39 @@ def main():
               o.low=tb&&!document.getElementById('toast').classList.contains('low');return o})()""")
             return r['blank'] and r['low'], r
 
+        @check('H14', 'F17.12', 'Games from the live test: the Odd One Out hint costs coins once and is clearly marked; the round counter reaches 5/5; a tap after the daily challenge ends does nothing; Word Blocks keeps three fast taps and shows the trophy within about a second')
+        def _():
+            r = ev(pg, """(()=>{const o={};document.getElementById('ov').hidden=true;level(4);P.coins=50;odStart();odHint();odHint();const c=document.querySelector('.odc.hint');
+              o.hint=[P.coins,!!c&&getComputedStyle(c).borderTopWidth];
+              P.dc=null;dcStart();OD.r=OD.need-1;OD.q=OD.dc[OD.r];odDraw();const q=OD.q;odTap(q.odd,document.querySelectorAll('.odc')[q.odd]);o.cnt=document.querySelector('#gmc .say').textContent.includes(OD.need+' / '+OD.need);
+              document.getElementById('ov').hidden=true;level(4);wbStart();const W=WB;let n=0;for(let i=0;i<3;i++){const ch=wbNeed(W.act);if(ch===null)break;const t=W.cols.flat().find(z=>z.c===ch);document.querySelector('.wt[data-id="'+t.id+'"]').click();n++}
+              o.wb=[n,W.words.reduce((a,x)=>a+x.p,0)];return o})()""")
+            pg.wait_for_timeout(1000)
+            r['after'] = ev(pg, "(()=>{try{odTap(0,document.createElement('button'));return document.getElementById('ovc').innerText.includes('تحدي اليوم')}catch(e){return 'ERR '+e}})()")
+            r['win'] = ev(pg, """(()=>{document.getElementById('ov').hidden=true;level(4);wbStart();const W=WB;W.words.forEach(x=>{x.p=x.L.length-1});W.act=0;
+              for(let i=0;i<W.words.length;i++){const ch=wbNeed(i);const t=W.cols.flat().find(z=>z.c===ch);W.act=i;wbTap(t,document.createElement('button'))}return W.won===true})()""")
+            pg.wait_for_timeout(1100)
+            r['trophy'] = ev(pg, "!document.getElementById('ov').hidden&&document.getElementById('ovc').innerText.includes('🏆')")
+            ev(pg, "document.getElementById('ov').hidden=true;OD=null")
+            ok = r['hint'][0] == 40 and r['hint'][1] == '4px' and r['cnt'] and r['after'] is True and r['wb'][0] == 3 and r['wb'][1] == 3 and r['win'] and r['trophy']
+            return ok, r
+
+        @check('H15', 'F17.13', 'Lessons from the live test: madd letters have no underline and highlights turn off joined-letter ligatures; the dashboard count matches the child (2/3, not 2/4); Advanced and the harakat challenge follow the chosen letter and credit it; a wrong story answer shows feedback; shadda does not move the buttons; reward text is centred')
+        def _():
+            r = ev(pg, """(()=>{const o={};document.getElementById('ov').hidden=true;const s=document.createElement('span');s.className='md';document.body.appendChild(s);
+              o.md=getComputedStyle(s).textDecorationLine;s.className='hl';o.lig=getComputedStyle(s).fontVariantLigatures;s.remove();
+              const ch='ب',d=JSON.parse(JSON.stringify(P));d.prog={[ch]:{t:1,r:1}};d.letters=[];const x=letSt(d,ch);o.cnt=x.g+'/'+x.m+' child '+(lvNeed(ch)+1);
+              const bi=LET.findIndex(l=>l.ch===ch);cur=bi;tab(4);o.adv=aL===bi;
+              tab(3);o.hl=HL[hl][0]===ch;startChal();o.chal=HL[chal.l][0]===ch;const v=chal.v;delete (P.prog[ch]||{}).m;hat(v,document.createElement('button'));o.cred=!!((P.prog[ch]||{}).m&(1<<v));
+              chal=null;hv=-1;dbl=false;hDraw();const y0=document.getElementById('hchal').getBoundingClientRect().top;document.getElementById('hdbl').click();const y1=document.getElementById('hchal').getBoundingClientRect().top;o.shift=Math.round(y1-y0);
+              dbl=false;hv=-1;hDraw();
+              ov('<div class="big">🏆</div><div class="say">أحسنت</div>');o.center=getComputedStyle(document.querySelector('#ovc .say')).textAlign;document.getElementById('ov').hidden=true;
+              tab(5);const sts=STORIES;rs=0;const el=document.createElement('div');document.body.appendChild(el);rdQuiz(el,sts[0]);const bs=el.querySelectorAll('button');const w=[...bs].findIndex((b,i)=>i!==sts[0].q[2]);bs[w].click();
+              o.story=bs[w].classList.contains('bad')&&document.getElementById('toast').textContent.includes('جرّب');el.remove();rs=null;return o})()""")
+            ok = (r['md'] == 'none' and r['lig'] == 'none' and r['cnt'] == '2/3 child 3' and r['adv'] and r['hl'] and r['chal'] and r['cred']
+                  and r['shift'] == 0 and r['center'] == 'center' and r['story'])
+            return ok, r
+
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():
             pa = new_page(b, 360)
