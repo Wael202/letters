@@ -538,12 +538,15 @@ function savePR(){try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}}
 if(!PR.list||!PR.list.length){PR={list:[{id:'p1',name:'طفل ١',av:'🦁'}],active:'p1'};
  try{const old=localStorage.getItem('harf-v1');if(old)localStorage.setItem('harf-v1:p1',old)}catch(e){}savePR()}
 if(!PR.list.some(x=>x.id===PR.active))PR.active=PR.list[0].id;
+/* retired unicorn and rainbow items: saved stickers, avatars and pen move to their replacements */
+const RETIRE={'🦄':'👸','🌈':'🦸‍♂️'};function retire(d){if(Array.isArray(d.stk))d.stk=d.stk.map(x=>RETIRE[x]||x);if(d.pen==='rain')d.pen='#e0a800';return d}
+if(PR.list.some(x=>x.av==='🦄')){PR.list.forEach(x=>{if(x.av==='🦄')x.av='🐪'});savePR()}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='harf-v1:'+PR.active,GOAL=5,COL=['#3bb6a5','#ff7a59','#7b5cff','#ffbf3c','#e85d9a','#4c9be8'];
 const PRAISE=['أحسنت!','رائع!','ممتاز!','برافو!','يا سلام!'];
-const STICK=['🦄','🚀','🌈','🍭','🎈','🐳','🦋','🌟','🎨','🏰','🐼','🍓','🎸','🐙','🦖','🛸','🍉','🐬','🎠','🦊','🐢','🌻','🎡','🐝','🧸','🍦','🐧','🦜','🎪','🦁'];
+const STICK=['👸','🚀','🦸‍♂️','🍭','🎈','🐳','🦋','🌟','🎨','🏰','🐼','🍓','🎸','🐙','🦖','🛸','🍉','🐬','🎠','🦊','🐢','🌻','🎡','🐝','🧸','🍦','🐧','🦜','🎪','🦁'];
 let P={pen:'auto',prog:{},nomic:false,xp:0,days:{},letters:[],stk:[],chests:0},AC=null,tt=0;
-function loadP(){try{const s=localStorage.getItem(KEY);if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
+function loadP(){try{const s=localStorage.getItem(KEY);if(s)P=retire(Object.assign(P,JSON.parse(s)))}catch(e){}
  LET.forEach((l,i)=>{if(P.letters.includes(l.ch))done.add(i)});hud()}
 function save(){P.letters=[...done].map(i=>LET[i].ch);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -612,9 +615,8 @@ function goStep(k){const ch=LET[cur].ch;
  else if(k==='w'){tab(2);const j=WORDS.findIndex(x=>x.l===ch);if(j>=0){wi=j;paintWords();startWord()}}
  else if(k==='h'){tab(3);const j=HL.findIndex(h=>h[0]===ch);if(j>=0){chal=null;hl=j;hPick();hDraw()}}}
 /* pen colours */
-const PENS=[['auto','var(--pen)','بَنَفْسَجِيٌّ'],['#ff7a59','#ff7a59','بُرْتُقَالِيٌّ'],['#3bb6a5','#3bb6a5','أَخْضَرُ'],['#e85d9a','#e85d9a','وَرْدِيٌّ'],['#4c9be8','#4c9be8','أَزْرَقُ'],['rain','conic-gradient(red,orange,yellow,green,blue,violet,red)','قَوْسُ قُزَحَ']];
-let hue=0;
-function penCol(){if(P.pen==='rain'){hue=(hue+4)%360;return 'hsl('+hue+',85%,60%)'}return P.pen==='auto'?cssVar('--pen'):P.pen}
+const PENS=[['auto','var(--pen)','بَنَفْسَجِيٌّ'],['#ff7a59','#ff7a59','بُرْتُقَالِيٌّ'],['#3bb6a5','#3bb6a5','أَخْضَرُ'],['#e85d9a','#e85d9a','وَرْدِيٌّ'],['#4c9be8','#4c9be8','أَزْرَقُ'],['#e0a800','#e0a800','ذَهَبِيٌّ']];
+function penCol(){return P.pen==='auto'?cssVar('--pen'):P.pen}
 function paintPens(){const el=$('pens');el.innerHTML='';
  PENS.forEach(([v,bg,nm])=>{const b=document.createElement('button');b.className='sw'+(P.pen===v?' on':'');b.style.background=bg;b.setAttribute('aria-label','لون القلم: '+nm);
   b.onclick=()=>{P.pen=v;save();paintPens()};el.appendChild(b)})}
@@ -783,7 +785,7 @@ function profiles(){
  if(PR.list.length<3){const a=aBtn('＋ إضافة طفل',()=>profForm(null),'x');l.appendChild(aDiv('row')).appendChild(a)}
  else l.appendChild(aDiv('say','الحد الأقصى ٣ أطفال على هذا الجهاز'));
  l.appendChild(aDiv('row')).appendChild(aBtn('👨‍👩‍👧 لوحة الأهل',()=>gate(()=>dash()),'alt'))}
-function profForm(p){const AV=['🦁','🐼','🦊','🐰','🐯','🐸','🦄','🐵'].concat(P.own||[]);let av=p?p.av:AV[PR.list.length%AV.length];
+function profForm(p){const AV=['🦁','🐼','🦊','🐰','🐯','🐸','🐪','🐵'].concat(P.own||[]);let av=p?p.av:AV[PR.list.length%AV.length];
  ov('<div class="top"><h1>'+(p?'تعديل الملف':'طفل جديد')+'</h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div>'
   +'<input id="pname" maxlength="12" placeholder="الاسم" value="'+(p?esc(p.name):'')+'" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)">'
   +'<div class="picker" id="pav" style="margin-top:12px"></div><div class="row"><button class="btn" id="psv">حفظ</button></div>'
@@ -1402,7 +1404,7 @@ let pgOk=0,gOpen=false;
 /* release test 20 Dec 2026: the parent area stayed open for 10 minutes after the dashboard was closed. Now closing a page
    opened through gate() locks it again; moving between parent pages while one is open does not ask again. */
 function gShut(){if(gOpen){gOpen=false;pgOk=0}}
-function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[],xp:0,stk:[],reads:{},help:{},nomic:false};try{const t=localStorage.getItem('harf-v1:'+id);if(t)d=Object.assign(d,JSON.parse(t))}catch(e){}return d}
+function dataOf(id){if(id===PR.active)return P;let d={prog:{},days:{},letters:[],xp:0,stk:[],reads:{},help:{},nomic:false};try{const t=localStorage.getItem('harf-v1:'+id);if(t)d=retire(Object.assign(d,JSON.parse(t)))}catch(e){}return d}
 const dk=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA');
 function streakOf(d){let n=0,miss=0;for(let i=0;i<400;i++){if(((d.days||{})[dk(i)]||0)>=GOAL){n++;miss=0}else if(i>0){if(++miss>1)break}}return n}
 function lastDays(d){for(let i=0;i<400;i++)if(((d.days||{})[dk(i)]||0)>0)return i;return -1}

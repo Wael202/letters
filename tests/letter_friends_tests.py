@@ -1157,6 +1157,20 @@ def main():
             ev(pg, "dcStart()"); again = ev(pg, "OD===null||!OD.dc")
             return free and won == [1, True, True, 1] and done_ and again, [free, won, done_, again, boards]
 
+        @check('G28', 'F12.3', 'No unicorn or rainbow: stickers, avatars and pens offer none; old saves move to princess, superhero, camel and gold')
+        def _():
+            old = ("localStorage.setItem('harf-profiles',JSON.stringify({list:[{id:'p1',name:'a',av:'🦄'},{id:'p2',name:'b',av:'🐼'}],active:'p1'}));"
+                   "localStorage.setItem('harf-v1:p1',JSON.stringify({stk:['🦄','🚀','🌈'],pen:'rain'}));"
+                   "localStorage.setItem('harf-v1:p2',JSON.stringify({stk:['🌈']}))")
+            pu = new_page(b, store=old)
+            none = ev(pu, "![...STICK,...PENS.flat()].some(x=>/🦄|🌈|rain|gradient/.test(x))")
+            ev(pu, "pgOk=Date.now();profForm(PR.list[1])")
+            av_ok = '🦄' not in ev(pu, "document.getElementById('pav').innerText")
+            moved = ev(pu, "[P.stk.join(''),P.pen,PR.list[0].av,dataOf('p2').stk.join(''),JSON.parse(localStorage.getItem('harf-profiles')).list[0].av]")
+            CUR['page'], CUR['errs'] = pg, pg.__errs
+            ok = none and av_ok and moved == ['👸🚀🦸‍♂️', '#e0a800', '🐪', '🦸‍♂️', '🐪'] and not pu.__errs
+            return ok, [none, av_ok, moved, pu.__errs[:1]]
+
         # ------------------------------------------------------------------ H: layout and theme
         @check('H01', 'F17.1', 'Layout fits at 360, 390 and 430 px (see A11 to A13)')
         def _():
