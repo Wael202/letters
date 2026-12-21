@@ -1,14 +1,14 @@
 # Automated test results
 
-Last full run: 20 Dec 2026, Chromium headless, 140 checks, 140 pass, 0 fail, 398 s.
+Last full run: 21 Dec 2026, Chromium headless, 142 checks, 142 pass, 0 fail, 399 s.
 Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writes tests/results.md).
 
 | ID | Req | Check | Result | Detail |
 |---|---|---|---|---|
 | A01 | N8 | Page loads with no script errors | PASS |  |
-| A02 | N2 | Single file under 250 KB | PASS | 245 KB |
+| A02 | N2 | Single file under 250 KB | PASS | 246 KB |
 | A03 | N4 | No network requests at all after load | PASS |  |
-| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.10s, tap 17 ms |
+| A04 | N1 | Ready in under 2 s and a tap responds in under 100 ms | PASS | load 0.07s, tap 14 ms |
 | A05 | N5 | No links to external sites or forms in the page | PASS | [] |
 | A06 | N11 | Animations check the reduced-motion setting | PASS |  |
 | A07 | N12 | No speech starts before the first tap | PASS |  |
@@ -102,7 +102,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G04 | F15.2 | Word Blocks: a wrong tile shakes and gives no letter | PASS | True |
 | G05 | F15.5 | Hint and shuffle are refused with too few coins and spend nothing | PASS |  |
 | G06 | F15.5 | Hint costs 10 coins, shuffle costs 8, and keep every tile | PASS |  |
-| G07 | F15.3 | Falling Letters: tapping the needed letter fills the word and a level can be finished | PASS | 20 |
+| G07 | F15.3 | Falling Letters: tapping the needed letter fills the word and a level can be finished | PASS | 24 |
 | G08 | F15.3 | Falling Letters: letters are tappable while frozen | PASS |  |
 | G09 | F15.3 | Falling Letters: letters that reach the ground disappear and the game never stalls | PASS |  |
 | G10 | F15.4 | Odd One Out: every level builds one odd cell and a level can be finished | PASS | [] |
@@ -122,7 +122,7 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | G24 | F18.12 | Shadow match: a drag or a tap puts a shape on its shadow; a wrong shadow wobbles; two boards finish the break | PASS | [[], True, True, [1, 2]] |
 | G25 | F18.13 | Bubble breath: starts only on tap, runs 5 breaths, gives the prize; reduced motion changes colour, not size | PASS | [True, True, 'none', []] |
 | G26 | F15.9 | Daily challenge: the same 5 boards all day for a child, different on another day; one level above Odd One Out | PASS | [True, True, True, 5, 5] |
-| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [6, 8, 1, 0, 3]] |
+| G27 | F15.10 | Daily challenge: finishing gives 20 coins and a medal once a day; the card then shows done; wrong taps cost nothing | PASS | [True, [1, True, True, 1], True, True, [1, 7, 4, 5, 3]] |
 | H01 | F17.1 | Layout fits at 360, 390 and 430 px (see A11 to A13) | PASS |  |
 | H02 | F17.2 | Dark theme switches colours with the phone setting | PASS | rgb(29, 24, 56) vs rgb(255, 244, 220) |
 | H03 | F17.3 | Screen reader: top-bar counters, sound button, drawing pad and row cells have spoken labels; pop-ups are dialogs; messages are announced | PASS | [['العملات 0، أيام متتالية 0، المتجر', 'أيام متتالية 0', 'الأصدقاء 0 من 30', 'فحص الصوت', 'لوح الرسم: ارسم حرف ألف بإصبعك'], 12, ['dialog', 'polite', 'ar', 'rtl'], [], []] |
@@ -135,6 +135,8 @@ Re-generate with `python3 tests/letter_friends_tests.py harf-friends.html` (writ
 | H11 | F17.9 | Child screens: one coins-and-streak chip; letter strip and step circles 60 px; leaving a half-drawn letter asks first; section and card names are spoken from voice files | PASS | {'chip': '🪙 0 · 🔥 0', 'cs': True, 'cell': 60, 'stp': 60, 'clean': True, 'direct': True, 'ask': True, 'stay': True, 'left': True, 'said': 'الْقِصَصُ', 'files': True} |
 | H12 | F17.10 | Parent pages: the menu opens progress, goal, settings, backup and privacy as separate pages behind the gate; About shows version, voice and help without the gate | PASS | {'pages': {'p': 'true:pp', 'w': 'true:w', 's': 'true:ss', 'b': 'true:bb'}, 'pvGate': True, 'pv': True, 'about': True, 'tab': 'bb'} |
 | H13 | F17.11 | A child cannot be saved without a name; messages move to the bottom while a panel is open, so they never cover its title | PASS | {'blank': True, 'low': True} |
+| H14 | F17.12 | Games from the live test: the Odd One Out hint costs coins once and is clearly marked; the round counter reaches 5/5; a tap after the daily challenge ends does nothing; Word Blocks keeps three fast taps and shows the trophy within about a second | PASS | {'hint': [40, '4px'], 'cnt': True, 'wb': [3, 3], 'after': True, 'win': True, 'trophy': True} |
+| H15 | F17.13 | Lessons from the live test: madd letters have no underline and highlights turn off joined-letter ligatures; the dashboard count matches the child (2/3, not 2/4); Advanced and the harakat challenge follow the chosen letter and credit it; a wrong story answer shows feedback; shadda does not move the buttons; reward text is centred | PASS | {'md': 'none', 'lig': 'none', 'cnt': '2/3 child 3', 'adv': True, 'hl': True, 'chal': True, 'cred': True, 'shift': 0, 'center': 'center', 'story': True} |
 | H04 | F17.4 | Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops | PASS | [14, 17, ['true', 'true'], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], True, 'a-big a-calm', []] |
 | V01 | F23.1 | Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading) | PASS | [{'miss': [], 'n': 0, 'files': 538, 'tts': 0}, []] |
 | V02 | F23.2 | App voice: a text with a file plays voice/<key>.mp3; without a file, or if the file fails, the device voice speaks | PASS | [{'a': ['voice/ecaec748d0c9fbe6.mp3'], 't1': 0, 't2': True, 't3': True, 'k': True}, []] |
