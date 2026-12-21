@@ -54,7 +54,7 @@ For the child (no gate):
 | `👤 مَنْ يَلْعَبُ؟` | switch child (adding or editing a child stays behind the gate) |
 | `🐾 أَصْدِقَائِي` | collected friends (x / 30) |
 | `🛍️ الْمَتْجَرُ` | shop and surprise box |
-| `🖍️ أَلْوَانُ الْقَلَمِ` | the 6 pen colours and the rainbow |
+| `🖍️ أَلْوَانُ الْقَلَمِ` | the 6 pen colours (the rainbow pen became gold, 21 Dec 2026) |
 | `🔊 فَحْصُ الصَّوْتِ` | sound check |
 
 For parents (one gate when the section opens, then 10 minutes free, as today):

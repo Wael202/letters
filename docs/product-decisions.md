@@ -52,6 +52,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Noorani order: madd first (ا و ي and all together), then tanween, shadda, leen, qalqalah. Each chapter: lesson plus 3 games.
 - Games: Word Blocks (colour-coded letters that pop), Falling Letters (with a freeze, taps work while frozen), Odd One Out (letters with shadda, tanween, other marks and forms to make it harder). Higher levels were made harder on request.
 - Coins are earned everywhere and spent in a shop (avatars, sticker box).
+- No unicorns or rainbows (21 Dec 2026): stickers 🦄 and 🌈 became princess 👸 and boy superhero 🦸‍♂️, the 🦄 avatar became a camel 🐪,
+  and the rainbow pen became a gold pen (ذَهَبِيٌّ, for teacher review). Saved stickers, avatars and pen move to the replacements.
 - Progress backup (19 Dec 2026): in the parent dashboard; one file for all children; restore replaces everything after a confirmation;
   voice recordings are not included. Files with `<`, `>` or unexpected fields are refused.
 - Parent PIN (19 Dec 2026): optional 4-digit PIN set in the dashboard replaces the sum; 3 wrong answers lock the gate for 1 minute;
