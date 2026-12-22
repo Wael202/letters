@@ -140,7 +140,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F19.4 | Mastering a letter schedules its first review tomorrow; a review counts once toward the daily mission | one activity per finished review |
 | F19.5 | The parent dashboard lists the letters with the most mistakes | letters and counts match stored data |
 | F24.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); Arabic + English is the default for any device with no saved choice, including existing families (owner, 22 Dec 2026) | picker on first run only; a saved choice is kept |
-| F24.2 | Arabic + English shows a small English line under each Arabic label; English shows the interface, labels for screen readers and the copied report in English. Letters, words, story titles and lesson content stay Arabic | no Arabic interface line left in English (L09); lesson content unchanged |
+| F24.2 | Arabic + English shows an English line under each Arabic label, at the same size as the Arabic (owner, 22 Dec 2026); English shows the interface, labels for screen readers and the copied report in English. Letters, words, story titles and lesson content stay Arabic | no Arabic interface line left in English (L09); English and Arabic the same size (L11); lesson content unchanged |
 | F24.3 | In English mode a 🔊 next to each instruction reads it in English on tap (device voice; no autoplay) | nothing plays without a tap |
 | F24.4 | Parents change the language in the parent settings, behind the parent gate | three buttons; the page reloads in the chosen language |
 | F20.1 | The dashboard saves one file with every child's profile and progress | file holds all profiles and their data; the last backup date is shown |

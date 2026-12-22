@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Segoe
 .app{max-width:480px;margin:0 auto;padding:14px 16px 28px}
 h1{font-size:22px;margin:4px 0 12px;font-weight:800}
 html[data-lang="both"] .goal{height:auto;min-height:44px}html[data-lang="both"] #gtxt{line-height:1.3;padding:6px 0}
-html span.i18n{display:block;font-size:.72em;font-weight:500;opacity:.8;line-height:1.25;margin-top:1px}
+html span.i18n{display:block;font-size:1em!important;font-weight:500;opacity:.8;line-height:1.25!important;margin-top:1px}html span.i18w{display:inline-flex;flex-direction:column;flex:1 1 auto;font-size:1em!important;line-height:1.25!important;min-width:0}
 html[data-lang="en"] h1>small{display:none}
 .i18v{display:inline-block;vertical-align:middle;min-width:44px;min-height:44px;border:0;background:transparent;font-size:20px;margin-inline-end:4px;padding:0;cursor:pointer}
 .lpk{display:grid;gap:10px;margin-top:10px}.lpk .btn small{display:block;font-size:12px;font-weight:500;opacity:.85}
@@ -128,7 +128,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .lpgrid button.done::after{content:"⭐";position:absolute;top:-6px;left:-4px;font-size:15px}.lpgrid button.part::after{content:"◐";position:absolute;top:-6px;left:-4px;font-size:16px;color:var(--c1);font-family:system-ui}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:4px;margin:0 auto;max-width:480px;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px);background:var(--card);border-top:2px solid var(--line);box-shadow:0 -4px 14px #2b235014}
 .bnav button{flex:1;min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;color:var(--soft);font:inherit;font-weight:800;font-size:13px;white-space:nowrap}
-.bnav button span{font-size:24px;line-height:1}.bnav button[aria-selected=true]{background:#6446e6;color:#fff}
+.bnav button span:not(.i18n){font-size:24px;line-height:1}.bnav button[aria-selected=true]{background:#6446e6;color:#fff}
 .steps{align-items:center}.stp{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;padding:0;position:relative}
 .stp.must{border-color:var(--c3)}.stp.ok{background:var(--c2);border-color:var(--c2)}.stp.ok::after{content:"✓";position:absolute;top:-4px;left:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--c2);font-size:14px;font-weight:900;line-height:20px;box-shadow:0 0 0 2px var(--c2)}
 .stc{font-weight:800;color:var(--soft);font-size:15px;margin-inline-start:4px}
@@ -136,7 +136,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 #apptop{justify-content:flex-start}
 .pdots{display:flex;gap:8px;justify-content:center;flex-basis:100%;margin:6px 0 0}.pdots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.pdots i.on{background:var(--c2)}
 .mlist{display:flex;flex-direction:column;gap:8px}.mlist button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:18px;text-align:start}
-.mlist button span{font-size:26px;width:34px;text-align:center}.mhd{font-size:14px;color:var(--soft);margin:14px 4px 2px;font-weight:700}
+.mlist button span:not(.i18n):not(.i18w){font-size:26px;width:34px;text-align:center}.mhd{font-size:14px;color:var(--soft);margin:14px 4px 2px;font-weight:700}
 .dempty{text-align:center;padding:18px 8px;border:2px dashed var(--line);border-radius:16px}
 .picker button{width:48px;height:48px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:30px;position:relative;line-height:1}
 .picker button.sel{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}
@@ -632,7 +632,10 @@ function i18Text(n){if(n.__i18||LANG==='ar')return;const p=n.parentElement;if(!p
  const h=p.closest('h1');if(h&&h.querySelector('small')&&LANG==='both'){n.__i18=1;return}
  const e=enOf(n.nodeValue);n.__i18=1;if(!e)return;
  if(LANG==='en'){n.nodeValue='\u2068'+e+'\u2069';if(!p.closest('.tabs'))p.style.unicodeBidi='plaintext'}
- else{const s=document.createElement('span');s.className='i18n';s.dir='auto';s.textContent=e.replace(/^[^\p{L}\p{N}]+/u,'');p.insertBefore(s,n.nextSibling)}
+ else{const s=document.createElement('span');s.className='i18n';s.dir='auto';s.textContent=e.replace(/^[^\p{L}\p{N}]+/u,'');
+  /* the English line has the same size as its Arabic line; in a row layout (menu buttons) both go in one column so English sits under Arabic */
+  const cs=getComputedStyle(p);if(/flex|grid/.test(cs.display)&&!/column/.test(cs.flexDirection)){const w=document.createElement('span');w.className='i18w';p.insertBefore(w,n);w.appendChild(n);w.appendChild(s)}
+  else p.insertBefore(s,n.nextSibling)}
  const sy=LANG==='en'&&p.closest('.say');if(sy&&!sy.querySelector('.i18v')){const b=document.createElement('button');b.className='i18v';b.type='button';
   b.textContent='🔊';b.setAttribute('aria-label','Read aloud in English');
   b.onclick=ev=>{ev.stopPropagation();enTts(sy.textContent.replace(/🔊/g,'').replace(/[⁨⁩]/g,''))};sy.insertBefore(b,sy.firstChild)}}
