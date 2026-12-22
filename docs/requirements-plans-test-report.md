@@ -139,7 +139,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F19.3 | A right pick moves the letter's next review out (1, 3, 7, 14, 30 days); a mistake brings it back today, and a right pick after a mistake brings it back tomorrow | due dates follow the schedule |
 | F19.4 | Mastering a letter schedules its first review tomorrow; a review counts once toward the daily mission | one activity per finished review |
 | F19.5 | The parent dashboard lists the letters with the most mistakes | letters and counts match stored data |
-| F24.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); a device that already has children keeps Arabic | picker on first run only; current families see no change |
+| F24.1 | Language setting: a new install asks once (Arabic, Arabic + English, English; Arabic + English preselected); Arabic + English is the default for any device with no saved choice, including existing families (owner, 22 Dec 2026) | picker on first run only; a saved choice is kept |
 | F24.2 | Arabic + English shows a small English line under each Arabic label; English shows the interface, labels for screen readers and the copied report in English. Letters, words, story titles and lesson content stay Arabic | no Arabic interface line left in English (L09); lesson content unchanged |
 | F24.3 | In English mode a 🔊 next to each instruction reads it in English on tap (device voice; no autoplay) | nothing plays without a tap |
 | F24.4 | Parents change the language in the parent settings, behind the parent gate | three buttons; the page reloads in the chosen language |

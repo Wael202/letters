@@ -1397,13 +1397,17 @@ def main():
             ctx.close()
             return r == ['both', True, 3, 'both'] and r2 == ['en', 'en', True], '%s %s' % (r, r2)
 
-        @check('L02', 'F24.1', 'An existing family keeps Arabic only (no picker, no English lines)')
+        @check('L02', 'F24.1', 'An existing family with no saved choice gets Arabic with English by default (no picker)')
         def _():
-            pa = new_page(b)
-            ev(pa, "localStorage.removeItem('harf-lang')"); pa.reload(); pa.wait_for_timeout(600)
-            r = ev(pa, "[LANG,document.getElementById('ov').hidden,document.querySelectorAll('.i18n').length]")
-            pa.context.close()
-            return r == ['ar', True, 0], r
+            ctx = b.new_context(viewport={'width': 390, 'height': 900}); ctx.add_init_script(STUB.replace("LD='ar'", "LD=''"))
+            pa = ctx.new_page(); pa.goto(URL); pa.wait_for_timeout(600)
+            ev(pa, "localStorage.setItem('harf-profiles',JSON.stringify({list:[{id:'p1',name:'طفل ١',av:'🦁'}],active:'p1'}));localStorage.removeItem('harf-lang')")
+            pa.reload(); pa.wait_for_timeout(700)
+            r = ev(pa, "[LANG,document.getElementById('ov').hidden,document.querySelectorAll('.i18n').length>20,localStorage.getItem('harf-lang')]")
+            ev(pa, "localStorage.setItem('harf-lang','ar')"); pa.reload(); pa.wait_for_timeout(600)
+            r2 = ev(pa, "[LANG,document.querySelectorAll('.i18n').length]")
+            ctx.close()
+            return r == ['both', True, True, None] and r2 == ['ar', 0], '%s %s' % (r, r2)
 
         @check('L03', 'F24.2', 'Both mode: English line under the Arabic labels; lesson letters and words stay Arabic')
         def _():

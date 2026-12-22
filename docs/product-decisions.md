@@ -78,7 +78,8 @@ The owner's decisions made while building the prototype, so future work keeps th
 
 ## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
 The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.
-- A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected; a device that already has children stays Arabic.
+- A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected.
+- Default (owner, 22 Dec 2026): عربي + English is the default version. A device with no saved choice, including one that already has children, shows Arabic with English; a choice the parent saved is kept.
 - English mode translates buttons, instructions, parent pages, screen-reader labels and the copied report. Letters, words, story titles and lesson content stay Arabic in every mode.
 - Spoken prompts stay in the app's Arabic voice; a 🔊 next to an instruction reads it in English with the device voice on tap.
 - Parents change it in parent settings (⚙️), behind the parent gate.
