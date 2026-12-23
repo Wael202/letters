@@ -1499,6 +1499,27 @@ def main():
         # ------------------------------------------------------------------ V: app voice (generated audio files)
         AUD = "window.__aud=[];window.__audFail=false;window.Audio=function(src){this.src=src;window.__aud.push(src)};window.Audio.prototype.play=function(){return window.__audFail?Promise.reject(new Error('x')):Promise.resolve()};window.Audio.prototype.pause=function(){};"
 
+        @check('L11', 'F24.2', 'Arabic + English: every English line is the same size as its Arabic line (letters, stories, Noorani, games, menu, bottom bar, 360 and 430 px); in the menu the English sits under the Arabic')
+        def _():
+            out, bad = {}, []
+            for w in (360, 430):
+                pl = lang_page('both', w)
+                for l in (1, 2, 3, 4, 'menu'):
+                    if l == 'menu':
+                        ev(pl, "document.getElementById('menu').click()"); pl.wait_for_timeout(300)
+                    else:
+                        ev(pl, "level(%d)" % l); pl.wait_for_timeout(250)
+                    r = ev(pl, """()=>{const fs=e=>parseFloat(getComputedStyle(e).fontSize),b=[];let n=0;
+                      for(const s of document.querySelectorAll('span.i18n')){if(!s.offsetParent)continue;n++;const p=s.parentElement;
+                        if(Math.abs(fs(s)-fs(p))>0.5)b.push(s.textContent+' '+fs(s)+'/'+fs(p))}
+                      const m=document.querySelector('#msh .i18n'),a=m&&m.parentElement.firstChild;let under=null;
+                      if(m&&a&&a.nodeType===3){const rg=document.createRange();rg.selectNodeContents(a);under=m.getBoundingClientRect().top>=rg.getBoundingClientRect().bottom-2}
+                      return {n,b:b.slice(0,5),under,sw:document.documentElement.scrollWidth}}""")
+                    out['%s-%s' % (w, l)] = r
+                    if r['b'] or r['sw'] > w or (l == 'menu' and r['under'] is not True) or r['n'] == 0: bad.append(('%s-%s' % (w, l), r))
+                pl.context.close()
+            return not bad, bad or {k: v['n'] for k, v in out.items()}
+
         @check('V01', 'F23.1', 'Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading)')
         def _():
             pv = new_page(b)
