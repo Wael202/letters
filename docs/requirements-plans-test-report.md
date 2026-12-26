@@ -69,6 +69,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
 | F8.2 | Madd and tanween ladders play a syllable and ask which was heard | correct pick awards XP |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
+| F8.4 | Letter forms show one example word with a picture for the letter at the start, in the middle and at the end of a word (from the reading words); tapping it says the word | three example cards with the letter highlighted (ة: end plus the ة-to-ت note); each at least 44 px and spoken on tap |
 | F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
 | F9.2 | Each story has 40 words or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
@@ -262,7 +263,7 @@ Every requirement in section 2 maps to at least one automated check, 143 in tota
 | B Letters | B01 to B15 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | L Language | L01 to L10 (no L05) | F24 | first-run picker, existing families keep Arabic, both and English layouts at three widths, 🔊 English reading, setting behind the gate, every entry reachable, no Arabic interface line left on any screen in English, composed lines and screen-reader labels |
 | C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording not in the page |
-| D Advanced, stories, words | D01 to D13 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| D Advanced, stories, words | D01 to D14 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G28 | F15, F18, F12.3 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
