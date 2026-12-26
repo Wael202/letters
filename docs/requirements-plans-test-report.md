@@ -83,6 +83,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
+| F11.4 | «🌟 حروف اسمي» on the «كل الحروف» screen of Level 1: the child's name with its mastered letters (tap a letter to open its page), «ركّب اسمي» builds the name from shuffled tiles, and a certificate (20 points, once) when every letter of the name is mastered; with no Arabic name the parent is asked to write it (behind the gate) | G29 |
 | F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
 | F12.2 | The streak survives one rest day | two missed days reset it |
 | F12.3 | Stickers collect in an album; no unicorn or rainbow stickers, avatars or pen (owner, 21 Dec 2026: princess 👸, superhero 🦸‍♂️, camel 🐪 and a gold pen ذَهَبِيٌّ, teacher review of the pen name); saved ones move to the replacements | each chest adds one sticker; old 🦄, 🌈 and rainbow pen are replaced on load |
@@ -267,7 +268,7 @@ Every requirement in section 2 maps to at least one automated check, 143 in tota
 | D Advanced, stories, words | D01 to D14 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
-| G Games, shop, brain break, daily challenge | G01 to G28 | F15, F18, F12.3 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
+| G Games, shop, brain break, daily challenge | G01 to G29 | F15, F18, F12.3, F11.4 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
 | H Layout, theme, accessibility, menu | H01 to H05 | F17 | widths, dark theme |
 | V App voice | V01 to V03 | F23 | every spoken text has a file key, file playback with fallback, build and cache |
 | I End-to-end | I01 to I05 | all | journeys below |
