@@ -123,6 +123,9 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .lpcard{min-height:96px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;cursor:pointer}
 .lpcard span{font-size:34px;line-height:1}.lpcard.must{border-color:var(--c1)}
 .lpcard.ok{border-color:#2e9d57}.lpcard.ok::after{content:"✓";position:absolute;top:6px;left:8px;width:26px;height:26px;border-radius:50%;background:#2e9d57;color:#fff;font-size:16px;line-height:26px;text-align:center}
+.nmq{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:56px;text-align:center;margin:6px 0;line-height:1.5}.nmname{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:20px}
+.nmsay{text-align:center;font-size:18px;color:var(--ink)}.nmcnt{text-align:center;font-size:18px;margin-bottom:8px}
+.nmcert{text-align:center;border:4px double #e0b44c;border-radius:20px;padding:14px;margin:10px 0;background:#fff8e1;color:#3a2e12;font-size:18px}.nmcert .nmq{font-size:44px}
 .lpgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .lpgrid button{min-height:60px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:32px;position:relative;line-height:1}
 .lpgrid button.sel{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}.lpgrid button.next{box-shadow:0 0 0 3px var(--c2)}
@@ -605,6 +608,7 @@ ENP.push([/^العملات (\d+)، أيام متتالية (\d+)، المتجر$
  [/^آخر نسخة: (.+?)\.? ?التسجيلات الصوتية لا تُحفظ في النسخة\.?$/,'Last backup: $1. Voice recordings are not saved in the backup.']);
 Object.assign(EN,{"طفل":"Child","نهاية":"End","من يلعب":"Who is playing","تذكير يومي في تقويم هاتفك (يعمل دون إنترنت ودون إشعارات من التطبيق":"A daily reminder in your phone's calendar (works offline, with no notifications from the app","يُطلب الآن سؤال ضرب":"A maths question is asked now","يمكنك وضع رمز من 4 أرقام بدلًا منه":"You can set a 4-digit code instead","لم تُحفظ نسخة بعد":"No backup saved yet","احفظ نسخة لتنقل التقدّم إلى جهاز آخر أو تحميه من الضياع":"Save one to move progress to another device or keep it safe"});
 Object.assign(EN,{"الحروف التي عرفتها تعود بعد أيام، والصعبة تعود أسرع":"Letters you knew come back after a few days; hard ones come back sooner"});
+Object.assign(EN,{"حروف اسمي":"My name's letters","اكتب اسمك بالعربية مع أهلك":"Write your name in Arabic with your parents","اسمك أول كلمة لك! اطلب من أهلك أن يكتبوه بالحروف العربية":"Your name is your first word! Ask your parents to write it in Arabic letters","للأهل: اكتب الاسم":"For parents: write the name","اسمع اسمي":"Hear my name","أتقنت كل حروف اسمي":"I mastered all the letters of my name","اضغط حرفا لتتعلمه":"Tap a letter to learn it","ركب اسمي":"Build my name","شهادة إتقان":"Certificate of mastery","اضغط حروف اسمك بالترتيب من اليمين":"Tap the letters of your name in order, from the right","أحسنت! هذا اسمك":"Well done! This is your name"});
 Object.assign(EN,{"بَنَفْسَجِيٌّ":"purple","بُرْتُقَالِيٌّ":"orange","أَخْضَرُ":"green","وَرْدِيٌّ":"pink","أَزْرَقُ":"blue","ذَهَبِيٌّ":"gold"});
 /* the three questions the voice asks in the challenges; in English mode they are said in English */
 const SPQ={'مَاذَا سَمِعْتَ؟ اِسْتَمِعْ ثُمَّ اخْتَرِ الْمَقْطَعَ':'What did you hear? Listen, then choose the syllable.',
@@ -1660,13 +1664,52 @@ function inkHas(){try{if(ok||$('trace').hidden||$('big').hidden||!ictx)return fa
 function leaveOk(fn){if(!inkHas())return fn();
  ov('<div class="say" style="font-size:22px;margin:10px 0">✍️ لَمْ تُكْمِلِ الرَّسْمَ بَعْدُ. هَلْ تَخْرُجُ؟</div><div class="row"><button class="btn" id="lvk">✍️ أُكْمِلُ الرَّسْمَ</button><button class="btn alt" id="lvq">↩ نَعَمْ، أَخْرُجُ</button></div>');
  $('lvk').onclick=()=>{$('ov').hidden=true};$('lvq').onclick=()=>{$('ov').hidden=true;fn()}}
+/* ---------- MY NAME (حروف اسمي): the child's own name as the first word they own (a child's name is a source of pride and a
+   strong start to literacy). On the «كل الحروف» screen of Level 1: the name's letters with what is mastered (tap one to open its
+   letter page), «ركّب اسمي» builds the name from shuffled tiles, and a certificate when every letter of the name is mastered.
+   First person «أتقنتُ» so the certificate has no gendered wording. The default name «طفل 1» counts as no name. ---------- */
+const NMAP={'ا':'أ','إ':'أ','آ':'أ','ٱ':'أ','ى':'ي','ؤ':'ء','ئ':'ء'};
+function nmInfo(){const p=PR.list.find(x=>x.id===PR.active)||PR.list[0],raw=String(p.name||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').trim();
+ if(/^طفل\s*\d*$/.test(raw))return {p,name:'',L:[]};
+ const L=[...raw].filter(c=>/[\u0621-\u064A]/.test(c)).map(c=>{const ch=NMAP[c]||c;return {c,ch,i:LET.findIndex(l=>l.ch===ch)}}).filter(x=>x.i>=0);
+ return {p,name:L.length?raw:'',L}}
+const nmUniq=N=>[...new Set(N.L.map(x=>x.i))];
+function nmBar(){const N=nmInfo(),u=nmUniq(N),d=u.filter(i=>done.has(i)).length,b=document.createElement('button');b.className='scard';b.id='myname';
+ b.innerHTML='<span style="font-size:30px" aria-hidden="true">🌟</span><span style="flex:1"><b style="font-size:18px">حُرُوفُ اسْمِي</b><br><small></small></span><span style="font-size:22px" aria-hidden="true">‹</span>';
+ const s=b.querySelector('small');
+ if(N.name){const n=document.createElement('span');n.className='nmname';n.dataset.noi18n='';n.textContent=N.name;s.appendChild(n);const c=document.createElement('bdi');c.dir='ltr';c.textContent=' ⭐ '+d+' / '+u.length+(d===u.length?' 🏅':'');s.appendChild(c)}
+ else s.textContent='اُكْتُبِ اسْمَكَ بِالْعَرَبِيَّةِ مَعَ أَهْلِكَ';
+ b.onclick=nmView;return b}
+function nmView(){const N=nmInfo();
+ ov('<div class="top"><h1>🌟 حُرُوفُ اسْمِي<small>My name</small></h1><button class="btn alt" id="ovx" style="padding:8px 12px;font-size:14px">✕ إغلاق</button></div><div id="nmc"></div>');
+ const el=$('nmc');
+ if(!N.name){el.appendChild(aDiv('say nmsay','اِسْمُكَ أَوَّلُ كَلِمَةٍ لَكَ! اُطْلُبْ مِنْ أَهْلِكَ أَنْ يَكْتُبُوهُ بِالْحُرُوفِ الْعَرَبِيَّةِ'));
+  el.appendChild(aDiv('row')).appendChild(aBtn('✏️ لِلْأَهْلِ: اُكْتُبِ الِاسْمَ',()=>gate(()=>profForm(N.p)),'x'));return}
+ const u=nmUniq(N),d=u.filter(i=>done.has(i)).length,all=d===u.length;
+ const nm=aDiv('nmq');nm.dataset.noi18n='';nm.textContent=N.name;el.appendChild(nm);
+ el.appendChild(aDiv('row')).appendChild(aBtn('🔊 اِسْمَعِ اسْمِي',()=>speak(N.name)));
+ el.appendChild(aDiv('say nmsay',all?'🏅 أَتْقَنْتُ كُلَّ حُرُوفِ اسْمِي!':'اِضْغَطْ حَرْفًا لِتَتَعَلَّمَهُ'));
+ const cn=aDiv('nmcnt','⭐ '+d+' / '+u.length);cn.dir='ltr';el.appendChild(cn);
+ const g=aDiv('picker');N.L.forEach(x=>{const b=document.createElement('button');b.textContent=x.ch;b.className=done.has(x.i)?'done':(P.prog[x.ch]?'part':'');
+  b.setAttribute('aria-label',LET[x.i].name);b.onclick=()=>{$('ov').hidden=true;cur=x.i;LP='page';paintPicker();setup();lpShow();speak(LET[x.i].name)};g.appendChild(b)});el.appendChild(g);
+ el.appendChild(aDiv('row')).appendChild(aBtn('🧩 رَكِّبِ اسْمِي',()=>nmBuild(N),'x'));
+ if(all){if(!P.nameCert){P.nameCert=today();save();reward(20,null)}
+  const c=aDiv('nmcert');c.innerHTML='<div style="font-size:54px" aria-hidden="true">🏅</div><b>شَهَادَةُ إِتْقَانٍ</b><div class="nmq" data-noi18n>'+esc(N.name)+'</div><div>أَتْقَنْتُ كُلَّ حُرُوفِ اسْمِي</div><small dir="ltr">'+P.nameCert+'</small>';el.appendChild(c)}}
+function nmBuild(N){const el=$('nmc');el.innerHTML='';
+ const want=N.L.map(x=>x.c),key=c=>NMAP[c]||c,extra=LET.filter(l=>!N.L.some(x=>x.ch===l.ch)&&l.ch!=='ء'&&l.ch!=='ة').sort(()=>Math.random()-.5).slice(0,2).map(l=>l.ch);
+ let k=0;const out=aDiv('nmq');out.dataset.noi18n='';out.textContent='…';el.appendChild(aDiv('say nmsay','اِضْغَطْ حُرُوفَ اسْمِكَ بِالتَّرْتِيبِ مِنَ الْيَمِينِ'));el.appendChild(out);
+ const g=aDiv('picker');want.concat(extra).map((c,j)=>({c,j})).sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.textContent=key(o.c);
+  b.onclick=()=>{if(b.disabled)return;if(key(o.c)===key(want[k])){b.disabled=true;b.className='done';k++;out.textContent=want.slice(0,k).join('');
+    if(k===want.length){speak(N.name);reward(5,null);el.appendChild(aDiv('say nmsay','🎉 أَحْسَنْتَ! هَذَا اسْمُكَ'));el.appendChild(aDiv('row')).appendChild(aBtn('↩ رجوع',nmView))}}
+   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}};g.appendChild(b)});
+ el.appendChild(g)}
 /* letter page: choose a letter, see its activities, open one full screen */
 let LP='page';
 function lpShow(){document.querySelector('.tabs[role=tablist]').hidden=true;$('lpbar').hidden=true;
  ['trace','build','harakat','adv','rd','wr','nq','gm'].forEach(id=>{$(id).hidden=true});$('lp').hidden=false;
  ['lv1','lv2','lv3','lv4'].forEach((id,i)=>$(id).setAttribute('aria-selected',i===0));lpDraw()}
 function lpDraw(){const el=$('lpc');el.innerHTML='';const L=LET[cur],ch=L.ch,f=P.prog[ch]||{};
- if(LP==='grid'){el.appendChild(aDiv('say','اِخْتَرْ حَرْفًا'));const g=aDiv('lpgrid'),nx=ordIdx().find(k=>!done.has(k));
+ if(LP==='grid'){el.appendChild(nmBar());el.appendChild(aDiv('say','اِخْتَرْ حَرْفًا'));const g=aDiv('lpgrid'),nx=ordIdx().find(k=>!done.has(k));
   ordIdx().forEach(i=>{const l=LET[i],b=document.createElement('button');b.textContent=l.ch;b.setAttribute('aria-label',l.name+(done.has(i)?' ✓':''));
    b.className=(i===cur?'sel ':'')+(done.has(i)?'done':(P.prog[l.ch]?'part':''))+(i===nx?' next':'');
    b.onclick=()=>{cur=i;LP='page';paintPicker();setup();lpDraw();speak(l.name)};g.appendChild(b)});el.appendChild(g);return}

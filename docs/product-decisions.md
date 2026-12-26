@@ -68,6 +68,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Daily challenge: 5 Odd One Out boards a day, the same all day for a child, one level above their Odd One Out level,
   20 coins and a 🏅 medal once a day (`dcStart()`). Confirmed by the owner on 19 Dec 2026.
 - Up to 3 child profiles per device.
+- «🌟 حروف اسمي» (learn my name; first built on 12 Dec 2026 in PR 4 but never merged; the owner asked for it again on 26 Dec 2026). It sits at the top of the «كل الحروف» screen in Level 1: the name's letters and how many are mastered, a build-my-name game, and a certificate (first person «أتقنتُ كل حروف اسمي», so no gendered wording) with a 20-point reward once. The default name «طفل 1» counts as no name; a name in Latin letters asks the parent to write it in Arabic. The new Arabic lines (حروف اسمي، اسمع اسمي، ركّب اسمي، شهادة إتقان and the instructions) need teacher review. The name itself is read by the device voice, since it has no recording.
 - Parent dashboard behind a maths question; profile edit and delete behind the same question.
 - After the daily goal the child chooses: keep learning, brain break («استراحة ذكية») or rest. The owner chose the suggested defaults (18 Dec 2026):
   all six games are built (shape memory, switch the rule, what comes next, wait then tap, shadow match, bubble breath); 2 coins per finished break; at most 2 breaks a day;
