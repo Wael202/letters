@@ -76,6 +76,15 @@ The owner's decisions made while building the prototype, so future work keeps th
 - Privacy policy label (20 Dec 2026): the owner removed "(draft)" from both versions, so `/privacy` shows no draft banner.
   A lawyer review is still advised. Contact (owner, 20 Dec 2026): Wael, wael@elaayn.com, in both policies and in «عن التطبيق».
 
+## Arrangement: no repetition (owner, 26 Dec 2026)
+
+Testers said the app needs organisation and better presentation; the owner said the arrangement itself, and chose to
+remove the repetition first. Done: Trace no longer shows the step circles or the «حَرْفٌ كَبِيرٌ / صُفُوفُ التَّدْرِيبِ» switch
+(both are cards on the letter page); Advanced keeps «أشكال» and «جمل» only, follows the chosen letter and has no letter grid of its own;
+its «مدود» and «تنوين» ladders were removed because Noorani teaches madd and tanween; the Shop left the ☰ menu (it stays in Games and on the coin chip).
+Still proposals, not built: one letter order on every screen, activities full screen without the bottom bar, the letter page as a numbered
+path, stories in three stage tabs, Noorani in two groups, games and rewards apart, and the mission as a ring in the top bar.
+
 ## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
 The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.
 - A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected.

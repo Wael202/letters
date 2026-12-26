@@ -458,12 +458,13 @@ def main():
         def _():
             return ev(pg, "(()=>{const f=forms('ا'),g=forms('ب');return f[1]===null&&f[2]===null&&f[3]&&g.every(x=>x)})()")
 
-        @check('D02', 'F8.2', 'Madd ladder: tapping the right syllable awards XP')
+        @check('D02', 'F8.2', 'No repetition in Advanced: only letter shapes and sentences; it follows the chosen letter without its own letter grid; long vowels and tanween stay in Noorani')
         def _():
-            ev(pg, "P.xp=0;tab(4);am='m';aQ=null;advDraw()")
-            ev(pg, "aQ={l:2,v:1};advDraw()")
-            pg.locator('#advc .fc').nth(1).click(); pg.wait_for_timeout(200)
-            return ev(pg, "P.xp") > 0
+            r = ev(pg, """(()=>{cur=LET.findIndex(l=>l.ch==='ب');tab(4);am='f';aQ=null;aL=cur;advDraw();
+              const o={tabs:[...document.querySelectorAll('#advtabs button')].map(b=>b.dataset.m).join(','),
+                grid:document.querySelectorAll('#advc .picker button').length,shape:document.querySelector('#advc .fc b').textContent,
+                noorani:MCH.length>=3&&!!RULES.tn};return o})()""")
+            return r['tabs'] == 'f,s' and r['grid'] == 0 and r['shape'] == 'ب' and r['noorani'], r
 
         @check('D03', 'F8.3', 'Sentence builder renders and accepts the right order')
         def _():
@@ -1219,10 +1220,10 @@ def main():
             r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;tab(1);mode(1);const out={};
               const vis=id=>{const e=document.getElementById(id);return !!e&&!!e.offsetParent};
               out.hidden=['pens','arr','ordb','csnd','cp'].filter(vis);
-              out.rule=document.body.innerText.includes('من الباقي');out.dots=document.querySelectorAll('#lvl .stp').length;
+              out.rule=document.body.innerText.includes('من الباقي');out.dots=[...document.querySelectorAll('#lvl .stp')].filter(x=>x.offsetParent).length;
               out.pad=Math.round(document.getElementById('pad').getBoundingClientRect().top)<844;
               level(2);out.lock=[...document.querySelectorAll('#rdc button')].some(x=>x.textContent.includes('شرط'));tab(1);
-              pgOk=0;document.getElementById('menu').click();out.items=document.querySelectorAll('#ovc .mlist button').length;
+              pgOk=0;document.getElementById('menu').click();out.items=document.querySelectorAll('#ovc .mlist button').length;out.shop=!!document.getElementById('msh');
               document.getElementById('mpn').click();out.pens=document.querySelectorAll('#mpens button').length;
               document.getElementById('ov').hidden=true;document.getElementById('menu').click();document.getElementById('mws').click();
               out.gate=!!document.getElementById('gin');
@@ -1231,7 +1232,7 @@ def main():
               const l0=!!P.lockOn;document.getElementById('mwl').click();out.lockT=!!P.lockOn!==l0;document.getElementById('mwl').click();
               document.getElementById('ov').hidden=true;return out})()""")
             errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
-            ok = (r['hidden'] == [] and not r['rule'] and r['dots'] >= 2 and r['pad'] and not r['lock'] and r['items'] == 12
+            ok = (r['hidden'] == [] and not r['rule'] and r['dots'] == 0 and r['pad'] and not r['lock'] and r['items'] == 11 and not r['shop']
                   and r['pens'] == 6 and r['gate'] and r['arr'] and r['lockT'] and not errs_)
             pa.context.close()
             return ok, r
@@ -1242,8 +1243,8 @@ def main():
             r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;tab(1);const n=document.getElementById('lvs'),o={};
               o.fixed=getComputedStyle(n).position==='fixed';const bs=[...n.querySelectorAll('button')];o.n=bs.length;
               o.h=Math.min(...bs.map(x=>x.getBoundingClientRect().height));o.bottom=Math.round(n.getBoundingClientRect().bottom)<=innerHeight;
-              o.hud=!!document.querySelector('#apptop .hud');o.stp=[...document.querySelectorAll('#lvl .stp')].every(x=>x.getAttribute('aria-label'));
-              o.stc=!!document.querySelector('#lvl .stc');o.wide=document.documentElement.scrollWidth<=innerWidth;
+              o.hud=!!document.querySelector('#apptop .hud');o.stp=document.getElementById('lvl').hidden&&document.getElementById('mtabs').hidden;
+              level(1);o.stc=!!document.querySelector('#lpc .lpcnt');tab(1);o.wide=document.documentElement.scrollWidth<=innerWidth;
               bs[1].click();o.sel=bs[1].getAttribute('aria-selected')==='true'||bs[1].classList.contains('on')||bs[1].getAttribute('aria-current')!==null;bs[0].click();return o})()""")
             errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
             pa.context.close()
@@ -1305,8 +1306,8 @@ def main():
         def _():
             pa = new_page(b, 390)
             r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;const o={};o.chip=document.getElementById('cx').textContent;o.cs=document.getElementById('cs').hidden;
+              level(1);o.stp=Math.min(...[...document.querySelectorAll('.lpcard')].map(x=>x.getBoundingClientRect().height));
               tab(1);mode(1);setup();o.cell=Math.min(...[...document.querySelectorAll('#letters button')].slice(0,3).map(x=>x.getBoundingClientRect().height));
-              o.stp=Math.min(...[...document.querySelectorAll('#lvl .stp')].map(x=>x.getBoundingClientRect().height));
               o.clean=!inkHas();let went=0;leaveOk(()=>{went++});o.direct=went===1;
               ictx.fillStyle='#000';ictx.fillRect(S/2,S/2,6,6);leaveOk(()=>{went++});o.ask=!!document.getElementById('lvk')&&went===1;
               document.getElementById('lvk').click();o.stay=went===1&&!document.getElementById('trace').hidden;
@@ -1370,6 +1371,20 @@ def main():
             ok = (r['md'] == 'none' and r['lig'] == 'none' and r['cnt'] == '2/3 child 3' and r['adv'] and r['hl'] and r['chal'] and r['cred']
                   and r['shift'] == 0 and r['center'] == 'center' and r['story'])
             return ok, r
+
+        @check('H16', 'F17.14', 'No repetition (owner, 26 Dec 2026): Trace has no step circles or big-letter/rows switch; the Rows card still opens the rows; the ☰ menu has no Shop, which stays in Games and the coin chip')
+        def _():
+            pa = new_page(b, 390)
+            r = ev(pa, """(()=>{document.getElementById('ov').hidden=true;const o={};level(1);
+              document.querySelector('.lpcard[data-k=t]').click();const vis=id=>!!document.getElementById(id).offsetParent;
+              o.trace=vis('big')&&!vis('lvl')&&!vis('mtabs');document.getElementById('lpback').click();
+              document.querySelector('.lpcard[data-k=r]').click();o.rows=vis('rows')&&!vis('big')&&!vis('mtabs');document.getElementById('lpback').click();
+              pgOk=0;document.getElementById('menu').click();o.menu=!document.getElementById('msh')&&!document.getElementById('ovc').innerText.includes('الْمَتْجَرُ');
+              document.getElementById('ov').hidden=true;level(4);o.games=document.getElementById('gmc').innerText.includes('المتجر');level(1);
+              document.getElementById('cx').click();o.chip=!document.getElementById('ov').hidden;document.getElementById('ov').hidden=true;return o})()""")
+            errs_ = list(pa.__errs); CUR['page'], CUR['errs'] = pg, pg.__errs
+            pa.context.close()
+            return all(r.values()) and not errs_, [r, errs_[:2]]
 
         @check('H04', 'F17.4', 'Larger text and less motion: parents switch them for the device; text grows without sideways scroll at 360 px; motion stops')
         def _():
@@ -1521,7 +1536,7 @@ def main():
                     r = ev(pl, """()=>{const fs=e=>parseFloat(getComputedStyle(e).fontSize),b=[];let n=0;
                       for(const s of document.querySelectorAll('span.i18n')){if(!s.offsetParent)continue;n++;const p=s.parentElement;
                         if(Math.abs(fs(s)-fs(p))>0.5)b.push(s.textContent+' '+fs(s)+'/'+fs(p))}
-                      const m=document.querySelector('#msh .i18n'),a=m&&m.parentElement.firstChild;let under=null;
+                      const m=document.querySelector('#mpl .i18n'),a=m&&m.parentElement.firstChild;let under=null;
                       if(m&&a&&a.nodeType===3){const rg=document.createRange();rg.selectNodeContents(a);under=m.getBoundingClientRect().top>=rg.getBoundingClientRect().bottom-2}
                       return {n,b:b.slice(0,5),under,sw:document.documentElement.scrollWidth}}""")
                     out['%s-%s' % (w, l)] = r
@@ -1536,7 +1551,7 @@ def main():
               const clickAll=sel=>[...document.querySelectorAll(sel)].forEach(b=>{try{b.click()}catch(e){}});
               STORIES.forEach((st,i)=>st.p.forEach((_,j)=>{rs=i;rp=j;rt=new Set();rh=new Set();rshow=false;rdDraw();clickAll('#rdc .wd');[...document.querySelectorAll('#rdc button')].filter(b=>b.textContent.includes('اقرأ لي')).forEach(b=>b.click())}));
               for(const k of ['ا','و','ي','x',...Object.keys(RULES)]){N3.ch=k;N3.v='lesson';N3.c=null;nqDraw();clickAll('#nqc .mcard')}
-              for(const m of ['m','t','f']){am=m;aQ=null;advDraw();clickAll('#advc .cards button, #advc .fc')}
+              for(const m of ['f']){am=m;aQ=null;advDraw();clickAll('#advc .cards button, #advc .fc')}
               tab(3);for(const d of [false,true]){dbl=d;[...document.querySelectorAll('#hats button')].slice(0,3).forEach(b=>b.click())}
               tab(6);LET.forEach((l,i)=>{wl=i;wrDraw();clickAll('#wrc .ib')});
               return {miss:[...vMiss].slice(0,8),n:vMiss.size,files:window.__aud.length,tts:window.__spoken.length}})()""")

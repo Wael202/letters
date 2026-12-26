@@ -150,3 +150,10 @@ Together these bring the tracing canvas onto the first screen and cut the first-
 
 Each change needs the matching checks in `tests/letter_friends_tests.py` (the current I-group journeys click the
 level tabs and sub-tabs by id, so keep those ids or update the journeys).
+
+## Done: removing repetition (26 Dec 2026)
+
+After testers said the app needs organisation, the owner asked to remove the repetition first. Trace lost the step circles
+and the big-letter / rows switch, Advanced lost its letter grid and the madd and tanween tabs (taught in Noorani), and the
+Shop left the ☰ menu. Checked by D02, H05, H06, H11 and H16. The other arrangement changes stay proposals (see
+`docs/product-decisions.md`).

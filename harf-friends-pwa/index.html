@@ -263,10 +263,10 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 <section id="trace">
 <div class="picker" id="letters"></div>
 <button class="step" id="ordb" hidden></button>
-<div class="steps" id="lvl"></div>
+<div class="steps" id="lvl" hidden></div>
 <div class="pens" id="pens" hidden></div>
 <button class="step" id="arr" hidden></button>
-<div class="tabs"><button id="m1" aria-selected="true">حَرْفٌ كَبِيرٌ</button><button id="m2" aria-selected="false">صُفُوفُ التَّدْرِيبِ</button></div>
+<div class="tabs" id="mtabs" hidden><button id="m1" aria-selected="true">حَرْفٌ كَبِيرٌ</button><button id="m2" aria-selected="false">صُفُوفُ التَّدْرِيبِ</button></div>
 <div class="stage" id="big">
 <div class="creature"><div class="blob sleep" id="blob"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div></div>
 <div class="say" id="say">ارسم الحرف بإصبعك لتوقظ صديقك</div>
@@ -309,7 +309,7 @@ html.a-big .gmbig span:last-child{font-size:17px}html.a-big .gmbig b{font-size:2
 </section>
 
 <section id="adv" hidden>
-<div class="tabs" id="advtabs"><button data-m="f" aria-selected="true">أشكال</button><button data-m="m" aria-selected="false">مدود</button><button data-m="t" aria-selected="false">تنوين</button><button data-m="s" aria-selected="false">جمل</button></div>
+<div class="tabs" id="advtabs"><button data-m="f" aria-selected="true">أشكال</button><button data-m="s" aria-selected="false">جمل</button></div>
 <div class="stage" id="advc"></div>
 </section>
 
@@ -872,10 +872,10 @@ const MTOP=t=>'<div class="top"><h1>'+t+'</h1><button class="btn alt" id="ovx" s
 function menu(){
  const it=(id,ic,t)=>'<button id="'+id+'"><span aria-hidden="true">'+ic+'</span>'+t+'</button>';
  ov(MTOP('☰ الْقَائِمَةُ')+'<div class="mlist">'
-  +'<div class="mhd">لِلطِّفْلِ</div>'+it('mpr','👤','مَنْ يَلْعَبُ؟')+it('mpl','🐾','أَصْدِقَائِي · '+done.size+' / '+LET.length)+it('msh','🛍️','الْمَتْجَرُ')+it('mpn','🖍️','أَلْوَانُ الْقَلَمِ')+it('msn','🔊','فَحْصُ الصَّوْتِ')
+  +'<div class="mhd">لِلطِّفْلِ</div>'+it('mpr','👤','مَنْ يَلْعَبُ؟')+it('mpl','🐾','أَصْدِقَائِي · '+done.size+' / '+LET.length)+it('mpn','🖍️','أَلْوَانُ الْقَلَمِ')+it('msn','🔊','فَحْصُ الصَّوْتِ')
   +'<div class="mhd">للأهل 🔒</div>'+it('mdb','📊','التقدم والتقرير')+it('mwg','🗓️','هدف الأسبوع والتذكير')+it('mst','⚙️','إعدادات الأهل: الخط والحركة والاستراحة والرمز')+it('mws','✍️','إعدادات الكتابة والقصص')+it('mbk','💾','نسخة احتياطية')+it('mpv','🔒','سياسة الخصوصية')
   +'<div class="mhd">عن التطبيق</div>'+it('mab','ℹ️','عن التطبيق')+'</div><div class="say" id="mver" style="text-align:center;margin-top:14px" dir="ltr">Letter Friends '+APPV+'</div>');
- $('mpr').onclick=profiles;$('mpl').onclick=pals;$('msh').onclick=shop;$('mpn').onclick=menuPens;$('msn').onclick=sndTest;
+ $('mpr').onclick=profiles;$('mpl').onclick=pals;$('mpn').onclick=menuPens;$('msn').onclick=sndTest;
  $('mdb').onclick=()=>gate(()=>dash(0,'p'));$('mwg').onclick=()=>gate(()=>dash(0,'w'));$('mst').onclick=()=>gate(()=>dash(0,'s'));$('mbk').onclick=()=>gate(()=>dash(0,'b'));
  $('mpv').onclick=()=>gate(()=>privacy(menu));$('mws').onclick=()=>gate(menuWrite);$('mab').onclick=about}
 /* about the app: version, voice, short help, contact (the owner's contact is added before publishing) */
@@ -1872,11 +1872,12 @@ function mode(n){$('big').hidden=n!==1;$('rows').hidden=n!==2;
 $('m1').onclick=()=>mode(1);$('m2').onclick=()=>mode(2);
 $('rclear').onclick=rowsBuild;$('rhear').onclick=()=>speak(LET[cur].name);
 
-/* ---------- ADVANCED LEVEL: letter forms, long vowels, tanween, sentences ---------- */
+/* ---------- ADVANCED LEVEL: letter forms and sentences (owner, 26 Dec 2026: long vowels and tanween are taught in Noorani only;
+   LADD stays for the voice files and the recording sheet) ---------- */
 const NJ='أادذرزوءة',FN=['منفصل','بداية','وسط','نهاية'];
 const LADD={m:[['\u064E\u0627','aa'],['\u0650\u064A','ii'],['\u064F\u0648','uu']],t:[['\u064B','an'],['\u064D','in'],['\u064C','un']]};
 const SEN=[['هذه قطة','🐱'],['هذا كلب','🐶'],['القمر جميل','🌙'],['الشمس حارة','☀️'],['الماء بارد','💧'],['التمر لذيذ','🌴'],['البطة تسبح','🦆'],['الأسد قوي','🦁'],['الفيل كبير','🐘'],['السمك في الماء','🐟'],['الطائر في السماء','🐦'],['القطة تشرب اللبن','🥛']];
-let am='f',aL=2,aM=2,aQ=null,aS=null,aF=0;
+let am='f',aL=2,aQ=null,aS=null,aF=0;
 const forms=ch=>NJ.includes(ch)?[ch,null,null,'\u200D'+ch]:[ch,ch+'\u200D','\u200D'+ch+'\u200D','\u200D'+ch];
 function aPick(list,sel,fn){const d=document.createElement('div');d.className='picker';
  list.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.className=i===sel?'sel':'';b.onclick=()=>fn(i);d.appendChild(b)});return d}
@@ -1885,13 +1886,12 @@ function aDiv(cls,txt){const d=document.createElement('div');d.className=cls;if(
 function advDraw(){
  document.querySelectorAll('#advtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===am));
  const el=$('advc');el.innerHTML='';
- if(am==='f')advForms(el);else if(am==='s')advSen(el);else advLad(el)}
+ if(am==='s')advSen(el);else advForms(el)}
 document.querySelectorAll('#advtabs button').forEach(b=>b.onclick=()=>{am=b.dataset.m;aQ=null;advDraw()});
 function advQuiz(){const js=LET.map(l=>l.ch).filter(c=>!NJ.includes(c)),c=js[Math.random()*js.length|0],i=Math.random()*4|0;
  aQ={s:forms(c)[i],i};advDraw()}
 function advForms(el){
  const ch=LET[aL].ch;
- el.appendChild(aPick(LET.map(l=>l.ch),aL,i=>{aL=i;aQ=null;advDraw()}));
  const t=aDiv('say');el.appendChild(t);
  if(aQ){t.textContent='أين يقع هذا الشكل؟  ✅ متتالية: '+aF;
   const g=aDiv('word');g.innerHTML='<b>'+aQ.s+'</b>';el.appendChild(g);
@@ -1910,21 +1910,6 @@ function advEx(el,ch){const r=rw(ch),ex=aDiv('advex');
   if(o)return o2(o.e,hlWord(o.w,ch),o.w,t,'');
   if(ch==='ة'&&k==='m'){const[e,a,b]=TAA[0];o2(e,hlWord(a,'ة')+' ← '+hlWord(b,'ت'),a+'، '+b,'في وسط الكلمة',' taa')}});
  if(ex.children.length){el.appendChild(aDiv('say','أمثلة'));el.appendChild(ex)}}
-function advLad(el){
- const hs=HL.map(h=>h[0]),lad=LADD[am];if(aM>=hs.length)aM=0;
- el.appendChild(aPick(hs,aM,i=>{aM=i;aQ=null;advDraw()}));
- const L=aQ?aQ.l:aM,c=hs[L],lat=HL[L][1];
- el.appendChild(aDiv('say',aQ?'ماذا سمعت؟ اختر المقطع':(am==='m'?'المدّ: فتحة+ألف، كسرة+ياء، ضمة+واو':'التنوين: نون ساكنة في آخر الكلمة')));
- const g=aDiv('cards');g.style.gridTemplateColumns='repeat(3,1fr)';
- lad.forEach((x,i)=>{const b=document.createElement('button');b.className='fc';b.innerHTML='<b>'+c+x[0]+'</b><small>'+(aQ?'':lat+x[1])+'</small>';
-  b.onclick=()=>{if(!aQ)return speak(c+x[0]);
-   if(i===aQ.v){aM=aQ.l;aQ=null;reward(6);toast('✅ '+PRAISE[Math.random()*PRAISE.length|0]);advDraw()}else{toast('استمع مرة أخرى');speak(c+lad[aQ.v][0])}};
-  g.appendChild(b)});
- el.appendChild(g);
- const r=aDiv('row');
- if(aQ)r.appendChild(aBtn('🔊 استمع',()=>speak(c+lad[aQ.v][0])));
- r.appendChild(aBtn('🎯 تحدَّ',()=>{aQ={l:Math.random()*hs.length|0,v:Math.random()*3|0};advDraw();speak(hs[aQ.l]+lad[aQ.v][0])},'x'));
- el.appendChild(r)}
 function advSen(el){
  if(!aS){const i=Math.random()*SEN.length|0,w=SEN[i][0].split(' ');let o=w.slice().sort(()=>Math.random()-.5);if(o.join(' ')===w.join(' '))o.reverse();aS={i,w,o,p:[]}}
  const s=aS,fin=s.p.length===s.w.length;
