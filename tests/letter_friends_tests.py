@@ -505,6 +505,15 @@ def main():
                 hl:c.every(d=>d.querySelectorAll('.hl').length===2),ok:TAA.every(([e,a,b])=>a.endsWith('ةٌ')&&b.endsWith('تِي')&&a.replace('ةٌ','')===b.replace('تِي',''))}}""")
             return all([r['n'] == 3, r['pair'], r['note'], r['btn'], r['hl'], r['ok']]), r
 
+        @check('D14', 'F8.4', 'Advanced forms show one example word per letter at the start, middle and end, highlighted, fitting 360 px, and spoken on tap')
+        def _():
+            r = ev(pg, """()=>{const bad=[];for(let i=0;i<LET.length;i++){const ch=LET[i].ch;tab(4);am='f';aQ=null;aL=i;advDraw();
+              const c=[...document.querySelectorAll('#advc .axc')],want=ch==='ة'?2:3;
+              if(c.length!==want||!c.every(d=>d.querySelector('.hl')&&d.getBoundingClientRect().height>=44&&d.scrollWidth<=d.clientWidth+1))bad.push(ch+':'+c.length)}
+              aL=LET.findIndex(l=>l.ch==='ب');advDraw();const said=[];const sp=speak;speak=t=>said.push(t);document.querySelector('#advc .axc').click();speak=sp;
+              return {bad,said}}""")
+            return (r['bad'] == [] and len(r['said']) == 1 and 'ب' in r['said'][0]), r
+
         @check('D09', 'F10.2', 'Every listed word really has the letter in the listed position')
         def _():
             bad = ev(pg, """()=>{const bad=[];for(const l of LET){const r=rwFor(l.ch);
