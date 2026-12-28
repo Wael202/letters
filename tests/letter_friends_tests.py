@@ -1170,22 +1170,27 @@ def main():
             ev(pg, "dcStart()"); again = ev(pg, "OD===null||!OD.dc")
             return free and won == [1, True, True, 1] and done_ and again, [free, won, done_, again, boards]
 
-        @check('G29', 'F11.4', 'My name: each letter page and the «كل الحروف» screen show the name card with mastered letters; a letter opens its page; build-my-name completes; a certificate once all are mastered; the default name asks the parent')
+        @check('G29', 'F11.4', 'My name: the card is on each letter page and «كل الحروف»; with no name the child writes it with letter tiles; a name letter shows its name and example words, read aloud; spelling reads the letters; build-my-name completes; a certificate once all are mastered')
         def _():
-            r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert,oL=LP,oC=cur;
-               a.name='طفل 1';LP='page';lpShow();const onPage=!!document.querySelector('#lpc #myname');LP='grid';lpDraw();const def=$('myname').textContent;nmView();const ask=!!document.querySelector('#nmc .btn.x');
-               a.name='مَرْيَم';done.clear();done.add(LET.findIndex(l=>l.ch==='م'));delete P.nameCert;lpDraw();const bar=$('myname').textContent;
-               nmView();const tiles=[...document.querySelectorAll('#nmc .picker button')].map(b=>b.textContent+(b.className==='done'?'✓':'')).join(' ');
-               const big=[...document.querySelectorAll('#nmc .picker button')].every(b=>b.getBoundingClientRect().width>=44);
-               document.querySelectorAll('#nmc .picker button')[1].click();const opened=!$('lp').hidden&&LP==='page'&&LET[cur].ch==='ر'&&$('ov').hidden;
-               nmView();nmBuild(nmInfo());for(const c of 'مريم'){[...document.querySelectorAll('#nmc .picker button')].find(x=>!x.disabled&&x.textContent===c).click()}
+            r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert,on=P.nmName,oL=LP,oC=cur,q=s=>[...document.querySelectorAll(s)];
+               a.name='طفل 1';delete P.nmName;LP='page';lpShow();const onPage=!!document.querySelector('#lpc #myname');LP='grid';lpDraw();const def=$('myname').textContent;
+               nmView();const keys=q('#nmc .picker button');const kb=keys.length>=30&&keys.every(b=>b.getBoundingClientRect().width>=44);
+               for(const c of 'مريم')keys.find(b=>b.textContent===c).click();document.querySelector('#nmc .btn.x').click();const wrote=P.nmName,shown=document.querySelector('#nmc .nmq').textContent;
+               done.clear();done.add(LET.findIndex(l=>l.ch==='م'));delete P.nameCert;lpDraw();const bar=$('myname').textContent;
+               nmView();const tiles=q('#nmc .picker button').map(b=>b.textContent+(b.className==='done'?'✓':'')).join(' ');
+               window.__spoken.length=0;q('#nmc .picker button')[1].click();const card={big:(document.querySelector('#nmc .nmbig')||{}).textContent,words:q('#nmc .nmbox .rc').length,said:window.__spoken.slice()};
+               q('#nmc .nmbox .btn.x')[0].click();const opened=!$('lp').hidden&&LP==='page'&&LET[cur].ch==='ر'&&$('ov').hidden;
+               nmView();window.__spoken.length=0;q('#nmc .btn').find(b=>b.textContent.includes('تَهَجَّ')).click();const spell=window.__spoken.slice();
+               nmBuild(nmInfo());for(const c of 'مريم'){q('#nmc .picker button').find(x=>!x.disabled&&x.textContent===c).click()}
                const built=document.querySelector('#nmc .nmq').textContent;
                ['ر','ي'].forEach(c=>done.add(LET.findIndex(l=>l.ch===c)));nmView();const cert=!!document.querySelector('#nmc .nmcert'),saved=!!P.nameCert;
-               a.name='سارة';const sara=nmInfo().L.map(x=>x.ch).join('');
-               a.name=old;done.clear();od.forEach(x=>done.add(x));if(oc)P.nameCert=oc;else delete P.nameCert;cur=oC;LP=oL;paintPicker();lpDraw();document.getElementById('ov').hidden=true;
-               return {onPage,def,ask,bar,tiles,big,opened,built,cert,saved,sara}}""")
-            return r['onPage'] and 'اُكْتُبِ اسْمَكَ' in r['def'] and r['ask'] and 'مريم' in r['bar'] and '1 / 3' in r['bar'] \
-                and r['tiles'] == 'م✓ ر ي م✓' and r['big'] and r['opened'] and r['built'] == 'مريم' and r['cert'] and r['saved'] and r['sara'] == 'سأرة', r
+               delete P.nmName;a.name='سارة';const sara=nmInfo().L.map(x=>x.ch).join('');
+               a.name=old;if(on)P.nmName=on;done.clear();od.forEach(x=>done.add(x));if(oc)P.nameCert=oc;else delete P.nameCert;cur=oC;LP=oL;paintPicker();lpDraw();document.getElementById('ov').hidden=true;nmTok++;
+               return {onPage,def,kb,wrote,shown,bar,tiles,card,opened,spell,built,cert,saved,sara}}""")
+            return r['onPage'] and 'اُكْتُبِ اسْمَكَ' in r['def'] and r['kb'] and r['wrote'] == 'مريم' and r['shown'] == 'مريم' \
+                and '1 / 3' in r['bar'] and r['tiles'] == 'م✓ ر ي م✓' and r['card']['big'] == 'ر' and r['card']['words'] >= 2 \
+                and 'راء' in r['card']['said'] and r['opened'] and r['spell'][:1] == ['ميم'] and r['built'] == 'مريم' \
+                and r['cert'] and r['saved'] and r['sara'] == 'سأرة', r
 
         @check('G28', 'F12.3', 'No unicorn or rainbow: stickers, avatars and pens offer none; old saves move to princess, superhero, camel and gold')
         def _():

@@ -83,7 +83,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F11.1 | Up to 3 profiles with a name and an avatar | a fourth profile cannot be added |
 | F11.2 | Each profile has separate progress | switching profile shows that child's data |
 | F11.3 | Editing or deleting a profile needs the parent question | wrong answer keeps the form closed |
-| F11.4 | «🌟 حروف اسمي» on the «كل الحروف» screen of Level 1: the child's name with its mastered letters (tap a letter to open its page), «ركّب اسمي» builds the name from shuffled tiles, and a certificate (20 points, once) when every letter of the name is mastered; with no Arabic name the parent is asked to write it (behind the gate) | G29 |
+| F11.4 | «🌟 حروف اسمي» on every letter page and on «كل الحروف»: with no Arabic name the child writes it with letter tiles (each tap says the letter; saved for that child only, the profile name is untouched); the name is read aloud and «تهجَّ اسمي» spells it letter by letter; tapping a letter of the name shows the letter, its name and up to three example words with pictures, all read aloud, and «ارسم الحرف» opens its page; «ركّب اسمي» builds the name from shuffled tiles; a certificate (20 points, once) when every letter of the name is mastered | G29 |
 | F12.1 | The daily mission counts activities to 5 | bar fills; reaching 5 opens the daily chest |
 | F12.2 | The streak survives one rest day | two missed days reset it |
 | F12.3 | Stickers collect in an album; no unicorn or rainbow stickers, avatars or pen (owner, 21 Dec 2026: princess 👸, superhero 🦸‍♂️, camel 🐪 and a gold pen ذَهَبِيٌّ, teacher review of the pen name); saved ones move to the replacements | each chest adds one sticker; old 🦄, 🌈 and rainbow pen are replaced on load |
