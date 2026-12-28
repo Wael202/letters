@@ -440,6 +440,7 @@ function voiceLines(){const o=new Map(),add=t=>{if(t&&String(t).trim()){t=String
  Object.entries(RULES).forEach(([k,R])=>{const p=rpool(k);p.pos.forEach(x=>add(x.w));p.neg.forEach(x=>add(x.w));
   (R.letters?[...R.letters]:hs).forEach(c=>R.cmp(c).forEach(x=>{add(x[0]);add(x[1])}))});
  TAA.forEach(([e,a,b])=>add(a+'، '+b));
+ Object.values(HEX).forEach(l=>l.forEach(x=>add(x[0])));
  return [...o].map(([k,t])=>({k,t}))}
 /* where a host limits the number of files (the Claude link), the build packs the clips into 16 bundles
    (voice/p0.json to pf.json, key → base64 mp3); they load in the background and play from memory */
@@ -2232,8 +2233,11 @@ const HV=[{n:'فتحة',m:'\u064E',v:'a',c:'#ff7a59',k:'ma'},{n:'كسرة',m:'\u
 let hl=2,hv=-1,chal=null,dbl=false;
 const syl=()=>HL[hl][0]+(dbl?'\u0651':'')+HV[hv].m;
 const sp=()=>hv===3?'أَ'+HL[hl][0]+'\u0652':syl();
+/* example words under the sukun and shadda hats; every one has an app-voice file (voiceLines), so none falls back to the
+   device voice (owner, 28 Dec 2026: نَمْر had no file and is not the tiger's name, نَمِر; replaced by شَمْس) */
+const HEX={s:[['كَلْب','🐶'],['شَمْس','☀️'],['تَمْر','🌴']],d:[['قِطَّة','🐱'],['بَطَّة','🦆']]};
 function exFill(){const el=$('hex');el.innerHTML='';
- const L=chal?[]:hv===3?[['كَلْب','🐶'],['نَمْر','🐯'],['تَمْر','🌴']]:dbl?[['قِطَّة','🐱'],['بَطَّة','🦆']]:[];
+ const L=chal?[]:hv===3?HEX.s:dbl?HEX.d:[];
  L.forEach(([w,e])=>{const b=document.createElement('button');b.className='btn alt';b.style.fontFamily='Amiri,serif';b.style.fontSize='26px';b.textContent=e+' '+w;b.onclick=()=>speak(w);el.appendChild(b)});}
 function hInit(){
  const hs=$('hats');HV.forEach((h,i)=>{const b=document.createElement('button');b.className='hat';b.style.borderColor=h.c;

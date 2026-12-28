@@ -37,6 +37,16 @@ the device has (Majed, Mariam, or none).
   - 103 words and sentences were spoken without vowel marks (letter words `WG`, sentence builder `SEN`), so the voice guessed
     (قرد, ظرف). The app now speaks them from a fully marked form (`VSAY`, `sayOf()`), flagged for teacher review.
   - Short vowels read long, a heavy shadda or ظ read as z are left to the 3 takes.
+- 28 Dec 2026 (owner: «قراها صوت مختلف، القراءة بالحركات أيضًا غير دقيقة», heard on سِ and سُ): the 136 files marked
+  for a remake had never been remade, so the app still played them. An automatic listening check (a Gemini model that
+  writes down the vowelled syllable it hears) went over the 162 short syllables (letter + fatha, kasra or damma, with and
+  without shadda); 79 were heard with no vowel, a long vowel or another letter in two checks out of two, among them 14 the
+  teacher had marked for a remake and 65 the teacher had approved. Up to 14 new takes were made for each, and 73 were
+  replaced by the first take that the check heard right twice (every س syllable among them). They are marked `ok: false`
+  with a `check` note (and `was_ok` where the teacher had approved the old file), so `scripts/voice_review.py --remade`
+  shows them to the teacher. 16 found no good take and keep their old file: دِّ ضُ ضِ بُّ دِ طِّ حِّ عِ طُ زِّ فِّ هِّ ضِّ شُّ ضُّ هَّ
+  (the check often hears ض as د and ط as ت, so some of these may be fine). The check is a filter, not a teacher: a
+  teacher still listens to every replaced file. The other remake notes (tanween, words) are not remade yet.
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may
