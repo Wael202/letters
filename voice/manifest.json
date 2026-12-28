@@ -141,10 +141,12 @@
 "t": "سَائِق"
 },
 "073ddf6b1d4740c5": {
-"ok": true,
-"s": 0.55,
-"sha1": "d68ae0821b76",
-"t": "ظُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "665f487153b4",
+"t": "ظُّ",
+"was_ok": true
 },
 "078b746ad892f4f8": {
 "ok": true,
@@ -434,10 +436,12 @@
 "t": "نَامَ الْأَرْنَبُ سَعِيدًا"
 },
 "1309970555831fc1": {
-"ok": true,
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
 "s": 0.62,
-"sha1": "f23d7650c3cb",
-"t": "سِّ"
+"sha1": "41b7507132f6",
+"t": "سِّ",
+"was_ok": true
 },
 "136365d5a3d260c1": {
 "ok": true,
@@ -531,10 +535,12 @@
 "t": "ثَنَ"
 },
 "16856d69bd8640e7": {
-"ok": true,
-"s": 0.62,
-"sha1": "93606b153861",
-"t": "نُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.84,
+"sha1": "726478bd9324",
+"t": "نُّ",
+"was_ok": true
 },
 "17594418ddc578cc": {
 "ok": true,
@@ -747,10 +753,12 @@
 "t": "أَنْفٌ"
 },
 "1bda684af76a17a9": {
-"ok": true,
-"s": 0.5,
-"sha1": "b7e03fae7e9d",
-"t": "مَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "34da6f43b1ef",
+"t": "مَ",
+"was_ok": true
 },
 "1bdf641984be8431": {
 "ok": true,
@@ -803,16 +811,20 @@
 "t": "مُ"
 },
 "1ce566fed86535bb": {
-"ok": true,
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
 "s": 0.36,
-"sha1": "caeeb53c689a",
-"t": "قُ"
+"sha1": "1152d005db67",
+"t": "قُ",
+"was_ok": true
 },
 "1ce9b039d85aa080": {
-"ok": true,
-"s": 0.7,
-"sha1": "394abee3518d",
-"t": "فُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "86108e8c3122",
+"t": "فُ",
+"was_ok": true
 },
 "1ceab11f16a36714": {
 "ok": false,
@@ -847,10 +859,12 @@
 "t": "جُ"
 },
 "1dda6b70dd69eebb": {
-"ok": true,
-"s": 0.58,
-"sha1": "801cd9d97579",
-"t": "مِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.65,
+"sha1": "cd62d690938c",
+"t": "مِ",
+"was_ok": true
 },
 "1de56891d965374e": {
 "ok": true,
@@ -871,10 +885,11 @@
 "t": "الدَّ"
 },
 "1df7ba7737950042": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , should be so",
-"s": 0.77,
-"sha1": "b2b1121203f5",
+"s": 0.48,
+"sha1": "8c3be3d65063",
 "t": "سُ"
 },
 "1e02b7981789d0c1": {
@@ -908,10 +923,12 @@
 "t": "الْوَرْدَةُ فِي الْحَدِيقَةِ"
 },
 "1eeab44518a36a3a": {
-"ok": true,
-"s": 0.53,
-"sha1": "d0b15637fd41",
-"t": "ضَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.46,
+"sha1": "7a981aa50593",
+"t": "ضَ",
+"was_ok": true
 },
 "1eeefd801c9d944b": {
 "ok": true,
@@ -928,10 +945,12 @@
 "t": "سٌ"
 },
 "1f02b92b1889d254": {
-"ok": true,
-"s": 0.58,
-"sha1": "0368fac6014c",
-"t": "ظَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.6,
+"sha1": "afd1ccd3a18c",
+"t": "ظَ",
+"was_ok": true
 },
 "1f118af240f2e4f0": {
 "ok": true,
@@ -1120,10 +1139,11 @@
 "t": "بَطَّة"
 },
 "22f7c2561894cf75": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , hussing , should be cee",
-"s": 0.36,
-"sha1": "a403ea1d9e92",
+"s": 0.77,
+"sha1": "966be088bd37",
 "t": "سِ"
 },
 "2324aa0c70da2da2": {
@@ -1306,10 +1326,11 @@
 "t": "لَيْ"
 },
 "28fa0a5ff298a10c": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "shadda sound , should be short ze",
-"s": 0.58,
-"sha1": "adbb8a7815bd",
+"s": 0.48,
+"sha1": "070b2f285fb8",
 "t": "زِ"
 },
 "29591fe0326059cc": {
@@ -1409,10 +1430,12 @@
 "t": "بِي"
 },
 "2d02cf352e89f4f6": {
-"ok": true,
-"s": 0.6,
-"sha1": "9de8dadf528c",
-"t": "ظِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "336b513ef811",
+"t": "ظِ",
+"was_ok": true
 },
 "2d5cd29c42d8d232": {
 "ok": true,
@@ -1433,10 +1456,12 @@
 "t": "التَّ"
 },
 "2d82f1b2aa62de94": {
-"ok": true,
-"s": 0.31,
-"sha1": "ef57ee3bc9c7",
-"t": "تِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.58,
+"sha1": "47a806ac4022",
+"t": "تِّ",
+"was_ok": true
 },
 "2e93ebd04b88463c": {
 "ok": true,
@@ -1560,10 +1585,12 @@
 "t": "جَمِيلًا"
 },
 "34d13f01e660698a": {
-"ok": true,
-"s": 0.38,
-"sha1": "fb4549e77804",
-"t": "جِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.6,
+"sha1": "80126a697f0d",
+"t": "جِ",
+"was_ok": true
 },
 "357323bc6cd9976e": {
 "ok": false,
@@ -1572,10 +1599,12 @@
 "t": "الْقِطَّةُ تَشْرَبُ اللَّبَنَ"
 },
 "35e9d794e55ab4f7": {
-"ok": true,
-"s": 0.41,
-"sha1": "1cb4bdc1008c",
-"t": "فِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "f58c7f08b6be",
+"t": "فِ",
+"was_ok": true
 },
 "3602c57d24102a29": {
 "ok": true,
@@ -1777,10 +1806,12 @@
 "t": "اُرْسُمْ"
 },
 "3cd68ed4386e8b65": {
-"ok": true,
-"s": 0.53,
-"sha1": "9dae94130fdf",
-"t": "لُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.46,
+"sha1": "534a473009e3",
+"t": "لُ",
+"was_ok": true
 },
 "3cdd1fb157372e4b": {
 "ok": true,
@@ -1815,10 +1846,11 @@
 "t": "يُ"
 },
 "3d000616f6a7421d": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "should be fast ra not rrrra",
-"s": 0.43,
-"sha1": "c7e9ceffcca6",
+"s": 0.5,
+"sha1": "660449527c5a",
 "t": "رَ"
 },
 "3dd69067396e8cf8": {
@@ -1828,16 +1860,20 @@
 "t": "لَ"
 },
 "3ddbda8837693fb1": {
-"ok": true,
-"s": 0.46,
-"sha1": "3b7696159da3",
-"t": "بُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "440706e456c0",
+"t": "بُ",
+"was_ok": true
 },
 "3de66fc337636376": {
-"ok": true,
-"s": 0.72,
-"sha1": "aaa2ac1b14c3",
-"t": "دُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "4b2c8dfe79c6",
+"t": "دُ",
+"was_ok": true
 },
 "3def2e4d179d8c6c": {
 "ok": true,
@@ -1846,10 +1882,11 @@
 "t": "صُ"
 },
 "3dfa2b6ef798a8eb": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "not zoo, zo only is enough",
-"s": 0.5,
-"sha1": "d623bb57c8d5",
+"s": 0.55,
+"sha1": "0b9e0c38d699",
 "t": "زُ"
 },
 "3dff6ea93945aeb6": {
@@ -1923,16 +1960,20 @@
 "t": "أَجْمَلَكَ"
 },
 "3f63086c697378fa": {
-"ok": true,
-"s": 0.55,
-"sha1": "8b6346cd9198",
-"t": "ظِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "64e0cd54557f",
+"t": "ظِّ",
+"was_ok": true
 },
 "3fb650b3cfc6b94b": {
-"ok": true,
-"s": 0.41,
-"sha1": "be6b8266e989",
-"t": "دَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "c849fcd1305d",
+"t": "دَّ",
+"was_ok": true
 },
 "3fd6938d3b6e901e": {
 "ok": false,
@@ -2199,10 +2240,12 @@
 "t": "دُخَان"
 },
 "4ab8e95f8952c4f1": {
-"ok": true,
-"s": 0.6,
-"sha1": "d3c06cad6df7",
-"t": "لُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.7,
+"sha1": "2a285dc51281",
+"t": "لُّ",
+"was_ok": true
 },
 "4b205ce5f5fea54f": {
 "ok": false,
@@ -2249,10 +2292,12 @@
 "t": "حَنَ"
 },
 "4d15e0c586f7608b": {
-"ok": true,
-"s": 0.6,
-"sha1": "0af50941cc05",
-"t": "يُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "b7364fbb32ee",
+"t": "يُّ",
+"was_ok": true
 },
 "4d3881d41bfce83d": {
 "ok": false,
@@ -2280,10 +2325,11 @@
 "t": "يُحِبُّ"
 },
 "4e006fc5149affb9": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "a lot of stress on the shadda , reduce it",
-"s": 0.58,
-"sha1": "20ba3a4c68f6",
+"s": 0.6,
+"sha1": "d0c1a7dd7784",
 "t": "رَّ"
 },
 "4e617eefb6a07687": {
@@ -2293,10 +2339,12 @@
 "t": "ظَرْف"
 },
 "4f0136ef69ce73ef": {
-"ok": true,
-"s": 0.65,
-"sha1": "68432b49e56b",
-"t": "سَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "3fa09be48350",
+"t": "سَّ",
+"was_ok": true
 },
 "4f12ee4a20b36d09": {
 "ok": true,
@@ -2670,10 +2718,12 @@
 "t": "الذَّ"
 },
 "5bd8fe38177264db": {
-"ok": true,
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
 "s": 0.36,
-"sha1": "cd3549adc562",
-"t": "هَ"
+"sha1": "ca1d626e3f65",
+"t": "هَ",
+"was_ok": true
 },
 "5c142e60d57853ad": {
 "ok": true,
@@ -2720,10 +2770,12 @@
 "t": "قَالَ:"
 },
 "5cd8ffcb1872666e": {
-"ok": true,
-"s": 0.43,
-"sha1": "a72da31912c8",
-"t": "هُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.36,
+"sha1": "a60db9477895",
+"t": "هُ",
+"was_ok": true
 },
 "5cde49ec1653e927": {
 "ok": true,
@@ -2767,23 +2819,28 @@
 "t": "ثُ"
 },
 "5deb5344d7a13515": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "long oo vowel , sho only",
-"s": 0.46,
-"sha1": "d24e223b897b",
+"s": 0.55,
+"sha1": "d6545ca660fd",
 "t": "شُ"
 },
 "5dfc2ca0d791eeb9": {
-"ok": true,
-"s": 0.65,
-"sha1": "e2a4c3094cf7",
-"t": "ذُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.46,
+"sha1": "3cc4eb03ea60",
+"t": "ذُ",
+"was_ok": true
 },
 "5e143186d77856d3": {
-"ok": true,
-"s": 0.67,
-"sha1": "d091e62849c3",
-"t": "غُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "f2d1b3ee2cc0",
+"t": "غُ",
+"was_ok": true
 },
 "5e73adb203103c73": {
 "ok": true,
@@ -2814,16 +2871,20 @@
 "t": "ثٌ"
 },
 "5eeb54d7d8a136a8": {
-"ok": true,
-"s": 0.43,
-"sha1": "9e2001261a65",
-"t": "شَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "9c48b00a5ca2",
+"t": "شَ",
+"was_ok": true
 },
 "5efc2e33d891f04c": {
-"ok": true,
-"s": 0.46,
-"sha1": "70c311cf3a2c",
-"t": "ذَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.58,
+"sha1": "40c9ee1de5f9",
+"t": "ذَ",
+"was_ok": true
 },
 "5f143319d8785866": {
 "ok": true,
@@ -2930,10 +2991,11 @@
 "t": "هً"
 },
 "60e299731a60f738": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "kasra must be clearer khi",
 "s": 0.48,
-"sha1": "87ccb6434e90",
+"sha1": "5f40c1937f84",
 "t": "خِ"
 },
 "60eb57fddaa139ce": {
@@ -3071,10 +3133,12 @@
 "t": "مَطْبَخ"
 },
 "64eb5e49f6a165e2": {
-"ok": true,
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
 "s": 0.53,
-"sha1": "a63f74c1a816",
-"t": "شِ"
+"sha1": "f2f3e72005e4",
+"t": "شِ",
+"was_ok": true
 },
 "64f2118f4e5c1f40": {
 "ok": true,
@@ -3247,10 +3311,11 @@
 "t": "بُنِّي"
 },
 "6bed0ee5ef564f66": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "sounds like fatha , should have soft e ",
-"s": 0.5,
-"sha1": "0a72f9a33392",
+"s": 0.58,
+"sha1": "4644c7462f47",
 "t": "وِ"
 },
 "6bfd572d08e2fdd3": {
@@ -3434,10 +3499,12 @@
 "t": "كًا"
 },
 "72de6c8e2854057d": {
-"ok": true,
-"s": 0.67,
-"sha1": "932e7056b99b",
-"t": "ثِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "0f4ca95ea792",
+"t": "ثِ",
+"was_ok": true
 },
 "73d22ef006a18a12": {
 "ok": true,
@@ -3549,10 +3616,12 @@
 "t": "ألف"
 },
 "77a9e0f567d51431": {
-"ok": true,
-"s": 0.34,
-"sha1": "31e37661f65f",
-"t": "كِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.41,
+"sha1": "e9e79388e47e",
+"t": "كِّ",
+"was_ok": true
 },
 "77b58abfa4949719": {
 "ok": true,
@@ -3567,10 +3636,11 @@
 "t": "هَذَا"
 },
 "77ffaae223d8b68e": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs o sound ko",
-"s": 0.36,
-"sha1": "e64bc32e2c00",
+"s": 0.43,
+"sha1": "b053d460afd0",
 "t": "كُّ"
 },
 "78275e0a4419cc16": {
@@ -3602,10 +3672,12 @@
 "t": "كً"
 },
 "78f39897e25158b4": {
-"ok": true,
-"s": 0.29,
-"sha1": "41740e677e5b",
-"t": "تِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.38,
+"sha1": "acfe19ab67b8",
+"t": "تِ",
+"was_ok": true
 },
 "78f6aa7dba51a26a": {
 "ok": true,
@@ -3798,10 +3870,12 @@
 "t": "لَنَ"
 },
 "7ccf71c2f675a551": {
-"ok": true,
-"s": 0.67,
-"sha1": "09287f412f89",
-"t": "حَ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.6,
+"sha1": "b7dec0f5c655",
+"t": "حَ",
+"was_ok": true
 },
 "7cd524c2f86ff577": {
 "ok": true,
@@ -3824,17 +3898,20 @@
 "t": "جُزْء"
 },
 "7ce8788718618d12": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs o sound ko",
-"s": 0.34,
-"sha1": "be20292d2b63",
+"s": 0.36,
+"sha1": "0a554eb056d4",
 "t": "كُ"
 },
 "7ced29a8f8565d91": {
-"ok": true,
-"s": 0.89,
-"sha1": "26faaf429233",
-"t": "وُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.43,
+"sha1": "3923831b011f",
+"t": "وُ",
+"was_ok": true
 },
 "7cedc2a836a5d80b": {
 "ok": true,
@@ -3851,10 +3928,12 @@
 "t": "تٌ"
 },
 "7cfc5d6dde91f9be": {
-"ok": true,
-"s": 0.53,
-"sha1": "46c048eaeadf",
-"t": "ذِ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "52463093c48f",
+"t": "ذِ",
+"was_ok": true
 },
 "7d075a8e368c4025": {
 "ok": true,
@@ -3869,16 +3948,19 @@
 "t": "قَفَزَتِ السَّمَكَةُ وَهَرَبَتْ"
 },
 "7dcf7355f775a6e4": {
-"ok": true,
-"s": 0.5,
-"sha1": "82ebe458bed6",
-"t": "حُ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.58,
+"sha1": "8be30fb3b340",
+"t": "حُ",
+"was_ok": true
 },
 "7dd52655f96ff70a": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "sounds like shadda , only na smoothly",
-"s": 0.55,
-"sha1": "f3e1e5f20ded",
+"s": 0.48,
+"sha1": "8840c893627d",
 "t": "نَ"
 },
 "7de1105e473b7dd1": {
@@ -4095,10 +4177,11 @@
 "t": "رِي"
 },
 "83366a03a5577b03": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs e sound , ",
-"s": 0.41,
-"sha1": "e46bcf91444f",
+"s": 0.67,
+"sha1": "cd5657395a1b",
 "t": "صِّ"
 },
 "833ebc92e417d4be": {
@@ -4277,10 +4360,12 @@
 "t": "الْعَسَلَ"
 },
 "89f80faf08678137": {
-"ok": true,
-"s": 0.53,
-"sha1": "926b58070039",
-"t": "رِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.74,
+"sha1": "e5fe734da513",
+"t": "رِّ",
+"was_ok": true
 },
 "8a4e105c31143148": {
 "ok": true,
@@ -4349,10 +4434,11 @@
 "t": "ثًا"
 },
 "8d0979924ac326b4": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "very long",
-"s": 0.55,
-"sha1": "e8f37fc1c34a",
+"s": 0.5,
+"sha1": "2cdd2c2e6406",
 "t": "يِّ"
 },
 "8d0aa82a3ad02dbc": {
@@ -4368,10 +4454,12 @@
 "t": "جيم"
 },
 "8d300b2747f49909": {
-"ok": true,
-"s": 0.74,
-"sha1": "3bf9f312dada",
-"t": "جُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "bc5c4c782d33",
+"t": "جُّ",
+"was_ok": true
 },
 "8db5ad61aa94a08b": {
 "ok": true,
@@ -4442,10 +4530,12 @@
 "t": "يَّ"
 },
 "912c040aeff19418": {
-"ok": true,
-"s": 0.48,
-"sha1": "a16d5ab3475a",
-"t": "جَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "558df55ab90e",
+"t": "جَّ",
+"was_ok": true
 },
 "91af12c243d02adf": {
 "ok": true,
@@ -4460,10 +4550,12 @@
 "t": "راء"
 },
 "920319683c9d7d48": {
-"ok": true,
-"s": 0.74,
-"sha1": "63cdafd77853",
-"t": "رُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "3017591d0197",
+"t": "رُّ",
+"was_ok": true
 },
 "9213d92f5d6aaac3": {
 "ok": false,
@@ -4662,10 +4754,12 @@
 "t": "قَلْعَة"
 },
 "9b7c2414e94b1a1c": {
-"ok": true,
-"s": 0.62,
-"sha1": "669adf82f80d",
-"t": "صُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.65,
+"sha1": "38fe7c560c3b",
+"t": "صُّ",
+"was_ok": true
 },
 "9bd04e9e6f802a4c": {
 "ok": true,
@@ -4806,10 +4900,12 @@
 "t": "ضَحِكَتِ الْقِطَّةُ وَقَالَتْ: يَوْمٌ جَمِيلٌ"
 },
 "a26284fb2f3ceb55": {
-"ok": true,
-"s": 0.53,
-"sha1": "1bfd2f62270b",
-"t": "وُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.72,
+"sha1": "59abbb94eac7",
+"t": "وُّ",
+"was_ok": true
 },
 "a27335dddd425471": {
 "ok": true,
@@ -4824,10 +4920,12 @@
 "t": "هاء"
 },
 "a34d13fbe06783c3": {
-"ok": true,
-"s": 0.43,
-"sha1": "4a67eeae2506",
-"t": "طَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.34,
+"sha1": "4a32f47eea1b",
+"t": "طَّ",
+"was_ok": true
 },
 "a353145c0af01f89": {
 "ok": true,
@@ -4911,10 +5009,12 @@
 "t": "زَيْت"
 },
 "a6c082866ee68460": {
-"ok": true,
-"s": 0.48,
-"sha1": "6334a3f37080",
-"t": "خِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.53,
+"sha1": "7d26caedc810",
+"t": "خِّ",
+"was_ok": true
 },
 "a72e7b6b775a29be": {
 "ok": true,
@@ -4923,10 +5023,12 @@
 "t": "مِزْمَار"
 },
 "a7490cdee869cef2": {
-"ok": true,
-"s": 0.26,
-"sha1": "4694b1c46ddb",
-"t": "طُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.29,
+"sha1": "81b2efc58608",
+"t": "طُّ",
+"was_ok": true
 },
 "a75120e1f9cfed59": {
 "ok": true,
@@ -5152,10 +5254,12 @@
 "t": "نَمِر"
 },
 "b197330dd21d64b1": {
-"ok": true,
-"s": 0.38,
-"sha1": "9951c9907b37",
-"t": "عَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.5,
+"sha1": "038eb4dde0b5",
+"t": "عَّ",
+"was_ok": true
 },
 "b20bb71acf921654": {
 "ok": true,
@@ -5182,10 +5286,12 @@
 "t": "مَيْ"
 },
 "b3223d0d278b7a59": {
-"ok": true,
-"s": 0.53,
-"sha1": "26f48a9d2aeb",
-"t": "ثِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.46,
+"sha1": "04898e54a11a",
+"t": "ثِّ",
+"was_ok": true
 },
 "b36bfa85b027df08": {
 "ok": false,
@@ -5441,10 +5547,12 @@
 "t": "السَّمَكَةَ"
 },
 "bf76557cb38e2886": {
-"ok": true,
-"s": 0.7,
-"sha1": "48a7451eb675",
-"t": "ضَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "5136d1ea149e",
+"t": "ضَّ",
+"was_ok": true
 },
 "bfd2bfb589b6e4d2": {
 "ok": false,
@@ -5484,10 +5592,12 @@
 "t": "حَاوَلَ مَرَّةً وَمَرَّتَيْنِ"
 },
 "c390ed6e3a57ff42": {
-"ok": true,
-"s": 0.41,
-"sha1": "e37d9ae94177",
-"t": "هُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.46,
+"sha1": "c86946c9ab99",
+"t": "هُّ",
+"was_ok": true
 },
 "c433347ba4d37147": {
 "ok": true,
@@ -5710,10 +5820,11 @@
 "t": "عَلَم"
 },
 "cfd53a2dfea58ae3": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "long shadda , make it shorter , no need to over stress",
-"s": 0.55,
-"sha1": "bdf1ce1e9bc4",
+"s": 0.98,
+"sha1": "21a1c1d78616",
 "t": "زُّ"
 },
 "cfd66c251aafc1f1": {
@@ -5819,10 +5930,12 @@
 "t": "دِمَاغ"
 },
 "d5935e50da1fafe0": {
-"ok": true,
-"s": 0.55,
-"sha1": "1a43beace3cb",
-"t": "عُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.41,
+"sha1": "4b602fb8d871",
+"t": "عُّ",
+"was_ok": true
 },
 "d5a8f0f4e69b68e0": {
 "ok": true,
@@ -6243,16 +6356,20 @@
 "t": "قَفَزَتِ"
 },
 "ebea25b8e6ff1718": {
-"ok": true,
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
 "s": 0.5,
-"sha1": "c88f742d33be",
-"t": "فُّ"
+"sha1": "4efcd4873246",
+"t": "فُّ",
+"was_ok": true
 },
 "ec45893a14eab9ac": {
-"ok": true,
-"s": 0.31,
-"sha1": "a1fc694e84cf",
-"t": "قِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.38,
+"sha1": "bdf0fffe8407",
+"t": "قِّ",
+"was_ok": true
 },
 "ec651c33aed896a7": {
 "ok": true,
@@ -6292,10 +6409,11 @@
 "t": "الْمَدْرَسَةِ"
 },
 "ed534c87e60adbff": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "give it a weak kasra , e ",
-"s": 0.41,
-"sha1": "ffaeadbaf226",
+"s": 0.48,
+"sha1": "60c49c3db91b",
 "t": "عِّ"
 },
 "ed639ab78319e24b": {
@@ -6336,10 +6454,12 @@
 "t": "شُّ"
 },
 "eef786871b6c72d7": {
-"ok": true,
-"s": 0.62,
-"sha1": "98018078b2a7",
-"t": "ثَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.55,
+"sha1": "7a7c3ac10ac8",
+"t": "ثَّ",
+"was_ok": true
 },
 "ef1d599e656d4b29": {
 "ok": true,
@@ -6396,10 +6516,12 @@
 "t": "غُّ"
 },
 "f10a356277e05e44": {
-"ok": true,
-"s": 0.65,
-"sha1": "df4e6e7fb43a",
-"t": "غِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.58,
+"sha1": "35fe0ce098a0",
+"t": "غِّ",
+"was_ok": true
 },
 "f12a997304f7545d": {
 "ok": true,
@@ -6463,10 +6585,12 @@
 "t": "السَّمَكُ فِي الْمَاءِ"
 },
 "f2f37f6a23687206": {
-"ok": true,
-"s": 0.65,
-"sha1": "1a991f6d9017",
-"t": "ثُّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.67,
+"sha1": "4ce474ddcf7a",
+"t": "ثُّ",
+"was_ok": true
 },
 "f32b07fb57947067": {
 "ok": true,
@@ -6475,10 +6599,12 @@
 "t": "وَرْدِي"
 },
 "f3db5481f344c57d": {
-"ok": true,
-"s": 0.53,
-"sha1": "4263dd743592",
-"t": "مَّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.74,
+"sha1": "d173bcc96686",
+"t": "مَّ",
+"was_ok": true
 },
 "f3e0b39a795a8cfa": {
 "ok": true,
@@ -6524,10 +6650,11 @@
 "t": "رَكِّبْ"
 },
 "f67badc8725a6ede": {
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs a little e sound",
-"s": 0.46,
-"sha1": "0bb2c69e50a9",
+"s": 0.55,
+"sha1": "2bee4a0040cc",
 "t": "شِّ"
 },
 "f6880c1fcf7205aa": {
@@ -6732,10 +6859,12 @@
 "t": "سَمَكَةٍ"
 },
 "fd439f74ce206152": {
-"ok": true,
-"s": 0.79,
-"sha1": "b1ff7de3d53a",
-"t": "ذِّ"
+"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "acf9de29bdb5",
+"t": "ذِّ",
+"was_ok": true
 },
 "fd904ef23c2265b4": {
 "ok": true,

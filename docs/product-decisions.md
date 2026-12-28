@@ -118,6 +118,9 @@ The owner wants the app usable by children in the US and Canada and by parents w
 - Spoken forms (20 Dec 2026, after the teacher's voice review): words and sentences shown without vowel marks in the letter
   levels and the sentence builder are spoken from a fully marked form (`VSAY`). Their display is unchanged for now: showing
   the marks too is an owner decision. The 104 marked forms need teacher review.
+- Sukun example words on the letter page (owner, 28 Dec 2026, «قراها صوت مختلف»): نَمْر 🐯 had no voice file, so the device
+  voice read it, and the tiger is نَمِر, which has no sukun. It is replaced by شَمْس ☀️ (كَلْب، شَمْس، تَمْر). The sukun and
+  shadda example words are now in the voice list, and check V01 taps them, so a word without a file fails the tests.
 
 ## Delivery
 

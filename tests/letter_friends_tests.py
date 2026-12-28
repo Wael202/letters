@@ -1566,7 +1566,7 @@ def main():
                 pl.context.close()
             return not bad, bad or {k: v['n'] for k, v in out.items()}
 
-        @check('V01', 'F23.1', 'Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat, word reading)')
+        @check('V01', 'F23.1', 'Every text the app speaks on the main screens has an app-voice file key (stories, madd and rule lessons, ladders, harakat with the sukun and shadda example words, word reading)')
         def _():
             pv = new_page(b)
             r = ev(pv, AUD + """(()=>{voiceLines().forEach(x=>VSET.add(x.k));vMiss=new Set();window.__spoken.length=0;
@@ -1574,7 +1574,7 @@ def main():
               STORIES.forEach((st,i)=>st.p.forEach((_,j)=>{rs=i;rp=j;rt=new Set();rh=new Set();rshow=false;rdDraw();clickAll('#rdc .wd');[...document.querySelectorAll('#rdc button')].filter(b=>b.textContent.includes('اقرأ لي')).forEach(b=>b.click())}));
               for(const k of ['ا','و','ي','x',...Object.keys(RULES)]){N3.ch=k;N3.v='lesson';N3.c=null;nqDraw();clickAll('#nqc .mcard')}
               for(const m of ['f']){am=m;aQ=null;advDraw();clickAll('#advc .cards button, #advc .fc')}
-              tab(3);for(const d of [false,true]){dbl=d;[...document.querySelectorAll('#hats button')].slice(0,3).forEach(b=>b.click())}
+              tab(3);for(const d of [false,true]){dbl=d;[...document.querySelectorAll('#hats button')].slice(0,3).forEach(b=>b.click());clickAll('#hex button')}[...document.querySelectorAll('#hats button')][3].click();clickAll('#hex button');
               tab(6);LET.forEach((l,i)=>{wl=i;wrDraw();clickAll('#wrc .ib')});
               return {miss:[...vMiss].slice(0,8),n:vMiss.size,files:window.__aud.length,tts:window.__spoken.length}})()""")
             errs = list(pv.__errs); pv.context.close()
