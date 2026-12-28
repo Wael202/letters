@@ -1170,10 +1170,10 @@ def main():
             ev(pg, "dcStart()"); again = ev(pg, "OD===null||!OD.dc")
             return free and won == [1, True, True, 1] and done_ and again, [free, won, done_, again, boards]
 
-        @check('G29', 'F11.4', 'My name: the «كل الحروف» screen shows the name card with mastered letters; a letter opens its page; build-my-name completes; a certificate once all are mastered; the default name asks the parent')
+        @check('G29', 'F11.4', 'My name: each letter page and the «كل الحروف» screen show the name card with mastered letters; a letter opens its page; build-my-name completes; a certificate once all are mastered; the default name asks the parent')
         def _():
             r = ev(pg, """()=>{const a=PR.list.find(x=>x.id===PR.active)||PR.list[0],old=a.name,od=new Set(done),oc=P.nameCert,oL=LP,oC=cur;
-               a.name='طفل 1';lpShow();LP='grid';lpDraw();const def=$('myname').textContent;nmView();const ask=!!document.querySelector('#nmc .btn.x');
+               a.name='طفل 1';LP='page';lpShow();const onPage=!!document.querySelector('#lpc #myname');LP='grid';lpDraw();const def=$('myname').textContent;nmView();const ask=!!document.querySelector('#nmc .btn.x');
                a.name='مَرْيَم';done.clear();done.add(LET.findIndex(l=>l.ch==='م'));delete P.nameCert;lpDraw();const bar=$('myname').textContent;
                nmView();const tiles=[...document.querySelectorAll('#nmc .picker button')].map(b=>b.textContent+(b.className==='done'?'✓':'')).join(' ');
                const big=[...document.querySelectorAll('#nmc .picker button')].every(b=>b.getBoundingClientRect().width>=44);
@@ -1183,8 +1183,8 @@ def main():
                ['ر','ي'].forEach(c=>done.add(LET.findIndex(l=>l.ch===c)));nmView();const cert=!!document.querySelector('#nmc .nmcert'),saved=!!P.nameCert;
                a.name='سارة';const sara=nmInfo().L.map(x=>x.ch).join('');
                a.name=old;done.clear();od.forEach(x=>done.add(x));if(oc)P.nameCert=oc;else delete P.nameCert;cur=oC;LP=oL;paintPicker();lpDraw();document.getElementById('ov').hidden=true;
-               return {def,ask,bar,tiles,big,opened,built,cert,saved,sara}}""")
-            return 'اُكْتُبِ اسْمَكَ' in r['def'] and r['ask'] and 'مريم' in r['bar'] and '1 / 3' in r['bar'] \
+               return {onPage,def,ask,bar,tiles,big,opened,built,cert,saved,sara}}""")
+            return r['onPage'] and 'اُكْتُبِ اسْمَكَ' in r['def'] and r['ask'] and 'مريم' in r['bar'] and '1 / 3' in r['bar'] \
                 and r['tiles'] == 'م✓ ر ي م✓' and r['big'] and r['opened'] and r['built'] == 'مريم' and r['cert'] and r['saved'] and r['sara'] == 'سأرة', r
 
         @check('G28', 'F12.3', 'No unicorn or rainbow: stickers, avatars and pens offer none; old saves move to princess, superhero, camel and gold')

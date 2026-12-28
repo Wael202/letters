@@ -20,7 +20,13 @@ PWA = os.path.join(ROOT, 'harf-friends-pwa')
 IOS = os.path.join(ROOT, 'harf-friends-ios')
 HEAD = ['<link rel="manifest" href="manifest.webmanifest">',
         '<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">']
-SW = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>'
+# The service worker serves the app from its cache first, so a new version arrives in the background. When it takes over within
+# 20 seconds of opening (or of coming back to the app), the page reloads once so the child sees the new version straight away,
+# not on the next launch. The first install (no controller yet) never reloads. Coming back to the app also checks for an update.
+SW = ('<script>if("serviceWorker" in navigator&&location.protocol==="https:"){let t0=Date.now(),rl=0;const had=!!navigator.serviceWorker.controller;'
+      'navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl&&Date.now()-t0<20000){rl=1;location.reload()}});'
+      'addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{'
+      'if(document.visibilityState==="visible"){t0=Date.now();r.update().catch(()=>{})}})}).catch(()=>{}))}</script>')
 
 VDIR = os.path.join(ROOT, 'voice')
 

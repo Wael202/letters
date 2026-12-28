@@ -1728,7 +1728,9 @@ function lpDraw(){const el=$('lpc');el.innerHTML='';const L=LET[cur],ch=L.ch,f=P
  cards.push(['','👁','اِقْرَأْ',()=>{wl=cur;tab(6)}],['','🚀','مُتَقَدِّمٌ',()=>tab(4)]);
  const g=aDiv('lpcards');cards.forEach(([s,ic,t,fn])=>{const b=document.createElement('button');const ok=s&&stepOk(f,s);
   b.className='lpcard'+(s==='t'?' must':'')+(ok?' ok':'');b.dataset.k=s||(ic==='👁'?'read':'adv');b.innerHTML='<span aria-hidden="true">'+ic+'</span>'+t;
-  b.setAttribute('aria-label',t+(ok?' ✓':''));const f2=go(fn);b.onclick=()=>{speak(t);f2()};g.appendChild(b)});el.appendChild(g)}
+  b.setAttribute('aria-label',t+(ok?' ✓':''));const f2=go(fn);b.onclick=()=>{speak(t);f2()};g.appendChild(b)});el.appendChild(g);
+ /* the child's name card also sits under the activities on each letter page, so it is found without opening «كل الحروف» */
+ const nb=nmBar();nb.style.marginTop='12px';el.appendChild(nb)}
 $('lpback').onclick=()=>leaveOk(()=>{LP='page';lpShow()});
 /* the bottom bar says each section's name on tap, for children who cannot read yet */
 [1,2,3,4].forEach(n=>{$('lv'+n).onclick=()=>leaveOk(()=>{level(n);speak(LVSAY[n-1])})});
