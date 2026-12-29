@@ -119,6 +119,10 @@ def main():
     assert src.count("''/*VKEYS*/") == 1, 'VKEYS marker missing in harf-friends.html'
     vers = {k: voice_ver(k) for k in keys}
     src = src.replace("''/*VKEYS*/", "'" + ' '.join('%s.%s' % (k, vers[k]) for k in keys) + "'/*VKEYS*/")
+    swp = os.path.join(PWA, 'sw.js'); sw = open(swp, encoding='utf8').read()
+    m = re.search(r"harf-friends-v(\d+)", sw); n = int(m.group(1)) + 1 if m else 1
+    assert src.count("''/*BUILD*/") == 2, 'BUILD marker missing in harf-friends.html'
+    src = src.replace("''/*BUILD*/", "'%d'/*BUILD*/" % n)
     lines = src.split('\n')
     out = lines[:]
     body = max(i for i, l in enumerate(out) if '</body>' in l)
@@ -126,8 +130,6 @@ def main():
     head = next(i for i, l in enumerate(out) if '</head>' in l)
     out[head:head] = HEAD
     open(os.path.join(PWA, 'index.html'), 'w', encoding='utf8').write('\n'.join(out))
-    swp = os.path.join(PWA, 'sw.js'); sw = open(swp, encoding='utf8').read()
-    m = re.search(r"harf-friends-v(\d+)", sw); n = int(m.group(1)) + 1 if m else 1
     sw = re.sub(r"harf-friends-v\d+", 'harf-friends-v%d' % n, sw)
     vh = hashlib.sha1(' '.join(k + vers[k] for k in keys).encode()).hexdigest()[:8] if keys else 'none'
     sw = re.sub(r"const VCACHE='[^']*';", "const VCACHE='harf-voice-%s';" % vh, sw)

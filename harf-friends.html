@@ -474,7 +474,8 @@ let REC_ON=false;
    step, no permission prompt. MIC_ON=true brings back the pronunciation check (listen()) for a later release. */
 let MIC_ON=false;
 /* version (release test 20 Dec 2026: support could not tell builds apart). Bump with each release. */
-const APPV='1.0.0';
+/* the build number (service-worker cache number, filled in by scripts/build.py) shows which update a phone runs */
+const APPV='1.0.0'+(''/*BUILD*/?' ('+''/*BUILD*/+')':'');
 function recUi(){
  if(!REC_ON){const s=$('sheet'),a=$('aud');if(s)s.hidden=true;if(a)a.hidden=true;return}
  if(!$('sheet')){const t=$('rectpl').content.cloneNode(true),a=t.querySelector('#aud');a.hidden=false;$('apptop').appendChild(a);document.body.insertBefore(t,$('fx'));recWire();if(!clips.size)loadClips()}

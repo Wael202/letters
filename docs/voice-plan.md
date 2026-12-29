@@ -47,6 +47,12 @@ the device has (Majed, Mariam, or none).
   shows them to the teacher. 16 found no good take and keep their old file: دِّ ضُ ضِ بُّ دِ طِّ حِّ عِ طُ زِّ فِّ هِّ ضِّ شُّ ضُّ هَّ
   (the check often hears ض as د and ط as ت, so some of these may be fine). The check is a filter, not a teacher: a
   teacher still listens to every replaced file. The other remake notes (tanween, words) are not remade yet.
+- 29 Dec 2026 (owner: سِ and سُ still sound like the bare letter, «اس»; fatha is fine; keep the sukun «أَسْ»): measured
+  on the clips, the hiss of س، ش، ص ran 200 to 370 ms and the vowel after it only 120 to 150 ms, so the letter drowned the
+  vowel; fatha was balanced (about 140 ms hiss, 150 ms vowel). New takes from the service rarely fixed this, so the kasra
+  and damma clips of these three letters are now cut from the teacher-approved long-vowel clips (سِي، سُو، شِي، شُو، صِي، صُو):
+  the hiss is capped at 130 ms and the vowel cut to 160 ms with a fade. Marked `ok: false` for the teacher.
+  The menu's version line now shows the build number, for example «1.0.0 (75)», to tell whether a phone has the update.
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may
