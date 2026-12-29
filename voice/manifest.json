@@ -885,11 +885,11 @@
 "t": "الدَّ"
 },
 "1df7ba7737950042": {
-"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip سُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , should be so",
 "s": 0.48,
-"sha1": "8c3be3d65063",
+"sha1": "289d3c1900bd",
 "t": "سُ"
 },
 "1e02b7981789d0c1": {
@@ -931,9 +931,10 @@
 "was_ok": true
 },
 "1eeefd801c9d944b": {
-"ok": true,
-"s": 0.58,
-"sha1": "903e7dc4f8a2",
+"check": "29 Dec 2026: cut from the approved clip صِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "80c7d37b4648",
 "t": "صِ"
 },
 "1ef7bc0a3494fb89": {
@@ -1139,11 +1140,11 @@
 "t": "بَطَّة"
 },
 "22f7c2561894cf75": {
-"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip سِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , hussing , should be cee",
-"s": 0.77,
-"sha1": "966be088bd37",
+"s": 0.48,
+"sha1": "57d48fa86790",
 "t": "سِ"
 },
 "2324aa0c70da2da2": {
@@ -1876,9 +1877,10 @@
 "was_ok": true
 },
 "3def2e4d179d8c6c": {
-"ok": true,
-"s": 0.5,
-"sha1": "c24148551fc2",
+"check": "29 Dec 2026: cut from the approved clip صُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"ok": false,
+"s": 0.48,
+"sha1": "996eb46620c8",
 "t": "صُ"
 },
 "3dfa2b6ef798a8eb": {
@@ -2819,11 +2821,11 @@
 "t": "ثُ"
 },
 "5deb5344d7a13515": {
-"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip شُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
 "ok": false,
 "redo": "long oo vowel , sho only",
-"s": 0.55,
-"sha1": "d6545ca660fd",
+"s": 0.48,
+"sha1": "5ec391fd25c4",
 "t": "شُ"
 },
 "5dfc2ca0d791eeb9": {
@@ -3133,10 +3135,10 @@
 "t": "مَطْبَخ"
 },
 "64eb5e49f6a165e2": {
-"check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip شِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
 "ok": false,
-"s": 0.53,
-"sha1": "f2f3e72005e4",
+"s": 0.48,
+"sha1": "e3ad8ed6f224",
 "t": "شِ",
 "was_ok": true
 },

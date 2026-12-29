@@ -158,15 +158,18 @@ def main():
             c = open(os.path.join(d, 'harf-friends-ios', 'www', 'index.html'), encoding='utf8').read()
             return a == c
 
-        @check('A10', 'F16.1', 'Web-app bundle page differs from source only by manifest and service worker lines (and the filled-in voice list)')
+        @check('A10', 'F16.1', 'Web-app bundle page differs from source only by manifest and service worker lines (and the filled-in voice list and build number); the version line shows the service-worker build number')
         def _():
             d = os.path.dirname(os.path.abspath(HTML))
-            # the build fills in the voice-file list (VKEYS); compare with that list emptied again
-            a = re.sub(r"const VKEYS='[^']*'/\*VKEYS\*/", "const VKEYS=''/*VKEYS*/", open(os.path.join(d, 'harf-friends-pwa', 'index.html'), encoding='utf8').read()).split('\n')
+            # the build fills in the voice-file list (VKEYS) and the build number (BUILD); compare with them emptied again
+            sw_n = re.search(r"harf-friends-v(\d+)", open(os.path.join(d, 'harf-friends-pwa', 'sw.js'), encoding='utf8').read()).group(1)
+            built = open(os.path.join(d, 'harf-friends-pwa', 'index.html'), encoding='utf8').read()
+            a = re.sub(r"const VKEYS='[^']*'/\*VKEYS\*/", "const VKEYS=''/*VKEYS*/", re.sub(r"'\d+'/\*BUILD\*/", "''/*BUILD*/", open(os.path.join(d, 'harf-friends-pwa', 'index.html'), encoding='utf8').read())).split('\n')
             s = html_text.split('\n')
             extra = [l for l in a if l not in s]
             missing = [l for l in s if l not in a]
-            return len(extra) <= 3 and not missing, '%d extra lines, %d source lines missing (bundle out of date)' % (len(extra), len(missing))
+            same_n = built.count("'%s'/*BUILD*/" % sw_n) == 2
+            return len(extra) <= 3 and not missing and same_n, '%d extra lines, %d source lines missing (bundle out of date); build number matches the service worker: %s' % (len(extra), len(missing), same_n)
 
         for w in (360, 390, 430):
             pw = new_page(b, w)
