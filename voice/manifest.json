@@ -27,6 +27,7 @@
 "01a81ab38bbb043c": {
 "ok": false,
 "redo": "thana , no fatha sound",
+"rev": 2,
 "s": 0.74,
 "sha1": "58cb05f9483c",
 "t": "ذَنَ"
@@ -94,6 +95,7 @@
 "04bf48cb235fe407": {
 "ok": false,
 "redo": "sound like sad not seen",
+"rev": 2,
 "s": 0.86,
 "sha1": "48eb0822e4b7",
 "t": "سَيْف"
@@ -143,6 +145,7 @@
 "073ddf6b1d4740c5": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "665f487153b4",
 "t": "ظُّ",
@@ -229,6 +232,7 @@
 "0b071b91d8049a93": {
 "ok": false,
 "redo": "no e at the beginning , just than",
+"rev": 2,
 "s": 0.7,
 "say": "ذَنْ",
 "sha1": "84f59bf1deca",
@@ -363,6 +367,7 @@
 "11541dc3ef153f58": {
 "ok": false,
 "redo": "amm, has a short o vowel",
+"rev": 2,
 "s": 0.58,
 "sha1": "7d80e9125b2a",
 "t": "أَمْ"
@@ -382,6 +387,7 @@
 "11a8b2da5ff3c28d": {
 "ok": false,
 "redo": "add damma at the end laymono",
+"rev": 2,
 "s": 0.98,
 "sha1": "86177bc0dd65",
 "t": "اللَّيْمُونُ"
@@ -413,6 +419,7 @@
 "127ae58ea4921e52": {
 "ok": false,
 "redo": "mad not sukoon waw , should be more like Doo",
+"rev": 2,
 "s": 0.6,
 "sha1": "17227e262175",
 "t": "ضُو"
@@ -438,6 +445,7 @@
 "1309970555831fc1": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.62,
 "sha1": "41b7507132f6",
 "t": "سِّ",
@@ -530,6 +538,7 @@
 "1683717021d84407": {
 "ok": false,
 "redo": "tha , not sa",
+"rev": 2,
 "s": 0.82,
 "sha1": "8e4f6859ab80",
 "t": "ثَنَ"
@@ -537,6 +546,7 @@
 "16856d69bd8640e7": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.84,
 "sha1": "726478bd9324",
 "t": "نُّ",
@@ -599,6 +609,7 @@
 "18da6391f46a12f0": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "مَنْ",
 "sha1": "f9b1c6221c83",
@@ -607,6 +618,7 @@
 "191246629519253d": {
 "ok": false,
 "redo": "farehaat, not farehti",
+"rev": 2,
 "s": 1.08,
 "sha1": "b258f4c336bb",
 "t": "فَرِحَتِ"
@@ -632,6 +644,7 @@
 "19d11480db605839": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.67,
 "say": "جَنْ",
 "sha1": "d25477afe1bf",
@@ -646,6 +659,7 @@
 "19da6524f96a1acf": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.62,
 "say": "مُنْ",
 "sha1": "b8dc0c3cc1fb",
@@ -654,6 +668,7 @@
 "19e9ab80d95aa213": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.86,
 "say": "فُنْ",
 "sha1": "be1f74c0edfd",
@@ -662,6 +677,7 @@
 "19eaac6613a3625b": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.65,
 "say": "ضَنْ",
 "sha1": "45792929cf16",
@@ -670,6 +686,7 @@
 "19f7b42b3394f9f6": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.53,
 "say": "سَنْ",
 "sha1": "0d2dae8d7b68",
@@ -714,6 +731,7 @@
 "1ada66b7fa6a1c62": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.82,
 "say": "مِنْ",
 "sha1": "11f562e31008",
@@ -722,6 +740,7 @@
 "1ae563d8d6653295": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "قِنْ",
 "sha1": "dfc12b04968e",
@@ -736,6 +755,7 @@
 "1b1cb8516cee079a": {
 "ok": false,
 "redo": "wrong haraka at the end, or wrong reading , kasra must have e sound",
+"rev": 2,
 "s": 1.08,
 "sha1": "76ecfb39080d",
 "t": "الْمَاءِ"
@@ -755,6 +775,7 @@
 "1bda684af76a17a9": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "34da6f43b1ef",
 "t": "مَ",
@@ -769,6 +790,7 @@
 "1be5656bd7653428": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.58,
 "say": "قُنْ",
 "sha1": "97d9ce7eab08",
@@ -813,6 +835,7 @@
 "1ce566fed86535bb": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.36,
 "sha1": "1152d005db67",
 "t": "قُ",
@@ -821,6 +844,7 @@
 "1ce9b039d85aa080": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "86108e8c3122",
 "t": "فُ",
@@ -829,6 +853,7 @@
 "1ceab11f16a36714": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "ضُنْ",
 "sha1": "539b129ded79",
@@ -861,6 +886,7 @@
 "1dda6b70dd69eebb": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.65,
 "sha1": "cd62d690938c",
 "t": "مِ",
@@ -885,11 +911,12 @@
 "t": "الدَّ"
 },
 "1df7ba7737950042": {
-"check": "29 Dec 2026: cut from the approved clip سُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip سُو (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , should be so",
-"s": 0.48,
-"sha1": "289d3c1900bd",
+"rev": 2,
+"s": 0.55,
+"sha1": "6de83c2ab628",
 "t": "سُ"
 },
 "1e02b7981789d0c1": {
@@ -925,21 +952,24 @@
 "1eeab44518a36a3a": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.46,
 "sha1": "7a981aa50593",
 "t": "ضَ",
 "was_ok": true
 },
 "1eeefd801c9d944b": {
-"check": "29 Dec 2026: cut from the approved clip صِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip صِي (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
-"s": 0.48,
-"sha1": "80c7d37b4648",
+"rev": 2,
+"s": 0.55,
+"sha1": "0cc3e4e7d6d1",
 "t": "صِ"
 },
 "1ef7bc0a3494fb89": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "سُنْ",
 "sha1": "aac646b25487",
@@ -948,6 +978,7 @@
 "1f02b92b1889d254": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.6,
 "sha1": "afd1ccd3a18c",
 "t": "ظَ",
@@ -974,6 +1005,7 @@
 "1fd11df2d9605513": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "جِنْ",
 "sha1": "9330edbff050",
@@ -988,6 +1020,7 @@
 "1ff7bd9d3594fd1c": {
 "ok": false,
 "redo": "noot seen , sen is enogh, long vowel",
+"rev": 2,
 "s": 0.74,
 "say": "سِنْ",
 "sha1": "35406ab4c06b",
@@ -1026,6 +1059,7 @@
 "20d11f85da6056a6": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "جُنْ",
 "sha1": "d28d0030baed",
@@ -1040,6 +1074,7 @@
 "20e56d4adc653c07": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.55,
 "say": "قَنْ",
 "sha1": "1705f494dae5",
@@ -1054,6 +1089,7 @@
 "20e9b685dc5aa6cc": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.79,
 "say": "فَنْ",
 "sha1": "fdaa9192cdf9",
@@ -1062,6 +1098,7 @@
 "2102bc511a89d57a": {
 "ok": false,
 "redo": "give it a short o sound",
+"rev": 2,
 "s": 0.67,
 "say": "ظُنْ",
 "sha1": "4c05e2812895",
@@ -1140,11 +1177,12 @@
 "t": "بَطَّة"
 },
 "22f7c2561894cf75": {
-"check": "29 Dec 2026: cut from the approved clip سِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip سِي (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
 "redo": "more of sukoon sound , hussing , should be cee",
-"s": 0.48,
-"sha1": "57d48fa86790",
+"rev": 2,
+"s": 0.55,
+"sha1": "56078a7725c8",
 "t": "سِ"
 },
 "2324aa0c70da2da2": {
@@ -1192,6 +1230,7 @@
 "252bd2cd75b0c5ba": {
 "ok": false,
 "redo": "sujoon not clear, sound more like mad",
+"rev": 2,
 "s": 0.55,
 "sha1": "60cc17037149",
 "t": "شَوْ"
@@ -1211,6 +1250,7 @@
 "25d9c35299b707da": {
 "ok": false,
 "redo": "jameelaton , wrong , this is tanween fatha , jameelatan",
+"rev": 2,
 "s": 1.22,
 "say": "جَمِيلَتَنْ",
 "sha1": "a6e4889b0658",
@@ -1303,6 +1343,7 @@
 "28c29d7d37631d37": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "لَنْ",
 "sha1": "ddb457de014d",
@@ -1330,6 +1371,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "shadda sound , should be short ze",
+"rev": 2,
 "s": 0.48,
 "sha1": "070b2f285fb8",
 "t": "زِ"
@@ -1433,6 +1475,7 @@
 "2d02cf352e89f4f6": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "336b513ef811",
 "t": "ظِ",
@@ -1459,6 +1502,7 @@
 "2d82f1b2aa62de94": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.58,
 "sha1": "47a806ac4022",
 "t": "تِّ",
@@ -1509,6 +1553,7 @@
 "30ead09b2aa38690": {
 "ok": false,
 "redo": "needs e vowel",
+"rev": 2,
 "s": 0.65,
 "sha1": "3730b2ead020",
 "t": "ضِ"
@@ -1588,6 +1633,7 @@
 "34d13f01e660698a": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.6,
 "sha1": "80126a697f0d",
 "t": "جِ",
@@ -1602,6 +1648,7 @@
 "35e9d794e55ab4f7": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "f58c7f08b6be",
 "t": "فِ",
@@ -1677,6 +1724,7 @@
 "38d688883c6e91b1": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.79,
 "say": "لَنْ",
 "sha1": "167cd021457b",
@@ -1709,6 +1757,7 @@
 "39ef2801139d8620": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "صَنْ",
 "sha1": "5dd8c7b04851",
@@ -1729,6 +1778,7 @@
 "3aef2994189d8dff": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "صُنْ",
 "sha1": "3e5f08112918",
@@ -1737,6 +1787,7 @@
 "3aff69f03645a9fd": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.62,
 "say": "يِنْ",
 "sha1": "7eec65bea376",
@@ -1745,6 +1796,7 @@
 "3b0002f0f8a74543": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.67,
 "say": "رُنْ",
 "sha1": "39558095d745",
@@ -1759,6 +1811,7 @@
 "3b8a989d26eade63": {
 "ok": false,
 "redo": "make it clearer al ha",
+"rev": 2,
 "s": 0.82,
 "say": "أَلْهَ",
 "sha1": "04ae1ba1cb45",
@@ -1773,6 +1826,7 @@
 "3bef2b27199d8f92": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "صِنْ",
 "sha1": "63020b6f9683",
@@ -1787,6 +1841,7 @@
 "3bff6b833745ab90": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.65,
 "say": "يُنْ",
 "sha1": "682385086d68",
@@ -1795,6 +1850,7 @@
 "3c000483f9a746d6": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.82,
 "say": "رِنْ",
 "sha1": "23fdcc087fe3",
@@ -1809,6 +1865,7 @@
 "3cd68ed4386e8b65": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.46,
 "sha1": "534a473009e3",
 "t": "لُ",
@@ -1835,6 +1892,7 @@
 "3cfa29dbf698a758": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "زُنْ",
 "sha1": "3d4f5bc96adb",
@@ -1850,6 +1908,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "should be fast ra not rrrra",
+"rev": 2,
 "s": 0.5,
 "sha1": "660449527c5a",
 "t": "رَ"
@@ -1863,6 +1922,7 @@
 "3ddbda8837693fb1": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.48,
 "sha1": "440706e456c0",
 "t": "بُ",
@@ -1871,22 +1931,25 @@
 "3de66fc337636376": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.48,
 "sha1": "4b2c8dfe79c6",
 "t": "دُ",
 "was_ok": true
 },
 "3def2e4d179d8c6c": {
-"check": "29 Dec 2026: cut from the approved clip صُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip صُو (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
-"s": 0.48,
-"sha1": "996eb46620c8",
+"rev": 2,
+"s": 0.55,
+"sha1": "63b3a52e1010",
 "t": "صُ"
 },
 "3dfa2b6ef798a8eb": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "not zoo, zo only is enough",
+"rev": 2,
 "s": 0.55,
 "sha1": "0b9e0c38d699",
 "t": "زُ"
@@ -1924,6 +1987,7 @@
 "3ed9eaadb0b72c0f": {
 "ok": false,
 "redo": "no tanween at th eend , so you either add tanween damma or have a silent end",
+"rev": 2,
 "s": 0.96,
 "say": "جَمِيلَهْ",
 "sha1": "47924ab0b7d8",
@@ -1938,6 +2002,7 @@
 "3ee6715634635ebd": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.91,
 "say": "دُنْ",
 "sha1": "9cbf9d675bbb",
@@ -1964,6 +2029,7 @@
 "3f63086c697378fa": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "64e0cd54557f",
 "t": "ظِّ",
@@ -1972,6 +2038,7 @@
 "3fb650b3cfc6b94b": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "c849fcd1305d",
 "t": "دَّ",
@@ -1980,6 +2047,7 @@
 "3fd6938d3b6e901e": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "لُنْ",
 "sha1": "32afb8da51be",
@@ -1988,6 +2056,7 @@
 "3fdbddae396942d7": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "بِنْ",
 "sha1": "0feac378dde2",
@@ -1996,6 +2065,7 @@
 "3fe672e935636050": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.6,
 "say": "دِنْ",
 "sha1": "81ad68d601a1",
@@ -2016,6 +2086,7 @@
 "40dbdf413a69446a": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "بُنْ",
 "sha1": "42e07f6b9605",
@@ -2024,6 +2095,7 @@
 "40ff73623c45b36f": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.84,
 "say": "يَنْ",
 "sha1": "c9ece76d00f9",
@@ -2032,6 +2104,7 @@
 "41dbe0d433693965": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.65,
 "say": "بَنْ",
 "sha1": "19edad1fd95e",
@@ -2040,6 +2113,7 @@
 "41e6760f3b6369c2": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.84,
 "say": "دَنْ",
 "sha1": "73622c280b52",
@@ -2048,6 +2122,7 @@
 "41fa31bafb98af37": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.74,
 "say": "زَنْ",
 "sha1": "035ffbf370e2",
@@ -2056,6 +2131,7 @@
 "42000df5fba749fc": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "رَنْ",
 "sha1": "212f3c1c3aee",
@@ -2244,6 +2320,7 @@
 "4ab8e95f8952c4f1": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.7,
 "sha1": "2a285dc51281",
 "t": "لُّ",
@@ -2252,6 +2329,7 @@
 "4b205ce5f5fea54f": {
 "ok": false,
 "redo": "wrong , should be more like jan",
+"rev": 2,
 "s": 0.67,
 "say": "جَنْ",
 "sha1": "e0699f3422cb",
@@ -2296,6 +2374,7 @@
 "4d15e0c586f7608b": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "b7364fbb32ee",
 "t": "يُّ",
@@ -2330,6 +2409,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "a lot of stress on the shadda , reduce it",
+"rev": 2,
 "s": 0.6,
 "sha1": "d0c1a7dd7784",
 "t": "رَّ"
@@ -2343,6 +2423,7 @@
 "4f0136ef69ce73ef": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "3fa09be48350",
 "t": "سَّ",
@@ -2646,6 +2727,7 @@
 "59de45331353e46e": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.79,
 "say": "ثَنْ",
 "sha1": "db8b87a5fede",
@@ -2654,6 +2736,7 @@
 "59eb4cf8dba13b61": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "شَنْ",
 "sha1": "193c525f69c3",
@@ -2722,6 +2805,7 @@
 "5bd8fe38177264db": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.36,
 "sha1": "ca1d626e3f65",
 "t": "هَ",
@@ -2736,6 +2820,7 @@
 "5c244f749a847203": {
 "ok": false,
 "redo": "kathoran , wrong o vowel, should be katheeran",
+"rev": 2,
 "s": 1.06,
 "say": "كَثِيرَنْ",
 "sha1": "caf048904fe1",
@@ -2774,6 +2859,7 @@
 "5cd8ffcb1872666e": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.36,
 "sha1": "a60db9477895",
 "t": "هُ",
@@ -2794,6 +2880,7 @@
 "5d142ff3d6785540": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "غُنْ",
 "sha1": "9fbcddc788cd",
@@ -2809,6 +2896,7 @@
 "5dd9015e157261b5": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.5,
 "say": "هُنْ",
 "sha1": "e63b3fa6359f",
@@ -2821,16 +2909,18 @@
 "t": "ثُ"
 },
 "5deb5344d7a13515": {
-"check": "29 Dec 2026: cut from the approved clip شُو (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip شُو (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
 "redo": "long oo vowel , sho only",
-"s": 0.48,
-"sha1": "5ec391fd25c4",
+"rev": 2,
+"s": 0.55,
+"sha1": "f36b7f45d82a",
 "t": "شُ"
 },
 "5dfc2ca0d791eeb9": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.46,
 "sha1": "3cc4eb03ea60",
 "t": "ذُ",
@@ -2839,6 +2929,7 @@
 "5e143186d77856d3": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "f2d1b3ee2cc0",
 "t": "غُ",
@@ -2859,6 +2950,7 @@
 "5ed902f116726348": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.58,
 "say": "هِنْ",
 "sha1": "80df2b0bf08a",
@@ -2867,6 +2959,7 @@
 "5ede4d121453e601": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.94,
 "say": "ثُنْ",
 "sha1": "3477da012beb",
@@ -2875,6 +2968,7 @@
 "5eeb54d7d8a136a8": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "9c48b00a5ca2",
 "t": "شَ",
@@ -2883,6 +2977,7 @@
 "5efc2e33d891f04c": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.58,
 "sha1": "40c9ee1de5f9",
 "t": "ذَ",
@@ -2927,6 +3022,7 @@
 "5fde4ea51553e794": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.82,
 "say": "ثِنْ",
 "sha1": "2a6f777864ca",
@@ -2941,6 +3037,7 @@
 "5feb566ad9a1383b": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.74,
 "say": "شِنْ",
 "sha1": "e970c0a45d81",
@@ -2955,6 +3052,7 @@
 "5ffc2fc6d991f1df": {
 "ok": false,
 "redo": "theeen very long ee vowel\\",
+"rev": 2,
 "s": 0.74,
 "say": "ذِنْ",
 "sha1": "1cb544c1bd07",
@@ -2987,6 +3085,7 @@
 "60d906171c726cba": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.86,
 "say": "هَنْ",
 "sha1": "bfc74bdaee91",
@@ -2996,6 +3095,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "kasra must be clearer khi",
+"rev": 2,
 "s": 0.48,
 "sha1": "5f40c1937f84",
 "t": "خِ"
@@ -3003,6 +3103,7 @@
 "60eb57fddaa139ce": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.74,
 "say": "شُنْ",
 "sha1": "f554758bbb54",
@@ -3011,6 +3112,7 @@
 "60fc3159da91f372": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.62,
 "say": "ذُنْ",
 "sha1": "77d27eefb550",
@@ -3049,6 +3151,7 @@
 "61fc32ecd391e86d": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.79,
 "say": "ذَنْ",
 "sha1": "4fb9b0594db3",
@@ -3063,6 +3166,7 @@
 "621437d2db785d1f": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.58,
 "say": "غَنْ",
 "sha1": "2f4dcacabd81",
@@ -3135,10 +3239,11 @@
 "t": "مَطْبَخ"
 },
 "64eb5e49f6a165e2": {
-"check": "29 Dec 2026: cut from the approved clip شِي (consonant capped at 130 ms, vowel cut to 160 ms); teacher to confirm",
+"check": "29 Dec 2026: cut from the approved clip شِي (consonant capped at 130 ms, vowel 240 ms: owner wants kasra like see, damma like soo); teacher to confirm",
 "ok": false,
-"s": 0.48,
-"sha1": "e3ad8ed6f224",
+"rev": 2,
+"s": 0.55,
+"sha1": "747a67d9620b",
 "t": "شِ",
 "was_ok": true
 },
@@ -3229,6 +3334,7 @@
 "692bc536ced5a9e3": {
 "ok": false,
 "redo": "written as sae'da not saeedaton",
+"rev": 2,
 "s": 1.66,
 "say": "الْقِطَّةُ سَعِيدَهْ",
 "sha1": "3606040a1af6",
@@ -3316,6 +3422,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "sounds like fatha , should have soft e ",
+"rev": 2,
 "s": 0.58,
 "sha1": "4644c7462f47",
 "t": "وِ"
@@ -3503,6 +3610,7 @@
 "72de6c8e2854057d": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "0f4ca95ea792",
 "t": "ثِ",
@@ -3620,6 +3728,7 @@
 "77a9e0f567d51431": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.41,
 "sha1": "e9e79388e47e",
 "t": "كِّ",
@@ -3641,6 +3750,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs o sound ko",
+"rev": 2,
 "s": 0.43,
 "sha1": "b053d460afd0",
 "t": "كُّ"
@@ -3660,6 +3770,7 @@
 "78d51e76f46fef2b": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.67,
 "say": "نَنْ",
 "sha1": "8541d08eb04f",
@@ -3668,6 +3779,7 @@
 "78e8723b146186c6": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.65,
 "say": "كَنْ",
 "sha1": "eb8d8cd997b1",
@@ -3676,6 +3788,7 @@
 "78f39897e25158b4": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.38,
 "sha1": "acfe19ab67b8",
 "t": "تِ",
@@ -3714,6 +3827,7 @@
 "79cf6d09f375a098": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "حَنْ",
 "sha1": "4a2b5b87383b",
@@ -3722,6 +3836,7 @@
 "79e2c0ce1360ec33": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "خَنْ",
 "sha1": "17f8919f8b18",
@@ -3748,6 +3863,7 @@
 "7ad5219cf66ff251": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.7,
 "say": "نِنْ",
 "sha1": "13ac1e87ac58",
@@ -3762,6 +3878,7 @@
 "7b075768388c434b": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.86,
 "say": "عُنْ",
 "sha1": "422f9168b2e2",
@@ -3770,6 +3887,7 @@
 "7b299297e7f19429": {
 "ok": false,
 "redo": "make it longer ha",
+"rev": 2,
 "s": 0.77,
 "say": "أَلْحَ",
 "sha1": "0dca65f55b58",
@@ -3778,6 +3896,7 @@
 "7b5270d9c7c88387": {
 "ok": false,
 "redo": "silent hamza at the end , should be al aa",
+"rev": 2,
 "s": 0.65,
 "say": "أَلْأَ",
 "sha1": "681a4bca7b80",
@@ -3810,6 +3929,7 @@
 "7bcf702ff975aa0a": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.77,
 "say": "حِنْ",
 "sha1": "ce8a9e99b1b0",
@@ -3818,6 +3938,7 @@
 "7bd5232ff76ff3e4": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.79,
 "say": "نُنْ",
 "sha1": "5b1c6adc524c",
@@ -3826,6 +3947,7 @@
 "7be2c3f41560ef59": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.82,
 "say": "خِنْ",
 "sha1": "a2d30de5d0bf",
@@ -3840,6 +3962,7 @@
 "7bf39d50f551769d": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.48,
 "say": "تِنْ",
 "sha1": "8ec5d5119312",
@@ -3848,6 +3971,7 @@
 "7c0758fb398c44de": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.91,
 "say": "عِنْ",
 "sha1": "50d4bb5fd24d",
@@ -3874,6 +3998,7 @@
 "7ccf71c2f675a551": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.6,
 "sha1": "b7dec0f5c655",
 "t": "حَ",
@@ -3888,6 +4013,7 @@
 "7ce2c5871660f0ec": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.74,
 "say": "خُنْ",
 "sha1": "dd7c249289ff",
@@ -3903,6 +4029,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs o sound ko",
+"rev": 2,
 "s": 0.36,
 "sha1": "0a554eb056d4",
 "t": "كُ"
@@ -3910,6 +4037,7 @@
 "7ced29a8f8565d91": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.43,
 "sha1": "3923831b011f",
 "t": "وُ",
@@ -3924,6 +4052,7 @@
 "7cf39ee3f6517830": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "تُنْ",
 "sha1": "78272abbc6d5",
@@ -3932,6 +4061,7 @@
 "7cfc5d6dde91f9be": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.48,
 "sha1": "52463093c48f",
 "t": "ذِ",
@@ -3952,6 +4082,7 @@
 "7dcf7355f775a6e4": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.58,
 "sha1": "8be30fb3b340",
 "t": "حُ",
@@ -3961,6 +4092,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "sounds like shadda , only na smoothly",
+"rev": 2,
 "s": 0.48,
 "sha1": "8840c893627d",
 "t": "نَ"
@@ -3980,6 +4112,7 @@
 "7de87a1a15618859": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "كُنْ",
 "sha1": "aae3144488df",
@@ -3994,6 +4127,7 @@
 "7dedc43b37a5d99e": {
 "ok": false,
 "redo": "should be to",
+"rev": 2,
 "s": 0.41,
 "sha1": "0c0a7d782af6",
 "t": "طُ"
@@ -4043,6 +4177,7 @@
 "7ee87bad166189ec": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.65,
 "say": "كِنْ",
 "sha1": "14cef890d7c8",
@@ -4051,6 +4186,7 @@
 "7eed2ccefa5660b7": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.74,
 "say": "وِنْ",
 "sha1": "a4eae4296693",
@@ -4059,6 +4195,7 @@
 "7eedc5ce34a5d4e5": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.72,
 "say": "طُنْ",
 "sha1": "62b6e0ab5666",
@@ -4085,6 +4222,7 @@
 "7fa9b07b2d59111d": {
 "ok": false,
 "redo": "yateero , damma at the end not fatha , so should read yateera",
+"rev": 2,
 "s": 1.18,
 "sha1": "196a40823360",
 "t": "يَطِيرَ"
@@ -4099,6 +4237,7 @@
 "7fed2e61fb56624a": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.86,
 "say": "وُنْ",
 "sha1": "90ac6f6d03e5",
@@ -4113,6 +4252,7 @@
 "80ed2ff4f4565745": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.55,
 "say": "وَنْ",
 "sha1": "391eecfb090c",
@@ -4139,6 +4279,7 @@
 "81edca873ba5dfea": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.89,
 "say": "طَنْ",
 "sha1": "98ecdbec8dac",
@@ -4147,6 +4288,7 @@
 "81f3a6c2fb51800f": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.6,
 "say": "تَنْ",
 "sha1": "e2825cd8a30f",
@@ -4155,6 +4297,7 @@
 "8207626d3b8c4804": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.62,
 "say": "عَنْ",
 "sha1": "72c9b7893fbb",
@@ -4182,6 +4325,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs e sound , ",
+"rev": 2,
 "s": 0.67,
 "sha1": "cd5657395a1b",
 "t": "صِّ"
@@ -4345,6 +4489,7 @@
 "89625da0483d12b0": {
 "ok": false,
 "redo": "very long oo",
+"rev": 2,
 "s": 0.65,
 "sha1": "ef82af3be46f",
 "t": "وُو"
@@ -4364,6 +4509,7 @@
 "89f80faf08678137": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.74,
 "sha1": "e5fe734da513",
 "t": "رِّ",
@@ -4439,6 +4585,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "very long",
+"rev": 2,
 "s": 0.5,
 "sha1": "2cdd2c2e6406",
 "t": "يِّ"
@@ -4458,6 +4605,7 @@
 "8d300b2747f49909": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.48,
 "sha1": "bc5c4c782d33",
 "t": "جُّ",
@@ -4496,6 +4644,7 @@
 "8fa0fa0ac299f37c": {
 "ok": false,
 "redo": "long shadda make it shorter , no need to over stress",
+"rev": 2,
 "s": 0.65,
 "sha1": "72a4da5791f6",
 "t": "زِّ"
@@ -4503,6 +4652,7 @@
 "8fe19b017143651f": {
 "ok": false,
 "redo": "add damma sound at the end",
+"rev": 2,
 "s": 1.03,
 "sha1": "e8287ff0c0be",
 "t": "الضِّفْدَعُ"
@@ -4534,6 +4684,7 @@
 "912c040aeff19418": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "558df55ab90e",
 "t": "جَّ",
@@ -4554,6 +4705,7 @@
 "920319683c9d7d48": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "3017591d0197",
 "t": "رُّ",
@@ -4690,6 +4842,7 @@
 "993fc7ebd553ea3f": {
 "ok": false,
 "redo": "make it clearer , al laa",
+"rev": 2,
 "s": 0.65,
 "say": "أَلَّ",
 "sha1": "94b63f95f4e3",
@@ -4758,6 +4911,7 @@
 "9b7c2414e94b1a1c": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.65,
 "sha1": "38fe7c560c3b",
 "t": "صُّ",
@@ -4904,6 +5058,7 @@
 "a26284fb2f3ceb55": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.72,
 "sha1": "59abbb94eac7",
 "t": "وُّ",
@@ -4924,6 +5079,7 @@
 "a34d13fbe06783c3": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.34,
 "sha1": "4a32f47eea1b",
 "t": "طَّ",
@@ -4974,6 +5130,7 @@
 "a53eb2ec4d14ca3b": {
 "ok": false,
 "redo": "tana , not tan",
+"rev": 2,
 "s": 0.65,
 "sha1": "6504067d55a7",
 "t": "طَنَ"
@@ -4987,6 +5144,7 @@
 "a59b4b90e468513c": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.58,
 "say": "هَنْ",
 "sha1": "3b12236f9927",
@@ -5013,6 +5171,7 @@
 "a6c082866ee68460": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.53,
 "sha1": "7d26caedc810",
 "t": "خِّ",
@@ -5027,6 +5186,7 @@
 "a7490cdee869cef2": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.29,
 "sha1": "81b2efc58608",
 "t": "طُّ",
@@ -5041,6 +5201,7 @@
 "a7852ab538c24750": {
 "ok": false,
 "redo": "draw the ta marboota as a letter also ",
+"rev": 2,
 "s": 1.42,
 "sha1": "9913186f6ab7",
 "t": "تاء مربوطة"
@@ -5048,6 +5209,7 @@
 "a7abb7095e7cfa46": {
 "ok": false,
 "redo": "should be more like yana",
+"rev": 2,
 "s": 0.67,
 "sha1": "71876f0d7794",
 "t": "يَنَ"
@@ -5134,6 +5296,7 @@
 "ab6ce488d0947dbb": {
 "ok": false,
 "redo": "draw the hamza",
+"rev": 2,
 "s": 0.72,
 "sha1": "6337d4456544",
 "t": "همزة"
@@ -5177,6 +5340,7 @@
 "aed77d5b36ab4d2f": {
 "ok": false,
 "redo": "shaa",
+"rev": 2,
 "s": 0.65,
 "say": "أَشَّ",
 "sha1": "19de679b66f1",
@@ -5258,6 +5422,7 @@
 "b197330dd21d64b1": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "038eb4dde0b5",
 "t": "عَّ",
@@ -5290,6 +5455,7 @@
 "b3223d0d278b7a59": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.46,
 "sha1": "04898e54a11a",
 "t": "ثِّ",
@@ -5316,6 +5482,7 @@
 "b3d2acd18db6eb1e": {
 "ok": false,
 "redo": "zana , not zan",
+"rev": 2,
 "s": 0.82,
 "sha1": "247a55ec5311",
 "t": "زَنَ"
@@ -5551,6 +5718,7 @@
 "bf76557cb38e2886": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "5136d1ea149e",
 "t": "ضَّ",
@@ -5559,6 +5727,7 @@
 "bfd2bfb589b6e4d2": {
 "ok": false,
 "redo": "zoon , should be zan",
+"rev": 2,
 "s": 0.77,
 "sha1": "103839ecc7f4",
 "t": "زَنْ"
@@ -5596,6 +5765,7 @@
 "c390ed6e3a57ff42": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.46,
 "sha1": "c86946c9ab99",
 "t": "هُّ",
@@ -5634,6 +5804,7 @@
 "c723bcd466985874": {
 "ok": false,
 "redo": "la at the end so strong",
+"rev": 2,
 "s": 0.96,
 "sha1": "f337084b3f40",
 "t": "ذال"
@@ -5761,6 +5932,7 @@
 "cbb01ffe5fae2be8": {
 "ok": false,
 "redo": "very long ee sound",
+"rev": 2,
 "s": 0.77,
 "sha1": "745e585cbd14",
 "t": "ضِّ"
@@ -5780,6 +5952,7 @@
 "ccddb7a64ae76d50": {
 "ok": false,
 "redo": "silent seen , should sound fatha",
+"rev": 2,
 "s": 0.72,
 "say": "أَسَّ",
 "sha1": "e3c8645e7102",
@@ -5825,6 +5998,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "long shadda , make it shorter , no need to over stress",
+"rev": 2,
 "s": 0.98,
 "sha1": "21a1c1d78616",
 "t": "زُّ"
@@ -5934,6 +6108,7 @@
 "d5935e50da1fafe0": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.41,
 "sha1": "4b602fb8d871",
 "t": "عُّ",
@@ -5948,6 +6123,7 @@
 "d5ce1d8219494a8a": {
 "ok": false,
 "redo": "wrong tanween , noon at the end isn't clear",
+"rev": 2,
 "s": 0.67,
 "say": "مَنْ",
 "sha1": "e15494aea311",
@@ -6202,6 +6378,7 @@
 "e6e307e9c5ae3b66": {
 "ok": false,
 "redo": "tana",
+"rev": 2,
 "s": 0.38,
 "sha1": "4cbc17044bf2",
 "t": "تَنَ"
@@ -6329,6 +6506,7 @@
 "ea24a4d1d85e83b6": {
 "ok": false,
 "redo": "wrong tha , more like z",
+"rev": 2,
 "s": 0.79,
 "sha1": "c0a3a2754939",
 "t": "ظَوْ"
@@ -6360,6 +6538,7 @@
 "ebea25b8e6ff1718": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.5,
 "sha1": "4efcd4873246",
 "t": "فُّ",
@@ -6368,6 +6547,7 @@
 "ec45893a14eab9ac": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.38,
 "sha1": "bdf0fffe8407",
 "t": "قِّ",
@@ -6382,6 +6562,7 @@
 "ec9a53f90a6a7054": {
 "ok": false,
 "redo": "add tanween damma at the end to make the reading right",
+"rev": 2,
 "s": 0.98,
 "sha1": "f7b9b1a07037",
 "t": "وَرْدَةُ"
@@ -6414,6 +6595,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "give it a weak kasra , e ",
+"rev": 2,
 "s": 0.48,
 "sha1": "60c49c3db91b",
 "t": "عِّ"
@@ -6451,6 +6633,7 @@
 "ee76f00f360e3021": {
 "ok": false,
 "redo": "needs short o vowel. asho",
+"rev": 2,
 "s": 0.5,
 "sha1": "0be5dc6107f1",
 "t": "شُّ"
@@ -6458,6 +6641,7 @@
 "eef786871b6c72d7": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.55,
 "sha1": "7a7c3ac10ac8",
 "t": "ثَّ",
@@ -6520,6 +6704,7 @@
 "f10a356277e05e44": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.58,
 "sha1": "35fe0ce098a0",
 "t": "غِّ",
@@ -6589,6 +6774,7 @@
 "f2f37f6a23687206": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.67,
 "sha1": "4ce474ddcf7a",
 "t": "ثُّ",
@@ -6603,6 +6789,7 @@
 "f3db5481f344c57d": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.74,
 "sha1": "d173bcc96686",
 "t": "مَّ",
@@ -6641,6 +6828,7 @@
 "f63e4f9bc444cc54": {
 "ok": false,
 "redo": "has shadda sound , tha's not there ",
+"rev": 2,
 "s": 0.74,
 "sha1": "b60a9ff84f85",
 "t": "ظَنَ"
@@ -6655,6 +6843,7 @@
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
 "redo": "needs a little e sound",
+"rev": 2,
 "s": 0.55,
 "sha1": "2bee4a0040cc",
 "t": "شِّ"
@@ -6765,6 +6954,7 @@
 "fb05679c595d8a03": {
 "ok": false,
 "redo": "meow , should be fatha , maw",
+"rev": 2,
 "s": 0.77,
 "sha1": "e0f3dbed46a9",
 "t": "مَوْ"
@@ -6814,6 +7004,7 @@
 "fc26104de995645a": {
 "ok": false,
 "redo": "tha sounds like z ",
+"rev": 2,
 "s": 1.06,
 "sha1": "0afd45eba174",
 "t": "لَذِيذ"
@@ -6863,6 +7054,7 @@
 "fd439f74ce206152": {
 "check": "remade 28 Dec 2026, take picked by an automatic listening check; teacher to confirm",
 "ok": false,
+"rev": 2,
 "s": 0.48,
 "sha1": "acf9de29bdb5",
 "t": "ذِّ",
@@ -6877,6 +7069,7 @@
 "fdd5a7e50702f0ea": {
 "ok": false,
 "redo": "should have a second na sound , nana",
+"rev": 2,
 "s": 0.7,
 "sha1": "2d9d4e6ca8af",
 "t": "نَنَ"
@@ -6933,6 +7126,7 @@
 "ff8f0d4bf25b9b53": {
 "ok": false,
 "redo": "very short not clear",
+"rev": 2,
 "s": 0.34,
 "sha1": "1d471a679663",
 "t": "هَّ"

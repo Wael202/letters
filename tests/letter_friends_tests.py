@@ -1604,6 +1604,16 @@ def main():
             n = ev(pg, "voiceLines().length")
             return "''/*VKEYS*/" in src and 'VCACHE' in sw and n > 1000, [n, 'VCACHE' in sw]
 
+        @check('V05', 'F23.3', 'The web app and iPhone app ship the same audio as voice/ (a remade file keeps its name, so the build must copy changed files too)')
+        def _():
+            import filecmp
+            d = os.path.dirname(os.path.abspath(HTML)); vd = os.path.join(d, 'voice'); bad = []
+            for sub in ('harf-friends-pwa/voice', 'harf-friends-ios/www/voice'):
+                p = os.path.join(d, sub)
+                if not os.path.isdir(p): continue
+                bad += [sub + '/' + f for f in os.listdir(p) if not os.path.exists(os.path.join(vd, f)) or not filecmp.cmp(os.path.join(p, f), os.path.join(vd, f), shallow=False)]
+            return not bad, bad[:5] or 'all built voice files match voice/'
+
         @check('V04', 'F23.4', 'Every spoken word and sentence carries vowel marks (letter names aside): a word shown bare, such as قرد, is spoken as قِرْد')
         def _():
             r = ev(pg, "(()=>{const M=/[\\u064B-\\u0652]/,names=new Set(LET.map(l=>l.name));const bare=voiceLines().map(x=>x.t).filter(t=>!M.test(t)&&!names.has(t));window.__spoken.length=0;speak('قرد');speak('الفيل كبير');return {bare,spoken:window.__spoken.slice(),miss:WORDS.concat(SEN.map(x=>({say:x[0]}))).filter(w=>!M.test(sayOf(w.say))).map(w=>w.say)}})()")
