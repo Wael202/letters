@@ -52,7 +52,13 @@ the device has (Majed, Mariam, or none).
   vowel; fatha was balanced (about 140 ms hiss, 150 ms vowel). New takes from the service rarely fixed this, so the kasra
   and damma clips of these three letters are now cut from the teacher-approved long-vowel clips (سِي، سُو، شِي، شُو، صِي، صُو):
   the hiss is capped at 130 ms and the vowel cut to 160 ms with a fade. Marked `ok: false` for the teacher.
-  The menu's version line now shows the build number, for example «1.0.0 (75)», to tell whether a phone has the update.
+  The menu's version line now shows the build number, for example «1.0.0 (77)», to tell whether a phone has the update.
+- 29 Dec 2026, later: the remade files never reached the apps. `scripts/build.py` copied a voice file only when it was
+  missing, and a remade file keeps its name, so builds 74 and 75 shipped the old audio under the new fingerprint. The build
+  now also copies a file whose content changed, and check V05 makes sure the web and iPhone copies match `voice/`.
+  Phones keep a voice address for good, so the 194 files whose shipped copy was out of date carry `"rev": 2` in the
+  manifest, which gives them a new address (build 77). The kasra and damma of س، ش، ص now keep a 240 ms vowel
+  (owner: kasra like "see", damma like "soo"; first message in this thread: «Sii soo»).
 - 19 Dec 2026: the owner approved Google. Google Cloud Text-to-Speech refused the owner's API key ("API keys are not supported"),
   so the script uses the Gemini speech models with the owner's Gemini key, saved as a network secret (never in the repo).
 - The free Gemini tier allows a few requests a minute and may have a daily cap: making all files takes hours and may

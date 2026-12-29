@@ -39,9 +39,19 @@ def voice_keys():
     return sorted(k for k in files if os.path.exists(os.path.join(VDIR, k + '.mp3')))
 
 
+VREV = {}
+
+
 def voice_ver(k):
-    """Short fingerprint of a voice file's content, used in its address so a remade file is fetched again."""
-    return hashlib.sha1(open(os.path.join(VDIR, k + '.mp3'), 'rb').read()).hexdigest()[:6]
+    """Short fingerprint of a voice file's content, used in its address so a remade file is fetched again.
+    A manifest entry with "rev" changes the address without a content change: builds 74 and 75 served old audio under
+    the new fingerprint, and phones keep a voice address for good (immutable cache), so those files need a new one."""
+    if not VREV:
+        files = json.load(open(os.path.join(VDIR, 'manifest.json'), encoding='utf8')).get('files', {})
+        VREV.update({x: f.get('rev', 1) for x, f in files.items()}); VREV.setdefault('', 1)
+    data = open(os.path.join(VDIR, k + '.mp3'), 'rb').read()
+    rev = VREV.get(k, 1)
+    return hashlib.sha1(data if rev == 1 else data + b'rev%d' % rev).hexdigest()[:6]
 
 
 def copy_voice(keys, dest):
@@ -51,7 +61,9 @@ def copy_voice(keys, dest):
         if f not in want: os.remove(os.path.join(d, f))
     for f in want:
         t = os.path.join(d, f)
-        if not os.path.exists(t): shutil.copyfile(os.path.join(VDIR, f), t)
+        # copy when missing or changed: a remade file keeps its name, so an existence check alone ships the old audio
+        src = os.path.join(VDIR, f)
+        if not os.path.exists(t) or open(t, 'rb').read() != open(src, 'rb').read(): shutil.copyfile(src, t)
 
 
 def md_html(md):
