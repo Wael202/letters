@@ -45,6 +45,9 @@ The owner's decisions made while building the prototype, so future work keeps th
   the top of the small upper half circle; trace colour can be changed and arrows hidden.
 - ع and غ: number 1 at the top of the small upper half circle on the right, go down to finish it, then from the lower right go left for the big half circle (hand-set `WP` waypoints).
 - Trace colour can be changed; arrows can be hidden.
+- Practice rows, blank row (30 Dec 2026, from the owner's screen recording, "this is very hard"): the third row has no guide, so it
+  no longer wipes the cell when the finger leaves the hidden letter. The child's writing is moved and resized onto the letter and judged
+  on its shape (`free()`). The bold and faint rows, and the big letter, keep the wipe and their tolerance.
 
 ## Levels and features
 

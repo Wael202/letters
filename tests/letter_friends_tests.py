@@ -336,6 +336,25 @@ def main():
                cur=0;setup();return [AR.length,c[0].y<y0+(y1-y0)*.15,right>0&&right<bottom&&bottom<left]}""")
             return r == [1, True, True], r
 
+        @check('B16', 'F2.4', 'Blank row: a letter written smaller and off-centre is accepted without wiping; a scribble or a straight line is not')
+        def _():
+            close_ov(pg); ev(pg, "cur=letI('س');setup();mode(2);rowsBuild()"); pg.wait_for_timeout(300)
+            ev(pg, "document.querySelectorAll('#rgrid canvas')[8].scrollIntoView({block:'center'})")
+            c = pg.locator('#rgrid canvas').nth(8); bx = c.bounding_box()
+            chains = ev(pg, "RW.AR.map(c=>c.map(p=>[p.x,p.y]))"); s = ev(pg, "RW.s")
+            n0 = ev(pg, "RW.n")
+            for ch in chains:  # 60% size, pushed to the top-left corner, so most of it lies outside the hidden letter
+                P = [(bx['x'] + (p[0] * .6 + s * .02) * bx['width'] / s, bx['y'] + (p[1] * .6 + s * .02) * bx['height'] / s) for p in ch]
+                pg.mouse.move(*P[0]); pg.mouse.down()
+                for q in P[1:]:
+                    pg.mouse.move(*q, steps=2)
+                pg.mouse.up()
+            ok = ev(pg, "RW.n") == n0 + 1 and ev(pg, "document.querySelectorAll('#rgrid .cell')[8].classList.contains('ok')")
+            r = ev(pg, """()=>{const s=RW.s;return[
+               free([Array.from({length:60},(_,i)=>({x:s*(.15+.7*((i*37)%13)/13),y:s*(.15+.7*((i*53)%11)/11)}))]),
+               free([[{x:s*.8,y:s*.5},{x:s*.2,y:s*.5}]])]}""")
+            return ok and r == [False, False], 'accepted %s, scribble/line %s' % (ok, r)
+
         # ------------------------------------------------------------------ C: build, harakat, speech, recording
         pg = new_page(b)
 

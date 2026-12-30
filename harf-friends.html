@@ -1903,7 +1903,8 @@ function rowsBuild(){
  const A=document.createElement('canvas');A.width=A.height=s;const ac=A.getContext('2d');glyph(ac,LET[cur].ch,s);ac.lineWidth=s*.1+4;ac.lineJoin='round';glyph(ac,LET[cur].ch,s,'stroke');const al=ac.getImageData(0,0,s,s).data;
  g.innerHTML='';g.style.gridTemplateColumns='repeat('+cols+',1fr)';
  const A2=document.createElement('canvas');A2.width=A2.height=s;const a2=A2.getContext('2d');glyph(a2,LET[cur].ch,s);a2.lineWidth=s*.2+6;a2.lineJoin='round';glyph(a2,LET[cur].ch,s,'stroke');const lm=a2.getImageData(0,0,s,s).data;
- RW={s,mk,al,lm,G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s)),n:0};
+ let bx0=s,by0=s,bx1=0,by1=0;for(let y=0;y<s;y++)for(let x=0;x<s;x++)if(mk[(y*s+x)*4+3]>100){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
+ RW={s,mk,al,lm,bb:[bx0,by0,bx1,by1],G:sk.G,st:sk.st,AR:post(chains(sk.G,startFor(sk.G,sk.st),s)),n:0};
  for(let i=0;i<12;i++)mkCell(i);
  rcount();
 }
@@ -1915,7 +1916,7 @@ function mkCell(i){
  wrap.appendChild(c);wrap.appendChild(xb);$('rgrid').appendChild(wrap);
  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
  const ik=document.createElement('canvas');ik.width=ik.height=s;const ic=ik.getContext('2d');
- let gh=G.map(()=>false),dn=false,dr=false,last=null;
+ let gh=G.map(()=>false),dn=false,dr=false,last=null,ST=[];
  const draw=()=>{x.clearRect(0,0,s,s);
   if(row<2){x.fillStyle=cssVar('--ghost');x.globalAlpha=row?.5:1;glyph(x,LET[cur].ch,s);x.globalAlpha=1}
   x.drawImage(ik,0,0,s,s);if(row===0&&!dn&&P.arr!==false)drawArr(x,RW.AR,s);
@@ -1927,20 +1928,41 @@ function mkCell(i){
   ic.beginPath();ic.moveTo(a.x,a.y);ic.lineTo(b.x,b.y);ic.stroke();
   const r=s*.09,dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;
   G.forEach((g,k)=>{let t=((g.x-a.x)*dx+(g.y-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));if(Math.hypot(g.x-a.x-t*dx,g.y-a.y-t*dy)<r)gh[k]=true});draw()};
- c.addEventListener('pointerdown',e=>{if(dn)return;c.setPointerCapture(e.pointerId);dr=true;last=pt(e);seg(last,last)});
- c.addEventListener('pointermove',e=>{if(!dr)return;const p=pt(e);seg(last,p);last=p;
-  const X=Math.round(p.x),Y=Math.round(p.y);if(X<0||Y<0||X>=s||Y>=s||!(RW.lm[(Y*s+X)*4+3]>100)){dr=false;ic.clearRect(0,0,s,s);gh=G.map(()=>false);draw();wrap.classList.add('shake');setTimeout(()=>wrap.classList.remove('shake'),400);toast('ابقَ داخل الحرف')}});
+ c.addEventListener('pointerdown',e=>{if(dn)return;c.setPointerCapture(e.pointerId);dr=true;last=pt(e);ST.push([last]);seg(last,last)});
+ c.addEventListener('pointermove',e=>{if(!dr)return;const p=pt(e);seg(last,p);last=p;ST[ST.length-1].push(p);
+  if(row===2)return; /* blank row (owner, 30 Dec 2026): no hidden letter to leave, so nothing is wiped; free() judges the shape */
+  const X=Math.round(p.x),Y=Math.round(p.y);if(X<0||Y<0||X>=s||Y>=s||!(RW.lm[(Y*s+X)*4+3]>100)){dr=false;ic.clearRect(0,0,s,s);gh=G.map(()=>false);ST=[];draw();wrap.classList.add('shake');setTimeout(()=>wrap.classList.remove('shake'),400);toast('ابقَ داخل الحرف')}});
  const up=()=>{if(!dr)return;dr=false;
+  if(row===2){if(free(ST))ok();return}
   const id=ic.getImageData(0,0,s,s).data;let ig=0,h=0,ia=0,io=0;
   for(let k=0;k<s*s;k++){const g=mk[k*4+3]>100,q=id[k*4+3]>100;if(g){ig++;if(q)h++}if(q){ia++;if(!(RW.al[k*4+3]>100))io++}}
   const cov=ig?h/ig:0,out=ia?io/ia:0,gr=RW.AR.flat().filter(p=>gh[G.indexOf(p)]).length/(RW.AR.flat().length||1);
   const sd=RW.AR.every(c=>c.filter(p=>gh[G.indexOf(p)]).length>=Math.ceil(c.length*.6));
-  if(cov>=.5&&out<.4&&(row===2||gr>=.6)&&sd){dn=true;wrap.classList.add('ok');RW.n++;draw();rcount();
-   if(RW.n===12){speak(LET[cur].name);flag('r')}}};
+  if(cov>=.5&&out<.4&&gr>=.6&&sd)ok()};
+ const ok=()=>{dn=true;wrap.classList.add('ok');RW.n++;draw();rcount();if(RW.n===12){speak(LET[cur].name);flag('r')}};
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
- xb.onclick=()=>{if(dn)return;ic.clearRect(0,0,s,s);gh=G.map(()=>false);draw()};
+ xb.onclick=()=>{if(dn)return;ic.clearRect(0,0,s,s);gh=G.map(()=>false);ST=[];draw()};
  draw();
 }
+/* Free writing for the blank row: the child's strokes are moved and resized (one scale, centres matched) onto the letter's box,
+   then judged like a guided cell but more gently, so a letter written smaller, larger or off-centre still counts. */
+function free(ST){const {s,mk,lm,AR}=RW,pts=ST.flat(),G2=AR.flat();if(pts.length<2||!G2.length)return false;
+ const box=a=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;a.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)});return[x0,y0,x1,y1]};
+ const [x0,y0,x1,y1]=box(pts),bb=box(G2),iw=x1-x0,ih=y1-y0,bw=bb[2]-bb[0],bh=bb[3]-bb[1];if(Math.max(iw,ih)<s*.15)return false;
+ const pi=Math.max(iw,ih)*.2,pb=Math.max(bw,bh)*.2,ar=((ih+pi)/(iw+pi))/((bh+pb)/(bw+pb));if(ar>2||ar<.5)return false; /* roughly the letter's proportions: a wide letter stays wide */
+ const k=Math.max(bw,bh)/Math.max(iw,ih,1),cx=(x0+x1)/2,cy=(y0+y1)/2,lx=(bb[0]+bb[2])/2,ly=(bb[1]+bb[3])/2,
+  T=p=>({x:lx+(p.x-cx)*k,y:ly+(p.y-cy)*k}),S2=ST.map(st=>st.map(T));
+ const cv=document.createElement('canvas');cv.width=cv.height=s;const q=cv.getContext('2d');q.strokeStyle='#000';q.lineWidth=s*.12;q.lineCap=q.lineJoin='round';
+ S2.forEach(st=>{q.beginPath();q.moveTo(st[0].x,st[0].y);st.forEach(p=>q.lineTo(p.x,p.y));if(st.length<2)q.lineTo(st[0].x+.1,st[0].y);q.stroke()});
+ const id=q.getImageData(0,0,s,s).data;let ig=0,h=0,ia=0,io=0;
+ for(let i=0;i<s*s;i++){const g=mk[i*4+3]>100,v=id[i*4+3]>100;if(g){ig++;if(v)h++}if(v){ia++;if(!(lm[i*4+3]>100))io++}}
+ const r=s*.1,dseg=(g,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((g.x-a.x)*dx+(g.y-a.y)*dy)/l));return Math.hypot(g.x-a.x-t*dx,g.y-a.y-t*dy)},
+  near=(g,L)=>L.some(st=>st.some((a,j)=>dseg(g,a,st[j+1]||a)<r));
+ /* every part of the letter is reached, and most of the ink lies on the letter (so a scribble does not count) */
+ const sd=AR.every(c=>c.filter(g=>near(g,S2)).length>=Math.ceil(c.length*.5));
+ const ink=[];S2.forEach(st=>st.forEach((a,j)=>{const b=st[j+1]||a,n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(s*.03)));for(let u=0;u<n;u++)ink.push({x:a.x+(b.x-a.x)*u/n,y:a.y+(b.y-a.y)*u/n})}));
+ const on=ink.filter(p=>near(p,AR)).length/(ink.length||1),len=L=>L.reduce((n,st)=>n+st.reduce((m,p,j)=>j?m+Math.hypot(p.x-st[j-1].x,p.y-st[j-1].y):m,0),0);
+ return(ig?h/ig:0)>=.4&&(ia?io/ia:1)<.35&&on>=.65&&len(S2)<=2.2*len(AR)+s*.2&&sd}
 function mode(n){$('big').hidden=n!==1;$('rows').hidden=n!==2;
  $('m1').setAttribute('aria-selected',n===1);$('m2').setAttribute('aria-selected',n===2);if(n===2)rowsBuild()}
 $('m1').onclick=()=>mode(1);$('m2').onclick=()=>mode(2);
