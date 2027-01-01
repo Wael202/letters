@@ -88,6 +88,9 @@ remove the repetition first. Done: Trace no longer shows the step circles or the
 its «مدود» and «تنوين» ladders were removed because Noorani teaches madd and tanween; the Shop left the ☰ menu (it stays in Games and on the coin chip).
 Still proposals, not built: one letter order on every screen, activities full screen without the bottom bar, the letter page as a numbered
 path, stories in three stage tabs, Noorani in two groups, games and rewards apart, and the mission as a ring in the top bar.
+Advanced practises the open letter (owner, 1 Jan 2027, «التدريب لحرف ظ ليش عرض ه؟ والجمل بعيده عن الحرف»): the «أين يقع هذا الشكل؟»
+challenge asks only the open letter's shapes, and «جمل» offers only sentences with that letter as a consonant, never the same one twice in a row.
+20 short sentences were added so every letter has at least two (ث خ ز ص ض ظ ع غ had none); they and their 20 voice files need teacher review.
 
 ## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
 The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.

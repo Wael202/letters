@@ -86,7 +86,7 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .pens{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
 .sw{width:32px;height:32px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}
 .sw.on{box-shadow:0 0 0 3px var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.cards>.btn{padding:12px 4px;min-width:0}
 .fc{border:2px solid var(--line);border-radius:16px;padding:6px 2px;text-align:center;background:var(--bg);color:var(--ink);font:inherit}
 .fc b{display:block;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;font-size:42px;font-weight:400;line-height:1.5}
 .fc small{display:block;direction:ltr;color:var(--soft);font-size:12px;min-height:16px}
@@ -404,7 +404,7 @@ const WG={
 };
 /* ---- SPOKEN FORMS: words and sentences shown without vowel marks are spoken from a fully marked form, so the
    app voice and the device voice read them right. Vowelling flagged for teacher review (19 Dec 2026). ---- */
-const VSAY=new Map(Object.entries({'عين':'عَيْن','أذن':'أُذُن','أرنب':'أَرْنَب','أسد':'أَسَد','باب':'بَاب','بحر':'بَحْر','بطة':'بَطَّة','بقرة':'بَقَرَة','بيت':'بَيْت','تاج':'تَاج','تمر':'تَمْر','توت':'تُوت','تين':'تِين','ثعلب':'ثَعْلَب','ثلج':'ثَلْج','ثوب':'ثَوْب','جبل':'جَبَل','جزر':'جَزَر','جمل':'جَمَل','حصان':'حِصَان','حليب':'حَلِيب','حوت':'حُوت','خبز':'خُبْز','خروف':'خَرُوف','خيمة':'خَيْمَة','دار':'دَار','دب':'دُبّ','ديك':'دِيك','ذئب':'ذِئْب','ذرة':'ذُرَة','ذهب':'ذَهَب','رقم':'رَقْم','رمل':'رَمْل','ريح':'رِيح','زر':'زِرّ','زهرة':'زَهْرَة','زيت':'زَيْت','ساعة':'سَاعَة','سلة':'سَلَّة','سماء':'سَمَاء','سمك':'سَمَك','سمكة':'سَمَكَة','شاي':'شَاي','شجرة':'شَجَرَة','شمس':'شَمْس','صقر':'صَقْر','صوت':'صَوْت','صورة':'صُورَة','ضرس':'ضِرْس','ضفدع':'ضِفْدَع','ضوء':'ضَوْء','طاسة':'طَاسَة','طبل':'طَبْل','طير':'طَيْر','ظبي':'ظَبْي','ظرف':'ظَرْف','ظل':'ظِلّ','عسل':'عَسَل','عنب':'عِنَب','غابة':'غَابَة','غزال':'غَزَال','غيمة':'غَيْمَة','فأر':'فَأْر','فم':'فَم','فيل':'فِيل','قرد':'قِرْد','قطة':'قِطَّة','قلم':'قَلَم','قمر':'قَمَر','كأس':'كَأْس','كتاب':'كِتَاب','كرة':'كُرَة','كلب':'كَلْب','لبن':'لَبَن','لسان':'لِسَان','لعبة':'لُعْبَة','ماء':'مَاء','مطر':'مَطَر','موز':'مَوْز','نجم':'نَجْم','نحل':'نَحْل','نمر':'نَمِر','نمل':'نَمْل','نملة':'نَمْلَة','هاتف':'هَاتِف','هدية':'هَدِيَّة','هلال':'هِلَال','وجه':'وَجْه','وردة':'وَرْدَة','ورقة':'وَرَقَة','يد':'يَد','يوم':'يَوْم','هذه قطة':'هَذِهِ قِطَّةٌ','هذا كلب':'هَذَا كَلْبٌ','القمر جميل':'الْقَمَرُ جَمِيلٌ','الشمس حارة':'الشَّمْسُ حَارَّةٌ','الماء بارد':'الْمَاءُ بَارِدٌ','التمر لذيذ':'التَّمْرُ لَذِيذٌ','البطة تسبح':'الْبَطَّةُ تَسْبَحُ','الأسد قوي':'الْأَسَدُ قَوِيٌّ','الفيل كبير':'الْفِيلُ كَبِيرٌ','السمك في الماء':'السَّمَكُ فِي الْمَاءِ','الطائر في السماء':'الطَّائِرُ فِي السَّمَاءِ','القطة تشرب اللبن':'الْقِطَّةُ تَشْرَبُ اللَّبَنَ'}));
+const VSAY=new Map(Object.entries({'عين':'عَيْن','أذن':'أُذُن','أرنب':'أَرْنَب','أسد':'أَسَد','باب':'بَاب','بحر':'بَحْر','بطة':'بَطَّة','بقرة':'بَقَرَة','بيت':'بَيْت','تاج':'تَاج','تمر':'تَمْر','توت':'تُوت','تين':'تِين','ثعلب':'ثَعْلَب','ثلج':'ثَلْج','ثوب':'ثَوْب','جبل':'جَبَل','جزر':'جَزَر','جمل':'جَمَل','حصان':'حِصَان','حليب':'حَلِيب','حوت':'حُوت','خبز':'خُبْز','خروف':'خَرُوف','خيمة':'خَيْمَة','دار':'دَار','دب':'دُبّ','ديك':'دِيك','ذئب':'ذِئْب','ذرة':'ذُرَة','ذهب':'ذَهَب','رقم':'رَقْم','رمل':'رَمْل','ريح':'رِيح','زر':'زِرّ','زهرة':'زَهْرَة','زيت':'زَيْت','ساعة':'سَاعَة','سلة':'سَلَّة','سماء':'سَمَاء','سمك':'سَمَك','سمكة':'سَمَكَة','شاي':'شَاي','شجرة':'شَجَرَة','شمس':'شَمْس','صقر':'صَقْر','صوت':'صَوْت','صورة':'صُورَة','ضرس':'ضِرْس','ضفدع':'ضِفْدَع','ضوء':'ضَوْء','طاسة':'طَاسَة','طبل':'طَبْل','طير':'طَيْر','ظبي':'ظَبْي','ظرف':'ظَرْف','ظل':'ظِلّ','عسل':'عَسَل','عنب':'عِنَب','غابة':'غَابَة','غزال':'غَزَال','غيمة':'غَيْمَة','فأر':'فَأْر','فم':'فَم','فيل':'فِيل','قرد':'قِرْد','قطة':'قِطَّة','قلم':'قَلَم','قمر':'قَمَر','كأس':'كَأْس','كتاب':'كِتَاب','كرة':'كُرَة','كلب':'كَلْب','لبن':'لَبَن','لسان':'لِسَان','لعبة':'لُعْبَة','ماء':'مَاء','مطر':'مَطَر','موز':'مَوْز','نجم':'نَجْم','نحل':'نَحْل','نمر':'نَمِر','نمل':'نَمْل','نملة':'نَمْلَة','هاتف':'هَاتِف','هدية':'هَدِيَّة','هلال':'هِلَال','وجه':'وَجْه','وردة':'وَرْدَة','ورقة':'وَرَقَة','يد':'يَد','يوم':'يَوْم','هذه قطة':'هَذِهِ قِطَّةٌ','هذا كلب':'هَذَا كَلْبٌ','القمر جميل':'الْقَمَرُ جَمِيلٌ','الشمس حارة':'الشَّمْسُ حَارَّةٌ','الماء بارد':'الْمَاءُ بَارِدٌ','التمر لذيذ':'التَّمْرُ لَذِيذٌ','البطة تسبح':'الْبَطَّةُ تَسْبَحُ','الأسد قوي':'الْأَسَدُ قَوِيٌّ','الفيل كبير':'الْفِيلُ كَبِيرٌ','السمك في الماء':'السَّمَكُ فِي الْمَاءِ','الطائر في السماء':'الطَّائِرُ فِي السَّمَاءِ','القطة تشرب اللبن':'الْقِطَّةُ تَشْرَبُ اللَّبَنَ','الأرنب يأكل الجزر':'الْأَرْنَبُ يَأْكُلُ الْجَزَرَ','الوردة حمراء':'الْوَرْدَةُ حَمْرَاءُ','النملة صغيرة':'النَّمْلَةُ صَغِيرَةٌ','الثعلب ذكي':'الثَّعْلَبُ ذَكِيٌّ','الثلج أبيض':'الثَّلْجُ أَبْيَضُ','الخبز طازج':'الْخُبْزُ طَازَجٌ','الخروف صغير':'الْخَرُوفُ صَغِيرٌ','الزهرة جميلة':'الزَّهْرَةُ جَمِيلَةٌ','الموز لذيذ':'الْمَوْزُ لَذِيذٌ','الصقر يطير':'الصَّقْرُ يَطِيرُ','الصورة ملونة':'الصُّورَةُ مُلَوَّنَةٌ','الضفدع أخضر':'الضِّفْدَعُ أَخْضَرُ','الضوء ساطع':'الضَّوْءُ سَاطِعٌ','الظبي سريع':'الظَّبْيُ سَرِيعٌ','الظل بارد':'الظِّلُّ بَارِدٌ','اليد نظيفة':'الْيَدُ نَظِيفَةٌ','العنب حلو':'الْعِنَبُ حُلْوٌ','العسل لذيذ':'الْعَسَلُ لَذِيذٌ','الغزال سريع':'الْغَزَالُ سَرِيعٌ','الغيمة في السماء':'الْغَيْمَةُ فِي السَّمَاءِ'}));
 function sayOf(t){const s=String(t).trim();return VSAY.get(s)||t}
 const WORDS=[];Object.entries(WG).forEach(([l,a])=>a.forEach(([w,e,en])=>WORDS.push({w,e,say:w,en,l})));
 const $=id=>document.getElementById(id);
@@ -1652,7 +1652,7 @@ $('rvb').onclick=rvStart;
 $('mission').onclick=()=>goalMet()?nextStep():goLearn();
 
 /* tabs */
-function tab(n){document.querySelector('.tabs[role=tablist]').hidden=true;$('lp').hidden=true;$('lpbar').hidden=false;$('lpbl').textContent=LET[cur].ch;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===3){const j=HL.findIndex(h=>h[0]===LET[cur].ch);if(j>=0&&j!==hl){chal=null;hl=j;hv=-1;hPick();hDraw()}}if(n===4){aL=cur;aQ=null;advDraw()}if(n===5)rdDraw();if(n===6)wrDraw();
+function tab(n){document.querySelector('.tabs[role=tablist]').hidden=true;$('lp').hidden=true;$('lpbar').hidden=false;$('lpbl').textContent=LET[cur].ch;$('lv1').setAttribute('aria-selected',true);$('lv2').setAttribute('aria-selected',false);$('nq').hidden=true;$('gm').hidden=true;$('lv3').setAttribute('aria-selected',false);$('lv4').setAttribute('aria-selected',false);$('trace').hidden=n!==1;$('build').hidden=n!==2;$('harakat').hidden=n!==3;$('adv').hidden=n!==4;$('rd').hidden=n!==5;$('wr').hidden=n!==6;if(n===3){const j=HL.findIndex(h=>h[0]===LET[cur].ch);if(j>=0&&j!==hl){chal=null;hl=j;hv=-1;hPick();hDraw()}}if(n===4){if(aL!==cur)aS=null;aL=cur;aQ=null;advDraw()}if(n===5)rdDraw();if(n===6)wrDraw();
  [1,2,3,4,5,6].forEach(i=>$('t'+i).setAttribute('aria-selected',n===i));}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t4').onclick=()=>tab(4);$('t5').onclick=()=>tab(5);$('t6').onclick=()=>tab(6);
 /* two levels: 1 = letters, 2 = short stories */
@@ -1972,8 +1972,10 @@ $('rclear').onclick=rowsBuild;$('rhear').onclick=()=>speak(LET[cur].name);
    LADD stays for the voice files and the recording sheet) ---------- */
 const NJ='أادذرزوءة',FN=['منفصل','بداية','وسط','نهاية'];
 const LADD={m:[['\u064E\u0627','aa'],['\u0650\u064A','ii'],['\u064F\u0648','uu']],t:[['\u064B','an'],['\u064D','in'],['\u064C','un']]};
-const SEN=[['هذه قطة','🐱'],['هذا كلب','🐶'],['القمر جميل','🌙'],['الشمس حارة','☀️'],['الماء بارد','💧'],['التمر لذيذ','🌴'],['البطة تسبح','🦆'],['الأسد قوي','🦁'],['الفيل كبير','🐘'],['السمك في الماء','🐟'],['الطائر في السماء','🐦'],['القطة تشرب اللبن','🥛']];
-let am='f',aL=2,aQ=null,aS=null,aF=0;
+const SEN=[['هذه قطة','🐱'],['هذا كلب','🐶'],['القمر جميل','🌙'],['الشمس حارة','☀️'],['الماء بارد','💧'],['التمر لذيذ','🌴'],['البطة تسبح','🦆'],['الأسد قوي','🦁'],['الفيل كبير','🐘'],['السمك في الماء','🐟'],['الطائر في السماء','🐦'],['القطة تشرب اللبن','🥛'],
+ /* added 1 Jan 2027 so every letter has at least two sentences; need teacher review */
+ ['الأرنب يأكل الجزر','🐰'],['الوردة حمراء','🌹'],['النملة صغيرة','🐜'],['الثعلب ذكي','🦊'],['الثلج أبيض','❄️'],['الخبز طازج','🍞'],['الخروف صغير','🐑'],['الزهرة جميلة','🌸'],['الموز لذيذ','🍌'],['الصقر يطير','🦅'],['الصورة ملونة','🖼️'],['الضفدع أخضر','🐸'],['الضوء ساطع','💡'],['الظبي سريع','🦌'],['الظل بارد','🌳'],['اليد نظيفة','✋'],['العنب حلو','🍇'],['العسل لذيذ','🍯'],['الغزال سريع','🦌'],['الغيمة في السماء','☁️']];
+let am='f',aL=2,aQ=null,aS=null,aF=0,aSp=-1;
 const forms=ch=>NJ.includes(ch)?[ch,null,null,'\u200D'+ch]:[ch,ch+'\u200D','\u200D'+ch+'\u200D','\u200D'+ch];
 function aPick(list,sel,fn){const d=document.createElement('div');d.className='picker';
  list.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.className=i===sel?'sel':'';b.onclick=()=>fn(i);d.appendChild(b)});return d}
@@ -1984,8 +1986,9 @@ function advDraw(){
  const el=$('advc');el.innerHTML='';
  if(am==='s')advSen(el);else advForms(el)}
 document.querySelectorAll('#advtabs button').forEach(b=>b.onclick=()=>{am=b.dataset.m;aQ=null;advDraw()});
-function advQuiz(){const js=LET.map(l=>l.ch).filter(c=>!NJ.includes(c)),c=js[Math.random()*js.length|0],i=Math.random()*4|0;
- aQ={s:forms(c)[i],i};advDraw()}
+/* the challenge uses the chosen letter's own shapes (live test, 1 Jan 2027: ظ showed هـ); a new shape each time when there is one */
+function advQuiz(){const f=forms(LET[aL].ch),ix=[0,1,2,3].filter(i=>f[i]&&!(aQ&&aQ.i===i)),i=ix[Math.random()*ix.length|0];
+ aQ={s:f[i],i};advDraw()}
 function advForms(el){
  const ch=LET[aL].ch;
  const t=aDiv('say');el.appendChild(t);
@@ -2006,8 +2009,10 @@ function advEx(el,ch){const r=rw(ch),ex=aDiv('advex');
   if(o)return o2(o.e,hlWord(o.w,ch),o.w,t,'');
   if(ch==='ة'&&k==='m'){const[e,a,b]=TAA[0];o2(e,hlWord(a,'ة')+' ← '+hlWord(b,'ت'),a+'، '+b,'في وسط الكلمة',' taa')}});
  if(ex.children.length){el.appendChild(aDiv('say','أمثلة'));el.appendChild(ex)}}
+/* only sentences with the chosen letter as a consonant (live test, 1 Jan 2027: ظ showed «هذه قطة»); a new one each time */
+const senFor=ch=>{const a=SEN.map((x,i)=>i).filter(i=>rawL(sayOf(SEN[i][0])).some(x=>isCh(x,ch)));return a.length?a:SEN.map((x,i)=>i)};
 function advSen(el){
- if(!aS){const i=Math.random()*SEN.length|0,w=SEN[i][0].split(' ');let o=w.slice().sort(()=>Math.random()-.5);if(o.join(' ')===w.join(' '))o.reverse();aS={i,w,o,p:[]}}
+ if(!aS){const a=senFor(LET[aL].ch),b=a.length>1?a.filter(i=>i!==aSp):a,i=b[Math.random()*b.length|0],w=SEN[i][0].split(' ');aSp=i;let o=w.slice().sort(()=>Math.random()-.5);if(o.join(' ')===w.join(' '))o.reverse();aS={i,w,o,p:[]}}
  const s=aS,fin=s.p.length===s.w.length;
  const pic=aDiv('pic'+(fin?' pop':' dim'),SEN[s.i][1]);el.appendChild(pic);
  const l=aDiv('word',s.p.join(' ')||'…');l.style.fontSize='44px';l.style.minHeight='80px';l.style.flexWrap='wrap';el.appendChild(l);
