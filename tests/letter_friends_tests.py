@@ -480,13 +480,26 @@ def main():
         def _():
             return ev(pg, "(()=>{const f=forms('ا'),g=forms('ب');return f[1]===null&&f[2]===null&&f[3]&&g.every(x=>x)})()")
 
-        @check('D02', 'F8.2', 'No repetition in Advanced: only letter shapes and sentences; it follows the chosen letter without its own letter grid; long vowels and tanween stay in Noorani')
+        @check('D02', 'F8.2', 'No repetition in Advanced: only letter shapes and sentences; it follows the chosen letter without its own letter grid (the shapes challenge and the sentences too); long vowels and tanween stay in Noorani')
         def _():
             r = ev(pg, """(()=>{cur=LET.findIndex(l=>l.ch==='ب');tab(4);am='f';aQ=null;aL=cur;advDraw();
               const o={tabs:[...document.querySelectorAll('#advtabs button')].map(b=>b.dataset.m).join(','),
                 grid:document.querySelectorAll('#advc .picker button').length,shape:document.querySelector('#advc .fc b').textContent,
-                noorani:MCH.length>=3&&!!RULES.tn};return o})()""")
-            return r['tabs'] == 'f,s' and r['grid'] == 0 and r['shape'] == 'ب' and r['noorani'], r
+                noorani:MCH.length>=3&&!!RULES.tn};
+              /* the shapes challenge asks only the chosen letter's shapes (live test, 1 Jan 2027: ظ showed هـ) */
+              const q=ch=>{aL=LET.findIndex(l=>l.ch===ch);aQ=null;const f=forms(ch),seen=new Set();let bad=0,rep=0,pi=-1;
+                for(let k=0;k<30;k++){advQuiz();if(aQ.s!==f[aQ.i]||!f[aQ.i])bad++;if(aQ.i===pi)rep++;pi=aQ.i;seen.add(aQ.i)}
+                return {bad,rep,n:seen.size,shown:document.querySelector('#advc .word b').textContent===aQ.s}};
+              o.za=q('ظ');o.ra=q('ر');
+              /* the sentences hold the chosen letter as a consonant; every letter has at least two; no sentence twice in a row */
+              o.few=LET.filter(l=>senFor(l.ch).length<2).map(l=>l.ch).join('');am='s';
+              const sq=ch=>{cur=LET.findIndex(l=>l.ch===ch);tab(4);let bad=0,rep=0,pi=-1;for(let k=0;k<20;k++){aS=null;advDraw();
+                if(!rawL(sayOf(SEN[aS.i][0])).some(x=>isCh(x,ch)))bad++;if(aS.i===pi)rep++;pi=aS.i}return bad+rep};
+              o.sen=sq('ظ')+sq('غ')+sq('ب');cur=LET.findIndex(l=>l.ch==='ظ');tab(4);const s1=aS.i;cur=LET.findIndex(l=>l.ch==='ث');tab(4);
+              o.swap=rawL(sayOf(SEN[aS.i][0])).some(x=>isCh(x,'ث'))&&aS.i!==s1;am='f';aQ=null;cur=LET.findIndex(l=>l.ch==='ب');tab(4);return o})()""")
+            qok = lambda x, n: x['bad'] == 0 and x['rep'] == 0 and x['n'] == n and x['shown']
+            return (r['tabs'] == 'f,s' and r['grid'] == 0 and r['shape'] == 'ب' and r['noorani']
+                    and qok(r['za'], 4) and qok(r['ra'], 2) and r['few'] == '' and r['sen'] == 0 and r['swap']), r
 
         @check('D03', 'F8.3', 'Sentence builder renders and accepts the right order')
         def _():

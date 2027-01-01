@@ -68,7 +68,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F7.1 | A letter is mastered when it is traced and half of its other steps are done (rows, word, speaking, plus harakat where it applies) | trace plus 2 of 3, or 2 of 4 |
 | F7.2 | Mastering a letter awards a bonus and a new friend | friend count rises by 1; reward shown once |
 | F8.1 | Letter forms (isolated, start, middle, end) are shown | non-joining letters show isolated and end forms only |
-| F8.2 | Advanced holds letter shapes and sentences only, for the chosen letter, without its own letter grid; long vowels and tanween are taught in Noorani (owner, 26 Dec 2026: remove repetition; the madd and tanween ladders left Advanced) | two tabs; no letter grid; the shapes show the chosen letter (D02) |
+| F8.2 | Advanced holds letter shapes and sentences only, for the chosen letter, without its own letter grid; long vowels and tanween are taught in Noorani (owner, 26 Dec 2026: remove repetition; the madd and tanween ladders left Advanced) | two tabs; no letter grid; the shapes, the «where is this shape?» challenge and the sentences (1 Jan 2027: ظ showed هـ and «هذه قطة») use only the chosen letter; every letter has at least two sentences (D02) |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
 | F8.4 | Letter forms show one example word with a picture for the letter at the start, in the middle and at the end of a word (from the reading words); tapping it says the word | three example cards with the letter highlighted (ة: end plus the ة-to-ت note); each at least 44 px and spoken on tap |
 | F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
