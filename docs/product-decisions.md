@@ -29,7 +29,7 @@ The owner's decisions made while building the prototype, so future work keeps th
 | حَظّ removed from the letter ح | `LEX` |
 | ة is end-only: it shows 2 end words; the middle section shows ة becoming ت (قِطَّتِي) | `wrDraw()` |
 | Fathatan is written with a final alif (بًا), except on ة (قِطَّةً) | `RULES.tn` |
-| Short stories are 40 words or fewer and illustrated | `STORIES` |
+| Short stories are 40 words or fewer and illustrated; stage 4 «قصص أطول» allows up to 60 words (owner, 2 Jan 2027) | `STORIES` |
 | The sort-game button says «لا يوجد مدّ», not «ما فيه مد» | Noorani games |
 | The paid hint button is called «مساعدة», not «تلميح» | game hubs |
 
@@ -91,6 +91,14 @@ path, stories in three stage tabs, Noorani in two groups, games and rewards apar
 Advanced practises the open letter (owner, 1 Jan 2027, «التدريب لحرف ظ ليش عرض ه؟ والجمل بعيده عن الحرف»): the «أين يقع هذا الشكل؟»
 challenge asks only the open letter's shapes, and «جمل» offers only sentences with that letter as a consonant, never the same one twice in a row.
 20 short sentences were added so every letter has at least two (ث خ ز ص ض ظ ع غ had none); they and their 20 voice files need teacher review.
+
+## Advanced stories (owner, 2 Jan 2027, «I think it's time to add more advanced stories»)
+
+A fourth stage, «المرحلة ٤ · قصص أطول», lists 6 new stories after the 19 short ones: الجمل الصبور، يوم ممطر، النملة وأصدقاؤها،
+في السوق، البذرة الصغيرة، الطائرة الورقية. Each has 7 or 8 pages (42 to 47 words), is shown without vowel marks like stage 3
+(a tap still reads a word, a second tap shows its marks), and ends with three picture questions instead of one; the
+first reading gives 20 points instead of 15. Stages 1 to 3 keep the 40-word limit; stage 4 may reach 60 words (the owner chose
+this on 2 Jan 2027). Written by Claude: the stories, questions and 237 new voice files need teacher review.
 
 ## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
 The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.

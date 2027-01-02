@@ -8,7 +8,7 @@ that cannot be supplied here.
 
 | Item | What to review | Where |
 | --- | --- | --- |
-| I2 Arabic teacher | The 230-word lexicon, 19 stories, rule texts, the ة-to-ت examples (`TAA`), the new labels for brain breaks, review, backup, PIN, weekly goal and privacy | `harf-friends.html` (`LEX`, `STORIES`, `RULES`, labels) |
+| I2 Arabic teacher | The 230-word lexicon, 25 stories (the 6 stage 4 stories and their 237 voice files are new on 2 Jan 2027), rule texts, the ة-to-ت examples (`TAA`), the new labels for brain breaks, review, backup, PIN, weekly goal and privacy | `harf-friends.html` (`LEX`, `STORIES`, `RULES`, labels) |
 | I9 Noorani | The new word lists `LMS` (sun lam), `LMQ` (moon lam) and `NSW` (noon sakinah), and both rule texts | `RULES.lm`, `RULES.ns` |
 | I9 Quran teacher | The four noon sakinah rules (idhar, idgham, iqlab, ikhfa) need two-word phrases; short Quranic phrases need a qualified reviewer before any are added | not started on purpose |
 | I8 Stroke order | Compare all 30 letters with a handwriting reference; ه, ع and غ already follow the owner's description | `WP` waypoints |
