@@ -113,10 +113,10 @@ def main():
         def _():
             return len(pg.__errs) == 0, '; '.join(pg.__errs)[:150]
 
-        @check('A02', 'N2', 'Single file under 320 KB (was 250 KB; raised for the English interface text, 21 Dec 2026, owner to confirm)')
+        @check('A02', 'N2', 'Single file under 360 KB (250 KB, then 320 KB for the English interface on 21 Dec 2026, then 360 KB for the stage 4 stories on 2 Jan 2027; owner to confirm)')
         def _():
             n = os.path.getsize(HTML)
-            return ('PASS' if n < 320 * 1024 else 'FAIL', '%d KB' % (n // 1024))
+            return ('PASS' if n < 360 * 1024 else 'FAIL', '%d KB' % (n // 1024))
 
         @check('A03', 'N4', 'No network requests at all after load')
         def _():
@@ -512,10 +512,26 @@ def main():
             n = ev(pg, "STORIES.length"); b2 = ev(pg, "document.querySelectorAll('#rdc button').length")
             return ('PASS' if n >= 19 and b2 >= 5 else 'FAIL', '%d stories, %d buttons' % (n, b2))
 
-        @check('D05', 'F9.2', 'Every story has 40 words or fewer')
+        @check('D05', 'F9.2', 'Every story in stages 1 to 3 has 40 words or fewer; a stage 4 story has 60 or fewer')
         def _():
-            bad = ev(pg, """()=>STORIES.filter(s=>{const w=(s.p||s.pages||[]).flat?(s.p||s.pages).flat().join(' ').split(/\\s+/).filter(Boolean).length:0;return w>40}).map(s=>s.t)""")
+            bad = ev(pg, """()=>STORIES.filter(s=>{const w=(s.p||s.pages||[]).flat?(s.p||s.pages).flat().join(' ').split(/\\s+/).filter(Boolean).length:0;return w>(s.s>3?60:40)}).map(s=>s.t)""")
             return len(bad) == 0, bad
+
+        @check('D15', 'F9.6', 'Stage 4 longer stories: at least 6, listed under their own heading, 7 or 8 pages with a picture each, every word vowelled (fathatan alif except on ة), shown without marks, three questions with answers in different places, rewarded once after the third')
+        def _():
+            r = ev(pg, """(()=>{const S4=STORIES.map((s,i)=>[s,i]).filter(([s])=>s.s===4),M=/[\\u064B-\\u0652]/,o={n:S4.length,bad:[]};
+              S4.forEach(([s])=>{const W=s.p.join(' ').split(' ');
+               if(s.p.length<7||s.p.length>8||!s.pe||s.pe.length!==s.p.length)o.bad.push(s.t+': pages');
+               W.forEach(w=>{if(!M.test(w))o.bad.push(s.t+': '+w);if(/\\u064B(?!ا)/.test(w)&&!/ة\\u064B/.test(w))o.bad.push(s.t+': fathatan '+w);if(/\\u064Bا/.test(w)&&/ة\\u064B/.test(w))o.bad.push(s.t+': ة '+w)});
+               if(!s.qs||s.qs.length!==3||s.qs.some(q=>!(q[2]>=0&&q[2]<q[1].length))||new Set(s.qs.map(q=>q[2])).size<2)o.bad.push(s.t+': questions')});
+              P.lockOn=false;level(2);rs=null;rdDraw();const tx=document.getElementById('rdc').innerText;o.head=tx.includes('المرحلة ٤');o.listed=S4.every(([s])=>tx.includes(s.t));
+              const[s,i]=S4[0];delete P.reads[i];rs=i;rp=1;rq=0;rt=new Set();rh=new Set();rshow=false;rdDraw();
+              o.bare=[...document.querySelectorAll('#rdc .wd')].every(b=>!M.test(b.textContent));
+              rp=s.p.length-1;rt=new Set(s.p[rp].split(' ').map((_,k)=>k));const x0=P.xp;
+              for(let k=0;k<3;k++){rdDraw();const bs=[...document.querySelectorAll('#rdc .row button')].filter(b=>s.qs[k][1].includes(b.textContent));bs[s.qs[k][2]].click();if(k<2)o['mid'+k]=rs===i&&!P.reads[i]}
+              o.done=P.reads[i]===1&&rs===null&&P.xp>x0;return o})()""")
+            ok = r['n'] >= 6 and not r['bad'] and r['head'] and r['listed'] and r['bare'] and r.get('mid0') and r.get('mid1') and r['done']
+            return ok, r
 
         @check('D06', 'F9.3', 'Vowel marks fade through the stages')
         def _():

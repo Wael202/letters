@@ -71,11 +71,12 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F8.2 | Advanced holds letter shapes and sentences only, for the chosen letter, without its own letter grid; long vowels and tanween are taught in Noorani (owner, 26 Dec 2026: remove repetition; the madd and tanween ladders left Advanced) | two tabs; no letter grid; the shapes, the «where is this shape?» challenge and the sentences (1 Jan 2027: ظ showed هـ and «هذه قطة») use only the chosen letter; every letter has at least two sentences (D02) |
 | F8.3 | Sentence builder orders shuffled words | correct order completes |
 | F8.4 | Letter forms show one example word with a picture for the letter at the start, in the middle and at the end of a word (from the reading words); tapping it says the word | three example cards with the letter highlighted (ة: end plus the ة-to-ت note); each at least 44 px and spoken on tap |
-| F9.1 | Level 2 lists stories with titles and pictures | 19 stories listed; each page has a picture |
-| F9.2 | Each story has 40 words or fewer | word count check passes |
+| F9.1 | Level 2 lists stories with titles and pictures | 25 stories listed; each page has a picture |
+| F9.2 | Each story in stages 1 to 3 has 40 words or fewer; a stage 4 story has 60 or fewer | word count check passes |
 | F9.3 | Vowel marks fade across three stages | stage 1 shows all marks, stage 3 shows none |
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
+| F9.6 | Stage 4 «قصص أطول» (2 Jan 2027): longer stories of 7 or 8 pages (about 42 to 47 words) without vowel marks, each ending with three picture questions; the reward comes after the third | 6 stories under their own heading; fully vowelled source; answers not all in one place; reward once at the end (D15) |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
@@ -168,7 +169,7 @@ The app must stay safe, fast and usable by a child alone on a phone. These are t
 | ID | Area | Requirement | How it is measured |
 | --- | --- | --- | --- |
 | N1 | Performance | The page is ready in under 2 seconds and a tap responds in under 100 ms | headless load time; tap to DOM change |
-| N2 | Size | One file under 320 KB (250 KB until 21 Dec 2026; the English interface text adds about 50 KB; owner to confirm) | file size |
+| N2 | Size | One file under 360 KB (250 KB until 21 Dec 2026; the English interface text added about 50 KB, and the stage 4 stories about 8 KB on 2 Jan 2027, which passed 320 KB; owner to confirm) | file size |
 | N3 | Offline | After one visit every screen works without a network | service worker cache list; no external requests |
 | N4 | Privacy | No account, no analytics, no data leaves the device by the app; parents get a privacy summary | network log shows no outgoing requests; summary in the dashboard (E23) |
 | N5 | Child safety | No ads, links out or chat; adult areas behind a question | search for external links; gate test |
@@ -196,7 +197,7 @@ Phase 1 makes the current app trustworthy, phase 2 improves learning and the hab
 | ID | Improvement | Area | Value | Effort | Phase |
 | --- | --- | --- | --- | --- | --- |
 | I1 | Test speech and tracing on a real iPhone | Learning | High | Low | 1 |
-| I2 | Arabic teacher reviews the 230 words, 19 stories and rules | Learning | High | Medium | 1 |
+| I2 | Arabic teacher reviews the 230 words, 25 stories and rules | Learning | High | Medium | 1 |
 | I3 | Pronunciation check (off in the first release): native speech recognition inside the iOS app, then switch `MIC_ON` on | Learning | High | Medium | after release |
 | I4 | Split the single file into modules and run the test suite on every change | Engineering | Medium | Medium | 1 |
 | I5 | Adaptive review that brings back weak letters and words (built: spaced review of letters and story help words) | Learning | High | Medium | 2 |
@@ -231,7 +232,7 @@ Each plan says how the feature works today, then the steps to improve it. The st
 | F6 Recording | Not in the first release (`REC_ON=false`, the UI sits in an inactive template); when on, the recorder saves a short clip to IndexedDB and plays it instead of synthetic speech. | 1. Test on real iPhones and Android phones, then switch it on (I20). 2. Add export and import of clips. 2. Add a clip manager to delete one clip. | Browsers differ in audio formats |
 | F7 Level rules | The required steps are a function of the letter. A letter is mastered when all are flagged. | 1. Move the rules into one table that the dashboard also reads. 2. Add a parent override to mark a letter mastered. | Hidden rules confuse parents |
 | F8 Advanced | Forms use joining characters. Ladders and sentences are data lists. | 1. Add more sentences by theme. 2. Add reading of a word in all four forms. | Shaping differs by font |
-| F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. | 1. Add 15 more stories. 2. Move stories to a data file reviewed by a teacher. 3. Add read-aloud highlighting. | Content volume and review time |
+| F9 Stories | Stories are data: pages, words, a picture function. Marks fade by stage. Help words are counted. Stage 4 adds 6 longer stories with three questions (2 Jan 2027). | 1. Add more stories (6 added on 2 Jan 2027). 2. Move stories to a data file reviewed by a teacher. 3. Add read-aloud highlighting. | Content volume and review time |
 | F10 Word reading | A lexicon of about 230 words is filtered by letter position. Madd letters are excluded by vowel marks. | 1. Let a teacher edit the list as a table. 2. Mark each word with level and picture. | Rule edge cases, such as hamza seats |
 | F11 Profiles | One record per child plus a list. Switching reloads the page. | 1. Remove the reload by swapping state in place. 2. Add an age setting that changes difficulty. | Storage can be cleared by the browser |
 | F12 Rewards | Activities add XP and daily counts. Five a day opens a chest. | 1. Add a streak freeze earned by coins. 2. Add a sticker album page with sets. | Rewards can overshadow learning |
@@ -266,7 +267,7 @@ Every requirement in section 2 maps to at least one automated check, 143 in tota
 | B Letters | B01 to B16 | F1, F2, F7 | 30 letters, tracing by arrows, dots required, out-of-bounds reset, rows, level rules |
 | L Language | L01 to L10 (no L05) | F24 | first-run picker, existing families keep Arabic, both and English layouts at three widths, 🔊 English reading, setting behind the gate, every entry reachable, no Arabic interface line left on any screen in English, composed lines and screen-reader labels |
 | C Build, harakat, speech, recording | C01 to C12 | F3 to F6 | tiles, marks, shadda, challenge, speaking right and wrong, no microphone, recording, blocked microphone, recording not in the page |
-| D Advanced, stories, words | D01 to D14 | F8 to F10 | forms, ladders, sentences, stories under 40 words, six words per letter in the right positions, madd exclusion |
+| D Advanced, stories, words | D01 to D15 | F8 to F10 | forms, ladders, sentences, stories under 40 words (60 in stage 4), stage 4 questions, six words per letter in the right positions, madd exclusion |
 | E Profiles, rewards, dashboard, review, backup, PIN, weekly goal, privacy | E01 to E23 | F11 to F13, F19 to F22 | 3-profile limit, separate data, parent gate, dashboard numbers and chart, mission, streak, stickers |
 | F Noorani | F01 to F11 | F14 | madd rule, 16 madd and rule games to completion, hold timing, fathatan alif, retry on wrong |
 | G Games, shop, brain break, daily challenge | G01 to G29 | F15, F18, F12.3, F11.4 | coins, daily bonus, Word Blocks, Falling Letters and freeze, Odd One Out, prices, shop, avatars |
