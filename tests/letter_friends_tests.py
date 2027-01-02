@@ -521,17 +521,29 @@ def main():
         def _():
             r = ev(pg, """(()=>{const S4=STORIES.map((s,i)=>[s,i]).filter(([s])=>s.s===4),M=/[\\u064B-\\u0652]/,o={n:S4.length,bad:[]};
               S4.forEach(([s])=>{const W=s.p.join(' ').split(' ');
-               if(s.p.length<7||s.p.length>8||!s.pe||s.pe.length!==s.p.length)o.bad.push(s.t+': pages');
+               if(s.p.length<7||s.p.length>8||!s.sc||s.sc.length!==s.p.length)o.bad.push(s.t+': pages');
                W.forEach(w=>{if(!M.test(w))o.bad.push(s.t+': '+w);if(/\\u064B(?!ا)/.test(w)&&!/ة\\u064B/.test(w))o.bad.push(s.t+': fathatan '+w);if(/\\u064Bا/.test(w)&&/ة\\u064B/.test(w))o.bad.push(s.t+': ة '+w)});
                if(!s.qs||s.qs.length!==3||s.qs.some(q=>!(q[2]>=0&&q[2]<q[1].length))||new Set(s.qs.map(q=>q[2])).size<2)o.bad.push(s.t+': questions')});
               P.lockOn=false;level(2);rs=null;rdDraw();const tx=document.getElementById('rdc').innerText;o.head=tx.includes('المرحلة ٤');o.listed=S4.every(([s])=>tx.includes(s.t));
               const[s,i]=S4[0];delete P.reads[i];rs=i;rp=1;rq=0;rt=new Set();rh=new Set();rshow=false;rdDraw();
               o.bare=[...document.querySelectorAll('#rdc .wd')].every(b=>!M.test(b.textContent));
               rp=s.p.length-1;rt=new Set(s.p[rp].split(' ').map((_,k)=>k));const x0=P.xp;
-              for(let k=0;k<3;k++){rdDraw();const bs=[...document.querySelectorAll('#rdc .row button')].filter(b=>s.qs[k][1].includes(b.textContent));bs[s.qs[k][2]].click();if(k<2)o['mid'+k]=rs===i&&!P.reads[i]}
+              for(let k=0;k<3;k++){rdDraw();const bs=[...document.querySelectorAll('#rdc .row button.qopt')];bs[s.qs[k][2]].click();if(k<2)o['mid'+k]=rs===i&&!P.reads[i]}
               o.done=P.reads[i]===1&&rs===null&&P.xp>x0;return o})()""")
             ok = r['n'] >= 6 and not r['bad'] and r['head'] and r['listed'] and r['bare'] and r.get('mid0') and r.get('mid1') and r['done']
             return ok, r
+
+        @check('D16', 'F9.7', 'Storybook pictures: every story page has a drawn scene (no emoji), every piece it names exists, the story list shows drawn thumbnails and question answers are drawn pictures')
+        def _():
+            r = ev(pg, """(()=>{const o={bad:[]},EMO=/\\p{Extended_Pictographic}/u;
+              STORIES.forEach((s,i)=>{if(!s.sc||s.sc.length!==s.p.length)o.bad.push(s.t+': scenes');
+               (s.sc||[]).forEach((sp,j)=>{if(!BG[sp[0]])o.bad.push(s.t+' '+j+': bg '+sp[0]);sp[1].forEach(it=>{if(it[0][0]!=='<'&&!PIECES[it[0].split('.')[0]])o.bad.push(s.t+' '+j+': '+it[0])})});
+               stQs(s).forEach(q=>q[1].forEach(a=>a.split(' ').forEach(n=>{if(!PIECES[n.split('.')[0]])o.bad.push(s.t+': answer '+n)})))});
+              P.lockOn=false;level(2);rs=null;rdDraw();o.thumbs=document.querySelectorAll('#rdc .scard .sthumb svg').length;o.cards=document.querySelectorAll('#rdc .scard').length;
+              o.pageEmoji=[];STORIES.forEach((s,i)=>{rs=i;rp=0;rq=0;rt=new Set();rh=new Set();rshow=false;rdDraw();const il=document.querySelector('#rdc .ill svg');if(!il)o.bad.push(s.t+': no picture');if(EMO.test(document.querySelector('#rdc .ill').textContent))o.pageEmoji.push(s.t);
+               rp=s.p.length-1;rt=new Set(s.p[rp].split(' ').map((_,k)=>k));rdDraw();const qb=[...document.querySelectorAll('#rdc button.qopt')];if(qb.length!==stQs(s)[0][1].length||qb.some(b=>!b.querySelector('svg')||EMO.test(b.textContent)||!b.getAttribute('aria-label')))o.bad.push(s.t+': answers')});
+              rs=null;rdDraw();return o})()""")
+            return (not r['bad'] and not r['pageEmoji'] and r['thumbs'] == r['cards'] and r['cards'] >= 25), r
 
         @check('D06', 'F9.3', 'Vowel marks fade through the stages')
         def _():

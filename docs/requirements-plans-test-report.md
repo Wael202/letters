@@ -77,6 +77,7 @@ There are 95 requirements, each with an acceptance criterion that a test can che
 | F9.4 | Words the child asks for help with are tracked and reviewed | help list shows them; "I know it" removes one |
 | F9.5 | A story unlocks when its needed letters are learned | locked story names the missing letters |
 | F9.6 | Stage 4 «قصص أطول» (2 Jan 2027): longer stories of 7 or 8 pages (about 42 to 47 words) without vowel marks, each ending with three picture questions; the reward comes after the third | 6 stories under their own heading; fully vowelled source; answers not all in one place; reward once at the end (D15) |
+| F9.7 | Storybook pictures (2 Jan 2027): every story page shows a drawn scene instead of emoji, the list shows drawn thumbnails and question answers are drawn pictures; motion respects reduced motion | each page has a scene naming only pieces that exist; no emoji on a story page or answer (D16) |
 | F10.1 | Each letter shows 6 words: 2 start, 2 middle, 2 end | 29 letters have the full 2+2+2; ة has end words only |
 | F10.2 | The letter in each word is highlighted | highlight sits in the listed position |
 | F10.3 | Madd letters do not count as the consonant | نَار is not an Alif example; نُور is not a Waw example |
