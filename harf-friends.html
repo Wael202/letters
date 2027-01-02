@@ -45,6 +45,12 @@ h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);directio
 .axc{width:100%;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}.axc small{color:var(--soft);font-size:14px;max-width:34%;text-align:start}
 .ill{max-width:360px;margin:6px auto;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
 .ill svg{display:block;width:100%;height:auto}
+.sthumb{flex:none;width:76px;border-radius:10px;overflow:hidden;border:2px solid var(--line);line-height:0}.sthumb svg{width:100%;height:auto}
+.qopt{padding:6px 10px;min-width:72px;min-height:64px;display:flex;align-items:center;justify-content:center}
+svg .o{stroke:#4a3426;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round}svg .o :not([stroke]),svg .ol{vector-effect:non-scaling-stroke}svg .ol{stroke:#4a3426;stroke-width:2px}.mini svg .o,.mini svg .ol{stroke-width:1px}
+.sb-bob{animation:sbBob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.sb-sway{animation:sbSway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.sb-drift{animation:sbDrift 12s ease-in-out infinite alternate}.sb-pulse{animation:sbPulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sbBob{50%{transform:translateY(-4px)}}@keyframes sbSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes sbDrift{to{transform:translateX(18px)}}@keyframes sbPulse{50%{transform:scale(1.12)}}
 .wd.help{border-bottom-color:var(--c1)}
 .picker button.next{box-shadow:0 0 0 3px var(--c2)}
 .chipl{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:20px;padding:0 6px;border-radius:8px;background:var(--line)}
@@ -2026,89 +2032,321 @@ function advSen(el){
  el.appendChild(aDiv('row')).appendChild(aBtn('جملة جديدة',()=>{aS=null;advDraw()}))}
 
 /* ---------- READING PATH: short stories built only from letters the child has finished; vowel marks fade out by stage ---------- */
-/* ---- illustration kit: small flat SVG pieces, composed into scenes ---- */
-const SYM={
- sun:()=>'<circle r="24" fill="#ffd23f"/>'+[0,45,90,135,180,225,270,315].map(a=>{const r=Math.PI*a/180;return '<line x1="'+(31*Math.cos(r)).toFixed(1)+'" y1="'+(31*Math.sin(r)).toFixed(1)+'" x2="'+(41*Math.cos(r)).toFixed(1)+'" y2="'+(41*Math.sin(r)).toFixed(1)+'" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>'}).join(''),
- moon:()=>'<path d="M10-29A30 30 0 1 0 10 29A24 24 0 0 1 10-29z" fill="#fff3b0"/>',
- cloud:()=>'<g fill="#fff"><circle cx="-18" cy="4" r="14"/><circle cx="2" cy="-6" r="19"/><circle cx="22" cy="4" r="14"/><rect x="-32" y="4" width="66" height="14" rx="7"/></g>',
- star:()=>'<polygon points="0,-14 4,-4 15,-4 6,3 9,14 0,8 -9,14 -6,3 -15,-4 -4,-4" fill="#ffe066"/>',
- heart:()=>'<path d="M0 12C-32-8-14-36 0-16 14-36 32-8 0 12z" fill="#ff5c8a"/>',
- tree:()=>'<rect x="-7" y="-5" width="14" height="50" rx="4" fill="#8d5a2b"/><circle cy="-22" r="32" fill="#3fa65b"/><circle cx="-22" cy="-2" r="22" fill="#4cbb6a"/><circle cx="22" cy="-2" r="22" fill="#4cbb6a"/>',
- flower:()=>'<path d="M0 0V44" stroke="#3fa65b" stroke-width="5"/><ellipse cx="-11" cy="30" rx="11" ry="5" fill="#4cbb6a" transform="rotate(-20 -11 30)"/><ellipse cx="11" cy="22" rx="11" ry="5" fill="#4cbb6a" transform="rotate(20 11 22)"/><circle r="16" fill="#e5484d"/><circle r="9" fill="#ff7a7a"/><circle r="3.5" fill="#ffd23f"/>',
- bee:()=>'<ellipse cx="-3" cy="-17" rx="11" ry="8" fill="#cfe9ff" stroke="#9cc9ee" stroke-width="1.5"/><ellipse cx="11" cy="-17" rx="11" ry="8" fill="#cfe9ff" stroke="#9cc9ee" stroke-width="1.5"/><ellipse rx="22" ry="15" fill="#ffd23f"/><path d="M-5-14v28M7-14v28" stroke="#2b2350" stroke-width="5"/><path d="M22 0l9 0" stroke="#2b2350" stroke-width="3"/><circle cx="-15" cy="-3" r="3" fill="#2b2350"/><circle cx="-16" cy="-4" r="1" fill="#fff"/><path d="M-12 5q4 3 7 0" stroke="#2b2350" stroke-width="1.8" fill="none"/>',
- cat:()=>'<path d="M26 30q34 2 26-32" stroke="#ff9f5a" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cy="22" rx="28" ry="21" fill="#ff9f5a"/><path d="M-22-18l3-22 16 12zM22-18l-3-22-16 12z" fill="#ff9f5a"/><path d="M-18-26l2-10 7 5zM18-26l-2-10-7 5z" fill="#ffb3c1"/><circle cy="-6" r="23" fill="#ff9f5a"/><circle cx="-9" cy="-9" r="3.4" fill="#2b2350"/><circle cx="9" cy="-9" r="3.4" fill="#2b2350"/><circle cx="-10" cy="-10" r="1.1" fill="#fff"/><circle cx="8" cy="-10" r="1.1" fill="#fff"/><path d="M-3 0h6l-3 4z" fill="#ff7a8a"/><path d="M-7 5q4 4 7 0q3 4 7 0" stroke="#2b2350" stroke-width="2" fill="none"/><path d="M-26-2h-14M-26 4l-13 4M26-2h14M26 4l13 4" stroke="#fff" stroke-width="1.6"/>',
- fish:()=>'<path d="M24 0l24-16v32z" fill="#2f86e8"/><ellipse rx="28" ry="17" fill="#3b9cff"/><path d="M-2-12q8 12 0 24" stroke="#8cc7ff" stroke-width="3" fill="none"/><circle cx="-14" cy="-4" r="4.5" fill="#fff"/><circle cx="-15" cy="-4" r="2.2" fill="#2b2350"/><path d="M-26 4q3 3 6 1" stroke="#2b2350" stroke-width="2" fill="none"/>',
- bear:()=>'<circle cx="-24" cy="-26" r="11" fill="#8d5a2b"/><circle cx="24" cy="-26" r="11" fill="#8d5a2b"/><ellipse cy="26" rx="31" ry="27" fill="#a96b34"/><ellipse cy="30" rx="18" ry="17" fill="#e8c39a"/><circle cy="-8" r="29" fill="#a96b34"/><ellipse cy="2" rx="14" ry="11" fill="#e8c39a"/><circle cx="-11" cy="-14" r="3.4" fill="#2b2350"/><circle cx="11" cy="-14" r="3.4" fill="#2b2350"/><ellipse cy="-2" rx="5" ry="3.5" fill="#2b2350"/><path d="M-6 6q6 5 12 0" stroke="#2b2350" stroke-width="2" fill="none"/>',
- rabbit:()=>'<g stroke="#e3dcf3" stroke-width="2"><ellipse cx="-11" cy="-52" rx="8" ry="24" fill="#fff"/><ellipse cx="11" cy="-52" rx="8" ry="24" fill="#fff"/><ellipse cy="26" rx="27" ry="22" fill="#fff"/><circle cy="-8" r="23" fill="#fff"/></g><ellipse cx="-11" cy="-50" rx="3.5" ry="15" fill="#ffb3c1"/><ellipse cx="11" cy="-50" rx="3.5" ry="15" fill="#ffb3c1"/><circle cx="-8" cy="-11" r="3.2" fill="#2b2350"/><circle cx="8" cy="-11" r="3.2" fill="#2b2350"/><circle cy="-2" r="3.4" fill="#ff8fa3"/><path d="M-5 4q5 4 10 0" stroke="#2b2350" stroke-width="1.8" fill="none"/>',
- bird:()=>'<path d="M20 4l26 8-24 8z" fill="#a8703a"/><ellipse rx="25" ry="20" fill="#c58a4a"/><circle cx="-17" cy="-13" r="14" fill="#c58a4a"/><path d="M-29-13l-13 4 13 5z" fill="#ffb02e"/><circle cx="-20" cy="-15" r="3" fill="#2b2350"/><circle cx="-21" cy="-16" r="1" fill="#fff"/><path d="M-2 0q16-28 38-6q-18 14-38 6z" fill="#a8703a"/>',
- hive:()=>'<ellipse cy="26" rx="27" ry="14" fill="#f2b630"/><ellipse cy="6" rx="23" ry="13" fill="#ffc938"/><ellipse cy="-12" rx="18" ry="11" fill="#ffd45e"/><ellipse cy="-26" rx="11" ry="8" fill="#ffe08a"/><ellipse cy="10" rx="7" ry="9" fill="#6b4318"/><path d="M0-40V-34" stroke="#8d5a2b" stroke-width="3"/>',
- pot:()=>'<path d="M-20-10h40v8q6 6 6 18q0 22-26 22t-26-22q0-12 6-18z" fill="#c9792c"/><rect x="-23" y="-17" width="46" height="9" rx="4.5" fill="#8d5a2b"/><path d="M-15-1q15 13 30 0" fill="#ffc938"/><path d="M-6 10h12" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/>',
- zz:()=>'<text font-size="20" font-weight="700" fill="#fff" font-family="system-ui">z z</text>'
+/* ---- storybook picture kit (owner chose «Storybook», 2 Jan 2027): outlined SVG pieces with paper grain and gentle motion, composed into one scene per page.
+   A piece is drawn around (0,0); class "o" gets the ink outline (CSS). Scene item: [piece, x, y, scale, flags]; flags: f flip, b bob, s sway, d drift, p pulse.
+   A piece name may carry options after dots: 'girl.sad.up' ---- */
+const INK='#4a3426';
+const eye=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r||2.8)+'" fill="#2b2350"/><circle cx="'+(x-.9)+'" cy="'+(y-.9)+'" r="'+((r||2.8)*.36)+'" fill="#fff"/>';
+const shut=(x,y)=>'<path d="M'+(x-3.5)+' '+y+'q3.5 3 7 0" stroke="#2b2350" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+const mouth=(m,x,y)=>m==='sad'?'<path d="M'+(x-5)+' '+(y+3)+'q5-5 10 0" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/>':m==='open'?'<ellipse cx="'+x+'" cy="'+(y+1)+'" rx="3.6" ry="4.2" fill="#8a2f3a"/>':'<path d="M'+(x-5)+' '+y+'q5 5 10 0" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/>';
+const cheeks=(x,y,d)=>'<circle cx="'+(x-d)+'" cy="'+y+'" r="3.4" fill="#ff8fa3" opacity=".55"/><circle cx="'+(x+d)+'" cy="'+y+'" r="3.4" fill="#ff8fa3" opacity=".55"/>';
+const O=s=>'<g class="o">'+s+'</g>';
+/* people: hs = hair style (short, long, scarf, grandpa), tp = clothes, dr = long dress or thobe */
+const PPL={girl:{hs:'long',hr:'#4a2c1a',tp:'#ff7a9c',dr:1},girl2:{hs:'long',hr:'#2b1a10',tp:'#8f6cff',dr:1},girl3:{hs:'long',hr:'#6b3a1a',tp:'#ffb020',dr:1},
+ boy:{hs:'short',hr:'#2b1a10',tp:'#3b9cff',bt:'#2f4f86'},boy2:{hs:'short',hr:'#3a2414',tp:'#3bb6a5',bt:'#4a3a6b'},boy3:{hs:'short',hr:'#2b1a10',tp:'#ff7a59',bt:'#2f4f86'},boy4:{hs:'short',hr:'#4a2c1a',tp:'#ffbf3c',bt:'#5a4a8a'},
+ dad:{hs:'short',hr:'#2b1a10',tp:'#4f9d69',bt:'#3a3a5a',bd:'#2b1a10'},mom:{hs:'scarf',sf:'#c4508a',tp:'#e98fb8',dr:1},teacher:{hs:'scarf',sf:'#2a9d8f',tp:'#8f6cff',dr:1},
+ grandpa:{hs:'grandpa',tp:'#d9c7a6',dr:1,bd:'#f4f1ea'},grandma:{hs:'scarf',sf:'#b9a7d9',tp:'#8a7fb8',dr:1},seller:{hs:'short',hr:'#2b1a10',tp:'#e8e2d4',bt:'#5a4a3a',bd:'#2b1a10',ap:1}};
+function person(k,f){const p=PPL[k],sk='#f1c39c',sad=f.includes('sad'),md=sad?'sad':f.includes('open')?'open':'',pose=f.includes('up')?'up':f.includes('out')?'out':'down';
+ const arm=(s,a)=>'<g transform="translate('+17*s+',-16) rotate('+a+')"><rect x="-4.5" y="0" width="9" height="27" rx="4.5" fill="'+p.tp+'"/><circle cy="29" r="5.2" fill="'+sk+'"/></g>';
+ const aL=pose==='up'?150:pose==='out'?78:14,aR=pose==='up'?-150:-14;
+ let s='';
+ if(!p.dr)s+='<rect x="-11" y="10" width="9" height="22" rx="4" fill="'+p.bt+'"/><rect x="2" y="10" width="9" height="22" rx="4" fill="'+p.bt+'"/>';
+ else s+='<rect x="-9" y="22" width="7" height="10" rx="3" fill="'+sk+'"/><rect x="2" y="22" width="7" height="10" rx="3" fill="'+sk+'"/>';
+ s+='<ellipse cx="-7" cy="33" rx="7" ry="4" fill="'+INK+'"/><ellipse cx="7" cy="33" rx="7" ry="4" fill="'+INK+'"/>';
+ s+=arm(-1,aL)+arm(1,aR);
+ s+=p.dr?'<path d="M-13-22Q-18-22-18-16L-23 22Q0 28 23 22L18-16Q18-22 13-22Z" fill="'+p.tp+'"/>':'<path d="M-14-22Q-19-22-19-16L-20 12Q0 16 20 12L19-16Q19-22 14-22Z" fill="'+p.tp+'"/>';
+ if(p.ap)s+='<path d="M-11-10H11L13 14H-13Z" fill="#fff"/>';
+ if(p.hs==='long')s+='<path d="M-19-38Q-21-60 0-60Q21-60 19-38L21-14Q0-10-21-14Z" fill="'+p.hr+'"/>';
+ if(p.hs==='scarf')s+='<path d="M-21-36Q-23-63 0-63Q23-63 21-36L25-10Q0-2-25-10Z" fill="'+p.sf+'"/>';
+ s+=p.hs==='scarf'?'<ellipse cy="-38" rx="14" ry="16" fill="'+sk+'"/>':'<circle cy="-38" r="17" fill="'+sk+'"/>';
+ if(p.hs==='short')s+='<path d="M-17-40Q-19-59 0-59Q19-59 17-40Q13-50 2-48Q-9-53-17-40Z" fill="'+p.hr+'"/>';
+ if(p.hs==='long')s+='<path d="M-17-42Q-16-59 0-59Q16-59 17-42Q7-53-3-47Q-10-52-17-42Z" fill="'+p.hr+'"/><circle cx="15" cy="-52" r="4.5" fill="#ff5c8a"/>';
+ if(p.hs==='grandpa')s+='<path d="M-17-42Q-18-50-12-52L-10-40ZM17-42Q18-50 12-52L10-40Z" fill="#e8e4dc"/><path d="M-13-58Q0-64 13-58L13-52H-13Z" fill="#fff"/>';
+ if(p.bd)s+='<path d="M-16-36Q-15-17 0-16Q15-17 16-36Q12-24 0-23Q-12-24-16-36Z" fill="'+p.bd+'"/>';
+ if(p.ap)s+='<path d="M-14-52Q0-64 14-52L16-48H-16Z" fill="#fff"/>';
+ let fc=(f.includes('sleep')?shut(-6,-39)+shut(6,-39):eye(-6,-40)+eye(6,-40))+cheeks(0,-31,10)+mouth(md,0,-29);
+ if(sad)fc+='<path d="M-10-48l6 2M10-48l-6 2" stroke="#2b2350" stroke-width="1.6" stroke-linecap="round"/>';
+ if(k==='grandpa')fc+='<g fill="none" stroke="#2b2350" stroke-width="1.5"><circle cx="-6" cy="-40" r="5"/><circle cx="6" cy="-40" r="5"/><path d="M-1-40h2"/></g>';
+ return O(s)+fc}
+const PIECES={
+ sun:()=>'<circle r="44" fill="#fff3c4" opacity=".55"/>'+O('<circle r="26" fill="#ffd45e"/>')+eye(-8,-3,2.4)+eye(8,-3,2.4)+mouth('',0,5),
+ sun0:()=>'<circle r="44" fill="#fff3c4" opacity=".55"/>'+O('<circle r="26" fill="#ffd45e"/>'),
+ moon:()=>'<circle r="40" fill="#fff8d6" opacity=".18"/>'+O('<path d="M10-29A30 30 0 1 0 10 29A24 24 0 0 1 10-29z" fill="#fff0a8"/>')+shut(-14,-2)+mouth('',-12,8),
+ star:()=>O('<path d="M0-13L4-4L13-3L6 3L8 12L0 7L-8 12L-6 3L-13-3L-4-4Z" fill="#ffe066"/>'),
+ twinkle:()=>'<path d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8Z" fill="#fff6c2"/>',
+ cloud:()=>O('<path d="M-34 14Q-44 14-42 2Q-40-8-28-6Q-26-22-8-20Q4-32 18-20Q34-22 34-6Q46-4 42 8Q40 14 30 14Z" fill="#fffaf0"/>'),
+ cloudg:()=>O('<path d="M-34 14Q-44 14-42 2Q-40-8-28-6Q-26-22-8-20Q4-32 18-20Q34-22 34-6Q46-4 42 8Q40 14 30 14Z" fill="#c9cfdc"/>'),
+ rain:()=>PIECES.cloudg()+'<g stroke="#5b9be0" stroke-width="3" stroke-linecap="round"><path d="M-24 22l-4 10M-6 24l-4 10M12 22l-4 10M30 24l-4 10"/></g>',
+ snow:()=>'<g stroke="#7fb6e8" stroke-width="4" stroke-linecap="round"><path d="M0-22V22M-19-11L19 11M-19 11L19-11"/></g>',
+ rainbow:()=>'<g fill="none" stroke-width="7"><path d="M-70 0A70 70 0 0 1 70 0" stroke="#ff7a7a"/><path d="M-63 0A63 63 0 0 1 63 0" stroke="#ffbf3c"/><path d="M-56 0A56 56 0 0 1 56 0" stroke="#ffe066"/><path d="M-49 0A49 49 0 0 1 49 0" stroke="#6fcf7f"/><path d="M-42 0A42 42 0 0 1 42 0" stroke="#5b9be0"/><path d="M-35 0A35 35 0 0 1 35 0" stroke="#8f6cff"/></g>',
+ tree:()=>O('<path d="M-7 45L-5-5H5L7 45Z" fill="#9a6232"/><path d="M0-60Q30-62 32-30Q46-22 38-2Q30 14 10 8Q0 16-12 8Q-34 14-38-4Q-46-22-30-32Q-30-60 0-60Z" fill="#4fae5f"/>')+'<g fill="#6fcf7f"><circle cx="-14" cy="-36" r="7"/><circle cx="12" cy="-22" r="6"/><circle cx="-20" cy="-10" r="5"/></g>',
+ palm:()=>O('<path d="M-4 50Q-10 10 2-38L8-37Q0 10 6 50Z" fill="#b07a3e"/><path d="M4-40Q-26-52-44-28Q-20-42 4-36ZM4-40Q34-52 50-26Q26-42 4-36ZM4-40Q-10-68-36-64Q-14-56 2-38ZM4-40Q20-68 44-60Q22-54 6-38Z" fill="#3fa65b"/>')+'<g fill="#8d5a2b"><circle cx="0" cy="-34" r="4"/><circle cx="7" cy="-33" r="4"/></g>',
+ rose:()=>O('<path d="M0 0V46" stroke="#3fa65b" stroke-width="5" fill="none"/><path d="M0 30Q-20 20-22 30Q-12 38 0 30ZM0 20Q18 10 22 20Q12 28 0 20Z" fill="#4fae5f"/><path d="M-15-4Q-18-22 0-22Q18-22 15-4Q10 12 0 12Q-10 12-15-4Z" fill="#e5484d"/>')+'<path d="M-8-10Q0-20 8-10M-5-4Q0-12 6-4" stroke="#b3262d" stroke-width="2" fill="none"/>',
+ flower:()=>O('<path d="M0 0V46" stroke="#3fa65b" stroke-width="5" fill="none"/><path d="M0 28Q-20 18-22 28Q-12 36 0 28Z" fill="#4fae5f"/><g fill="#ff5c6c"><ellipse cx="0" cy="-16" rx="9" ry="14"/><ellipse cx="0" cy="16" rx="9" ry="14"/><ellipse cx="-16" cy="0" rx="14" ry="9"/><ellipse cx="16" cy="0" rx="14" ry="9"/></g><circle r="8" fill="#ffd45e"/>'),
+ sprout:()=>O('<path d="M-26 14Q0-2 26 14Z" fill="#8a5a34"/><path d="M0 8V-10" stroke="#3fa65b" stroke-width="4"/><path d="M0-8Q-16-20-22-8Q-10-2 0-8ZM0-10Q14-24 22-12Q12-4 0-10Z" fill="#6fcf7f"/>'),
+ mound:()=>O('<path d="M-30 12Q0-10 30 12Z" fill="#8a5a34"/>')+'<g fill="#6b4226"><circle cx="-8" cy="6" r="2"/><circle cx="6" cy="3" r="2"/></g>',
+ bush:()=>O('<path d="M-34 14Q-40-6-20-10Q-14-26 4-20Q24-28 30-8Q44-2 34 14Z" fill="#4fae5f"/>'),
+ grass:()=>'<path d="M-10 6Q-8-6-12-14Q-4-6-3 6M-2 6Q0-10 2-18Q4-8 4 6M4 6Q8-6 14-12Q8-2 10 6" fill="#3fa65b"/>',
+ rock:()=>O('<path d="M-22 10Q-24-8-6-12Q14-16 22 0Q26 10 20 10Z" fill="#b8ad9e"/>'),
+ heart:()=>O('<path d="M0 14C-34-8-16-38 0-18 16-38 34-8 0 14z" fill="#ff5c8a"/>')+'<ellipse cx="-10" cy="-14" rx="4" ry="2.5" fill="#fff" opacity=".6" transform="rotate(-30 -10 -14)"/>',
+ zz:()=>'<g fill="none" stroke="#6b5fb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-4h9l-9 9h9M4-16h7l-7 7h7"/></g>',
+ drop:()=>O('<path d="M0-12Q9 0 7 6A7 7 0 0 1-7 6Q-9 0 0-12Z" fill="#7fc4ff"/>'),
+ talk:()=>O('<path d="M-24-16H24Q30-16 30-10V6Q30 12 24 12H-4L-14 22L-12 12H-24Q-30 12-30 6V-10Q-30-16-24-16Z" fill="#fff"/>')+'<g fill="#6b6390"><circle cx="-12" cy="-2" r="3"/><circle cy="-2" r="3"/><circle cx="12" cy="-2" r="3"/></g>',
+ call:()=>'<g stroke="#e0672e" stroke-width="3" stroke-linecap="round"><path d="M0-14V-24M12-8l8-6M-12-8l-8-6M14 4h10M-14 4h-10"/></g>',
+ dash:()=>'<g stroke="#a98a62" stroke-width="3" stroke-linecap="round"><path d="M0-10h22M6 0h26M0 10h22"/></g>',
+ wind:()=>'<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M-40-10H14Q26-10 26-20Q26-28 18-28M-30 4H30Q42 4 42 14Q42 22 34 22M-44 16H0"/></g>',
+ sparkle:()=>'<g fill="#ffd45e">'+[[-14,-8,1],[12,-14,.7],[16,10,.8]].map(a=>'<path transform="translate('+a[0]+','+a[1]+') scale('+a[2]+')" d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8Z"/>').join('')+'</g>',
+ /* animals */
+ cat:f=>O('<path d="M24 28q32 2 24-30" stroke="#ff9f5a" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cy="22" rx="27" ry="20" fill="#ff9f5a"/><path d="M-21-18l3-22 16 12zM21-18l-3-22-16 12z" fill="#ff9f5a"/><circle cy="-6" r="22" fill="#ff9f5a"/>')+'<path d="M-17-26l2-9 7 5zM17-26l-2-9-7 5z" fill="#ffb3c1"/><path d="M-8-22l3 6M0-24v6M8-22l-3 6" stroke="#e07a2e" stroke-width="2.5" stroke-linecap="round"/>'+(f.includes('sleep')?shut(-9,-7)+shut(9,-7):eye(-9,-8,3.2)+eye(9,-8,3.2))+'<path d="M-3 0h6l-3 4z" fill="#ff7a8a"/><path d="M-7 5q3.5 4 7 0q3.5 4 7 0" stroke="#2b2350" stroke-width="1.8" fill="none"/><path d="M-24-1h-13M-24 5l-12 4M24-1h13M24 5l12 4" stroke="#fff" stroke-width="1.6"/>',
+ catsleep:()=>O('<path d="M-36 20Q-40-6-6-8Q30-10 38 14Q40 24 28 24H-30Q-36 24-36 20Z" fill="#ff9f5a"/><path d="M34 22q16-2 8-18" stroke="#ff9f5a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-40 4l-2-16 12 8zM-18 4l4-15 6 12z" fill="#ff9f5a"/><ellipse cx="-27" cy="10" rx="17" ry="14" fill="#ff9f5a"/>')+shut(-33,9)+shut(-21,9)+'<path d="M-28 15h3l-1.5 2z" fill="#ff7a8a"/>',
+ dog:f=>O('<ellipse cy="22" rx="24" ry="20" fill="#d9a066"/><path d="M20 20q20-6 18-24" stroke="#d9a066" stroke-width="8" fill="none" stroke-linecap="round"/><circle cy="-8" r="22" fill="#d9a066"/><path d="M-20-20Q-34-14-28 10Q-20 6-16-10ZM20-20Q34-14 28 10Q20 6 16-10Z" fill="#8d5a2b"/><ellipse cy="2" rx="12" ry="9" fill="#f2d3ae"/>')+eye(-8,-12,3.2)+eye(8,-12,3.2)+'<ellipse cy="-3" rx="5" ry="3.6" fill="#2b2350"/><path d="M-5 4q5 4 10 0" stroke="#2b2350" stroke-width="1.8" fill="none"/><path d="M-3 7q3 8 6 0z" fill="#ff7a8a"/><ellipse cx="-9" cy="40" rx="8" ry="4" fill="#c88a4f"/><ellipse cx="9" cy="40" rx="8" ry="4" fill="#c88a4f"/>',
+ dogrun:()=>O('<path d="M30-6q14-10 10-22" stroke="#d9a066" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-20 10l-14 16M-8 12l-4 20M16 12l8 18M26 8l16 12" stroke="#d9a066" stroke-width="8" stroke-linecap="round" fill="none"/><ellipse cx="4" cy="0" rx="30" ry="15" fill="#d9a066"/><circle cx="-30" cy="-14" r="17" fill="#d9a066"/><ellipse cx="-44" cy="-8" rx="9" ry="7" fill="#f2d3ae"/><path d="M-24-28Q-12-30-12-10Q-18-12-24-20Z" fill="#8d5a2b"/>')+eye(-34,-18,3)+'<ellipse cx="-51" cy="-10" rx="3.5" ry="3" fill="#2b2350"/><path d="M-44-2q3 8 6 0z" fill="#ff7a8a"/>',
+ duck:()=>O('<path d="M-20 0Q-24 24 6 26Q34 26 36 4Q44 0 40-8Q28 0 18-2Q8-4-20 0Z" fill="#ffd93b"/><circle cx="-18" cy="-16" r="15" fill="#ffd93b"/><path d="M-32-18Q-46-16-44-10Q-38-8-30-12Z" fill="#ff9a2e"/><path d="M0 8Q14 2 26 10Q14 18 0 8Z" fill="#f2c22a"/>')+eye(-20,-19,3),
+ fish:()=>O('<path d="M24 0l22-15v30z" fill="#2f86e8"/><ellipse rx="28" ry="17" fill="#4aa8ff"/><path d="M-2-16Q10-26 16-14Z" fill="#2f86e8"/>')+'<path d="M-2-11q8 11 0 22" stroke="#9fd0ff" stroke-width="3" fill="none"/>'+eye(-14,-4,4)+'<path d="M-25 4q3 3 6 1" stroke="#2b2350" stroke-width="2" fill="none"/>',
+ bee:()=>'<g opacity=".85">'+O('<ellipse cx="-3" cy="-17" rx="11" ry="8" fill="#e3f3ff"/><ellipse cx="11" cy="-17" rx="11" ry="8" fill="#e3f3ff"/>')+'</g>'+O('<ellipse rx="22" ry="15" fill="#ffd23f"/>')+'<path d="M-5-14v28M7-14v28" stroke="#2b2350" stroke-width="5"/><path d="M22 0h8" stroke="#2b2350" stroke-width="3"/>'+eye(-14,-3,3)+'<path d="M-12 5q4 3 7 0" stroke="#2b2350" stroke-width="1.8" fill="none"/>',
+ bear:()=>O('<circle cx="-24" cy="-26" r="11" fill="#8d5a2b"/><circle cx="24" cy="-26" r="11" fill="#8d5a2b"/><ellipse cy="26" rx="31" ry="27" fill="#a96b34"/><circle cy="-8" r="29" fill="#a96b34"/>')+'<ellipse cy="30" rx="18" ry="17" fill="#e8c39a"/><ellipse cy="2" rx="14" ry="11" fill="#e8c39a"/>'+eye(-11,-14,3.4)+eye(11,-14,3.4)+'<ellipse cy="-2" rx="5" ry="3.5" fill="#2b2350"/><path d="M-6 6q6 5 12 0" stroke="#2b2350" stroke-width="2" fill="none"/>',
+ rabbit:f=>O('<ellipse cx="-11" cy="-52" rx="8" ry="24" fill="#fff"/><ellipse cx="11" cy="-52" rx="8" ry="24" fill="#fff"/><ellipse cy="26" rx="27" ry="22" fill="#fff"/><circle cy="-8" r="23" fill="#fff"/>')+'<ellipse cx="-11" cy="-50" rx="3.5" ry="15" fill="#ffb3c1"/><ellipse cx="11" cy="-50" rx="3.5" ry="15" fill="#ffb3c1"/>'+(f.includes('sleep')?shut(-8,-10)+shut(8,-10):eye(-8,-11,3.2)+eye(8,-11,3.2))+'<circle cy="-2" r="3.4" fill="#ff8fa3"/><path d="M-5 4q5 4 10 0" stroke="#2b2350" stroke-width="1.8" fill="none"/>'+cheeks(0,-2,13),
+ bird:()=>O('<path d="M20 4l26 8-24 8z" fill="#a8703a"/><ellipse rx="25" ry="20" fill="#c58a4a"/><circle cx="-17" cy="-13" r="14" fill="#c58a4a"/><path d="M-29-13l-13 4 13 5z" fill="#ffb02e"/><path d="M-2 0q16-28 38-6q-18 14-38 6z" fill="#a8703a"/>')+'<ellipse cx="-6" cy="8" rx="12" ry="8" fill="#f2d3ae"/>'+eye(-20,-15,3),
+ birdfly:()=>O('<path d="M20 4l26 8-24 8z" fill="#a8703a"/><path d="M-4-4Q-10-44 30-46Q14-24 14-4Z" fill="#a8703a"/><ellipse rx="25" ry="18" fill="#c58a4a"/><circle cx="-19" cy="-9" r="13" fill="#c58a4a"/><path d="M-30-9l-13 4 13 5z" fill="#ffb02e"/>')+eye(-22,-11,3),
+ camel:f=>{const s=f.includes('sleep'),body=s?'<ellipse cx="-14" cy="32" rx="10" ry="5" fill="#b9803f"/><ellipse cx="18" cy="32" rx="10" ry="5" fill="#b9803f"/><ellipse cy="18" rx="40" ry="17" fill="#e6b36c"/><path d="M-22 8Q-4-30 20 8Z" fill="#e6b36c"/><path d="M-30 14Q-50 8-52-14L-40-16Q-40 0-24 4Z" fill="#e6b36c"/><ellipse cx="-52" cy="-20" rx="15" ry="10" fill="#e6b36c"/><ellipse cx="-64" cy="-17" rx="7" ry="6" fill="#f1cc95"/><ellipse cx="-44" cy="-30" rx="3.5" ry="6" fill="#b9803f"/>'
+  :'<path d="M34 0q12 4 8 20" fill="none" stroke="#b9803f" stroke-width="4" stroke-linecap="round"/><rect x="-28" y="12" width="8" height="40" rx="4" fill="#b9803f"/><rect x="20" y="12" width="8" height="40" rx="4" fill="#b9803f"/><ellipse cx="0" cy="4" rx="38" ry="21" fill="#e6b36c"/><path d="M-24-6Q-6-52 20-6Z" fill="#e6b36c"/><path d="M-28-2Q-50-8-50-40L-36-42Q-36-18-18-10Z" fill="#e6b36c"/><rect x="-16" y="12" width="8" height="42" rx="4" fill="#e6b36c"/><rect x="8" y="12" width="8" height="42" rx="4" fill="#e6b36c"/><ellipse cx="-50" cy="-44" rx="16" ry="11" fill="#e6b36c"/><ellipse cx="-63" cy="-40" rx="8" ry="7" fill="#f1cc95"/><ellipse cx="-42" cy="-55" rx="3.5" ry="6" fill="#b9803f"/>';
+  const load=f.includes('load')?'<path d="M-20-16Q-4-44 16-16L14 8H-18Z" fill="#d9534f"/><path d="M-19-2H15M-18 4H14" stroke="#ffc938" stroke-width="3"/><ellipse cx="-14" cy="10" rx="8" ry="11" fill="#8d5a2b"/><path d="M8 2h16l-3 16h-10z" fill="#c9792c"/>':'';
+  return O(body+load)+(s?shut(-55,-22)+'<path d="M-68-13q4 2 7 0" stroke="#2b2350" stroke-width="1.8" fill="none"/>':eye(-53,-47)+'<path d="M-57-51q4-3 7 0" stroke="#2b2350" stroke-width="1.6" fill="none"/><path d="M-67-36q4 3 8 0" stroke="#2b2350" stroke-width="1.8" fill="none" stroke-linecap="round"/>')},
+ ant:f=>{const sad=f.includes('sad');return '<g stroke="#5a2a1a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-4 8l-8 14M4 8l2 16M12 6l12 14M-4 0l-14-4"/><path d="M-22-22q-6-14-14-16M-16-24q0-14 6-18"/></g>'+O('<ellipse cx="22" cy="4" rx="14" ry="11" fill="#b5462e"/><ellipse cx="2" cy="4" rx="9" ry="8" fill="#b5462e"/><circle cx="-18" cy="-10" r="14" fill="#c4553a"/>')+eye(-23,-13,3)+eye(-13,-13,3)+mouth(sad?'sad':f.includes('open')?'open':'',-18,-4)},
+ elephant:()=>O('<ellipse cx="-26" cy="-6" rx="18" ry="24" fill="#a9b4c7"/><ellipse cx="26" cy="-6" rx="18" ry="24" fill="#a9b4c7"/><circle cy="-6" r="24" fill="#bcc6d6"/><path d="M-8 8Q-8 34 4 40Q12 42 10 34Q4 30 6 8Z" fill="#bcc6d6"/>')+eye(-9,-12,3)+eye(9,-12,3)+cheeks(0,-2,13),
+ /* things */
+ door:()=>O('<path d="M-34 60V-34Q-34-66 0-66Q34-66 34-34V60Z" fill="#c8874a"/><path d="M-26 60V-30Q-26-56 0-56Q26-56 26-30V60Z" fill="#9a5b2e"/>')+'<g stroke="#7a4420" stroke-width="2.5"><path d="M0-56V60M-26-8H26M-26 28H26"/></g><circle cx="12" cy="12" r="4" fill="#ffd45e" stroke="'+INK+'" stroke-width="1.5"/>',
+ house:()=>O('<rect x="-42" y="-14" width="84" height="60" fill="#ffe2b8"/><path d="M-52-10L0-52L52-10Z" fill="#e5674f"/><path d="M-12 46V14Q-12 4 0 4Q12 4 12 14V46Z" fill="#9a5b2e"/><rect x="18" y="0" width="18" height="18" fill="#bfe6ff"/><rect x="-36" y="0" width="18" height="18" fill="#bfe6ff"/>')+'<path d="M27 0v18M18 9h18M-27 0v18M-36 9h18" stroke="'+INK+'" stroke-width="1.5"/>',
+ school:()=>O('<rect x="-60" y="-24" width="120" height="70" fill="#ffd9a0"/><path d="M-68-20L0-58L68-20Z" fill="#5b8fd9"/><path d="M-12 46V18Q-12 8 0 8Q12 8 12 18V46Z" fill="#9a5b2e"/><circle cy="-30" r="9" fill="#fff"/><rect x="-50" y="-6" width="22" height="18" fill="#bfe6ff"/><rect x="28" y="-6" width="22" height="18" fill="#bfe6ff"/>')+'<path d="M0-36v6h4" stroke="'+INK+'" stroke-width="1.6" fill="none"/>'+O('<path d="M0-58V-82" stroke="'+INK+'" stroke-width="2.5"/><path d="M0-82L18-76L0-70Z" fill="#ff7a59"/>'),
+ board:()=>O('<rect x="-60" y="-34" width="120" height="68" rx="4" fill="#2f6b4f"/>')+'<g stroke="#e8f5ee" stroke-width="3" fill="none" stroke-linecap="round"><path d="M34-16q-6-6-12 0t-12 0M8-16h-14M30 2q-8 8-18 0M0 2h-30"/></g><rect x="-50" y="34" width="26" height="5" rx="2" fill="#fff"/>',
+ window:f=>O('<rect x="-34" y="-30" width="68" height="60" rx="4" fill="'+(f.includes('rain')?'#a9b4c7':'#bfe6ff')+'"/>')+(f.includes('rain')?'<g stroke="#5b9be0" stroke-width="2.5" stroke-linecap="round"><path d="M-24-20l-3 8M-6-14l-3 8M14-22l-3 8M22 2l-3 8M-18 8l-3 8M4 12l-3 8"/></g>':'<circle cx="16" cy="-12" r="8" fill="#ffd45e"/>')+'<path d="M0-30V30M-34 0H34" stroke="'+INK+'" stroke-width="3"/><path d="M-40-34Q-30 0-40 34" fill="none" stroke="#e5674f" stroke-width="8"/><path d="M40-34Q30 0 40 34" fill="none" stroke="#e5674f" stroke-width="8"/>',
+ tent:()=>O('<path d="M-58 34L0-44L58 34Z" fill="#ff9f5a"/><path d="M-14 34L0-10L14 34Z" fill="#7a4a9a"/>')+'<g stroke="#fff" stroke-width="3" opacity=".75"><path d="M-44 14L-20-18M44 14L20-18"/></g><g fill="#ffe066"><circle cx="-30" cy="22" r="3"/><circle cx="30" cy="22" r="3"/><circle cy="-30" r="3"/></g>',
+ book:()=>O('<path d="M0-14Q-18-22-34-16V18Q-18 12 0 20Q18 12 34 18V-16Q18-22 0-14Z" fill="#fff"/><path d="M0-14V20" stroke="'+INK+'" stroke-width="2"/>')+'<g stroke="#a3a0c0" stroke-width="2.2"><path d="M-28-8q12-4 22 0M-28 0q12-4 22 0M-28 8q12-4 22 0M6-8q12-4 22 0M6 0q12-4 22 0"/></g><path d="M-36-16V20Q-18 14 0 22Q18 14 36 20V-16" fill="none" stroke="#e5674f" stroke-width="3"/>',
+ pencil:()=>O('<path d="M-30 8L20-20L30-2L-20 26Z" fill="#ffbf3c"/><path d="M-30 8L-20 26L-36 26Z" fill="#f4d7b0"/><path d="M20-20L26-24Q32-26 34-20L36-10Q36-6 30-2Z" fill="#ff8fa3"/>')+'<path d="M-34 24l-3 3" stroke="#2b2350" stroke-width="3" stroke-linecap="round"/>',
+ paper:()=>O('<path d="M-30-38H22L30-30V38H-30Z" fill="#fff"/>')+'<g stroke="#b9b3d6" stroke-width="2"><path d="M-22-22H22M-22-10H22M-22 2H22M-22 14H22"/></g><path d="M16-24q-6-6-12 0t-12 0t-10 0" stroke="#3b6fd9" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ ball:()=>O('<circle r="20" fill="#fff"/>')+'<path d="M0-7L7-2L4 6H-4L-7-2Z" fill="#2b2350"/><g stroke="#2b2350" stroke-width="1.8"><path d="M0-7V-19M7-2L18-6M4 6L10 16M-4 6L-10 16M-7-2L-18-6"/></g>',
+ milk:()=>O('<path d="M-14-24H14L11 24H-11Z" fill="#fff"/>')+'<path d="M-13-10H13" stroke="#dfe9f5" stroke-width="3"/><path d="M-10-20h6" stroke="#fff" stroke-width="3"/>',
+ bowl:()=>O('<path d="M-28-4H28Q26 18 0 18Q-26 18-28-4Z" fill="#5b9be0"/><ellipse cy="-4" rx="28" ry="6" fill="#fff"/>'),
+ carrot:()=>'<g fill="#4fae5f" stroke="'+INK+'" stroke-width="1.8"><path d="M0-26Q-12-44-6-48Q2-40 0-26Z"/><path d="M0-26Q10-46 18-42Q12-32 0-26Z"/></g>'+O('<path d="M-12-24Q0-30 12-24L2 40Q0 44-2 40Z" fill="#ff8a2e"/>')+'<path d="M-6-8h5M2 6h5M-4 20h4" stroke="#d96a18" stroke-width="2.2" stroke-linecap="round"/>',
+ hive:()=>O('<path d="M0-44V-34" stroke="#8d5a2b" stroke-width="3"/><ellipse cy="26" rx="27" ry="14" fill="#f2b630"/><ellipse cy="6" rx="23" ry="13" fill="#ffc938"/><ellipse cy="-12" rx="18" ry="11" fill="#ffd45e"/><ellipse cy="-26" rx="11" ry="8" fill="#ffe08a"/>')+'<ellipse cy="10" rx="7" ry="9" fill="#6b4318"/>',
+ pot:()=>O('<path d="M-20-10h40v8q6 6 6 18q0 22-26 22t-26-22q0-12 6-18z" fill="#c9792c"/><rect x="-23" y="-17" width="46" height="9" rx="4.5" fill="#8d5a2b"/>')+'<path d="M-15-1q15 13 30 0" fill="#ffc938"/>',
+ bread:()=>O('<path d="M-36 14Q-42-14-20-18Q0-26 20-18Q42-14 36 14Z" fill="#e0a25a"/>')+'<g stroke="#b5732e" stroke-width="3" stroke-linecap="round"><path d="M-18-8l6 12M-2-12l6 12M14-8l6 12"/></g>',
+ crumb:()=>O('<path d="M-9 6Q-12-6 0-8Q12-8 9 6Z" fill="#e0a25a"/>'),
+ cheese:()=>O('<path d="M-30 16V-4L20-20L30-4V16Z" fill="#ffd45e"/><path d="M-30-4L30-4" stroke="'+INK+'" stroke-width="2"/>')+'<g fill="#f2b630"><circle cx="-14" cy="6" r="4"/><circle cx="8" cy="4" r="3"/><circle cx="18" cy="10" r="3.5"/></g>',
+ apple:()=>O('<path d="M0-14Q-10-22-20-14Q-30-2-20 14Q-12 24 0 18Q12 24 20 14Q30-2 20-14Q10-22 0-14Z" fill="#e5484d"/><path d="M0-14Q2-24 6-28" stroke="#8d5a2b" stroke-width="3" fill="none"/><path d="M2-20Q12-30 18-22Q10-16 2-20Z" fill="#4fae5f"/>')+'<ellipse cx="-11" cy="-6" rx="4" ry="6" fill="#fff" opacity=".45"/>',
+ banana:()=>O('<path d="M-30-14Q-24 20 14 18Q30 16 34 4Q20 10 4 6Q-16 0-22-18Z" fill="#ffd93b"/>')+'<path d="M-30-16l-3-4" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
+ bag:()=>O('<path d="M-10-16Q-10-30 0-30Q10-30 10-16" fill="none" stroke="'+INK+'" stroke-width="3"/><path d="M-22-16H22L26 28H-26Z" fill="#f2c487"/>')+'<circle cx="-6" cy="-24" r="8" fill="#e5484d" stroke="'+INK+'" stroke-width="1.8"/><path d="M6-16Q8-34 14-38" stroke="#4fae5f" stroke-width="5" stroke-linecap="round"/>',
+ stall:()=>O('<rect x="-60" y="-20" width="8" height="70" fill="#9a5b2e"/><rect x="52" y="-20" width="8" height="70" fill="#9a5b2e"/><rect x="-66" y="14" width="132" height="22" fill="#c8874a"/><path d="M-70-24H70L62-42H-62Z" fill="#ff7a59"/>')+'<g fill="#fff"><path d="M-46-42L-50-24H-34L-32-42ZM-14-42L-16-24H0L0-42ZM18-42L16-24H32L32-42ZM50-42L50-24H64L58-42Z"/></g><path d="M-70-24Q-62-14-54-24Q-46-14-38-24Q-30-14-22-24Q-14-14-6-24Q2-14 10-24Q18-14 26-24Q34-14 42-24Q50-14 58-24Q64-16 70-24" fill="#ff7a59" stroke="'+INK+'" stroke-width="2"/>',
+ cart:()=>O('<path d="M-34-20H-24L-14 12H22L30-10H-20" fill="none" stroke="'+INK+'" stroke-width="3.5"/><path d="M-20-10H30L22 12H-14Z" fill="#8fd1ff"/><circle cx="-8" cy="22" r="6" fill="#4a3426"/><circle cx="16" cy="22" r="6" fill="#4a3426"/>'),
+ kite:()=>O('<path d="M0-40L26-6L0 40L-26-6Z" fill="#3b7fe0"/><path d="M0-40L26-6L0-6Z" fill="#ffd93b"/><path d="M0-6L-26-6L0 40Z" fill="#ffd93b"/>')+'<path d="M0 40Q10 52 0 62Q-10 72 2 84" fill="none" stroke="'+INK+'" stroke-width="2"/><g fill="#ff7a59"><path d="M0 52l8-4v8zM-4 70l8-4v8z"/></g>',
+ can:()=>O('<path d="M-20-16H16L14 22H-18Z" fill="#5bb6a0"/><path d="M14-6L40-24L42-20L16 4Z" fill="#5bb6a0"/><path d="M-20-10Q-36-10-34 6Q-32 14-20 12" fill="none" stroke="'+INK+'" stroke-width="4"/>'),
+ skin:()=>O('<path d="M-4-22H4V-14Q20-8 18 12Q14 26 0 26Q-14 26-18 12Q-20-8-4-14Z" fill="#9a5b2e"/>')+'<path d="M-8 4q8 4 16 0" stroke="#c8874a" stroke-width="2.5" fill="none"/>',
+ dates:()=>O('<ellipse cx="-12" cy="4" rx="8" ry="12" fill="#7a3f1c" transform="rotate(-20 -12 4)"/><ellipse cx="6" cy="2" rx="8" ry="12" fill="#8d4a22" transform="rotate(15 6 2)"/><ellipse cx="-2" cy="12" rx="8" ry="11" fill="#6b3416"/>'),
+ hourglass:()=>O('<rect x="-20" y="-30" width="40" height="7" rx="3" fill="#9a5b2e"/><rect x="-20" y="23" width="40" height="7" rx="3" fill="#9a5b2e"/><path d="M-14-23H14Q14-4 2 0Q14 4 14 23H-14Q-14 4-2 0Q-14-4-14-23Z" fill="#e3f3ff"/>')+'<path d="M-9 21H9Q4 12 0 8Q-4 12-9 21Z" fill="#ffc938"/><path d="M-8-15H8Q4-8 0-4Q-4-8-8-15Z" fill="#ffc938"/>',
+ sandcastle:()=>O('<path d="M-40 30V-4H-28V-12H-20V-4H-8V-24H8V-4H20V-12H28V-4H40V30Z" fill="#e3b466"/><path d="M-6 30V14Q0 8 6 14V30Z" fill="#b5843e"/>')+O('<path d="M0-24V-40" stroke="'+INK+'" stroke-width="2"/><path d="M0-40L14-35L0-30Z" fill="#ff5c8a"/>'),
+ bucket:()=>O('<path d="M-14-12H14L10 14H-10Z" fill="#ff5c6c"/><path d="M-14-12Q0-30 14-12" fill="none" stroke="'+INK+'" stroke-width="2.5"/>'),
+ wave:()=>O('<path d="M-44 16Q-40-18-12-14Q4-12 2 2Q-10 0-8 10Q0 16 14 8Q30 0 44 16Z" fill="#4aa8ff"/>')+'<path d="M-30 0q10-10 20-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ dunes:()=>'<circle cx="22" cy="-16" r="12" fill="#ffd45e" stroke="'+INK+'" stroke-width="2"/>'+O('<path d="M-44 20Q-20-14 8 10Q24-4 44 20Z" fill="#f2c66d"/>'),
+ car:()=>O('<path d="M-38 10V-4Q-38-10-30-10H-20L-10-26H14L26-10H32Q38-10 38-4V10Z" fill="#ff5c6c"/><path d="M-6-22H4V-10H-16ZM8-22H12L20-10H8Z" fill="#bfe6ff"/><circle cx="-22" cy="12" r="8" fill="#4a3426"/><circle cx="22" cy="12" r="8" fill="#4a3426"/>'),
+ bed:()=>O('<rect x="-40" y="-20" width="8" height="42" fill="#9a5b2e"/><rect x="32" y="-4" width="8" height="26" fill="#9a5b2e"/><rect x="-34" y="0" width="68" height="14" fill="#8fd1ff"/><ellipse cx="-20" cy="-4" rx="12" ry="6" fill="#fff"/>'),
+ icecream:()=>O('<path d="M-12 0L0 36L12 0Z" fill="#e0a25a"/><circle cy="-8" r="14" fill="#ff9ec0"/>'),
+ balloon:()=>O('<ellipse cy="-10" rx="16" ry="20" fill="#8f6cff"/>')+'<path d="M0 10q-6 10 0 18t0 14" stroke="'+INK+'" stroke-width="1.8" fill="none"/>',
+ castle:()=>O('<path d="M-36 30V-20H-26V-12H-18V-20H-8V-6H8V-20H18V-12H26V-20H36V30Z" fill="#c9cfdc"/><path d="M-8 30V14Q0 6 8 14V30Z" fill="#7a4a9a"/>'),
+ hands:()=>O('<path d="M-40 4L-14-10Q-6-14 2-8L12 0Q16 6 10 8L-6 0L-22 12Z" fill="#f1c39c"/><path d="M40 0L16-8Q8-10 0-2L-12 10Q-14 16-8 16L4 10Q8 14 14 12L40 14Z" fill="#d9a47a"/>')+'<path d="M-40 4v10M40 0v14" stroke="#3b9cff" stroke-width="8"/>',
+ dot:f=>O('<circle r="15" fill="'+({red:'#e5484d',green:'#3fa65b',black:'#2b2350',white:'#ffffff',blue:'#3b7fe0',yellow:'#ffd93b'}[f[0]])+'"/>'),
+ pool:()=>O('<ellipse rx="52" ry="12" fill="#4aa8ff"/>')+'<path d="M-30-2q8-4 16 0M6 2q8-4 16 0" stroke="#bfe6ff" stroke-width="2.5" fill="none"/>',
+ blanket:()=>O('<path d="M-50 16Q-46-10 0-12Q46-10 50 16Z" fill="#8f6cff"/>')+'<g fill="#ffe066"><circle cx="-24" cy="4" r="3"/><circle cy="-2" r="3"/><circle cx="24" cy="4" r="3"/></g>',
+ seed:()=>O('<ellipse rx="6" ry="9" fill="#8d5a2b" transform="rotate(30)"/>'),
+ thought:()=>O('<circle cx="-14" cy="14" r="4" fill="#fff"/><circle cx="-6" cy="4" r="6" fill="#fff"/><path d="M-10-14Q-14-30 4-30Q14-40 28-30Q42-30 40-16Q44-2 28-2H0Q-14-2-10-14Z" fill="#fff"/>')
 };
-function scene(sp){const bg=sp[0],items=sp[1];
- const sky=bg==='night'?['#1d1838','#4a3c94']:['#aee0ff','#eaf8ff'];
- let s='<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="g'+bg+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="320" height="200" fill="url(#g'+bg+')"/>';
- if(bg==='water')s+='<rect y="125" width="320" height="75" fill="#3b9cff"/><path d="M0 125q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V136H0z" fill="#6cb8ff"/><path d="M0 172q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#8cc7ff" stroke-width="3" fill="none"/><path d="M0 148h104q12 0 12 22v30H0z" fill="#e8c88a"/>';
- else s+='<ellipse cx="80" cy="192" rx="190" ry="55" fill="'+(bg==='night'?'#24603d':'#6fcf7f')+'"/><ellipse cx="260" cy="200" rx="170" ry="50" fill="'+(bg==='night'?'#1d5033':'#52bb66')+'"/>';
- items.forEach(function(it){s+='<g transform="translate('+it[1]+','+it[2]+') scale('+(it[3]||1)+')">'+SYM[it[0]]()+'</g>'});
- return s+'</svg>'}
+Object.keys(PPL).forEach(k=>{PIECES[k]=f=>person(k,f)});
+const piece=n=>{const a=n.split('.'),fn=PIECES[a[0]];return fn?fn(a.slice(1)):''};
+/* backgrounds, 360 x 225 */
+const GRAIN='<filter id="sbgr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .5 0"/></filter>';
+const sky=(a,b)=>'<linearGradient id="sk'+a.slice(1)+b.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+const skyR=(a,b)=>'<rect width="360" height="225" fill="url(#sk'+a.slice(1)+b.slice(1)+')"/>';
+const hills=(a,b,c)=>'<path d="M0 150Q80 112 170 140T360 132V225H0Z" fill="'+a+'"/><path class="ol" d="M0 180Q100 150 210 172T360 166V225H0Z" fill="'+b+'"/>'+(c?'<path class="ol" d="M0 210Q120 192 250 206T360 200V225H0Z" fill="'+c+'"/>':'');
+const BG={
+ day:['#9fd8ff','#e9f7ff',()=>hills('#9ad48a','#6fc27a','#58ad66')+'<g fill="#3f9450"><path d="M40 196q2-8-2-14q6 6 6 14M300 190q2-8-2-14q6 6 6 14M200 206q2-8-2-14q6 6 6 14"/></g>'],
+ night:['#1d1838','#4a3c94',()=>'<g fill="#fff6c2"><circle cx="30" cy="30" r="1.6"/><circle cx="120" cy="18" r="1.3"/><circle cx="200" cy="40" r="1.5"/><circle cx="330" cy="22" r="1.3"/><circle cx="90" cy="70" r="1.2"/><circle cx="300" cy="80" r="1.2"/></g>'+hills('#2d5d4a','#24503d','#1d4030')],
+ sea:['#9fd8ff','#e9f7ff',()=>'<rect y="116" width="360" height="60" fill="#4aa8ff"/><path d="M0 116q15-7 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V124H0Z" fill="#7fc4ff"/><path d="M20 146q10-5 20 0M120 136q10-5 20 0M250 150q10-5 20 0" stroke="#bfe6ff" stroke-width="3" fill="none"/><path class="ol" d="M0 176Q120 160 240 174T360 170V225H0Z" fill="#f6d391"/>'],
+ under:['#5bb6ff','#1f6fc2',()=>'<g fill="#bfe6ff" opacity=".7"><circle cx="60" cy="60" r="5"/><circle cx="70" cy="40" r="3"/><circle cx="300" cy="90" r="4"/><circle cx="292" cy="70" r="2.5"/></g><g fill="#3fa65b" stroke="'+INK+'" stroke-width="2"><path d="M40 225Q30 190 44 160Q50 190 52 225Z"/><path d="M320 225Q330 196 314 170Q306 200 306 225Z"/></g><path class="ol" d="M0 200Q120 186 240 198T360 194V225H0Z" fill="#f2d391"/>'],
+ desert:['#ffcf8f','#ffeccb',()=>'<path d="M0 150Q70 110 150 140T300 128T360 136V225H0Z" fill="#f0c27e"/><path class="ol" d="M0 182Q90 146 200 176T360 168V225H0Z" fill="#e7a95b"/><path class="ol" d="M0 214Q120 194 260 210T360 204V225H0Z" fill="#f6d391"/>'],
+ hot:['#ffb36b','#ffe2b0',()=>'<path d="M0 150Q70 118 150 140T300 130T360 136V225H0Z" fill="#f0b66a"/><path class="ol" d="M0 180Q100 150 210 172T360 166V225H0Z" fill="#e69a4c"/><path d="M150 225L176 150H184L210 225Z" fill="#f6d391" stroke="'+INK+'" stroke-width="2"/><g stroke="#fff" stroke-width="2" opacity=".6" fill="none"><path d="M60 120q6-6 0-12t0-12M300 112q6-6 0-12t0-12"/></g>'],
+ dusk:['#ff9a8b','#ffd9a0',()=>'<path d="M0 150Q70 118 150 140T300 130T360 136V225H0Z" fill="#e7a06b"/><path class="ol" d="M0 178Q100 150 210 170T360 164V225H0Z" fill="#8fc97a"/><path class="ol" d="M0 210Q120 194 250 206T360 200V225H0Z" fill="#6fb86a"/>'],
+ home:['#ffe9c7','#ffe9c7',()=>'<rect width="360" height="225" fill="#ffe4bd"/><g fill="#ffd6a0"><path d="M20 0v160M80 0v160M140 0v160M200 0v160M260 0v160M320 0v160" stroke="#ffd6a0" stroke-width="6"/></g><rect class="ol" y="160" width="360" height="65" fill="#d99a5e"/><path d="M0 184H360M0 206H360" stroke="#c4854a" stroke-width="2"/><ellipse class="ol" cx="180" cy="200" rx="110" ry="16" fill="#e5674f"/><ellipse cx="180" cy="200" rx="90" ry="10" fill="none" stroke="#ffd45e" stroke-width="3"/>'],
+ class:['#dff3ff','#dff3ff',()=>'<rect width="360" height="225" fill="#e6f4ff"/><rect class="ol" y="166" width="360" height="59" fill="#c8a47a"/><path d="M0 188H360M0 208H360" stroke="#b08a5e" stroke-width="2"/>'],
+ market:['#9fd8ff','#e9f7ff',()=>'<path d="M0 120H360V160H0Z" fill="#f2d3ae"/><g fill="#e8c39a" stroke="'+INK+'" stroke-width="2"><path d="M10 160V96H70V160ZM290 160V90H350V160Z"/></g><g fill="#ffd45e"><rect x="24" y="110" width="12" height="14"/><rect x="44" y="110" width="12" height="14"/><rect x="304" y="104" width="12" height="14"/><rect x="324" y="104" width="12" height="14"/></g><rect class="ol" y="160" width="360" height="65" fill="#e6c9a0"/><path d="M0 184H360M60 160V225M150 160V225M240 160V225M330 160V225" stroke="#d2b088" stroke-width="2"/>'],
+ rain:['#8e9ab3','#cdd5e3',()=>hills('#7fae78','#5f9a62','#4d8a55')],
+ hill:['#8fd3ff','#e9f7ff',()=>'<path class="ol" d="M0 225V170Q120 70 240 120Q300 146 360 150V225Z" fill="#6fc27a"/><path d="M0 225V200Q150 170 360 196V225Z" fill="#58ad66"/>'],
+ ground:['#bfe8ff','#f0fbff',()=>'<path class="ol" d="M0 160Q180 146 360 160V225H0Z" fill="#c9905a"/><g fill="#6fc27a" stroke="'+INK+'" stroke-width="1.8"><path d="M20 160Q14 100 34 70Q30 110 36 160Z"/><path d="M50 162Q56 110 44 84Q64 114 60 162Z"/><path d="M320 160Q326 96 306 66Q336 100 334 160Z"/><path d="M296 162Q290 120 300 96Q306 126 304 162Z"/></g><g fill="#a96b34"><circle cx="100" cy="190" r="3"/><circle cx="220" cy="200" r="3"/><circle cx="280" cy="186" r="2.5"/></g>'],
+ paper:['#fff7e6','#ffeccb',()=>'<ellipse cx="180" cy="196" rx="150" ry="18" fill="#f0d9b0"/>']
+};
+const FLG={b:'sb-bob',s:'sb-sway',d:'sb-drift',p:'sb-pulse'};
+function scene(sp,mini){const b=BG[sp[0]],items=sp[1];
+ let s='<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs>'+sky(b[0],b[1])+(mini?'':GRAIN)+'</defs>'+skyR(b[0],b[1])+b[2]();
+ items.forEach(function(it){const f=it[4]||'',sc=it[3]||1,a=[...f].map(c=>FLG[c]).filter(Boolean).join(' ');
+  s+='<g transform="translate('+(it[1]||0)+','+(it[2]||0)+') scale('+(f.includes('f')?-sc:sc)+','+sc+')"><g'+(a?' class="'+a+'"':'')+'>'+(it[0][0]==='<'?it[0]:piece(it[0]))+'</g></g>'});
+ return s+(mini?'':'<rect width="360" height="225" filter="url(#sbgr)" opacity=".3" style="mix-blend-mode:multiply"/>')+'</svg>'}
+/* a drawn answer for a story question: piece names separated by spaces, laid side by side */
+function qpic(spec){const a=spec.split(' '),w=100*a.length;
+ return '<svg viewBox="0 0 '+w+' 100" width="'+(a.length>2?112:a.length>1?92:56)+'" height="56" aria-hidden="true">'+a.map((n,i)=>{const k=n.split('.')[0],z=QZ[k]||.9;return '<g transform="translate('+(50+100*i)+','+(50+(QY[k]||0))+') scale('+z+')">'+piece(n)+'</g>'}).join('')+'</svg>'}
+const QZ={tree:.75,palm:.7,house:.8,school:.6,door:.62,rose:1.1,flower:.85,tent:.75,stall:.6,kite:.62,bed:1.1,girl:.95,boy:.95,dad:.9,grandpa:.9,grandma:.9,skin:1.6,dates:1.8,balloon:1.5,hands:1.2,stall:.7,cat:.95,rabbit:.72,camel:.62,sun0:1.3,moon:1.2,rainbow:.6,wave:1,dunes:1.1,carrot:.9,ant:1.1,snow:1.5,star:2.4,bag:1.15,bread:1.15,apple:1.5,milk:1.3,ball:1.8,book:1.15,icecream:1.6,car:1.05,castle:1.05,hands:1,dot:2.2,fish:1.2,dog:.9,duck:1.2,honey:1,pot:1.1,bird:1.1,cloud:1.1,rain:1,zz:2.4,elephant:1.2,sprout:1.4,heart:1.6};
+const QY={tree:10,palm:6,door:4,rose:-8,flower:-10,girl:14,boy:14,dad:14,grandpa:14,grandma:14,skin:-4,balloon:10,cat:-6,rabbit:14,camel:8,kite:-10,icecream:6,balloon:6,rain:-8,sprout:2,dog:-6,bear:-6};
+const STR=(a,b,c,d)=>'<path d="M'+a+' '+b+'Q'+((a+c)/2)+' '+(Math.max(b,d)+20)+' '+c+' '+d+'" stroke="'+INK+'" stroke-width="1.8" fill="none"/>';
 const SC={
- bee:[['day',[['sun',272,38,.9],['cloud',80,45,1],['flower',58,130,.8],['flower',118,140,.7],['flower',255,132,.9],['bee',170,80,1.3]]],
-      ['day',[['sun',272,38,.9],['flower',215,95,2.1],['bee',90,85,1.4]]],
-      ['day',[['cloud',70,45,1],['flower',235,95,2.1],['bee',165,92,1.6]]],
-      ['day',[['sun',60,40,.8],['flower',150,95,2.1],['bee',225,70,1.4],['heart',90,95,.8],['star',260,110,.7]]]],
- cat:[['day',[['cloud',232,50,1.4],['fish',232,50,.55],['cat',110,106,1.6]]],
-      ['water',[['cat',66,92,1.4],['fish',225,160,1.3]]],
-      ['water',[['cat',66,92,1.4],['fish',222,62,1.3],['star',250,30,.6],['star',190,40,.5]]],
-      ['day',[['sun',264,40,.9],['heart',80,62,.8],['cat',160,100,1.8]]]],
- bear:[['day',[['cloud',80,40,1],['tree',245,96,1.5],['hive',245,40,.55],['bear',92,100,1.5]]],
-      ['day',[['tree',160,100,2.1],['bear',160,60,.9]]],
-      ['day',[['sun',60,40,.8],['tree',105,98,1.9],['hive',240,98,1.7]]],
-      ['day',[['heart',205,52,.8],['bear',110,100,1.6],['pot',232,120,1.3]]]],
- rab:[['night',[['moon',255,48,1.1],['star',70,40,.7],['star',150,28,.5],['star',200,60,.45],['rabbit',110,122,1.12]]],
-      ['night',[['moon',190,74,1.7],['star',50,35,.6],['rabbit',90,124,1.12]]],
-      ['night',[['moon',235,52,1.5],['star',60,40,.6],['star',130,30,.5],['rabbit',100,124,1.1]]],
-      ['night',[['moon',258,46,1.1],['star',60,40,.6],['rabbit',150,140,.85],['zz',176,108,1]]]],
- bird:[['day',[['cloud',70,42,1],['tree',250,98,1.6],['bird',196,88,1.2]]],
-      ['day',[['tree',255,100,1.5],['bird',150,100,1.2],['cloud',72,48,1]]],
-      ['day',[['sun',262,40,1],['cloud',66,58,1],['bird',150,86,1.7]]],
-      ['day',[['sun',105,78,1.8],['cloud',250,38,1],['bird',235,98,1.15]]]]
+ door:[['home',[['window',62,78,.8],['door',180,118,1.15],['bush',300,190,.9]]],
+       ['home',[['door',160,104,1.5],['girl.up',288,160,.8,'b']]]],
+ mycat:[['home',[['window',80,78,.85],['cat',190,150,1.35,'b'],['bowl',300,196,.7]]],
+        ['home',[['window',80,78,.85],['blanket',190,190,1.4],['catsleep',190,168,1.5],['zz',262,128,1.5,'b']]],
+        ['home',[['girl',140,152,1.15],['cat',232,168,.85,'b'],['heart',188,52,.9,'p']]]],
+ moon:[['night',[['moon',180,88,1.6,'b'],['star',70,48,.8,'p'],['star',292,40,.6,'p'],['twinkle',120,30,1],['twinkle',252,84,1],['tree',322,150,.8]]],
+       ['night',[['moon',180,92,2,'b'],['star',58,58,.9,'p'],['star',304,50,.9,'p'],['sparkle',262,120,1.3],['sparkle',98,128,1.3]]]],
+ duck:[['day',[['sun0',302,46,.8],['cloud',90,50,1,'d'],['duck',184,160,1.6,'b'],['flower',66,170,.55,'s'],['grass',282,200,1.5]]],
+       ['day',[['cloud',90,46,1,'d'],['bush',46,176,.9],['pool',180,188,2.6],['duck',180,166,1.4,'b'],['bush',318,174,.9,'f']]]],
+ home:[['home',[['window',268,78,.9],['boy',160,150,1.15,'b'],['cat',292,186,.5]]],
+       ['home',[['window',268,78,.9],['mom',160,140,1.25,'b'],['boy',262,160,.85]]],
+       ['home',[['mom',150,140,1.25],['boy.up',222,160,.9],['heart',186,44,.85,'p']]]],
+ dog:[['day',[['house',316,146,.7],['boy',124,150,1.1],['dog',222,150,1.15,'b']]],
+      ['day',[['sun0',304,40,.7],['cloud',96,46,1,'d'],['dogrun',186,160,1.5],['dash',290,150,1.3],['ball',64,190,.7]]],
+      ['home',[['dog',150,140,1.3,'b'],['bowl',256,192,1.3],['heart',150,48,.6,'p'],['sparkle',256,160,1]]]],
+ sun:[['day',[['sun',180,84,1.6,'b'],['cloud',58,50,.9,'d'],['cloud',308,72,.8,'d'],['flower',70,178,.6,'s'],['flower',298,178,.6,'s']]],
+      ['dusk',[['sun',96,78,1.1,'b'],['moon',272,70,1.1,'b'],['star',324,28,.5],['star',216,34,.4],['boy.up',186,158,.9]]]],
+ fish:[['under',[['fish',180,108,2,'b'],['fish',300,170,.6,'bf']]],
+       ['sea',[['sun0',300,42,.7],['cloud',80,44,.9,'d'],['fish',180,146,1,'b'],['fish',70,150,.5,'bf']]],
+       ['under',[['fish',180,112,1.6,'b'],['heart',84,60,.8,'p'],['heart',282,70,.6,'p']]]],
+ rose:[['day',[['girl',104,150,1.1],['rose',236,124,1.6,'s'],['sparkle',272,72,1.2]]],
+       ['day',[['tree',322,118,.9],['bush',40,195,.9],['rose',90,150,1,'s'],['rose',164,156,1.2,'s'],['rose',244,150,1,'s'],['bee',206,62,.6,'b']]],
+       ['day',[['rose',180,116,2,'s'],['heart',88,70,.8,'p'],['heart',272,80,.6,'p']]]],
+ salma:[['home',[['window',70,78,.8],['girl',184,145,1.3,'b']]],
+        ['home',[['girl',140,145,1.2],['cat',244,166,.9,'b']]],
+        ['home',[['cat',150,148,1.2,'b'],['milk',252,168,1.1],['heart',252,104,.6,'p']]],
+        ['home',[['girl.out',134,140,1.2,'f'],['bowl',204,196,1],['cat',282,166,.9]]],
+        ['home',[['cat',180,138,1.4,'b'],['heart',100,70,.7,'p'],['heart',272,58,.9,'p'],['sparkle',262,140,1]]]],
+ ahmad:[['day',[['sun0',60,45,.7],['tree',312,126,.9],['boy',180,140,1.35,'b']]],
+        ['day',[['boy',140,145,1.2],['ball',232,184,1.1,'b']]],
+        ['day',[['tree',292,122,1.1,'s'],['flower',40,180,.5],['boy.up',140,145,1.1],['ball',204,80,.8,'b']]],
+        ['day',[['tree',200,118,1.5],['ball',208,44,.7],['boy.sad',80,150,.9]]],
+        ['day',[['tree',236,118,1.5],['ball',246,46,.6],['dad.up',196,140,1.2],['boy',86,160,.85]]],
+        ['day',[['dad',212,135,1.3],['boy.open',124,155,.95],['ball',62,196,.55],['heart',168,52,.8,'p']]]],
+ rabcarrot:[['day',[['tree',322,118,.7],['bush',58,190,1],['flower',294,176,.6,'s'],['rabbit',180,128,1.2,'b']]],
+            ['day',[['rabbit',96,138,1],['mound',244,202,1.4],['carrot',244,140,1.5,'s'],['sparkle',282,78,1]]],
+            ['day',[['mound',262,202,1.2],['rabbit',160,102,1,'b'],['carrot',214,128,.9],['dash',240,88,.9]]],
+            ['day',[['rabbit',164,128,1.2],['carrot',222,152,.9],['crumb',250,200,.6]]],
+            ['day',[['sun',60,50,.6],['rabbit',180,128,1.2,'b'],['heart',272,62,.8,'p']]]],
+ beach:[['sea',[['sun0',300,40,.8],['cloud',80,40,.8,'d'],['boy.up',128,150,1.05,'b'],['girl',210,152,1]]],
+        ['under',[['fish',180,110,1.8,'b'],['fish',80,62,.6,'bf'],['sparkle',256,70,1]]],
+        ['sea',[['sandcastle',130,182,1.3],['bucket',208,198,1],['boy',272,152,1]]],
+        ['sea',[['sun',180,70,1.5,'b'],['cloud',58,40,.8,'d'],['cloud',310,50,.7,'d']]],
+        ['sea',[['boy.up',180,152,1.1],['heart',100,60,.8,'p'],['heart',262,72,.7,'p']]]],
+ school:[['day',[['school',200,118,1.3],['boy',76,152,1,'b']]],
+         ['class',[['board',180,72,1.3],['teacher',150,140,1.15],['boy',250,165,.75],['girl2',304,165,.75]]],
+         ['class',[['board',180,58,1],['boy',180,148,1.15],['book',180,152,1.1,'b']]],
+         ['class',[['boy',84,150,.9],['paper',204,150,1.3],['pencil',254,140,1.1,'b']]],
+         ['day',[['school',184,118,1.3],['boy.up',68,152,1],['heart',306,60,.8,'p']]]],
+ camel:[['desert',[['sun0',302,50,.8],['palm',334,140,.5],['camel',186,134,1.2,'b']]],
+        ['desert',[['camel.load',180,134,1.3,'b'],['skin',304,180,.9],['dates',66,196,1.1]]],
+        ['hot',[['sun',276,55,1.3,'b'],['camel.load',96,150,.7]]],
+        ['desert',[['boy.open.sad',124,145,1.15],['drop',152,90,.7,'b'],['dad',252,135,1.2]]],
+        ['desert',[['camel.load',296,130,1],['dad.out',190,135,1.2],['skin',124,124,.6,'b'],['boy',70,152,.95]]],
+        ['dusk',[['sun0',60,60,.7],['palm',108,128,1],['palm',170,122,1.1],['palm',268,130,.9],['pool',190,196,1.6],['camel.load',318,152,.65]]],
+        ['dusk',[['moon',62,50,.7],['palm',228,116,1.2],['pool',74,202,.9],['camel.sleep',196,168,1.3],['zz',262,118,1.4,'b']]],
+        ['desert',[['camel',238,138,1.1],['boy.up',106,152,1.05],['heart',168,58,.9,'p']]]],
+ rainy:[['home',[['window.rain',180,80,1.4],['girl2',180,152,1.1,'b']]],
+        ['rain',[['house',180,148,.8],['rain',96,52,1.1,'d'],['rain',262,62,1.2,'d']]],
+        ['home',[['window.rain',252,82,1.2],['girl2.sad.open',128,152,1.1]]],
+        ['home',[['girl2',108,152,1],['boy4.open',226,150,1.05,'b'],['talk',290,54,.8]]],
+        ['home',[['tent',180,150,1.2,'b'],['girl2',66,160,.85],['boy4',298,160,.85]]],
+        ['home',[['tent',180,120,1.2],['boy4',150,166,.7],['girl2.open',212,166,.7],['book',212,180,.55,'b']]],
+        ['day',[['rainbow',156,182,1.5],['sun',292,62,1,'b'],['cloud',60,48,.7,'d']]],
+        ['day',[['rainbow',180,196,1.3],['sun0',314,44,.6],['girl2.open',140,150,1.05,'b'],['boy4',228,150,1.05]]]],
+ ants:[['ground',[['sun0',312,40,.7],['bread',206,146,1.6],['ant',90,170,1.1,'b']]],
+       ['ground',[['bread',206,146,1.6],['ant.sad',124,166,1.1],['drop',98,124,.6]]],
+       ['ground',[['ant.open',150,166,1.2,'b'],['call',118,118,1.3],['bread',276,160,1.1]]],
+       ['ground',[['ant',78,176,.8,'b'],['ant',156,164,.8,'b'],['ant',238,178,.8,'bf'],['ant',312,164,.7,'bf'],['dash',118,150,.7]]],
+       ['ground',[['ant.open',106,170,1],['talk',150,108,.9],['ant',214,176,.8,'f'],['ant',286,170,.8,'f']]],
+       ['ground',[['mound',324,196,1.5],['bread',180,128,1.4,'b'],['ant',122,176,.8],['ant',182,180,.8],['ant',242,176,.8]]],
+       ['ground',[['crumb',150,176,1.4],['crumb',232,178,1.2],['ant.open',106,172,.8,'f'],['ant.open',190,180,.8],['ant',274,172,.8],['heart',180,90,.7,'p']]],
+       ['ground',[['ant',124,170,1,'f'],['ant',236,170,1],['heart',180,100,.8,'p'],['sparkle',180,58,1]]]],
+ market:[['market',[['stall',252,120,1],['mom',108,135,1.2,'b'],['girl3',176,156,.85]]],
+         ['market',[['stall',180,110,1.5],['apple',112,124,.7],['apple',144,126,.7],['apple',128,110,.7],['banana',228,126,.9],['banana',256,120,.9]]],
+         ['market',[['seller',180,142,1],['stall',180,110,1.5],['bread',130,122,.8],['cheese',234,124,.8]]],
+         ['paper',[['apple',110,128,1.3],['apple',180,128,1.3],['apple',250,128,1.3],['mom.open',318,150,.85]]],
+         ['paper',[['girl3.up',104,146,1.1],['apple',200,118,1],['apple',252,118,1],['apple',304,118,1]]],
+         ['paper',[['bread',98,150,1.2],['cheese',190,156,1.1],['milk',276,140,1.3,'b']]],
+         ['market',[['girl3',150,145,1.1,'b'],['bag',182,172,.8],['mom',252,135,1.2]]],
+         ['market',[['stall',302,120,.6],['mom.open',140,135,1.25],['girl3',222,155,.9],['heart',182,52,.9,'p']]]],
+ seed:[['day',[['boy2',128,145,1.15],['mound',232,198,1.2],['seed',232,168,1.2,'b']]],
+       ['day',[['boy2',70,150,.9],['can',152,136,1.2],['drop',204,160,.6,'b'],['drop',218,178,.5,'b'],['mound',232,198,1.2]]],
+       ['day',[['sun0',60,45,.6],['boy2.sad',128,145,1.1],['mound',232,198,1.2],['hourglass',292,80,1,'b']]],
+       ['day',[['grandpa.open',110,136,1.25],['boy2.sad',222,155,.95],['mound',304,200,.8]]],
+       ['day',[['boy2',62,150,.8],['sprout',184,172,2,'s'],['sparkle',232,118,1]]],
+       ['day',[['sun',300,50,.7],['bush',68,190,1],['flower',184,120,1.8,'s']]],
+       ['day',[['flower',180,120,1.8,'s'],['bee',204,84,.9,'b']]],
+       ['day',[['flower',244,120,1.6,'s'],['boy2.up',108,145,1.1],['heart',172,54,.7,'p']]]],
+ kite:[['home',[['dad',116,135,1.25],['kite',186,126,.75,'b'],['boy3',250,155,.95]]],
+       ['paper',[['dot.blue',76,164,1],['dot.yellow',284,164,1],['kite',180,88,1.3,'b']]],
+       ['hill',[['cloud',300,40,.8,'d'],['wind',244,66,1,'d'],['dad',128,128,1],['boy3',180,142,.8]]],
+       ['hill',[[STR(188,101,280,64)],['boy3.up',150,150,1.2],['kite',280,60,.8,'b']]],
+       ['hill',[[STR(141,109,270,54)],['boy3.up',110,150,1],['dash',62,130,.8],['kite',270,48,.7,'b']]],
+       ['day',[['tree',222,116,1.6],['kite',250,50,.55],['boy3.sad',80,150,1]]],
+       ['day',[['tree',222,116,1.6,'s'],['kite',198,152,.5,'b'],['dad.up',148,140,1.2],['boy3',302,160,.8]]],
+       ['hill',[[STR(161,120,272,74)],['dad',66,138,.9],['boy3.open.up',130,150,1.1],['kite',272,70,.8,'b'],['sparkle',310,110,1]]]],
+ bee:[['day',[['sun',300,45,.8],['cloud',90,50,1,'d'],['flower',66,160,.8,'s'],['flower',132,170,.7,'s'],['flower',292,160,.9,'s'],['bee',192,90,1.3,'b']]],
+      ['day',[['sun0',300,45,.8],['rose',244,110,1.9,'s'],['bee',100,88,1.4,'bf']]],
+      ['day',[['cloud',80,50,1,'d'],['rose',244,110,1.9,'s'],['dash',130,86,.8],['bee',184,82,1.4,'bf']]],
+      ['day',[['sun',60,45,.8],['rose',180,110,1.9,'s'],['bee',236,60,1.3,'b'],['heart',108,80,.8,'p']]]],
+ cat:[['day',[['thought',252,62,1.3],['fish',258,54,.6],['cat',118,130,1.5,'b']]],
+      ['sea',[['cat',70,150,1.2],['fish',236,148,1.1,'b']]],
+      ['sea',[['cat',70,150,1.2],['fish',244,88,1.1,'b'],['drop',222,128,.6],['drop',264,124,.5]]],
+      ['day',[['sun',292,45,.9],['cat',180,124,1.6,'b'],['heart',90,70,.8,'p']]]],
+ bear:[['day',[['cloud',80,45,1,'d'],['tree',270,110,1.6],['hive',290,56,.55,'b'],['bear',100,128,1.4]]],
+       ['day',[['tree',180,112,1.8],['bear',180,72,.8,'b']]],
+       ['day',[['sun0',60,45,.8],['tree',122,110,1.7],['hive',252,112,1.6],['bee',300,60,.5,'b']]],
+       ['day',[['heart',232,56,.8,'p'],['bear',120,128,1.4,'b'],['pot',252,162,1.3]]]],
+ rab:[['night',[['moon',282,55,1.1,'b'],['star',70,40,.7],['star',160,30,.5],['star',222,70,.45],['rabbit',120,140,1.1]]],
+      ['night',[['moon',214,80,1.7,'b'],['star',50,40,.6,'p'],['rabbit',90,146,1.1]]],
+      ['night',[['<path d="M236 90L110 210H320Z" fill="#fff6c2" opacity=".12"/>'],['moon',262,55,1.5,'b'],['star',60,40,.6],['star',140,30,.5],['rabbit',110,146,1.1]]],
+      ['night',[['moon',292,50,1.1],['star',60,40,.6],['rabbit.sleep',170,160,.9],['zz',212,108,1.3,'b']]]],
+ bird:[['day',[['cloud',80,45,1,'d'],['tree',282,110,1.7],['bird',222,96,1.2,'b']]],
+       ['day',[['cloud',80,50,1,'d'],['tree',288,110,1.6],['birdfly',160,110,1.1,'b'],['dash',212,112,.9]]],
+       ['day',[['sun',296,45,1],['cloud',70,60,1,'d'],['birdfly',170,96,1.6,'b']]],
+       ['day',[['sun',110,80,1.6],['cloud',282,45,1,'d'],['birdfly',256,112,1.1,'b']]]]
 };
-
 const STORIES=[
- {s:1,e:'🚪',t:'الْبَاب',p:['هَذَا بَابْ','الْبَابُ كَبِيرْ'],q:['مَا هَذَا؟',['🚪','🐱','🌙'],0]},
- {s:1,e:'🐱',t:'قِطَّتِي',p:['هَذِهِ قِطَّتِي','قِطَّتِي تَنَامْ','أَنَا أُحِبُّ قِطَّتِي'],q:['مَنْ تَنَامُ؟',['🐱','🐶','🦆'],0]},
- {s:1,e:'🌙',t:'الْقَمَر',p:['هَذَا قَمَرْ','الْقَمَرُ جَمِيلْ'],q:['مَا هَذَا؟',['🌙','🚪','🐟'],0]},
- {s:1,e:'🦆',t:'الْبَطَّة',p:['هَذِهِ بَطَّةْ','الْبَطَّةُ تَسْبَحْ'],q:['مَنْ تَسْبَحُ؟',['🦆','🐱','🐶'],0]},
- {s:2,e:'🏠',t:'فِي الْبَيْت',p:['أَنَا فِي الْبَيْتِ','أُمِّي فِي الْبَيْتِ','أَنَا أُحِبُّ أُمِّي'],q:['أَيْنَ أَنَا؟',['🏠','🌙','🚪'],0]},
- {s:2,e:'🐶',t:'الْكَلْب',p:['عِنْدِي كَلْبْ','الْكَلْبُ يَرْكُضْ','الْكَلْبُ يُحِبُّ اللَّبَنَ'],q:['مَنْ يَرْكُضُ؟',['🐶','🐟','🌙'],0]},
- {s:2,e:'☀️',t:'الشَّمْس',p:['الشَّمْسُ جَمِيلَةْ','أُحِبُّ الشَّمْسَ وَالْقَمَرْ'],q:['مَا أُحِبُّ؟',['☀️','🚪','🐟'],0]},
- {s:3,e:'🐟',t:'السَّمَكَة',p:['هَذِهِ سَمَكَةْ','السَّمَكَةُ فِي الْبَحْرِ','أُحِبُّ السَّمَكَةَ'],q:['أَيْنَ السَّمَكَةُ؟',['🌊','🏠','🌙'],0]},
- {s:3,e:'🌹',t:'الْوَرْدَة',p:['رَأَيْتُ وَرْدَةً جَمِيلَةً','الْوَرْدَةُ فِي الْحَدِيقَةِ','أُحِبُّ الْوَرْدَةَ'],q:['مَا رَأَيْتُ؟',['🌹','🐶','🚪'],0]},
- {s:1,e:'👧',pe:['👧','🐱','🥛','🥛','😺'],t:'سَلْمَى وَالْقِطَّة',p:['هَذِهِ سَلْمَى','عِنْدَ سَلْمَى قِطَّةْ','الْقِطَّةُ تُحِبُّ اللَّبَنَ','سَلْمَى تُعْطِي الْقِطَّةَ اللَّبَنَ','الْقِطَّةُ سَعِيدَةْ'],q:['مَاذَا تُحِبُّ الْقِطَّةُ؟',['🥛','🍎','🐟'],0]},
- {s:2,e:'⚽',pe:['👦','⚽','🌳','🌳','👨','😊'],t:'أَحْمَدُ وَالْكُرَة',p:['أَحْمَدُ وَلَدٌ صَغِيرٌ','عِنْدَ أَحْمَدَ كُرَةْ','أَحْمَدُ يَلْعَبُ فِي الْحَدِيقَةِ','الْكُرَةُ فَوْقَ الشَّجَرَةِ','جَاءَ أَبُوهُ وَأَخَذَ الْكُرَةَ','أَحْمَدُ يَقُولُ شُكْرًا يَا أَبِي'],q:['أَيْنَ الْكُرَةُ؟',['🌳','🏠','🌊'],0]},
- {s:2,e:'🐰',pe:['🌳','🥕','🐰','🥕','😊'],t:'الْأَرْنَبُ وَالْجَزَرَة',p:['الْأَرْنَبُ فِي الْحَدِيقَةِ','رَأَى جَزَرَةً كَبِيرَةً','قَفَزَ الْأَرْنَبُ وَأَخَذَ الْجَزَرَةَ','أَكَلَ الْأَرْنَبُ الْجَزَرَةَ','الْأَرْنَبُ شَبْعَانُ وَسَعِيدٌ'],q:['مَاذَا أَكَلَ الْأَرْنَبُ؟',['🥕','🐟','🥛'],0]},
- {s:3,e:'🌊',pe:['🌊','🐟','🏖️','☀️','❤️'],t:'رِحْلَةٌ إِلَى الْبَحْر',p:['ذَهَبْنَا إِلَى الْبَحْرِ','رَأَيْتُ سَمَكَةً جَمِيلَةً','لَعِبْتُ عَلَى الرَّمْلِ','الشَّمْسُ جَمِيلَةٌ','أُحِبُّ الْبَحْرَ كَثِيرًا'],q:['أَيْنَ ذَهَبْنَا؟',['🌊','🏠','🌳'],0]},
- {s:3,e:'🏫',pe:['🏫','👩','📖','✏️','😊'],t:'فِي الْمَدْرَسَة',p:['أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ','مُعَلِّمَتِي تُحِبُّ الْأَوْلَادَ','أَقْرَأُ كِتَابًا جَمِيلًا','أَكْتُبُ اسْمِي عَلَى الْوَرَقَةِ','أُحِبُّ الْمَدْرَسَةَ'],q:['مَاذَا أَقْرَأُ؟',['📖','⚽','🍎'],0]},
- {s:1,e:'🐝',t:'النَّحْلَةُ الصَّغِيرَةُ',sc:SC.bee,p:['نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ','رَأَتْ وَرْدَةً جَمِيلَةً','طَارَتْ إِلَى الْوَرْدَةِ','فَرِحَتِ النَّحْلَةُ وَقَالَتْ: شُكْرًا يَا وَرْدَةُ'],q:['إِلَى مَنْ طَارَتِ النَّحْلَةُ؟',['🌹','🐟','🌙'],0]},
- {s:1,e:'🐱',t:'الْقِطَّةُ وَالسَّمَكَةُ',sc:SC.cat,p:['الْقِطَّةُ تُحِبُّ السَّمَكَ','رَأَتْ سَمَكَةً فِي الْمَاءِ','قَفَزَتِ السَّمَكَةُ وَهَرَبَتْ','ضَحِكَتِ الْقِطَّةُ وَقَالَتْ: يَوْمٌ جَمِيلٌ'],q:['أَيْنَ رَأَتِ الْقِطَّةُ السَّمَكَةَ؟',['🌊','🏠','🌳'],0]},
- {s:2,e:'🐻',t:'الدُّبُّ وَالْعَسَلُ',sc:SC.bear,p:['الدُّبُّ يُحِبُّ الْعَسَلَ','صَعِدَ الشَّجَرَةَ الْعَالِيَةَ','وَجَدَ خَلِيَّةَ نَحْلٍ','أَكَلَ الْعَسَلَ وَقَالَ: مَا أَحْلَاهُ'],q:['مَاذَا أَكَلَ الدُّبُّ؟',['🍯','🥕','🐟'],0]},
- {s:2,e:'🐰',t:'الْأَرْنَبُ وَالْقَمَرُ',sc:SC.rab,p:['فِي اللَّيْلِ رَأَى الْأَرْنَبُ الْقَمَرَ','قَالَ: مَا أَجْمَلَكَ يَا قَمَرُ','ابْتَسَمَ الْقَمَرُ وَأَضَاءَ الطَّرِيقَ','نَامَ الْأَرْنَبُ سَعِيدًا'],q:['مَاذَا رَأَى الْأَرْنَبُ؟',['🌙','☀️','🌧️'],0]},
- {s:3,e:'🐦',t:'الْعُصْفُورُ الصَّغِيرُ',sc:SC.bird,p:['الْعُصْفُورُ الصَّغِيرُ يُرِيدُ أَنْ يَطِيرَ','حَاوَلَ مَرَّةً وَمَرَّتَيْنِ','ثُمَّ فَتَحَ جَنَاحَيْهِ وَطَارَ','مَا أَجْمَلَ السَّمَاءَ'],q:['مَاذَا فَعَلَ الْعُصْفُورُ؟',['🐦☁️','🐟🌊','🏠'],0]},
+ {s:1,sc:SC.door,t:'الْبَاب',p:['هَذَا بَابْ','الْبَابُ كَبِيرْ'],q:['مَا هَذَا؟',['door','cat','moon'],0]},
+ {s:1,sc:SC.mycat,t:'قِطَّتِي',p:['هَذِهِ قِطَّتِي','قِطَّتِي تَنَامْ','أَنَا أُحِبُّ قِطَّتِي'],q:['مَنْ تَنَامُ؟',['cat','dog','duck'],0]},
+ {s:1,sc:SC.moon,t:'الْقَمَر',p:['هَذَا قَمَرْ','الْقَمَرُ جَمِيلْ'],q:['مَا هَذَا؟',['moon','door','fish'],0]},
+ {s:1,sc:SC.duck,t:'الْبَطَّة',p:['هَذِهِ بَطَّةْ','الْبَطَّةُ تَسْبَحْ'],q:['مَنْ تَسْبَحُ؟',['duck','cat','dog'],0]},
+ {s:2,sc:SC.home,t:'فِي الْبَيْت',p:['أَنَا فِي الْبَيْتِ','أُمِّي فِي الْبَيْتِ','أَنَا أُحِبُّ أُمِّي'],q:['أَيْنَ أَنَا؟',['house','moon','door'],0]},
+ {s:2,sc:SC.dog,t:'الْكَلْب',p:['عِنْدِي كَلْبْ','الْكَلْبُ يَرْكُضْ','الْكَلْبُ يُحِبُّ اللَّبَنَ'],q:['مَنْ يَرْكُضُ؟',['dog','fish','moon'],0]},
+ {s:2,sc:SC.sun,t:'الشَّمْس',p:['الشَّمْسُ جَمِيلَةْ','أُحِبُّ الشَّمْسَ وَالْقَمَرْ'],q:['مَا أُحِبُّ؟',['sun0','door','fish'],0]},
+ {s:3,sc:SC.fish,t:'السَّمَكَة',p:['هَذِهِ سَمَكَةْ','السَّمَكَةُ فِي الْبَحْرِ','أُحِبُّ السَّمَكَةَ'],q:['أَيْنَ السَّمَكَةُ؟',['wave','house','moon'],0]},
+ {s:3,sc:SC.rose,t:'الْوَرْدَة',p:['رَأَيْتُ وَرْدَةً جَمِيلَةً','الْوَرْدَةُ فِي الْحَدِيقَةِ','أُحِبُّ الْوَرْدَةَ'],q:['مَا رَأَيْتُ؟',['rose','dog','door'],0]},
+ {s:1,sc:SC.salma,t:'سَلْمَى وَالْقِطَّة',p:['هَذِهِ سَلْمَى','عِنْدَ سَلْمَى قِطَّةْ','الْقِطَّةُ تُحِبُّ اللَّبَنَ','سَلْمَى تُعْطِي الْقِطَّةَ اللَّبَنَ','الْقِطَّةُ سَعِيدَةْ'],q:['مَاذَا تُحِبُّ الْقِطَّةُ؟',['milk','apple','fish'],0]},
+ {s:2,sc:SC.ahmad,t:'أَحْمَدُ وَالْكُرَة',p:['أَحْمَدُ وَلَدٌ صَغِيرٌ','عِنْدَ أَحْمَدَ كُرَةْ','أَحْمَدُ يَلْعَبُ فِي الْحَدِيقَةِ','الْكُرَةُ فَوْقَ الشَّجَرَةِ','جَاءَ أَبُوهُ وَأَخَذَ الْكُرَةَ','أَحْمَدُ يَقُولُ شُكْرًا يَا أَبِي'],q:['أَيْنَ الْكُرَةُ؟',['tree','house','wave'],0]},
+ {s:2,sc:SC.rabcarrot,t:'الْأَرْنَبُ وَالْجَزَرَة',p:['الْأَرْنَبُ فِي الْحَدِيقَةِ','رَأَى جَزَرَةً كَبِيرَةً','قَفَزَ الْأَرْنَبُ وَأَخَذَ الْجَزَرَةَ','أَكَلَ الْأَرْنَبُ الْجَزَرَةَ','الْأَرْنَبُ شَبْعَانُ وَسَعِيدٌ'],q:['مَاذَا أَكَلَ الْأَرْنَبُ؟',['carrot','fish','milk'],0]},
+ {s:3,sc:SC.beach,t:'رِحْلَةٌ إِلَى الْبَحْر',p:['ذَهَبْنَا إِلَى الْبَحْرِ','رَأَيْتُ سَمَكَةً جَمِيلَةً','لَعِبْتُ عَلَى الرَّمْلِ','الشَّمْسُ جَمِيلَةٌ','أُحِبُّ الْبَحْرَ كَثِيرًا'],q:['أَيْنَ ذَهَبْنَا؟',['wave','house','tree'],0]},
+ {s:3,sc:SC.school,t:'فِي الْمَدْرَسَة',p:['أَنَا أَذْهَبُ إِلَى الْمَدْرَسَةِ','مُعَلِّمَتِي تُحِبُّ الْأَوْلَادَ','أَقْرَأُ كِتَابًا جَمِيلًا','أَكْتُبُ اسْمِي عَلَى الْوَرَقَةِ','أُحِبُّ الْمَدْرَسَةَ'],q:['مَاذَا أَقْرَأُ؟',['book','ball','apple'],0]},
+ {s:1,sc:SC.bee,t:'النَّحْلَةُ الصَّغِيرَةُ',p:['نَحْلَةٌ صَغِيرَةٌ تَطِيرُ فِي الْحَدِيقَةِ','رَأَتْ وَرْدَةً جَمِيلَةً','طَارَتْ إِلَى الْوَرْدَةِ','فَرِحَتِ النَّحْلَةُ وَقَالَتْ: شُكْرًا يَا وَرْدَةُ'],q:['إِلَى مَنْ طَارَتِ النَّحْلَةُ؟',['rose','fish','moon'],0]},
+ {s:1,sc:SC.cat,t:'الْقِطَّةُ وَالسَّمَكَةُ',p:['الْقِطَّةُ تُحِبُّ السَّمَكَ','رَأَتْ سَمَكَةً فِي الْمَاءِ','قَفَزَتِ السَّمَكَةُ وَهَرَبَتْ','ضَحِكَتِ الْقِطَّةُ وَقَالَتْ: يَوْمٌ جَمِيلٌ'],q:['أَيْنَ رَأَتِ الْقِطَّةُ السَّمَكَةَ؟',['wave','house','tree'],0]},
+ {s:2,sc:SC.bear,t:'الدُّبُّ وَالْعَسَلُ',p:['الدُّبُّ يُحِبُّ الْعَسَلَ','صَعِدَ الشَّجَرَةَ الْعَالِيَةَ','وَجَدَ خَلِيَّةَ نَحْلٍ','أَكَلَ الْعَسَلَ وَقَالَ: مَا أَحْلَاهُ'],q:['مَاذَا أَكَلَ الدُّبُّ؟',['pot','carrot','fish'],0]},
+ {s:2,sc:SC.rab,t:'الْأَرْنَبُ وَالْقَمَرُ',p:['فِي اللَّيْلِ رَأَى الْأَرْنَبُ الْقَمَرَ','قَالَ: مَا أَجْمَلَكَ يَا قَمَرُ','ابْتَسَمَ الْقَمَرُ وَأَضَاءَ الطَّرِيقَ','نَامَ الْأَرْنَبُ سَعِيدًا'],q:['مَاذَا رَأَى الْأَرْنَبُ؟',['moon','sun0','rain'],0]},
+ {s:3,sc:SC.bird,t:'الْعُصْفُورُ الصَّغِيرُ',p:['الْعُصْفُورُ الصَّغِيرُ يُرِيدُ أَنْ يَطِيرَ','حَاوَلَ مَرَّةً وَمَرَّتَيْنِ','ثُمَّ فَتَحَ جَنَاحَيْهِ وَطَارَ','مَا أَجْمَلَ السَّمَاءَ'],q:['مَاذَا فَعَلَ الْعُصْفُورُ؟',['bird cloud','fish wave','house'],0]},
  /* Stage 4, longer stories (owner asked for more advanced stories, 2 Jan 2027): 7 or 8 pages, no vowel marks, 3 questions.
     Written by Claude: the texts and questions need teacher review before release. Append only: P.reads is keyed by index. */
- {s:4,e:'🐪',pe:['🐪','🐪💧🌴','☀️','👦','👨💧','🌴','🐪😴','👦❤️🐪'],t:'الْجَمَلُ الصَّبُورُ',p:['فِي الصَّحْرَاءِ جَمَلٌ كَبِيرٌ يَمْشِي بِبُطْءٍ','عَلَى ظَهْرِهِ مَاءٌ وَتَمْرٌ لِلْمُسَافِرِينَ','الشَّمْسُ حَارَّةٌ وَالطَّرِيقُ طَوِيلٌ','قَالَ الْوَلَدُ: أَنَا عَطْشَانُ يَا أَبِي','أَعْطَاهُ أَبُوهُ الْمَاءَ مِنْ ظَهْرِ الْجَمَلِ','فِي الْمَسَاءِ وَصَلُوا إِلَى وَاحَةٍ خَضْرَاءَ','شَرِبَ الْجَمَلُ وَنَامَ تَحْتَ النَّخْلَةِ','قَالَ الْوَلَدُ: شُكْرًا أَيُّهَا الْجَمَلُ الصَّبُورُ'],
-  qs:[['أَيْنَ يَمْشِي الْجَمَلُ؟',['🏜️','🌊','🏫'],0],['مَاذَا عَلَى ظَهْرِ الْجَمَلِ؟',['⚽📖','💧🌴','🍦🎈'],1],['أَيْنَ نَامَ الْجَمَلُ؟',['🛏️','🚗','🌴'],2]]},
- {s:4,e:'🌧️',pe:['👧🏠','🌧️☁️','👧','👦','⛺','⛺📖','☀️','👧👦😊'],t:'يَوْمٌ مُمْطِرٌ',p:['فِي الصَّبَاحِ نَظَرَتْ مَرْيَمُ مِنَ الشُّبَّاكِ','رَأَتِ الْمَطَرَ يَنْزِلُ مِنَ الْغُيُومِ','قَالَتْ: لَا نَسْتَطِيعُ أَنْ نَلْعَبَ فِي الْحَدِيقَةِ','قَالَ أَخُوهَا يُوسُفُ: نَلْعَبُ فِي الْبَيْتِ','صَنَعَا خَيْمَةً صَغِيرَةً مِنَ الْبَطَّانِيَّاتِ','جَلَسَا فِي الْخَيْمَةِ وَقَرَأَتْ لَهُ قِصَّةً','بَعْدَ الظُّهْرِ تَوَقَّفَ الْمَطَرُ وَظَهَرَتِ الشَّمْسُ','قَالَتْ مَرْيَمُ: الْيَوْمُ الْمُمْطِرُ جَمِيلٌ أَيْضًا'],
-  qs:[['مَاذَا رَأَتْ مَرْيَمُ؟',['☀️','🌧️','❄️'],1],['مَاذَا صَنَعَتْ مَرْيَمُ وَيُوسُفُ؟',['🏰','🚗','⛺'],2],['مَاذَا ظَهَرَ بَعْدَ الْمَطَرِ؟',['☀️','🌙','⭐'],0]]},
- {s:4,e:'🐜',pe:['🐜🍞','🐜😓','🐜📣','🐜🐜🐜','🐜💬','🐜🍞🐜','🐜😋','🐜🤝🐜'],t:'النَّمْلَةُ وَأَصْدِقَاؤُهَا',p:['فِي يَوْمٍ مُشْمِسٍ وَجَدَتْ نَمْلَةٌ صَغِيرَةٌ قِطْعَةَ خُبْزٍ كَبِيرَةً','حَاوَلَتْ أَنْ تَحْمِلَهَا وَحْدَهَا فَلَمْ تَسْتَطِعْ','نَادَتْ أَصْدِقَاءَهَا: تَعَالَوْا سَاعِدُونِي','جَاءَ النَّمْلُ مُسْرِعًا مِنْ كُلِّ مَكَانٍ','قَالَتِ النَّمْلَةُ: هَيَّا نَحْمِلُهَا مَعًا','حَمَلُوا الْخُبْزَ مَعًا إِلَى الْبَيْتِ','أَكَلُوا الْخُبْزَ وَشَبِعُوا وَفَرِحُوا كَثِيرًا','قَالَتِ النَّمْلَةُ: الْعَمَلُ مَعًا أَسْهَلُ'],
-  qs:[['مَاذَا وَجَدَتِ النَّمْلَةُ؟',['🍎','🍞','⚽'],1],['مَنْ سَاعَدَ النَّمْلَةَ؟',['🐘','🐟','🐜🐜'],2],['كَيْفَ حَمَلُوا الْخُبْزَ؟',['🤝','😴','🚗'],0]]},
- {s:4,e:'🛒',pe:['👩👧🛒','🍎🍌','🍞🧀','🍎🍎🍎','👧✋🍎','🍞🧀🥛','👧🛍️','👩💕👧'],t:'فِي السُّوقِ',p:['ذَهَبَتْ لَيْلَى مَعَ أُمِّهَا إِلَى السُّوقِ','رَأَتْ تُفَّاحًا أَحْمَرَ وَمَوْزًا أَصْفَرَ','وَرَأَتْ بَائِعًا يَبِيعُ الْخُبْزَ وَالْجُبْنَ','قَالَتِ الْأُمُّ: نَشْتَرِي ثَلَاثَ تُفَّاحَاتٍ','عَدَّتْ لَيْلَى التُّفَّاحَاتِ بِأَصَابِعِهَا','ثُمَّ اشْتَرَتَا خُبْزًا وَجُبْنًا وَحَلِيبًا','حَمَلَتْ لَيْلَى الْكِيسَ الصَّغِيرَ وَسَاعَدَتْ أُمَّهَا','قَالَتِ الْأُمُّ: شُكْرًا يَا حَبِيبَتِي أَنْتِ مُسَاعِدَةٌ رَائِعَةٌ'],
-  qs:[['إِلَى أَيْنَ ذَهَبَتْ لَيْلَى؟',['🏫','🛒','🌊'],1],['كَمْ تُفَّاحَةً اشْتَرَتَا؟',['🍎','🍎🍎🍎','🍎🍎🍎🍎🍎'],1],['مَاذَا حَمَلَتْ لَيْلَى؟',['⚽','📖','🛍️'],2]]},
- {s:4,e:'🌱',pe:['👦🌱','💧🌱','👦⏳','👴👦','🌿','🌺','🐝🌺','👦😊🌺'],t:'الْبَذْرَةُ الصَّغِيرَةُ',p:['زَرَعَ سَامِي بَذْرَةً صَغِيرَةً فِي الْحَدِيقَةِ','سَقَاهَا بِالْمَاءِ كُلَّ يَوْمٍ','انْتَظَرَ يَوْمًا وَيَوْمَيْنِ وَلَمْ يَرَ شَيْئًا','حَزِنَ سَامِي فَقَالَ جَدُّهُ: اصْبِرْ يَا سَامِي','بَعْدَ أُسْبُوعٍ ظَهَرَتْ وَرَقَةٌ خَضْرَاءُ صَغِيرَةٌ','وَبَعْدَ شَهْرٍ صَارَتْ زَهْرَةً حَمْرَاءَ جَمِيلَةً','جَاءَتْ نَحْلَةٌ صَغِيرَةٌ وَوَقَفَتْ عَلَى الزَّهْرَةِ','فَرِحَ سَامِي وَقَالَ: الصَّبْرُ جَمِيلٌ'],
-  qs:[['مَاذَا زَرَعَ سَامِي؟',['🌱','🚗','🐟'],0],['مَنْ قَالَ: اصْبِرْ؟',['🐱','👧','👴'],2],['مَاذَا صَارَتِ الْبَذْرَةُ؟',['🌳','🌺','🍎'],1]]},
- {s:4,e:'🪁',pe:['👦👨🪁','🔵🟡🪁','⛰️🌬️','✋🧵','👦🏃🪁','🌳🪁','👨🌳','👦😄🪁'],t:'الطَّائِرَةُ الْوَرَقِيَّةُ',p:['صَنَعَ عُمَرُ وَأَبُوهُ طَائِرَةً وَرَقِيَّةً','لَوَّنَاهَا بِالْأَزْرَقِ وَالْأَصْفَرِ','ذَهَبَا إِلَى تَلٍّ أَخْضَرَ وَالْهَوَاءُ قَوِيٌّ','أَمْسَكَ عُمَرُ الْخَيْطَ بِقُوَّةٍ','رَكَضَ عُمَرُ فَطَارَتِ الطَّائِرَةُ عَالِيًا','فَجْأَةً عَلِقَتِ الطَّائِرَةُ فِي شَجَرَةٍ عَالِيَةٍ','هَزَّ الْأَبُ الْغُصْنَ بِلُطْفٍ فَنَزَلَتِ الطَّائِرَةُ','ضَحِكَ عُمَرُ وَقَالَ: هَيَّا نُطَيِّرُهَا مَرَّةً أُخْرَى'],
-  qs:[['مَنْ صَنَعَ الطَّائِرَةَ مَعَ عُمَرَ؟',['👵','👨','🐶'],1],['أَيْنَ عَلِقَتِ الطَّائِرَةُ؟',['🌳','🏠','🌊'],0],['مَا لَوْنُ الطَّائِرَةِ؟',['🔴🟢','⚫⚪','🔵🟡'],2]]}
+ {s:4,sc:SC.camel,t:'الْجَمَلُ الصَّبُورُ',p:['فِي الصَّحْرَاءِ جَمَلٌ كَبِيرٌ يَمْشِي بِبُطْءٍ','عَلَى ظَهْرِهِ مَاءٌ وَتَمْرٌ لِلْمُسَافِرِينَ','الشَّمْسُ حَارَّةٌ وَالطَّرِيقُ طَوِيلٌ','قَالَ الْوَلَدُ: أَنَا عَطْشَانُ يَا أَبِي','أَعْطَاهُ أَبُوهُ الْمَاءَ مِنْ ظَهْرِ الْجَمَلِ','فِي الْمَسَاءِ وَصَلُوا إِلَى وَاحَةٍ خَضْرَاءَ','شَرِبَ الْجَمَلُ وَنَامَ تَحْتَ النَّخْلَةِ','قَالَ الْوَلَدُ: شُكْرًا أَيُّهَا الْجَمَلُ الصَّبُورُ'],
+  qs:[['أَيْنَ يَمْشِي الْجَمَلُ؟',['dunes','wave','school'],0],['مَاذَا عَلَى ظَهْرِ الْجَمَلِ؟',['ball book','skin dates','icecream balloon'],1],['أَيْنَ نَامَ الْجَمَلُ؟',['bed','car','palm'],2]]},
+ {s:4,sc:SC.rainy,t:'يَوْمٌ مُمْطِرٌ',p:['فِي الصَّبَاحِ نَظَرَتْ مَرْيَمُ مِنَ الشُّبَّاكِ','رَأَتِ الْمَطَرَ يَنْزِلُ مِنَ الْغُيُومِ','قَالَتْ: لَا نَسْتَطِيعُ أَنْ نَلْعَبَ فِي الْحَدِيقَةِ','قَالَ أَخُوهَا يُوسُفُ: نَلْعَبُ فِي الْبَيْتِ','صَنَعَا خَيْمَةً صَغِيرَةً مِنَ الْبَطَّانِيَّاتِ','جَلَسَا فِي الْخَيْمَةِ وَقَرَأَتْ لَهُ قِصَّةً','بَعْدَ الظُّهْرِ تَوَقَّفَ الْمَطَرُ وَظَهَرَتِ الشَّمْسُ','قَالَتْ مَرْيَمُ: الْيَوْمُ الْمُمْطِرُ جَمِيلٌ أَيْضًا'],
+  qs:[['مَاذَا رَأَتْ مَرْيَمُ؟',['sun0','rain','snow'],1],['مَاذَا صَنَعَتْ مَرْيَمُ وَيُوسُفُ؟',['castle','car','tent'],2],['مَاذَا ظَهَرَ بَعْدَ الْمَطَرِ؟',['sun0','moon','star'],0]]},
+ {s:4,sc:SC.ants,t:'النَّمْلَةُ وَأَصْدِقَاؤُهَا',p:['فِي يَوْمٍ مُشْمِسٍ وَجَدَتْ نَمْلَةٌ صَغِيرَةٌ قِطْعَةَ خُبْزٍ كَبِيرَةً','حَاوَلَتْ أَنْ تَحْمِلَهَا وَحْدَهَا فَلَمْ تَسْتَطِعْ','نَادَتْ أَصْدِقَاءَهَا: تَعَالَوْا سَاعِدُونِي','جَاءَ النَّمْلُ مُسْرِعًا مِنْ كُلِّ مَكَانٍ','قَالَتِ النَّمْلَةُ: هَيَّا نَحْمِلُهَا مَعًا','حَمَلُوا الْخُبْزَ مَعًا إِلَى الْبَيْتِ','أَكَلُوا الْخُبْزَ وَشَبِعُوا وَفَرِحُوا كَثِيرًا','قَالَتِ النَّمْلَةُ: الْعَمَلُ مَعًا أَسْهَلُ'],
+  qs:[['مَاذَا وَجَدَتِ النَّمْلَةُ؟',['apple','bread','ball'],1],['مَنْ سَاعَدَ النَّمْلَةَ؟',['elephant','fish','ant ant'],2],['كَيْفَ حَمَلُوا الْخُبْزَ؟',['hands','zz','car'],0]]},
+ {s:4,sc:SC.market,t:'فِي السُّوقِ',p:['ذَهَبَتْ لَيْلَى مَعَ أُمِّهَا إِلَى السُّوقِ','رَأَتْ تُفَّاحًا أَحْمَرَ وَمَوْزًا أَصْفَرَ','وَرَأَتْ بَائِعًا يَبِيعُ الْخُبْزَ وَالْجُبْنَ','قَالَتِ الْأُمُّ: نَشْتَرِي ثَلَاثَ تُفَّاحَاتٍ','عَدَّتْ لَيْلَى التُّفَّاحَاتِ بِأَصَابِعِهَا','ثُمَّ اشْتَرَتَا خُبْزًا وَجُبْنًا وَحَلِيبًا','حَمَلَتْ لَيْلَى الْكِيسَ الصَّغِيرَ وَسَاعَدَتْ أُمَّهَا','قَالَتِ الْأُمُّ: شُكْرًا يَا حَبِيبَتِي أَنْتِ مُسَاعِدَةٌ رَائِعَةٌ'],
+  qs:[['إِلَى أَيْنَ ذَهَبَتْ لَيْلَى؟',['school','stall','wave'],1],['كَمْ تُفَّاحَةً اشْتَرَتَا؟',['apple','apple apple apple','apple apple apple apple apple'],1],['مَاذَا حَمَلَتْ لَيْلَى؟',['ball','book','bag'],2]]},
+ {s:4,sc:SC.seed,t:'الْبَذْرَةُ الصَّغِيرَةُ',p:['زَرَعَ سَامِي بَذْرَةً صَغِيرَةً فِي الْحَدِيقَةِ','سَقَاهَا بِالْمَاءِ كُلَّ يَوْمٍ','انْتَظَرَ يَوْمًا وَيَوْمَيْنِ وَلَمْ يَرَ شَيْئًا','حَزِنَ سَامِي فَقَالَ جَدُّهُ: اصْبِرْ يَا سَامِي','بَعْدَ أُسْبُوعٍ ظَهَرَتْ وَرَقَةٌ خَضْرَاءُ صَغِيرَةٌ','وَبَعْدَ شَهْرٍ صَارَتْ زَهْرَةً حَمْرَاءَ جَمِيلَةً','جَاءَتْ نَحْلَةٌ صَغِيرَةٌ وَوَقَفَتْ عَلَى الزَّهْرَةِ','فَرِحَ سَامِي وَقَالَ: الصَّبْرُ جَمِيلٌ'],
+  qs:[['مَاذَا زَرَعَ سَامِي؟',['sprout','car','fish'],0],['مَنْ قَالَ: اصْبِرْ؟',['cat','girl','grandpa'],2],['مَاذَا صَارَتِ الْبَذْرَةُ؟',['tree','flower','apple'],1]]},
+ {s:4,sc:SC.kite,t:'الطَّائِرَةُ الْوَرَقِيَّةُ',p:['صَنَعَ عُمَرُ وَأَبُوهُ طَائِرَةً وَرَقِيَّةً','لَوَّنَاهَا بِالْأَزْرَقِ وَالْأَصْفَرِ','ذَهَبَا إِلَى تَلٍّ أَخْضَرَ وَالْهَوَاءُ قَوِيٌّ','أَمْسَكَ عُمَرُ الْخَيْطَ بِقُوَّةٍ','رَكَضَ عُمَرُ فَطَارَتِ الطَّائِرَةُ عَالِيًا','فَجْأَةً عَلِقَتِ الطَّائِرَةُ فِي شَجَرَةٍ عَالِيَةٍ','هَزَّ الْأَبُ الْغُصْنَ بِلُطْفٍ فَنَزَلَتِ الطَّائِرَةُ','ضَحِكَ عُمَرُ وَقَالَ: هَيَّا نُطَيِّرُهَا مَرَّةً أُخْرَى'],
+  qs:[['مَنْ صَنَعَ الطَّائِرَةَ مَعَ عُمَرَ؟',['grandma','dad','dog'],1],['أَيْنَ عَلِقَتِ الطَّائِرَةُ؟',['tree','house','wave'],0],['مَا لَوْنُ الطَّائِرَةِ؟',['dot.red dot.green','dot.black dot.white','dot.blue dot.yellow'],2]]}
 ];
 const STG=['','المرحلة ١ · كل الحركات ظاهرة','المرحلة ٢ · حركات أقل','المرحلة ٣ · بلا حركات','المرحلة ٤ · قصص أطول'];
 /* questions of a story: stage 4 asks three (qs), the others one (q) */
@@ -2145,7 +2383,7 @@ function rdDraw(){
   STORIES.forEach((st,i)=>{if(st.s!==stg)return;
    const miss=need(st).filter(c=>!done.has(LET.findIndex(l=>l.ch===c))),lock=miss.length&&P.lockOn;
    const b=document.createElement('button');b.className='scard'+(lock?' lock':'');
-   b.innerHTML='<span style="font-size:34px">'+st.e+'</span><span style="flex:1"><b style="font-family:Amiri,serif;font-size:22px">'+st.t+'</b><br><small>'+(lock?'🔒 ينقصك: '+miss.map(c=>'<span class="chipl">'+c+'</span>').join(' '):(P.reads[i]?'⭐ أنهيتها':'▶ ابدأ القراءة'))+'</small></span>';
+   b.innerHTML='<span class="sthumb mini">'+scene(st.sc[0],1)+'</span><span style="flex:1"><b style="font-family:Amiri,serif;font-size:22px">'+st.t+'</b><br><small>'+(lock?'🔒 ينقصك: '+miss.map(c=>'<span class="chipl">'+c+'</span>').join(' '):(P.reads[i]?'⭐ أنهيتها':'▶ ابدأ القراءة'))+'</small></span>';
    b.onclick=()=>{if(lock){cur=LET.findIndex(l=>l.ch===miss[0]);tab(1);mode(1);paintPicker();setup();toast('تعلّم الحرف '+miss[0]+' لتفتح القصة')}
     else{rs=i;rp=0;rq=0;rt=new Set();rh=new Set();rshow=false;rdDraw()}};
    el.appendChild(b)})});
@@ -2153,7 +2391,7 @@ function rdDraw(){
 function rdPage(el){
  const st=STORIES[rs],last=rp===st.p.length-1,txt=st.p[rp],words=txt.split(' ');
  el.appendChild(aDiv('say',st.t+' · '+(rp+1)+' / '+st.p.length));
- if(st.sc){const d=aDiv('ill');d.innerHTML=scene(st.sc[rp]);el.appendChild(d)}else el.appendChild(aDiv('pic',st.pe?st.pe[rp]:st.e));
+ {const d=aDiv('ill');d.innerHTML=scene(st.sc[rp]);el.appendChild(d)}
  const line=aDiv('sline');
  words.forEach((w,k)=>{const hp=(P.help||{})[strip(w)],helped=hp&&hp.n>0,show=rshow||rh.has(k)||st.s===1||(st.s===2&&k%2===0)||helped;
   const b=document.createElement('button');b.className='wd'+(rt.has(k)?' hit':'')+(helped?' help':'');b.textContent=show?w:strip(w);
@@ -2175,7 +2413,7 @@ function rdQuiz(el,st){
   if(i===q[2]&&qi<Q.length-1){rq=qi+1;toast('✅ '+PRAISE[Math.random()*PRAISE.length|0]);rdDraw()}
   else if(i===q[2]){const nw=!P.reads[rs];P.reads[rs]=1;save();toast('⭐ '+PRAISE[Math.random()*PRAISE.length|0]);reward(nw?(st.s>3?20:15):4);rs=null;rq=0;rdDraw()}
   else{b.classList.add('shake','bad');setTimeout(()=>b.classList.remove('shake'),400);toast('🤔 ليست هذه، جرّب مرة أخرى')}});
-  b.style.fontSize='34px';o.appendChild(b)});
+  b.classList.add('qopt');b.textContent='';b.innerHTML=qpic(e);b.setAttribute('aria-label',(LANG==='en'?'Answer ':'الْجَوَابُ ')+(i+1));o.appendChild(b)});
  el.appendChild(o)}
 
 /* ---------- WORDS UNDER EACH LETTER: at the start, in the middle, at the end ---------- */

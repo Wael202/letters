@@ -100,6 +100,14 @@ A fourth stage, «المرحلة ٤ · قصص أطول», lists 6 new stories af
 first reading gives 20 points instead of 15. Stages 1 to 3 keep the 40-word limit; stage 4 may reach 60 words (the owner chose
 this on 2 Jan 2027). Written by Claude: the stories, questions and 237 new voice files need teacher review.
 
+## Storybook story pictures (owner, 2 Jan 2027, «I still feel unsatisfied with the visuals … the pictures in the stories made of emojis»)
+
+Three drawn directions were shown on the camel story; the owner chose «B · Storybook» and asked to convert all. Every page of all
+25 stories now has a drawn scene (warm outlined shapes, a light paper grain, gentle motion that stops with reduced motion); the
+story list shows the first scene as a thumbnail and the question answers are drawn pictures instead of emoji. The pictures are
+SVG drawn in code (`PIECES`, `BG`, `SC`, `scene()`, `qpic()`), so the app stays offline and small. The quiz answers and their
+meaning did not change. AI-painted pictures were offered and not chosen.
+
 ## Interface language (owner, 14 Dec 2026; brought to the released app 21 Dec 2026)
 The owner wants the app usable by children in the US and Canada and by parents without strong Arabic. Built first on PR 4; on 21 Dec 2026 the owner chose to bring only the English mode to main, not the rest of PR 4.
 - A language setting per device: العربية, عربي + English, English. A new install asks once, with عربي + English preselected.
